@@ -86,7 +86,28 @@
       "submit": "Sign in",
       "invalidCredentials": "Invalid email or password",
       "noAccount": "New to BookedUp?",
-      "toSignUp": "Create an account"
+      "toSignUp": "Create an account",
+      "forgot": "Forgot password?",
+      "passwordChanged": "Password changed. Sign in with the new one."
+    },
+    "reset": {
+      "title": "Set a new password",
+      "newPassword": "New password",
+      "submit": "Save",
+      "invalidTitle": "This link is not valid",
+      "invalidText": "Ask for a new link and open the latest letter.",
+      "expiredTitle": "The link expired or was already used",
+      "expiredText": "A reset link works for one hour and only once.",
+      "askAgain": "Ask for a new link"
+    },
+    "forgot": {
+      "title": "Reset your password",
+      "intro": "Enter the email of your account and we'll send a link to set a new password.",
+      "submit": "Send link",
+      "sent": "If an account with {{email}} exists, we sent a link to it. It works for one hour. No letter? Check spam, or try again in a minute.",
+      "sendAgain": "Send again",
+      "sendAgainIn": "Send again ({{seconds}} s)",
+      "backToSignIn": "Back to sign-in"
     },
     "tooManyAttempts": "Too many attempts. Try again later.",
     "failed": "Something went wrong. Try again.",

@@ -93,14 +93,14 @@ Decisions D24–D30 and the back's routes are in the common plan («P1»). What 
 
 Regenerate with `npm run api:generate` (the back running on its P1 branch).
 
-### - [ ] T3: «Forgot password?» and the request page
+### - [x] T3: «Forgot password?» and the request page
 
 **Files:** `src/app/router.tsx`, `src/pages/auth/SignInPage.tsx`, create `src/pages/auth/ForgotPasswordPage.tsx`,
 `src/pages/auth/forgotPassword.test.tsx`, `src/locales/en.json`, `src/locales/ru.json`, `src/api/` (generated).
 
 - Sign-in: a link «Forgot password?» under the password field → `/forgot-password`, carrying the typed email as
   `?email=` (validated like `invitationTokenOf`: a string ≤ 254 — the back's `emailSchema` limit — else dropped).
-- `/forgot-password` (`redirectIfSignedIn`, lazy, `AuthLayout`): one email field (the sign-in's schema), «Send link».
+- `/forgot-password` (lazy, `AuthLayout`; open to the signed-in too: «ask for a new link» on an expired reset link leads here): one email field (the sign-in's schema), «Send link».
   After 204 the form is replaced by «If an account with <email> exists, we sent a link to it. It works for one hour.
   No letter? Check spam, or try again in a minute» with «Send again» (same email) and «Back to sign-in». The back
   answers 204 and sends nothing to a repeat request inside one minute (D25), and a failed send is also a 204 — so
@@ -111,7 +111,7 @@ Regenerate with `npm run api:generate` (the back running on its P1 branch).
 `{ email }`, shows the sent screen with the address and «Send again» disabled until 60 s pass (fake timers); 429 shows the limit text; an invalid email doesn't post. `npm run
 typecheck && npm run lint && npm test`. Commit `feat(auth): ask for a password reset link`.
 
-### - [ ] T4: the new-password page
+### - [x] T4: the new-password page
 
 **Files:** `src/app/router.tsx`, create `src/pages/auth/ResetPasswordPage.tsx`, `src/pages/auth/resetToken.ts`,
 `src/pages/auth/resetPassword.test.tsx`; `src/pages/auth/SignInPage.tsx`, `src/locales/en.json`, `src/locales/ru.json`.

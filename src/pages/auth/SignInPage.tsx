@@ -2,7 +2,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { useQueryClient } from '@tanstack/react-query'
 import { getRouteApi, Link, useNavigate } from '@tanstack/react-router'
 import type { TFunction } from 'i18next'
-import { useForm } from 'react-hook-form'
+import { useForm, useWatch } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { ActionBar } from 'ted-ui/ActionBar'
 import { Button } from 'ted-ui/Button'
@@ -18,9 +18,11 @@ import { PasswordInput } from '@/forms/PasswordInput'
 import { useUnsavedInput } from '@/pwa/unsavedInput'
 import { AuthLayout } from './AuthLayout'
 import authStyles from './AuthLayout.module.scss'
+import { emailSchema } from './authEmail'
+import { authErrorText } from './authErrorText'
 
 const signInSchema = z.object({
-  email: z.string().trim().pipe(z.email('validation.email')),
+  email: emailSchema,
   // No minimum: the back still accepts passwords set under an older rule.
   password: z.string().min(1, 'validation.required'),
 })
@@ -32,16 +34,14 @@ const route = getRouteApi('/sign-in')
 function signInErrorText(t: TFunction, error: unknown) {
   if (error instanceof ApiError && error.status === 401)
     return t('auth.signIn.invalidCredentials')
-  if (error instanceof ApiError && error.status === 429)
-    return t('auth.tooManyAttempts')
-  return t('auth.failed')
+  return authErrorText(t, error)
 }
 
 export function SignInPage() {
   const { t } = useTranslation()
   const navigate = useNavigate()
   const queryClient = useQueryClient()
-  const { invitation } = route.useSearch()
+  const { invitation, reset } = route.useSearch()
   const form = useForm<SignInForm>({
     resolver: zodResolver(signInSchema),
     defaultValues: { email: '', password: '' },
@@ -57,12 +57,18 @@ export function SignInPage() {
       },
     },
   })
+  const typedEmail = useWatch({ control: form.control, name: 'email' })
   const { errors } = form.formState
   // Typed input holds back a new app version's reload (src/pwa).
   useUnsavedInput(form.formState.isDirty)
 
   return (
     <AuthLayout title={t('auth.signIn.title')}>
+      {reset && (
+        <Typography variant="t2" role="status">
+          {t('auth.signIn.passwordChanged')}
+        </Typography>
+      )}
       <form
         className={authStyles.form}
         noValidate
@@ -85,6 +91,15 @@ export function SignInPage() {
           errorText={fieldErrorText(t, errors.password)}
           {...form.register('password')}
         />
+        <Typography variant="t4">
+          <Link
+            to="/forgot-password"
+            search={{ email: typedEmail.trim() || undefined }}
+            className={authStyles.link}
+          >
+            {t('auth.signIn.forgot')}
+          </Link>
+        </Typography>
         {signIn.isError && (
           <Typography variant="t4" color="red-300" role="alert">
             {signInErrorText(t, signIn.error)}

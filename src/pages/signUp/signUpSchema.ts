@@ -1,5 +1,8 @@
 import { z } from 'zod'
 
+import { emailSchema } from '@/pages/auth/authEmail'
+import { newPasswordSchema } from '@/pages/auth/newPassword'
+
 import { SLUG_MAX_LENGTH, SLUG_PATTERN } from './slug'
 
 // The back's sign-up rules (sign-up.schema.ts), checked here first so the owner
@@ -10,15 +13,8 @@ export const signUpSchema = z.object({
     .trim()
     .min(1, 'validation.required')
     .max(100, 'validation.tooLong'),
-  email: z
-    .string()
-    .trim()
-    .max(254, 'validation.tooLong')
-    .pipe(z.email('validation.email')),
-  password: z
-    .string()
-    .min(8, 'validation.passwordMin')
-    .max(256, 'validation.tooLong'),
+  email: emailSchema,
+  password: newPasswordSchema,
   businessName: z
     .string()
     .trim()

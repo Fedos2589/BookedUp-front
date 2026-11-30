@@ -6,12 +6,17 @@ import posthog, { type CaptureResult } from 'posthog-js'
 // analytics must not get them in clear. They travel in the page
 // (/invite/<token>, /book/<slug>/manage/<token>), in sign in
 // (?invitation=<token>) and in API calls (/invitations/<token>/…,
-// /public/bookings/<token>/…).
+// /public/bookings/<token>/…). A password reset token (/reset-password?token=)
+// sets a new password for whoever holds it.
 const SECRET_TOKEN =
-  /(\/invite\/|\/invitations\/|[?&]invitation=|\/manage\/|\/public\/bookings\/)[A-Za-z0-9_-]+/g
+  /(\/invite\/|\/invitations\/|[?&]invitation=|[?&]token=|\/manage\/|\/public\/bookings\/)[A-Za-z0-9_-]+/g
+
+// The address typed on sign-in travels to /forgot-password (?email=): personal
+// data, and not URL-safe characters, so it has a pattern of its own.
+const EMAIL_PARAM = /([?&]email=)[^&#\s]+/g
 
 export const scrubSecretTokens = (text: string) =>
-  text.replace(SECRET_TOKEN, '$1:token')
+  text.replace(SECRET_TOKEN, '$1:token').replace(EMAIL_PARAM, '$1:email')
 
 // Every string in an event, at any depth: URLs sit in many properties
 // ($current_url, $pathname, $referrer, $initial_current_url, …).

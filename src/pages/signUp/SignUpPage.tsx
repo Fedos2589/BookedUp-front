@@ -1,6 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Link, useNavigate } from '@tanstack/react-router'
-import type { TFunction } from 'i18next'
 import {
   type FormEvent,
   Fragment,
@@ -18,9 +17,9 @@ import { Input } from 'ted-ui/Input'
 import { Typography } from 'ted-ui/Typography'
 
 import { useSignUpControllerSignUp } from '@/api/auth/auth'
-import { ApiError } from '@/apiFetch'
 import { fieldErrorText } from '@/forms/fieldError'
 import { PasswordInput } from '@/forms/PasswordInput'
+import { authErrorText } from '@/pages/auth/authErrorText'
 import { useUnsavedInput } from '@/pwa/unsavedInput'
 import { AuthLayout } from '@/pages/auth/AuthLayout'
 import authStyles from '@/pages/auth/AuthLayout.module.scss'
@@ -42,12 +41,6 @@ type Step = 'account' | 'business'
 
 const isAccountField = (field: SignUpField) =>
   (ACCOUNT_FIELDS as readonly string[]).includes(field)
-
-function signUpErrorText(t: TFunction, error: unknown) {
-  if (error instanceof ApiError && error.status === 429)
-    return t('auth.tooManyAttempts')
-  return t('auth.failed')
-}
 
 // Two steps, one request: POST /auth/sign-up takes the owner and the business
 // together, so nothing is created until the second step is submitted.
@@ -263,7 +256,7 @@ export function SignUpPage() {
             />
             {unexplained && (
               <Typography variant="t4" color="red-300" role="alert">
-                {signUpErrorText(t, signUp.error)}
+                {authErrorText(t, signUp.error)}
               </Typography>
             )}
             <ActionBar className={authStyles.actions}>
