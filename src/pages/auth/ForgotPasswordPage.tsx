@@ -10,12 +10,12 @@ import { Typography } from 'ted-ui/Typography'
 import { z } from 'zod'
 
 import { usePasswordResetControllerRequest } from '@/api/auth/auth'
-import { ApiError } from '@/apiFetch'
 import { fieldErrorText } from '@/forms/fieldError'
 import { useUnsavedInput } from '@/pwa/unsavedInput'
 import { AuthLayout } from './AuthLayout'
 import authStyles from './AuthLayout.module.scss'
 import { emailSchema } from './authEmail'
+import { authErrorText } from './authErrorText'
 import { ForgotPasswordSent } from './ForgotPasswordSent'
 
 const forgotSchema = z.object({ email: emailSchema })
@@ -51,9 +51,7 @@ export function ForgotPasswordPage() {
   useUnsavedInput(form.formState.isDirty && !sent)
 
   const errorText = request.isError
-    ? request.error instanceof ApiError && request.error.status === 429
-      ? t('auth.tooManyAttempts')
-      : t('auth.failed')
+    ? authErrorText(t, request.error)
     : undefined
 
   return (

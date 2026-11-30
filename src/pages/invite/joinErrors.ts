@@ -1,6 +1,7 @@
 import type { TFunction } from 'i18next'
 
 import { ApiError } from '@/apiFetch'
+import { authErrorText } from '@/pages/auth/authErrorText'
 
 // 404: used, revoked, expired or never issued. 400: not even shaped like a
 // token (cut short or glued to text by a messenger) — retrying never helps.
@@ -14,7 +15,5 @@ export function joinErrorText(t: TFunction, error: unknown) {
   if (isGone(error)) return t('invite.gone')
   if (error instanceof ApiError && error.status === 409)
     return t('invite.conflict')
-  if (error instanceof ApiError && error.status === 429)
-    return t('auth.tooManyAttempts')
-  return t('auth.failed')
+  return authErrorText(t, error)
 }

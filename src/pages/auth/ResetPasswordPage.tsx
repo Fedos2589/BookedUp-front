@@ -15,6 +15,7 @@ import { PasswordInput } from '@/forms/PasswordInput'
 import { useUnsavedInput } from '@/pwa/unsavedInput'
 import { AuthLayout } from './AuthLayout'
 import authStyles from './AuthLayout.module.scss'
+import { authErrorText } from './authErrorText'
 import { newPasswordSchema } from './newPassword'
 import { ResetLinkGone } from './ResetLinkGone'
 
@@ -75,7 +76,7 @@ export function ResetPasswordPage() {
         />
         {confirm.isError && status !== 400 && (
           <Typography variant="t4" color="red-300" role="alert">
-            {status === 429 ? t('auth.tooManyAttempts') : t('auth.failed')}
+            {authErrorText(t, confirm.error)}
           </Typography>
         )}
         <ActionBar className={authStyles.actions}>

@@ -19,6 +19,7 @@ import { useUnsavedInput } from '@/pwa/unsavedInput'
 import { AuthLayout } from './AuthLayout'
 import authStyles from './AuthLayout.module.scss'
 import { emailSchema } from './authEmail'
+import { authErrorText } from './authErrorText'
 
 const signInSchema = z.object({
   email: emailSchema,
@@ -33,9 +34,7 @@ const route = getRouteApi('/sign-in')
 function signInErrorText(t: TFunction, error: unknown) {
   if (error instanceof ApiError && error.status === 401)
     return t('auth.signIn.invalidCredentials')
-  if (error instanceof ApiError && error.status === 429)
-    return t('auth.tooManyAttempts')
-  return t('auth.failed')
+  return authErrorText(t, error)
 }
 
 export function SignInPage() {
