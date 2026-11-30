@@ -89,7 +89,7 @@ Decisions D24–D30 and the back's routes are in the common plan («P1»). What 
 - `POST /auth/password-reset` `{ email }` → 204 always (also for an unknown email); 400; 429.
 - `POST /auth/password-reset/confirm` `{ token, password }` → 204; 404 `{ code: 'resetLinkInvalid' }` (unknown,
   expired or used — one answer); 400; 429. All sessions of that user end; no sign-in happens.
-- The letter's link: `/reset-password/<token>`, token = 43 chars `[A-Za-z0-9_-]`.
+- The letter's link: `/reset-password?token=<token>` (after the back's S16; until then the back sends `/reset-password/<token>`), token = 43 chars `[A-Za-z0-9_-]`.
 
 Regenerate with `npm run api:generate` (the back running on its P1 branch).
 
@@ -116,8 +116,10 @@ typecheck && npm run lint && npm test`. Commit `feat(auth): ask for a password r
 **Files:** `src/app/router.tsx`, create `src/pages/auth/ResetPasswordPage.tsx`, `src/pages/auth/resetToken.ts`,
 `src/pages/auth/resetPassword.test.tsx`; `src/pages/auth/SignInPage.tsx`, `src/locales/en.json`, `src/locales/ru.json`.
 
-- `/reset-password/$token`: `resetToken.ts` parses the param like `invitationTokenOf` (43 chars `[A-Za-z0-9_-]`, else
-  undefined → the «link is not valid» screen straight away). Not behind `redirectIfSignedIn`: a signed-in user may
+- `/reset-password?token=<token>` (changes with the back's S16, which moves the reset to `@nestjs/authentication`;
+  its link is `<url>?token=…`, not a path segment): `resetToken.ts` parses the `token` search param like
+  `invitationTokenOf` (43 chars `[A-Za-z0-9_-]`, else undefined → the «link is not valid» screen straight away; the
+  route validates its search with a zod `validateSearch`, a missing param is the same screen). Not behind `redirectIfSignedIn`: a signed-in user may
   reset too.
 - One `PasswordInput` «New password» (`autoComplete="new-password"`, min 8 — the sign-up's rule and message), «Save».
   204 → clear the cached `GET /me` (the sessions ended) and go to `/sign-in?reset=1`; the sign-in page then shows
