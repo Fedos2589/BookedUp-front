@@ -22,6 +22,8 @@ const ALLOWED_PAGES = [
   /^src\/pages\/PagePending\./,
   /^src\/pages\/calendar\/calendarSearch\./,
   /^src\/pages\/clients\/clientsSearch\./,
+  /^src\/pages\/auth\/emailSearch\./,
+  /^src\/pages\/auth\/resetToken\./,
   /^src\/pages\/invite\/invitationToken\./,
 ]
 
