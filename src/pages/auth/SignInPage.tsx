@@ -42,7 +42,7 @@ export function SignInPage() {
   const { t } = useTranslation()
   const navigate = useNavigate()
   const queryClient = useQueryClient()
-  const { invitation } = route.useSearch()
+  const { invitation, reset } = route.useSearch()
   const form = useForm<SignInForm>({
     resolver: zodResolver(signInSchema),
     defaultValues: { email: '', password: '' },
@@ -65,6 +65,11 @@ export function SignInPage() {
 
   return (
     <AuthLayout title={t('auth.signIn.title')}>
+      {reset && (
+        <Typography variant="t2" role="status">
+          {t('auth.signIn.passwordChanged')}
+        </Typography>
+      )}
       <form
         className={authStyles.form}
         noValidate

@@ -111,7 +111,7 @@ Regenerate with `npm run api:generate` (the back running on its P1 branch).
 `{ email }`, shows the sent screen with the address and «Send again» disabled until 60 s pass (fake timers); 429 shows the limit text; an invalid email doesn't post. `npm run
 typecheck && npm run lint && npm test`. Commit `feat(auth): ask for a password reset link`.
 
-### - [ ] T4: the new-password page
+### - [x] T4: the new-password page
 
 **Files:** `src/app/router.tsx`, create `src/pages/auth/ResetPasswordPage.tsx`, `src/pages/auth/resetToken.ts`,
 `src/pages/auth/resetPassword.test.tsx`; `src/pages/auth/SignInPage.tsx`, `src/locales/en.json`, `src/locales/ru.json`.

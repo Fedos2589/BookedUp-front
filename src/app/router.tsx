@@ -12,6 +12,7 @@ import { bookingSearchOf } from '@/pages/book/bookingSearch'
 import { calendarSearchOf } from '@/pages/calendar/calendarSearch'
 import { clientsSearchOf } from '@/pages/clients/clientsSearch'
 import { emailOf } from '@/pages/auth/authEmail'
+import { resetTokenOf } from '@/pages/auth/resetToken'
 import { invitationTokenOf } from '@/pages/invite/invitationToken'
 import { PagePending } from '@/pages/PagePending'
 import { RootLayout } from './RootLayout'
@@ -127,11 +128,13 @@ const clientRoute = createRoute({
 })
 
 // `?invitation=<token>`: signed in, go back to that invitation, not the cabinet.
+// `?reset=1`: the password was just changed, say so.
 const signInRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/sign-in',
-  validateSearch: (search): { invitation?: string } => ({
+  validateSearch: (search): { invitation?: string; reset?: 1 } => ({
     invitation: invitationTokenOf(search.invitation),
+    reset: search.reset === 1 || search.reset === '1' ? 1 : undefined,
   }),
   beforeLoad: ({ context, search }) =>
     redirectIfSignedIn(context.queryClient, search.invitation),
@@ -152,6 +155,20 @@ const forgotPasswordRoute = createRoute({
   component: lazyRouteComponent(
     () => import('@/pages/auth/ForgotPasswordPage'),
     'ForgotPasswordPage',
+  ),
+})
+
+// The page the reset letter opens: `?token=` is the link's secret. Not behind
+// redirectIfSignedIn: someone signed in may reset a password too.
+const resetPasswordRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/reset-password',
+  validateSearch: (search): { token?: string } => ({
+    token: resetTokenOf(search.token),
+  }),
+  component: lazyRouteComponent(
+    () => import('@/pages/auth/ResetPasswordPage'),
+    'ResetPasswordPage',
   ),
 })
 
@@ -225,6 +242,7 @@ export const routeTree = rootRoute.addChildren([
   ]),
   signInRoute,
   forgotPasswordRoute,
+  resetPasswordRoute,
   signUpRoute,
   inviteRoute,
   bookingRoute,
