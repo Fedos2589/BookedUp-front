@@ -382,9 +382,9 @@
     <div class="eyebrow">План ручного тестирования · 25.11.2026</div>
     <h1>BookedUp — весь текущий функционал</h1>
     <div class="meta">
-      <span>BookedUp-front <code>e9/e2e-test-plan @ 7f0e91f</code></span>
-      <span>BookedUp-back <code>main @ aae5ad9</code></span>
-      <span>59 сценариев</span>
+      <span>BookedUp-front <code>main @ 66fc4b2</code></span>
+      <span>BookedUp-back <code>main @ be88a6e</code></span>
+      <span>67 сценариев</span>
     </div>
     <p>
       Что сейчас есть в приложении: регистрация владельца вместе с бизнесом,
@@ -403,9 +403,54 @@
       отмена своей записи, «Not your number?». Напоминания (E9): клиент включает
       Telegram, WhatsApp, push или email на экране «You are booked» и на
       странице управления; сотрудник выбирает свои каналы в «Notifications»;
-      владелец и админ задают время напоминаний в настройках.
+      владелец и админ задают время напоминаний в настройках. Восстановление
+      пароля (E21): «Forgot password?» на входе, ссылка для нового пароля
+      работает один час и один раз, после смены закрываются все сессии аккаунта.
     </p>
   </header>
+
+  <section id="prod">
+    <h2>Прогон на bookedup.live</h2>
+    <p class="acc-note">
+      Сценарии ниже написаны под локальный стенд (<code>localhost:5173</code>).
+      На боевом сервере меняется следующее.
+    </p>
+    <ul>
+      <li>
+        Адреса: вместо <code>localhost:5173</code> —
+        <code>https://bookedup.live</code>, Swagger —
+        <code>https://bookedup.live/api/docs</code>. Любой пример вида
+        <code>/book/yoga-plus-qa</code> — тот же путь на этом домене.
+      </li>
+      <li>
+        Бот <code>@bkdup_bot</code> настоящий: сценарии 60–63 идут с реальным
+        Telegram-аккаунтом и телефоном. Ссылки входа ведут на
+        <code>t.me/bkdup_bot</code>.
+      </li>
+      <li>
+        База боевая, тестовые данные остаются в ней и в бэкапах. Заводите
+        аккаунты вида <code>…qa@example.com</code>, чтобы потом их узнать.
+        Письма на такие адреса не доходят, и для сценариев 1–64 они не нужны.
+      </li>
+      <li>
+        Письма восстановления пароля пока не отправляются (Resend подключается
+        отдельным шагом, R18). Поэтому на боевом сервере из сценариев 65–67
+        проверяются только экраны без письма; новый пароль по ссылке (66 и шаги
+        5–6 сценария 67) проверяйте локально, где ссылка видна в логе бэка.
+      </li>
+      <li>
+        Не проверять на боевом сервере: сценарий 64 (выключит бота), сценарии
+        «Бэк недоступен» 30, 46 и 53 (остановят боевой API). Лимит попыток в 21
+        и 67 заблокирует только ваш IP, но сброс блокировки — перезапуск боевого
+        API (<code>docker compose restart api</code> в
+        <code>/opt/bookedup</code>): ничего не ломайте ради этого.
+      </li>
+      <li>
+        Страниц <code>/terms</code> и <code>/privacy</code> ещё нет, их сценарии
+        появятся вместе с ними.
+      </li>
+    </ul>
+  </section>
 
   <section id="accounts">
     <h2>Аккаунты: логины и пароли</h2>
@@ -759,6 +804,20 @@
       </li>
       <li>
         <a href="#t64">Telegram выключен на сервере</a>
+        <span class="chip c-corner">корнер-кейс</span>
+      </li>
+      <li>
+        <a href="#t65">Забыли пароль: запрос ссылки</a>
+        <span class="chip c-happy">основной</span>
+      </li>
+      <li>
+        <a href="#t66">Новый пароль по ссылке</a>
+        <span class="chip c-happy">основной</span>
+      </li>
+      <li>
+        <a href="#t67"
+          >Ссылка сброса: недействительная, использованная, лимит, ошибки</a
+        >
         <span class="chip c-corner">корнер-кейс</span>
       </li>
     </ol>
@@ -4804,6 +4863,322 @@
       </ol>
     </article>
 
+    <article class="tc" id="t65">
+      <div class="hd">
+        <h3>65. Забыли пароль: запрос ссылки</h3>
+        <span class="chip c-happy">основной</span>
+      </div>
+      <dl class="pre">
+        <dt>Старт</dt>
+        <dd>
+          Окно Б, без сессии, <code>/sign-in</code>, аккаунт
+          <code>owner2.qa@example.com</code>
+        </dd>
+      </dl>
+      <ol class="steps">
+        <li>
+          <div class="act">
+            В поле Email введите <code>owner2.qa@example.com</code>, пароль не
+            вводите, нажмите <span class="ui">«Forgot password?»</span>.
+          </div>
+          <div class="exp">
+            Открылась <code>/forgot-password</code>: заголовок
+            <span class="ui">«Reset your password»</span>, текст
+            <span class="ui"
+              >«Enter the email of your account and we'll send a link to set a
+              new password.»</span
+            >, поле Email уже заполнено введённым адресом, кнопка
+            <span class="ui">«Send link»</span>.
+          </div>
+        </li>
+        <li>
+          <div class="act">Очистите поле, нажмите «Send link».</div>
+          <div class="exp">
+            Ошибка у поля, запроса нет. Записать её текст (<span class="ui"
+              >«Required»</span
+            >
+            или <span class="ui">«Enter a valid email»</span>).
+          </div>
+        </li>
+        <li>
+          <div class="act">
+            Введите <code>not-an-email</code>, нажмите «Send link».
+          </div>
+          <div class="exp">
+            <span class="ui">«Enter a valid email»</span>, запроса нет.
+          </div>
+        </li>
+        <li>
+          <div class="act">
+            Введите <code>owner2.qa@example.com</code>, нажмите «Send link».
+          </div>
+          <div class="exp">
+            Форма заменилась текстом
+            <span class="ui"
+              >«If an account with owner2.qa@example.com exists, we sent a link
+              to it. It works for one hour. No letter? Check spam, or try again
+              in a minute.»</span
+            >
+            Кнопка неактивна: <span class="ui">«Send again (N s)»</span>, N
+            убывает с примерно 60. Ниже ссылка
+            <span class="ui">«Back to sign-in»</span>.
+          </div>
+        </li>
+        <li>
+          <div class="act">
+            Дождитесь конца отсчёта и нажмите
+            <span class="ui">«Send again»</span>.
+          </div>
+          <div class="exp">
+            Текст тот же, отсчёт начался заново с 60 s. Это второе письмо.
+          </div>
+        </li>
+        <li>
+          <div class="act">
+            Достаньте ссылку: локально (письма выключены) найдите в логе бэка
+            строку <code>password reset link</code>; на сервере с Resend
+            откройте письмо с темой «Reset your BookedUp password».
+          </div>
+          <div class="exp">
+            Ссылка вида
+            <code>&lt;адрес фронта&gt;/reset-password?token=…</code>. Две ссылки
+            (после двух отправок) оставьте для сценариев 66 и 67. На боевом
+            сервере без Resend в логе только предупреждение
+            <code>email is off</code>, ссылки нет: шаг пропустить.
+          </div>
+        </li>
+        <li>
+          <div class="act">
+            Откройте <code>/forgot-password</code> заново, введите
+            <code>nobody.qa@example.com</code>, нажмите «Send link».
+          </div>
+          <div class="exp">
+            Тот же экран и тот же текст, что для существующего адреса:
+            существование email не раскрывается. Письма и строки со ссылкой в
+            логе нет.
+          </div>
+        </li>
+        <li>
+          <div class="act">
+            Нажмите <span class="ui">«Back to sign-in»</span>.
+          </div>
+          <div class="exp">Открылась <code>/sign-in</code>, форма входа.</div>
+        </li>
+      </ol>
+    </article>
+
+    <article class="tc" id="t66">
+      <div class="hd">
+        <h3>66. Новый пароль по ссылке</h3>
+        <span class="chip c-happy">основной</span>
+      </div>
+      <dl class="pre">
+        <dt>Старт</dt>
+        <dd>
+          Ссылка из сценария 65 (первая из двух). Окно Б без сессии. Второй
+          профиль Chrome, где вы вошли как
+          <code>owner2.qa@example.com</code>: окно не закрывать. Нужен локальный
+          стенд (на боевом сервере ссылки нет).
+        </dd>
+      </dl>
+      <ol class="steps">
+        <li>
+          <div class="act">Откройте ссылку в окне Б.</div>
+          <div class="exp">
+            <code>/reset-password?token=…</code>, заголовок
+            <span class="ui">«Set a new password»</span>, поле
+            <span class="ui">«New password»</span>, кнопка
+            <span class="ui">«Save»</span>.
+          </div>
+        </li>
+        <li>
+          <div class="act">Введите <code>short1</code>, нажмите «Save».</div>
+          <div class="exp">
+            <span class="ui">«At least 8 characters»</span> у поля, запроса нет.
+          </div>
+        </li>
+        <li>
+          <div class="act">
+            Нажмите значок показа пароля (<span class="ui">«Show password»</span
+            >).
+          </div>
+          <div class="exp">
+            Введённые символы видны, повторное нажатие прячет.
+          </div>
+        </li>
+        <li>
+          <div class="act">
+            Введите <code>new-pass-5678</code>, нажмите «Save».
+          </div>
+          <div class="exp">
+            Переход на <code>/sign-in?reset=1</code>, над формой
+            <span class="ui">«Password changed. Sign in with the new one.»</span
+            >. Автоматического входа нет.
+          </div>
+        </li>
+        <li>
+          <div class="act">
+            Войдите: <code>owner2.qa@example.com</code>, пароль
+            <code>qa-pass-1234</code> (старый).
+          </div>
+          <div class="exp">
+            <span class="ui">«Invalid email or password»</span>.
+          </div>
+        </li>
+        <li>
+          <div class="act">Войдите с паролем <code>new-pass-5678</code>.</div>
+          <div class="exp">Открылся кабинет владельца.</div>
+        </li>
+        <li>
+          <div class="act">
+            Во втором профиле (вход был до сброса) обновите страницу или нажмите
+            любой пункт меню.
+          </div>
+          <div class="exp">
+            Сессия закрыта: вас вернуло на <code>/sign-in</code>. Записать, что
+            видно, если иначе.
+          </div>
+        </li>
+        <li>
+          <div class="act">В окне Б снова откройте ту же ссылку.</div>
+          <div class="exp">
+            <span class="ui">«The link expired or was already used»</span>,
+            текст
+            <span class="ui"
+              >«A reset link works for one hour and only once.»</span
+            >, ссылка <span class="ui">«Ask for a new link»</span>, которая
+            ведёт на <code>/forgot-password</code>.
+          </div>
+        </li>
+        <li>
+          <div class="act">
+            Запишите: пароль <code>owner2.qa@example.com</code> теперь
+            <code>new-pass-5678</code> (поправьте таблицу «Аккаунты»).
+          </div>
+          <div class="exp">Заметка сделана, дальше сценарий 67.</div>
+        </li>
+      </ol>
+    </article>
+
+    <article class="tc" id="t67">
+      <div class="hd">
+        <h3>
+          67. Ссылка сброса: недействительная, использованная, лимит, ошибки
+        </h3>
+        <span class="chip c-corner">корнер-кейс</span>
+      </div>
+      <dl class="pre">
+        <dt>Старт</dt>
+        <dd>
+          Окно Б без сессии. Для шагов 5–6 вторая, ещё не использованная ссылка
+          из сценария 65 (локальный стенд).
+        </dd>
+      </dl>
+      <ol class="steps">
+        <li>
+          <div class="act">
+            Откройте <code>/reset-password</code> без параметров.
+          </div>
+          <div class="exp">
+            <span class="ui">«This link is not valid»</span>,
+            <span class="ui"
+              >«Ask for a new link and open the latest letter.»</span
+            >
+            и ссылка <span class="ui">«Ask for a new link»</span> на
+            <code>/forgot-password</code>.
+          </div>
+        </li>
+        <li>
+          <div class="act">
+            Откройте <code>/reset-password?token=abc</code>.
+          </div>
+          <div class="exp">
+            Тот же экран «This link is not valid», в Network нет запроса
+            подтверждения: токен не того вида отсекается без бэка.
+          </div>
+        </li>
+        <li>
+          <div class="act">
+            Откройте
+            <code
+              >/reset-password?token=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA</code
+            >
+            (43 буквы A), введите <code>new-pass-9999</code>, «Save».
+          </div>
+          <div class="exp">
+            Форма открывается, после «Save»
+            <span class="ui">«The link expired or was already used»</span>: бэк
+            на любую неизвестную ссылку отвечает одинаково.
+          </div>
+        </li>
+        <li>
+          <div class="act">Нажмите «Ask for a new link».</div>
+          <div class="exp">Открылась <code>/forgot-password</code>.</div>
+        </li>
+        <li>
+          <div class="act">
+            Откройте вторую ссылку из сценария 65, смените пароль на
+            <code>new-pass-0000</code>. Затем откройте первую ссылку, если она
+            осталась неиспользованной.
+          </div>
+          <div class="exp">
+            Смена проходит: новый запрос не отменил старую ссылку. Но после
+            использования одной ссылки остальные ссылки этого пользователя
+            мертвы:
+            <span class="ui">«The link expired or was already used»</span>.
+            Пароль теперь <code>new-pass-0000</code>, запишите.
+          </div>
+        </li>
+        <li>
+          <div class="act">
+            Откройте <code>/forgot-password</code>, отправьте форму, не
+            дожидаясь минуты, перезагружая страницу: всего больше 10 раз за час
+            с одного адреса.
+          </div>
+          <div class="exp">
+            Начиная с одиннадцатой —
+            <span class="ui">«Too many attempts. Try again later.»</span>
+            Записать, как долго держится блокировка.
+          </div>
+        </li>
+        <li>
+          <div class="act">
+            Остановите бэк (только локально), на
+            <code>/forgot-password</code> введите
+            <code>owner2.qa@example.com</code>, «Send link».
+          </div>
+          <div class="exp">
+            <span class="ui">«Something went wrong. Try again.»</span>, форма
+            осталась. Запустите бэк, повторите: проходит.
+          </div>
+        </li>
+        <li>
+          <div class="act">
+            Переключите язык на русский (как в сценарии 18), пройдите
+            <code>/forgot-password</code> и <code>/reset-password</code>.
+          </div>
+          <div class="exp">
+            <span class="ui">«Сброс пароля»</span>,
+            <span class="ui">«Отправить ссылку»</span>,
+            <span class="ui">«Новый пароль»</span>,
+            <span class="ui">«Ссылка недействительна»</span>,
+            <span class="ui">«Ссылка устарела или уже использована»</span>,
+            после смены —
+            <span class="ui">«Пароль изменён. Войдите с новым.»</span>
+            Письмо тоже русское (тема «Сброс пароля BookedUp»), если язык
+            аккаунта русский.
+          </div>
+        </li>
+        <li>
+          <div class="act">Откройте страницы 65 и 66 на телефоне 390 px.</div>
+          <div class="exp">
+            Без горизонтального скролла, кнопка «Send link» и поле нового пароля
+            видны полностью при открытой клавиатуре.
+          </div>
+        </li>
+      </ol>
+    </article>
+
     <p>
       <b>Вручную не проверить:</b> истечение приглашения через 7 дней (бэк:
       <code>invitations</code> integration-тесты; фронт показывает тот же экран,
@@ -4822,7 +5197,11 @@
       мастера без собственного графика (page-тест
       <code>calendar.test.tsx</code>); переход часов в Europe/Berlin и запись,
       переходящая за полночь, на сетке (unit-тесты
-      <code>toColumns.test.ts</code>).
+      <code>toColumns.test.ts</code>); срок жизни ссылки сброса (один час) и
+      гонка двух подтверждений одной ссылкой — один 204, один 404 (бэк,
+      integration-тесты <code>password-reset</code>; фронт —
+      <code>forgotPassword.test.tsx</code> и
+      <code>resetPassword.test.tsx</code>).
     </p>
   </section>
 </div>
