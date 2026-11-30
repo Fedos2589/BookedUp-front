@@ -11,6 +11,7 @@ import { redirectIfSignedIn, requireAccount } from '@/auth/session'
 import { bookingSearchOf } from '@/pages/book/bookingSearch'
 import { calendarSearchOf } from '@/pages/calendar/calendarSearch'
 import { clientsSearchOf } from '@/pages/clients/clientsSearch'
+import { emailOf } from '@/pages/auth/authEmail'
 import { invitationTokenOf } from '@/pages/invite/invitationToken'
 import { PagePending } from '@/pages/PagePending'
 import { RootLayout } from './RootLayout'
@@ -140,6 +141,20 @@ const signInRoute = createRoute({
   ),
 })
 
+// Asks for a password reset link; `?email=` is what was typed on sign-in.
+const forgotPasswordRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/forgot-password',
+  validateSearch: (search): { email?: string } => ({
+    email: emailOf(search.email),
+  }),
+  beforeLoad: ({ context }) => redirectIfSignedIn(context.queryClient),
+  component: lazyRouteComponent(
+    () => import('@/pages/auth/ForgotPasswordPage'),
+    'ForgotPasswordPage',
+  ),
+})
+
 // An owner registers with their business.
 const signUpRoute = createRoute({
   getParentRoute: () => rootRoute,
@@ -209,6 +224,7 @@ export const routeTree = rootRoute.addChildren([
     teamRoute,
   ]),
   signInRoute,
+  forgotPasswordRoute,
   signUpRoute,
   inviteRoute,
   bookingRoute,

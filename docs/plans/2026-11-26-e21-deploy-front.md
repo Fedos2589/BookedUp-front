@@ -93,7 +93,7 @@ Decisions D24–D30 and the back's routes are in the common plan («P1»). What 
 
 Regenerate with `npm run api:generate` (the back running on its P1 branch).
 
-### - [ ] T3: «Forgot password?» and the request page
+### - [x] T3: «Forgot password?» and the request page
 
 **Files:** `src/app/router.tsx`, `src/pages/auth/SignInPage.tsx`, create `src/pages/auth/ForgotPasswordPage.tsx`,
 `src/pages/auth/forgotPassword.test.tsx`, `src/locales/en.json`, `src/locales/ru.json`, `src/api/` (generated).

@@ -2,7 +2,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { useQueryClient } from '@tanstack/react-query'
 import { getRouteApi, Link, useNavigate } from '@tanstack/react-router'
 import type { TFunction } from 'i18next'
-import { useForm } from 'react-hook-form'
+import { useForm, useWatch } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { ActionBar } from 'ted-ui/ActionBar'
 import { Button } from 'ted-ui/Button'
@@ -18,9 +18,10 @@ import { PasswordInput } from '@/forms/PasswordInput'
 import { useUnsavedInput } from '@/pwa/unsavedInput'
 import { AuthLayout } from './AuthLayout'
 import authStyles from './AuthLayout.module.scss'
+import { emailSchema } from './authEmail'
 
 const signInSchema = z.object({
-  email: z.string().trim().pipe(z.email('validation.email')),
+  email: emailSchema,
   // No minimum: the back still accepts passwords set under an older rule.
   password: z.string().min(1, 'validation.required'),
 })
@@ -57,6 +58,7 @@ export function SignInPage() {
       },
     },
   })
+  const typedEmail = useWatch({ control: form.control, name: 'email' })
   const { errors } = form.formState
   // Typed input holds back a new app version's reload (src/pwa).
   useUnsavedInput(form.formState.isDirty)
@@ -85,6 +87,15 @@ export function SignInPage() {
           errorText={fieldErrorText(t, errors.password)}
           {...form.register('password')}
         />
+        <Typography variant="t4">
+          <Link
+            to="/forgot-password"
+            search={{ email: typedEmail.trim() || undefined }}
+            className={authStyles.link}
+          >
+            {t('auth.signIn.forgot')}
+          </Link>
+        </Typography>
         {signIn.isError && (
           <Typography variant="t4" color="red-300" role="alert">
             {signInErrorText(t, signIn.error)}

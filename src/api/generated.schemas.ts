@@ -178,6 +178,75 @@ export type SessionControllerSignIn400 = {
   message: string[];
 };
 
+export type PasswordResetControllerRequestBody = {
+  /** @maxLength 254 */
+  email: string;
+};
+
+export type PasswordResetControllerRequest400StatusCode = typeof PasswordResetControllerRequest400StatusCode[keyof typeof PasswordResetControllerRequest400StatusCode];
+
+
+export const PasswordResetControllerRequest400StatusCode = {
+  NUMBER_400: 400,
+} as const;
+
+export type PasswordResetControllerRequest400 = {
+  statusCode: PasswordResetControllerRequest400StatusCode;
+  error: string;
+  message: string[];
+};
+
+export type PasswordResetControllerConfirmBody = {
+  /** @pattern ^[A-Za-z0-9_-]{43}$ */
+  token: string;
+  /**
+     * @minLength 8
+     * @maxLength 256
+     */
+  password: string;
+};
+
+export type PasswordResetControllerConfirm400StatusCode = typeof PasswordResetControllerConfirm400StatusCode[keyof typeof PasswordResetControllerConfirm400StatusCode];
+
+
+export const PasswordResetControllerConfirm400StatusCode = {
+  NUMBER_400: 400,
+} as const;
+
+export type PasswordResetControllerConfirm400 = {
+  statusCode: PasswordResetControllerConfirm400StatusCode;
+  error: string;
+  message: string[];
+};
+
+export type PasswordResetControllerConfirm404StatusCode = typeof PasswordResetControllerConfirm404StatusCode[keyof typeof PasswordResetControllerConfirm404StatusCode];
+
+
+export const PasswordResetControllerConfirm404StatusCode = {
+  NUMBER_404: 404,
+} as const;
+
+export type PasswordResetControllerConfirm404Error = typeof PasswordResetControllerConfirm404Error[keyof typeof PasswordResetControllerConfirm404Error];
+
+
+export const PasswordResetControllerConfirm404Error = {
+  Not_Found: 'Not Found',
+} as const;
+
+export type PasswordResetControllerConfirm404Code = typeof PasswordResetControllerConfirm404Code[keyof typeof PasswordResetControllerConfirm404Code];
+
+
+export const PasswordResetControllerConfirm404Code = {
+  resetLinkInvalid: 'resetLinkInvalid',
+} as const;
+
+export type PasswordResetControllerConfirm404 = {
+  statusCode: PasswordResetControllerConfirm404StatusCode;
+  error: PasswordResetControllerConfirm404Error;
+  message: string;
+  code: PasswordResetControllerConfirm404Code;
+};
+
 export type MeControllerMe200UserLocale = typeof MeControllerMe200UserLocale[keyof typeof MeControllerMe200UserLocale];
 
 
