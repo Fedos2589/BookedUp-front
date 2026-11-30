@@ -151,7 +151,8 @@ const forgotPasswordRoute = createRoute({
   validateSearch: (search): { email?: string } => ({
     email: emailOf(search.email),
   }),
-  beforeLoad: ({ context }) => redirectIfSignedIn(context.queryClient),
+  // Not behind redirectIfSignedIn: «ask for a new link» on an expired reset
+  // link is open to someone signed in, and so is this page.
   component: lazyRouteComponent(
     () => import('@/pages/auth/ForgotPasswordPage'),
     'ForgotPasswordPage',

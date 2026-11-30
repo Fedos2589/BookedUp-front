@@ -25,6 +25,20 @@ test.each([
     '/api/public/bookings/:token/cancel',
   ],
   ['/team', '/team'],
+  // Review of #70: a reset link's token sets a new password for whoever holds it.
+  [
+    `https://app.test/reset-password?token=${TOKEN}`,
+    'https://app.test/reset-password?token=:token',
+  ],
+  // The typed address travels to /forgot-password; it is personal data.
+  [
+    'https://app.test/forgot-password?email=anna%40example.com',
+    'https://app.test/forgot-password?email=:email',
+  ],
+  [
+    '/forgot-password?email=a%2Bb@x.io&x=1',
+    '/forgot-password?email=:email&x=1',
+  ],
 ])('%s is reported as %s', (url, scrubbed) => {
   expect(scrubSecretTokens(url)).toBe(scrubbed)
 })

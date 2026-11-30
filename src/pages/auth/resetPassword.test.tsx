@@ -2,7 +2,8 @@
 import { cleanup, fireEvent, screen } from '@testing-library/react'
 import { afterEach, expect, test, vi } from 'vitest'
 
-import { fakeApi } from '@/test/fakeApi'
+import { hasUnsavedInput } from '@/pwa/unsavedInput'
+import { account, fakeApi } from '@/test/fakeApi'
 import { renderApp } from '@/test/renderApp'
 
 afterEach(() => {
@@ -63,7 +64,7 @@ test('saving posts the token and password, then lands on sign-in with a notice',
 })
 
 test('a signed-in user may reset too', async () => {
-  fakeApi({ 'GET /api/me': [401], [CONFIRM]: [204] })
+  fakeApi({ 'GET /api/me': [200, account], [CONFIRM]: [204] })
   const { router } = renderApp(`/reset-password?token=${TOKEN}`)
 
   expect(await screen.findByLabelText('New password')).toBeTruthy()
@@ -114,4 +115,29 @@ test('a password of 7 characters is not sent', async () => {
 
   expect(await screen.findByText('At least 8 characters')).toBeTruthy()
   expect(api.calls.some((c) => c.route === CONFIRM)).toBe(false)
+})
+
+test('a rejected password (400) is shown at the field, not as a general failure', async () => {
+  fakeApi({ 'GET /api/me': [401], [CONFIRM]: [400] })
+  renderApp(`/reset-password?token=${TOKEN}`)
+  await screen.findByRole('heading', { name: 'Set a new password' })
+
+  save('a new password')
+
+  expect(await screen.findByText('Check this field')).toBeTruthy()
+  expect(screen.queryByText('Something went wrong. Try again.')).toBeNull()
+})
+
+test('the expired screen takes focus and does not hold back an app update', async () => {
+  fakeApi({ 'GET /api/me': [401], [CONFIRM]: [404] })
+  renderApp(`/reset-password?token=${TOKEN}`)
+  await screen.findByRole('heading', { name: 'Set a new password' })
+
+  save('a new password')
+
+  const heading = await screen.findByRole('heading', {
+    name: 'The link expired or was already used',
+  })
+  expect(document.activeElement).toBe(heading)
+  expect(hasUnsavedInput()).toBe(false)
 })

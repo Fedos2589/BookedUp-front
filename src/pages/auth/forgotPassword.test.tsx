@@ -2,7 +2,7 @@
 import { act, cleanup, fireEvent, screen } from '@testing-library/react'
 import { afterEach, expect, test, vi } from 'vitest'
 
-import { fakeApi } from '@/test/fakeApi'
+import { account, fakeApi } from '@/test/fakeApi'
 import { renderApp } from '@/test/renderApp'
 
 afterEach(() => {
@@ -56,6 +56,56 @@ test('sending asks for the link and shows where it went', async () => {
     body: { email: 'anna@example.com' },
   })
   expect(screen.getByRole('link', { name: 'Back to sign-in' })).toBeTruthy()
+})
+
+test('after sending, focus moves to the heading', async () => {
+  fakeApi({ 'GET /api/me': [401], [REQUEST]: [204] })
+  renderApp('/forgot-password')
+  await screen.findByRole('heading', { name: 'Reset your password' })
+
+  fill('Email', 'anna@example.com')
+  fireEvent.click(screen.getByRole('button', { name: 'Send link' }))
+
+  await screen.findByText(/anna@example\.com/)
+  expect(document.activeElement).toBe(
+    screen.getByRole('heading', { name: 'Reset your password' }),
+  )
+})
+
+test('a signed-in user can ask for a link too', async () => {
+  fakeApi({ 'GET /api/me': [200, account] })
+  const { router } = renderApp('/forgot-password')
+
+  expect(
+    await screen.findByRole('heading', { name: 'Reset your password' }),
+  ).toBeTruthy()
+  expect(router.state.location.pathname).toBe('/forgot-password')
+})
+
+test('a failed «Send again» starts the wait again', async () => {
+  vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval', 'Date'] })
+  let answers: [number][] = [[204], [429]]
+  fakeApi({
+    'GET /api/me': [401],
+    [REQUEST]: () => answers.shift() ?? [429],
+  })
+  renderApp('/forgot-password')
+  await screen.findByRole('heading', { name: 'Reset your password' })
+  fill('Email', 'anna@example.com')
+  fireEvent.click(screen.getByRole('button', { name: 'Send link' }))
+  await screen.findByText(/anna@example\.com/)
+  await act(async () => {
+    vi.advanceTimersByTime(60_000)
+  })
+
+  fireEvent.click(screen.getByRole('button', { name: 'Send again' }))
+  await screen.findByText('Too many attempts. Try again later.')
+
+  const again = screen.getByRole('button', {
+    name: /Send again/,
+  }) as HTMLButtonElement
+  expect(again.disabled).toBe(true)
+  expect(again.textContent).toContain('60')
 })
 
 test('«Send again» waits a minute, then asks for the same address', async () => {
@@ -114,5 +164,17 @@ test('an invalid email is not sent', async () => {
   fireEvent.click(screen.getByRole('button', { name: 'Send link' }))
 
   expect(await screen.findByText('Enter a valid email')).toBeTruthy()
+  expect(api.calls.some((c) => c.route === REQUEST)).toBe(false)
+})
+
+test('an email longer than the back accepts is a field error, not a request', async () => {
+  const api = fakeApi({ 'GET /api/me': [401], [REQUEST]: [204] })
+  renderApp('/forgot-password')
+  await screen.findByRole('heading', { name: 'Reset your password' })
+
+  fill('Email', `${'a'.repeat(250)}@example.com`)
+  fireEvent.click(screen.getByRole('button', { name: 'Send link' }))
+
+  expect(await screen.findByText('Too long')).toBeTruthy()
   expect(api.calls.some((c) => c.route === REQUEST)).toBe(false)
 })

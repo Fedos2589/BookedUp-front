@@ -1,6 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { getRouteApi } from '@tanstack/react-router'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { ActionBar } from 'ted-ui/ActionBar'
@@ -36,9 +36,17 @@ export function ForgotPasswordPage() {
     mutation: {
       onSuccess: (_, { data }) =>
         setSent({ email: data.email, at: Date.now() }),
+      // A refused «Send again» (429, network) waits a minute too, not a click away.
+      onError: () => setSent((s) => s && { ...s, at: Date.now() }),
     },
   })
   const { errors } = form.formState
+  // A new step: focus goes to its heading, not to the button that is gone.
+  const headingRef = useRef<HTMLHeadingElement>(null)
+  const sentAt = sent?.at
+  useEffect(() => {
+    if (sentAt) headingRef.current?.focus()
+  }, [sentAt])
   // Typed input holds back a new app version's reload (src/pwa).
   useUnsavedInput(form.formState.isDirty && !sent)
 
@@ -49,7 +57,7 @@ export function ForgotPasswordPage() {
     : undefined
 
   return (
-    <AuthLayout title={t('auth.forgot.title')}>
+    <AuthLayout title={t('auth.forgot.title')} headingRef={headingRef}>
       {sent ? (
         <ForgotPasswordSent
           key={sent.at}

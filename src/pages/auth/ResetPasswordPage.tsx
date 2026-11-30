@@ -44,12 +44,13 @@ export function ResetPasswordPage() {
     },
   })
   const { errors } = form.formState
-  // Typed input holds back a new app version's reload (src/pwa).
-  useUnsavedInput(form.formState.isDirty)
+  const status = confirm.error instanceof ApiError ? confirm.error.status : 0
+  // Typed input holds back a new app version's reload (src/pwa), unless the
+  // form is gone.
+  useUnsavedInput(form.formState.isDirty && status !== 404)
 
   if (!token) return <ResetLinkGone reason="invalid" />
-  if (confirm.error instanceof ApiError && confirm.error.status === 404)
-    return <ResetLinkGone reason="expired" />
+  if (status === 404) return <ResetLinkGone reason="expired" />
 
   return (
     <AuthLayout title={t('auth.reset.title')}>
@@ -64,15 +65,17 @@ export function ResetPasswordPage() {
           label={t('auth.reset.newPassword')}
           autoComplete="new-password"
           fullWidth
-          error={!!errors.password}
-          errorText={fieldErrorText(t, errors.password)}
+          error={!!errors.password || status === 400}
+          errorText={
+            fieldErrorText(t, errors.password) ??
+            // The back refused what the form let through: its rule changed.
+            (status === 400 ? t('validation.invalid') : undefined)
+          }
           {...form.register('password')}
         />
-        {confirm.isError && (
+        {confirm.isError && status !== 400 && (
           <Typography variant="t4" color="red-300" role="alert">
-            {confirm.error instanceof ApiError && confirm.error.status === 429
-              ? t('auth.tooManyAttempts')
-              : t('auth.failed')}
+            {status === 429 ? t('auth.tooManyAttempts') : t('auth.failed')}
           </Typography>
         )}
         <ActionBar className={authStyles.actions}>
