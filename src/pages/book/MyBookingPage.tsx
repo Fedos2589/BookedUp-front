@@ -13,13 +13,13 @@ import {
   usePublicBookingControllerMyBookings,
 } from '@/api/public-booking/public-booking'
 import { ApiError } from '@/apiFetch'
-import { dateTimeIn, timeIn } from '@/dates'
 import { PagePending } from '@/pages/PagePending'
 import styles from './BookingPage.module.scss'
 import { refusalOf } from './bookRefusal'
 import { CancelBooking } from './CancelBooking'
 import { ConfirmPhone } from './ConfirmPhone'
 import { LoadFailed } from './LoadFailed'
+import { ManagedBooking } from './ManagedBooking'
 import { MoveBooking } from './MoveBooking'
 import { NoSuchPage } from './NoSuchPage'
 import { OnlineBookingOff } from './OnlineBookingOff'
@@ -32,7 +32,7 @@ const route = getRouteApi('/book/$businessSlug/my/$bookingId')
 // no GET by id). Without a session the phone is confirmed first.
 export function MyBookingPage() {
   const { businessSlug: slug, bookingId } = route.useParams()
-  const { t, i18n } = useTranslation()
+  const { t } = useTranslation()
   const session = useClientSession()
   const business = usePublicBookingControllerBusiness(slug)
   const mine = usePublicBookingControllerMyBookings(slug, {
@@ -118,10 +118,6 @@ export function MyBookingPage() {
   }
 
   const { timeZone } = business.data
-  const when = [
-    dateTimeIn(new Date(booking.startsAt), timeZone, i18n.language),
-    timeIn(new Date(booking.endsAt), timeZone),
-  ].join('–')
 
   return (
     <main className={styles.page}>
@@ -131,12 +127,7 @@ export function MyBookingPage() {
       <Typography variant="h3" component="h1">
         {t('booking.manageTitle')}
       </Typography>
-      <Typography variant="t2" color="grey-500">
-        {[when, booking.title, booking.staffName].filter(Boolean).join(' · ')}
-      </Typography>
-      <Typography variant="t2">
-        {t(`booking.manageStatus.${booking.status}`)}
-      </Typography>
+      <ManagedBooking booking={booking} timeZone={timeZone} />
       {booking.canChange &&
         (moving ? (
           <MoveBooking
@@ -151,7 +142,7 @@ export function MyBookingPage() {
             <Button
               variant="solid"
               colorScheme="blue"
-              className={styles.retry}
+              fullWidth
               onClick={() => setMoving(true)}
             >
               {t('booking.changeTime')}

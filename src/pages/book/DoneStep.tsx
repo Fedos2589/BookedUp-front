@@ -1,6 +1,8 @@
 import { useQuery } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
+import { FeaturedIcon } from 'ted-ui/FeaturedIcon/FeaturedIcon'
 import { Typography } from 'ted-ui/Typography'
+import { RiCheckLine } from '@remixicon/react'
 
 import type {
   PublicBookingControllerBook201,
@@ -8,9 +10,10 @@ import type {
   PublicBookingControllerManaged200Notifications,
 } from '@/api/generated.schemas'
 import { getPublicBookingControllerManagedQueryOptions } from '@/api/public-booking/public-booking'
-import { dateTimeIn, timeIn } from '@/dates'
-import { CopyLink } from '@/forms/CopyLink'
+import { timeIn, weekdayDateIn } from '@/dates'
 import styles from './BookingPage.module.scss'
+import { BookingCardLarge } from './BookingCardLarge'
+import { ShareLink } from './ShareLink'
 import { NotifyMe } from '@/pages/book/notify/NotifyMe'
 import { formatPhone } from './formatPhone'
 import { useStepHeading } from './useStepHeading'
@@ -30,9 +33,10 @@ const NOTHING_ON: PublicBookingControllerManaged200Notifications = {
 
 // Step 4: the booking is made. The manage link cancels or moves it from any
 // device; «My bookings» on step 1 does too, but only while the client's
-// session lives. So the link is shown big and can be copied.
+// session lives. So the booking is a card linking to it, and the link can be
+// copied or shared.
 export function DoneStep({ booked, business }: Props) {
-  const { name: businessName, timeZone } = business
+  const { timeZone } = business
   const { t, i18n } = useTranslation()
   const heading = useStepHeading()
   const { booking, manageLink } = booked
@@ -45,29 +49,31 @@ export function DoneStep({ booked, business }: Props) {
     ...getPublicBookingControllerManagedQueryOptions(token),
     enabled: false,
   })
-  const when = [
-    dateTimeIn(new Date(booking.startsAt), timeZone, i18n.language),
+  const start = new Date(booking.startsAt)
+  const time = [
+    timeIn(start, timeZone),
     timeIn(new Date(booking.endsAt), timeZone),
   ].join('–')
 
   return (
     <div className={styles.form}>
+      <FeaturedIcon color="green" aria-hidden>
+        <RiCheckLine />
+      </FeaturedIcon>
       <Typography variant="h3" component="h2" tabIndex={-1} ref={heading}>
         {t('booking.doneTitle')}
       </Typography>
-      <Typography variant="t2" color="grey-500">
-        {[when, booking.title, booking.staffName].filter(Boolean).join(' · ')}
-      </Typography>
-      <Typography variant="t2" color="grey-500">
-        {businessName}
-      </Typography>
-      <Typography variant="t2" color="grey-500">
-        {t('booking.bookedOn', { phone: formatPhone(booked.phone) })}
-      </Typography>
-      <CopyLink url={manageLink} label={t('booking.linkLabel')} />
+      <BookingCardLarge
+        day={weekdayDateIn(start, timeZone, i18n.language, 'long') ?? ''}
+        time={time}
+        who={booking.title ?? booking.staffName}
+        footer={t('booking.bookedOn', { phone: formatPhone(booked.phone) })}
+        href={manageLink}
+      />
       <Typography variant="t3" color="grey-500">
         {t('booking.saveLink')}
       </Typography>
+      <ShareLink url={manageLink} />
       <NotifyMe
         slug={business.slug}
         token={token}

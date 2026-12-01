@@ -4,7 +4,6 @@ import { Button } from 'ted-ui/Button'
 import { ConfirmDialog } from 'ted-ui/ConfirmDialog'
 import { Typography } from 'ted-ui/Typography'
 
-import styles from './BookingPage.module.scss'
 import { changeFailureKey } from './bookRefusal'
 
 type Props = {
@@ -25,9 +24,9 @@ export function CancelBooking({ onCancel, isPending }: Props) {
     <>
       <Button
         ref={opener}
-        variant="solid"
+        variant="ghost"
         colorScheme="red"
-        className={styles.retry}
+        fullWidth
         onClick={() => setAsking(true)}
       >
         {t('booking.cancelBooking')}

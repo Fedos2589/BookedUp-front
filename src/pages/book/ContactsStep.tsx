@@ -9,10 +9,11 @@ import { Typography } from 'ted-ui/Typography'
 
 import { usePublicBookingControllerBook } from '@/api/public-booking/public-booking'
 import type { PublicBookingControllerBook201 } from '@/api/generated.schemas'
-import { dateTimeIn, timeIn } from '@/dates'
+import { timeIn, weekdayDateIn } from '@/dates'
 import { fieldErrorText } from '@/forms/fieldError'
 import { useUnsavedInput } from '@/pwa/unsavedInput'
 import { refusalOf } from './bookRefusal'
+import { BookingCard } from './BookingCard'
 import styles from './BookingPage.module.scss'
 import { ConfirmPhone } from './ConfirmPhone'
 import { ContactsPhone } from './ContactsPhone'
@@ -96,9 +97,14 @@ export function ContactsStep({
 
   const { startsAt, endsAt } = slotOfKey(slot.id)
   const when = [
-    dateTimeIn(new Date(startsAt), timeZone, i18n.language),
-    timeIn(new Date(endsAt), timeZone),
-  ].join('–')
+    weekdayDateIn(new Date(startsAt), timeZone, i18n.language, 'short'),
+    [
+      timeIn(new Date(startsAt), timeZone),
+      timeIn(new Date(endsAt), timeZone),
+    ].join('–'),
+  ]
+    .filter(Boolean)
+    .join(' · ')
   const who = master ?? slot.master ?? t('booking.anyMaster')
 
   const refusal = book.isError ? refusalOf(book.error) : undefined
@@ -141,9 +147,10 @@ export function ContactsStep({
       <Typography variant="h3" component="h2" tabIndex={-1} ref={heading}>
         {t('booking.contactsTitle')}
       </Typography>
-      <Typography variant="t2" color="grey-500">
-        {[when, slot.title, who].filter(Boolean).join(' · ')}
-      </Typography>
+      <BookingCard
+        title={when}
+        subtitle={[slot.title, who].filter(Boolean).join(', ')}
+      />
       <Input
         label={t('booking.name')}
         fullWidth

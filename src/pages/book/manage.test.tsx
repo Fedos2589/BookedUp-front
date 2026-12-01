@@ -58,7 +58,9 @@ test('shows the booking in the business time zone', async () => {
   // 09:00Z is 10:00 in Berlin.
   expect(await screen.findByText(/10:00–11:00/)).toBeTruthy()
   expect(screen.getByText(/Anna/)).toBeTruthy()
+  expect(screen.getByText('Tuesday, November 24')).toBeTruthy()
   expect(screen.getByText('Booked')).toBeTruthy()
+  expect(screen.queryByRole('link', { name: /Open booking/ })).toBeNull()
 })
 
 test('an unknown link says it does not work', async () => {
