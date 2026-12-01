@@ -32,6 +32,7 @@ import type {
   PublicBookingControllerBook400,
   PublicBookingControllerBook401,
   PublicBookingControllerBook409,
+  PublicBookingControllerBook422,
   PublicBookingControllerBookBody,
   PublicBookingControllerBusiness200,
   PublicBookingControllerBusiness400,
@@ -600,7 +601,7 @@ return apiFetch<PublicBookingControllerBook201>(getPublicBookingControllerBookUr
 
 export const getPublicBookingControllerBookMutationKey = () => ['publicBookingControllerBook'] as const;
 
-export const getPublicBookingControllerBookMutationOptions = <TError = ErrorType<PublicBookingControllerBook400 | PublicBookingControllerBook401 | void | PublicBookingControllerBook409>,
+export const getPublicBookingControllerBookMutationOptions = <TError = ErrorType<PublicBookingControllerBook400 | PublicBookingControllerBook401 | void | PublicBookingControllerBook409 | PublicBookingControllerBook422>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof publicBookingControllerBook>>, TError,PublicBookingControllerBookMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
 ): UseMutationOptions<Awaited<ReturnType<typeof publicBookingControllerBook>>, TError,PublicBookingControllerBookMutationVariables, TContext> => {
 
@@ -629,10 +630,10 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
     export type PublicBookingControllerBookMutationResult = NonNullable<Awaited<ReturnType<typeof publicBookingControllerBook>>>
     export type PublicBookingControllerBookMutationBody = PublicBookingControllerBookBody
-    export type PublicBookingControllerBookMutationError = ErrorType<PublicBookingControllerBook400 | PublicBookingControllerBook401 | void | PublicBookingControllerBook409>
+    export type PublicBookingControllerBookMutationError = ErrorType<PublicBookingControllerBook400 | PublicBookingControllerBook401 | void | PublicBookingControllerBook409 | PublicBookingControllerBook422>
     export type PublicBookingControllerBookMutationVariables = {slug: string;data: PublicBookingControllerBookBody}
 
-    export const usePublicBookingControllerBook = <TError = ErrorType<PublicBookingControllerBook400 | PublicBookingControllerBook401 | void | PublicBookingControllerBook409>,
+    export const usePublicBookingControllerBook = <TError = ErrorType<PublicBookingControllerBook400 | PublicBookingControllerBook401 | void | PublicBookingControllerBook409 | PublicBookingControllerBook422>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof publicBookingControllerBook>>, TError,PublicBookingControllerBookMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof publicBookingControllerBook>>,

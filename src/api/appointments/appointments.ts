@@ -35,6 +35,7 @@ import type {
   AppointmentsControllerCreate201,
   AppointmentsControllerCreate400,
   AppointmentsControllerCreate409,
+  AppointmentsControllerCreate422,
   AppointmentsControllerCreateBody,
   AppointmentsControllerList200Item,
   AppointmentsControllerList400,
@@ -46,6 +47,7 @@ import type {
   AppointmentsControllerWalkIn201,
   AppointmentsControllerWalkIn400,
   AppointmentsControllerWalkIn409,
+  AppointmentsControllerWalkIn422,
   AppointmentsControllerWalkInBody
 } from '../generated.schemas';
 
@@ -112,7 +114,7 @@ return apiFetch<AppointmentsControllerCreate201>(getAppointmentsControllerCreate
 
 export const getAppointmentsControllerCreateMutationKey = () => ['appointmentsControllerCreate'] as const;
 
-export const getAppointmentsControllerCreateMutationOptions = <TError = ErrorType<AppointmentsControllerCreate400 | void | AppointmentsControllerCreate409>,
+export const getAppointmentsControllerCreateMutationOptions = <TError = ErrorType<AppointmentsControllerCreate400 | void | AppointmentsControllerCreate409 | AppointmentsControllerCreate422>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof appointmentsControllerCreate>>, TError,AppointmentsControllerCreateMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
 ): UseMutationOptions<Awaited<ReturnType<typeof appointmentsControllerCreate>>, TError,AppointmentsControllerCreateMutationVariables, TContext> => {
 
@@ -141,10 +143,10 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
     export type AppointmentsControllerCreateMutationResult = NonNullable<Awaited<ReturnType<typeof appointmentsControllerCreate>>>
     export type AppointmentsControllerCreateMutationBody = AppointmentsControllerCreateBody
-    export type AppointmentsControllerCreateMutationError = ErrorType<AppointmentsControllerCreate400 | void | AppointmentsControllerCreate409>
+    export type AppointmentsControllerCreateMutationError = ErrorType<AppointmentsControllerCreate400 | void | AppointmentsControllerCreate409 | AppointmentsControllerCreate422>
     export type AppointmentsControllerCreateMutationVariables = {businessId: string;data: AppointmentsControllerCreateBody}
 
-    export const useAppointmentsControllerCreate = <TError = ErrorType<AppointmentsControllerCreate400 | void | AppointmentsControllerCreate409>,
+    export const useAppointmentsControllerCreate = <TError = ErrorType<AppointmentsControllerCreate400 | void | AppointmentsControllerCreate409 | AppointmentsControllerCreate422>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof appointmentsControllerCreate>>, TError,AppointmentsControllerCreateMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof appointmentsControllerCreate>>,
@@ -358,7 +360,7 @@ return apiFetch<AppointmentsControllerWalkIn201>(getAppointmentsControllerWalkIn
 
 export const getAppointmentsControllerWalkInMutationKey = () => ['appointmentsControllerWalkIn'] as const;
 
-export const getAppointmentsControllerWalkInMutationOptions = <TError = ErrorType<AppointmentsControllerWalkIn400 | void | AppointmentsControllerWalkIn409>,
+export const getAppointmentsControllerWalkInMutationOptions = <TError = ErrorType<AppointmentsControllerWalkIn400 | void | AppointmentsControllerWalkIn409 | AppointmentsControllerWalkIn422>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof appointmentsControllerWalkIn>>, TError,AppointmentsControllerWalkInMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
 ): UseMutationOptions<Awaited<ReturnType<typeof appointmentsControllerWalkIn>>, TError,AppointmentsControllerWalkInMutationVariables, TContext> => {
 
@@ -387,10 +389,10 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
     export type AppointmentsControllerWalkInMutationResult = NonNullable<Awaited<ReturnType<typeof appointmentsControllerWalkIn>>>
     export type AppointmentsControllerWalkInMutationBody = AppointmentsControllerWalkInBody
-    export type AppointmentsControllerWalkInMutationError = ErrorType<AppointmentsControllerWalkIn400 | void | AppointmentsControllerWalkIn409>
+    export type AppointmentsControllerWalkInMutationError = ErrorType<AppointmentsControllerWalkIn400 | void | AppointmentsControllerWalkIn409 | AppointmentsControllerWalkIn422>
     export type AppointmentsControllerWalkInMutationVariables = {businessId: string;data: AppointmentsControllerWalkInBody}
 
-    export const useAppointmentsControllerWalkIn = <TError = ErrorType<AppointmentsControllerWalkIn400 | void | AppointmentsControllerWalkIn409>,
+    export const useAppointmentsControllerWalkIn = <TError = ErrorType<AppointmentsControllerWalkIn400 | void | AppointmentsControllerWalkIn409 | AppointmentsControllerWalkIn422>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof appointmentsControllerWalkIn>>, TError,AppointmentsControllerWalkInMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof appointmentsControllerWalkIn>>,

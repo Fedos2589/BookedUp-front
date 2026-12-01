@@ -82,9 +82,17 @@ export const SignUpControllerSignUp400StatusCode = {
   NUMBER_400: 400,
 } as const;
 
+export type SignUpControllerSignUp400Code = typeof SignUpControllerSignUp400Code[keyof typeof SignUpControllerSignUp400Code];
+
+
+export const SignUpControllerSignUp400Code = {
+  badRequest: 'badRequest',
+} as const;
+
 export type SignUpControllerSignUp400 = {
   statusCode: SignUpControllerSignUp400StatusCode;
   error: string;
+  code: SignUpControllerSignUp400Code;
   message: string[];
 };
 
@@ -102,6 +110,13 @@ export const SignUpControllerSignUp409Error = {
   Conflict: 'Conflict',
 } as const;
 
+export type SignUpControllerSignUp409Code = typeof SignUpControllerSignUp409Code[keyof typeof SignUpControllerSignUp409Code];
+
+
+export const SignUpControllerSignUp409Code = {
+  conflict: 'conflict',
+} as const;
+
 export type SignUpControllerSignUp409Field = typeof SignUpControllerSignUp409Field[keyof typeof SignUpControllerSignUp409Field];
 
 
@@ -113,6 +128,7 @@ export const SignUpControllerSignUp409Field = {
 export type SignUpControllerSignUp409 = {
   statusCode: SignUpControllerSignUp409StatusCode;
   error: SignUpControllerSignUp409Error;
+  code: SignUpControllerSignUp409Code;
   message: string;
   field: SignUpControllerSignUp409Field;
 };
@@ -172,9 +188,17 @@ export const SessionControllerSignIn400StatusCode = {
   NUMBER_400: 400,
 } as const;
 
+export type SessionControllerSignIn400Code = typeof SessionControllerSignIn400Code[keyof typeof SessionControllerSignIn400Code];
+
+
+export const SessionControllerSignIn400Code = {
+  badRequest: 'badRequest',
+} as const;
+
 export type SessionControllerSignIn400 = {
   statusCode: SessionControllerSignIn400StatusCode;
   error: string;
+  code: SessionControllerSignIn400Code;
   message: string[];
 };
 
@@ -190,9 +214,17 @@ export const PasswordResetControllerRequest400StatusCode = {
   NUMBER_400: 400,
 } as const;
 
+export type PasswordResetControllerRequest400Code = typeof PasswordResetControllerRequest400Code[keyof typeof PasswordResetControllerRequest400Code];
+
+
+export const PasswordResetControllerRequest400Code = {
+  badRequest: 'badRequest',
+} as const;
+
 export type PasswordResetControllerRequest400 = {
   statusCode: PasswordResetControllerRequest400StatusCode;
   error: string;
+  code: PasswordResetControllerRequest400Code;
   message: string[];
 };
 
@@ -213,9 +245,17 @@ export const PasswordResetControllerConfirm400StatusCode = {
   NUMBER_400: 400,
 } as const;
 
+export type PasswordResetControllerConfirm400Code = typeof PasswordResetControllerConfirm400Code[keyof typeof PasswordResetControllerConfirm400Code];
+
+
+export const PasswordResetControllerConfirm400Code = {
+  badRequest: 'badRequest',
+} as const;
+
 export type PasswordResetControllerConfirm400 = {
   statusCode: PasswordResetControllerConfirm400StatusCode;
   error: string;
+  code: PasswordResetControllerConfirm400Code;
   message: string[];
 };
 
@@ -307,9 +347,17 @@ export const LocaleControllerChoose400StatusCode = {
   NUMBER_400: 400,
 } as const;
 
+export type LocaleControllerChoose400Code = typeof LocaleControllerChoose400Code[keyof typeof LocaleControllerChoose400Code];
+
+
+export const LocaleControllerChoose400Code = {
+  badRequest: 'badRequest',
+} as const;
+
 export type LocaleControllerChoose400 = {
   statusCode: LocaleControllerChoose400StatusCode;
   error: string;
+  code: LocaleControllerChoose400Code;
   message: string[];
 };
 
@@ -374,9 +422,17 @@ export const BusinessControllerSetReminders400StatusCode = {
   NUMBER_400: 400,
 } as const;
 
+export type BusinessControllerSetReminders400Code = typeof BusinessControllerSetReminders400Code[keyof typeof BusinessControllerSetReminders400Code];
+
+
+export const BusinessControllerSetReminders400Code = {
+  badRequest: 'badRequest',
+} as const;
+
 export type BusinessControllerSetReminders400 = {
   statusCode: BusinessControllerSetReminders400StatusCode;
   error: string;
+  code: BusinessControllerSetReminders400Code;
   message: string[];
 };
 
@@ -447,9 +503,17 @@ export const StaffControllerCreate400StatusCode = {
   NUMBER_400: 400,
 } as const;
 
+export type StaffControllerCreate400Code = typeof StaffControllerCreate400Code[keyof typeof StaffControllerCreate400Code];
+
+
+export const StaffControllerCreate400Code = {
+  badRequest: 'badRequest',
+} as const;
+
 export type StaffControllerCreate400 = {
   statusCode: StaffControllerCreate400StatusCode;
   error: string;
+  code: StaffControllerCreate400Code;
   message: string[];
 };
 
@@ -467,6 +531,13 @@ export const StaffControllerCreate409Error = {
   Conflict: 'Conflict',
 } as const;
 
+export type StaffControllerCreate409Code = typeof StaffControllerCreate409Code[keyof typeof StaffControllerCreate409Code];
+
+
+export const StaffControllerCreate409Code = {
+  conflict: 'conflict',
+} as const;
+
 export type StaffControllerCreate409Field = typeof StaffControllerCreate409Field[keyof typeof StaffControllerCreate409Field];
 
 
@@ -477,6 +548,7 @@ export const StaffControllerCreate409Field = {
 export type StaffControllerCreate409 = {
   statusCode: StaffControllerCreate409StatusCode;
   error: StaffControllerCreate409Error;
+  code: StaffControllerCreate409Code;
   message: string;
   field: StaffControllerCreate409Field;
 };
@@ -522,9 +594,17 @@ export const StaffControllerUpdate400StatusCode = {
   NUMBER_400: 400,
 } as const;
 
+export type StaffControllerUpdate400Code = typeof StaffControllerUpdate400Code[keyof typeof StaffControllerUpdate400Code];
+
+
+export const StaffControllerUpdate400Code = {
+  badRequest: 'badRequest',
+} as const;
+
 export type StaffControllerUpdate400 = {
   statusCode: StaffControllerUpdate400StatusCode;
   error: string;
+  code: StaffControllerUpdate400Code;
   message: string[];
 };
 
@@ -559,9 +639,17 @@ export const StaffScheduleControllerSetMode400StatusCode = {
   NUMBER_400: 400,
 } as const;
 
+export type StaffScheduleControllerSetMode400Code = typeof StaffScheduleControllerSetMode400Code[keyof typeof StaffScheduleControllerSetMode400Code];
+
+
+export const StaffScheduleControllerSetMode400Code = {
+  badRequest: 'badRequest',
+} as const;
+
 export type StaffScheduleControllerSetMode400 = {
   statusCode: StaffScheduleControllerSetMode400StatusCode;
   error: string;
+  code: StaffScheduleControllerSetMode400Code;
   message: string[];
 };
 
@@ -669,9 +757,17 @@ export const StaffScheduleControllerReplaceWeekly400StatusCode = {
   NUMBER_400: 400,
 } as const;
 
+export type StaffScheduleControllerReplaceWeekly400Code = typeof StaffScheduleControllerReplaceWeekly400Code[keyof typeof StaffScheduleControllerReplaceWeekly400Code];
+
+
+export const StaffScheduleControllerReplaceWeekly400Code = {
+  badRequest: 'badRequest',
+} as const;
+
 export type StaffScheduleControllerReplaceWeekly400 = {
   statusCode: StaffScheduleControllerReplaceWeekly400StatusCode;
   error: string;
+  code: StaffScheduleControllerReplaceWeekly400Code;
   message: string[];
 };
 
@@ -764,9 +860,17 @@ export const StaffScheduleControllerPutDayOverride400StatusCode = {
   NUMBER_400: 400,
 } as const;
 
+export type StaffScheduleControllerPutDayOverride400Code = typeof StaffScheduleControllerPutDayOverride400Code[keyof typeof StaffScheduleControllerPutDayOverride400Code];
+
+
+export const StaffScheduleControllerPutDayOverride400Code = {
+  badRequest: 'badRequest',
+} as const;
+
 export type StaffScheduleControllerPutDayOverride400 = {
   statusCode: StaffScheduleControllerPutDayOverride400StatusCode;
   error: string;
+  code: StaffScheduleControllerPutDayOverride400Code;
   message: string[];
 };
 
@@ -815,9 +919,17 @@ export const StaffScheduleControllerAddTimeOff400StatusCode = {
   NUMBER_400: 400,
 } as const;
 
+export type StaffScheduleControllerAddTimeOff400Code = typeof StaffScheduleControllerAddTimeOff400Code[keyof typeof StaffScheduleControllerAddTimeOff400Code];
+
+
+export const StaffScheduleControllerAddTimeOff400Code = {
+  badRequest: 'badRequest',
+} as const;
+
 export type StaffScheduleControllerAddTimeOff400 = {
   statusCode: StaffScheduleControllerAddTimeOff400StatusCode;
   error: string;
+  code: StaffScheduleControllerAddTimeOff400Code;
   message: string[];
 };
 
@@ -969,9 +1081,17 @@ export const GroupsControllerAdd400StatusCode = {
   NUMBER_400: 400,
 } as const;
 
+export type GroupsControllerAdd400Code = typeof GroupsControllerAdd400Code[keyof typeof GroupsControllerAdd400Code];
+
+
+export const GroupsControllerAdd400Code = {
+  badRequest: 'badRequest',
+} as const;
+
 export type GroupsControllerAdd400 = {
   statusCode: GroupsControllerAdd400StatusCode;
   error: string;
+  code: GroupsControllerAdd400Code;
   message: string[];
 };
 
@@ -1105,9 +1225,17 @@ export const GroupsControllerChange400StatusCode = {
   NUMBER_400: 400,
 } as const;
 
+export type GroupsControllerChange400Code = typeof GroupsControllerChange400Code[keyof typeof GroupsControllerChange400Code];
+
+
+export const GroupsControllerChange400Code = {
+  badRequest: 'badRequest',
+} as const;
+
 export type GroupsControllerChange400 = {
   statusCode: GroupsControllerChange400StatusCode;
   error: string;
+  code: GroupsControllerChange400Code;
   message: string[];
 };
 
@@ -1223,9 +1351,17 @@ export const GroupsControllerCancel400StatusCode = {
   NUMBER_400: 400,
 } as const;
 
+export type GroupsControllerCancel400Code = typeof GroupsControllerCancel400Code[keyof typeof GroupsControllerCancel400Code];
+
+
+export const GroupsControllerCancel400Code = {
+  badRequest: 'badRequest',
+} as const;
+
 export type GroupsControllerCancel400 = {
   statusCode: GroupsControllerCancel400StatusCode;
   error: string;
+  code: GroupsControllerCancel400Code;
   message: string[];
 };
 
@@ -1379,9 +1515,17 @@ export const GroupsControllerAddSession400StatusCode = {
   NUMBER_400: 400,
 } as const;
 
+export type GroupsControllerAddSession400Code = typeof GroupsControllerAddSession400Code[keyof typeof GroupsControllerAddSession400Code];
+
+
+export const GroupsControllerAddSession400Code = {
+  badRequest: 'badRequest',
+} as const;
+
 export type GroupsControllerAddSession400 = {
   statusCode: GroupsControllerAddSession400StatusCode;
   error: string;
+  code: GroupsControllerAddSession400Code;
   message: string[];
 };
 
@@ -1534,9 +1678,17 @@ export const SlotsControllerSlots400StatusCode = {
   NUMBER_400: 400,
 } as const;
 
+export type SlotsControllerSlots400Code = typeof SlotsControllerSlots400Code[keyof typeof SlotsControllerSlots400Code];
+
+
+export const SlotsControllerSlots400Code = {
+  badRequest: 'badRequest',
+} as const;
+
 export type SlotsControllerSlots400 = {
   statusCode: SlotsControllerSlots400StatusCode;
   error: string;
+  code: SlotsControllerSlots400Code;
   message: string[];
 };
 
@@ -1656,9 +1808,17 @@ export const AppointmentsControllerCreate400StatusCode = {
   NUMBER_400: 400,
 } as const;
 
+export type AppointmentsControllerCreate400Code = typeof AppointmentsControllerCreate400Code[keyof typeof AppointmentsControllerCreate400Code];
+
+
+export const AppointmentsControllerCreate400Code = {
+  badRequest: 'badRequest',
+} as const;
+
 export type AppointmentsControllerCreate400 = {
   statusCode: AppointmentsControllerCreate400StatusCode;
   error: string;
+  code: AppointmentsControllerCreate400Code;
   message: string[];
 };
 
@@ -1677,7 +1837,7 @@ export const AppointmentsControllerCreate409Error = {
 } as const;
 
 /**
- * notFree: no such slot or taken; full: every seat of the meeting is taken; phoneTaken / notHolder: the newClient, as when creating a client
+ * notFree: no such slot or taken; full: every seat of the meeting is taken; phoneTaken / notHolder: the newClient, as when creating a client; inProgress: the first request with this Idempotency-Key is still running, retry after `Retry-After` seconds
  */
 export type AppointmentsControllerCreate409Code = typeof AppointmentsControllerCreate409Code[keyof typeof AppointmentsControllerCreate409Code];
 
@@ -1687,19 +1847,48 @@ export const AppointmentsControllerCreate409Code = {
   full: 'full',
   phoneTaken: 'phoneTaken',
   notHolder: 'notHolder',
+  inProgress: 'inProgress',
 } as const;
 
 export type AppointmentsControllerCreate409 = {
   statusCode: AppointmentsControllerCreate409StatusCode;
   error: AppointmentsControllerCreate409Error;
   message: string;
-  /** notFree: no such slot or taken; full: every seat of the meeting is taken; phoneTaken / notHolder: the newClient, as when creating a client */
+  /** notFree: no such slot or taken; full: every seat of the meeting is taken; phoneTaken / notHolder: the newClient, as when creating a client; inProgress: the first request with this Idempotency-Key is still running, retry after `Retry-After` seconds */
   code: AppointmentsControllerCreate409Code;
   /**
      * With phoneTaken: the holder of the phone
      * @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
      */
   clientId?: string;
+};
+
+export type AppointmentsControllerCreate422StatusCode = typeof AppointmentsControllerCreate422StatusCode[keyof typeof AppointmentsControllerCreate422StatusCode];
+
+
+export const AppointmentsControllerCreate422StatusCode = {
+  NUMBER_422: 422,
+} as const;
+
+export type AppointmentsControllerCreate422Error = typeof AppointmentsControllerCreate422Error[keyof typeof AppointmentsControllerCreate422Error];
+
+
+export const AppointmentsControllerCreate422Error = {
+  Unprocessable_Entity: 'Unprocessable Entity',
+} as const;
+
+export type AppointmentsControllerCreate422Code = typeof AppointmentsControllerCreate422Code[keyof typeof AppointmentsControllerCreate422Code];
+
+
+export const AppointmentsControllerCreate422Code = {
+  idempotencyKeyReused: 'idempotencyKeyReused',
+} as const;
+
+export type AppointmentsControllerCreate422 = {
+  statusCode: AppointmentsControllerCreate422StatusCode;
+  error: AppointmentsControllerCreate422Error;
+  message: string;
+  code: AppointmentsControllerCreate422Code;
 };
 
 export type AppointmentsControllerListParams = {
@@ -1770,9 +1959,17 @@ export const AppointmentsControllerList400StatusCode = {
   NUMBER_400: 400,
 } as const;
 
+export type AppointmentsControllerList400Code = typeof AppointmentsControllerList400Code[keyof typeof AppointmentsControllerList400Code];
+
+
+export const AppointmentsControllerList400Code = {
+  badRequest: 'badRequest',
+} as const;
+
 export type AppointmentsControllerList400 = {
   statusCode: AppointmentsControllerList400StatusCode;
   error: string;
+  code: AppointmentsControllerList400Code;
   message: string[];
 };
 
@@ -1892,9 +2089,17 @@ export const AppointmentsControllerWalkIn400StatusCode = {
   NUMBER_400: 400,
 } as const;
 
+export type AppointmentsControllerWalkIn400Code = typeof AppointmentsControllerWalkIn400Code[keyof typeof AppointmentsControllerWalkIn400Code];
+
+
+export const AppointmentsControllerWalkIn400Code = {
+  badRequest: 'badRequest',
+} as const;
+
 export type AppointmentsControllerWalkIn400 = {
   statusCode: AppointmentsControllerWalkIn400StatusCode;
   error: string;
+  code: AppointmentsControllerWalkIn400Code;
   message: string[];
 };
 
@@ -1913,7 +2118,7 @@ export const AppointmentsControllerWalkIn409Error = {
 } as const;
 
 /**
- * notFree: no such meeting at this time; notStarted: the meeting is ahead — book a seat instead; phoneTaken / notHolder: the newClient, as when creating a client
+ * notFree: no such meeting at this time; notStarted: the meeting is ahead — book a seat instead; phoneTaken / notHolder: the newClient, as when creating a client; inProgress: the first request with this Idempotency-Key is still running, retry after `Retry-After` seconds
  */
 export type AppointmentsControllerWalkIn409Code = typeof AppointmentsControllerWalkIn409Code[keyof typeof AppointmentsControllerWalkIn409Code];
 
@@ -1923,19 +2128,48 @@ export const AppointmentsControllerWalkIn409Code = {
   notStarted: 'notStarted',
   phoneTaken: 'phoneTaken',
   notHolder: 'notHolder',
+  inProgress: 'inProgress',
 } as const;
 
 export type AppointmentsControllerWalkIn409 = {
   statusCode: AppointmentsControllerWalkIn409StatusCode;
   error: AppointmentsControllerWalkIn409Error;
   message: string;
-  /** notFree: no such meeting at this time; notStarted: the meeting is ahead — book a seat instead; phoneTaken / notHolder: the newClient, as when creating a client */
+  /** notFree: no such meeting at this time; notStarted: the meeting is ahead — book a seat instead; phoneTaken / notHolder: the newClient, as when creating a client; inProgress: the first request with this Idempotency-Key is still running, retry after `Retry-After` seconds */
   code: AppointmentsControllerWalkIn409Code;
   /**
      * With phoneTaken: the holder of the phone
      * @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
      */
   clientId?: string;
+};
+
+export type AppointmentsControllerWalkIn422StatusCode = typeof AppointmentsControllerWalkIn422StatusCode[keyof typeof AppointmentsControllerWalkIn422StatusCode];
+
+
+export const AppointmentsControllerWalkIn422StatusCode = {
+  NUMBER_422: 422,
+} as const;
+
+export type AppointmentsControllerWalkIn422Error = typeof AppointmentsControllerWalkIn422Error[keyof typeof AppointmentsControllerWalkIn422Error];
+
+
+export const AppointmentsControllerWalkIn422Error = {
+  Unprocessable_Entity: 'Unprocessable Entity',
+} as const;
+
+export type AppointmentsControllerWalkIn422Code = typeof AppointmentsControllerWalkIn422Code[keyof typeof AppointmentsControllerWalkIn422Code];
+
+
+export const AppointmentsControllerWalkIn422Code = {
+  idempotencyKeyReused: 'idempotencyKeyReused',
+} as const;
+
+export type AppointmentsControllerWalkIn422 = {
+  statusCode: AppointmentsControllerWalkIn422StatusCode;
+  error: AppointmentsControllerWalkIn422Error;
+  message: string;
+  code: AppointmentsControllerWalkIn422Code;
 };
 
 export type AppointmentsControllerChangeStatusBodyStatus = typeof AppointmentsControllerChangeStatusBodyStatus[keyof typeof AppointmentsControllerChangeStatusBodyStatus];
@@ -2001,9 +2235,17 @@ export const AppointmentsControllerChangeStatus400StatusCode = {
   NUMBER_400: 400,
 } as const;
 
+export type AppointmentsControllerChangeStatus400Code = typeof AppointmentsControllerChangeStatus400Code[keyof typeof AppointmentsControllerChangeStatus400Code];
+
+
+export const AppointmentsControllerChangeStatus400Code = {
+  badRequest: 'badRequest',
+} as const;
+
 export type AppointmentsControllerChangeStatus400 = {
   statusCode: AppointmentsControllerChangeStatus400StatusCode;
   error: string;
+  code: AppointmentsControllerChangeStatus400Code;
   message: string[];
 };
 
@@ -2110,9 +2352,17 @@ export const AppointmentsControllerMove400StatusCode = {
   NUMBER_400: 400,
 } as const;
 
+export type AppointmentsControllerMove400Code = typeof AppointmentsControllerMove400Code[keyof typeof AppointmentsControllerMove400Code];
+
+
+export const AppointmentsControllerMove400Code = {
+  badRequest: 'badRequest',
+} as const;
+
 export type AppointmentsControllerMove400 = {
   statusCode: AppointmentsControllerMove400StatusCode;
   error: string;
+  code: AppointmentsControllerMove400Code;
   message: string[];
 };
 
@@ -2227,9 +2477,17 @@ export const ClientsControllerCreate400StatusCode = {
   NUMBER_400: 400,
 } as const;
 
+export type ClientsControllerCreate400Code = typeof ClientsControllerCreate400Code[keyof typeof ClientsControllerCreate400Code];
+
+
+export const ClientsControllerCreate400Code = {
+  badRequest: 'badRequest',
+} as const;
+
 export type ClientsControllerCreate400 = {
   statusCode: ClientsControllerCreate400StatusCode;
   error: string;
+  code: ClientsControllerCreate400Code;
   message: string[];
 };
 
@@ -2344,9 +2602,17 @@ export const ClientsControllerList400StatusCode = {
   NUMBER_400: 400,
 } as const;
 
+export type ClientsControllerList400Code = typeof ClientsControllerList400Code[keyof typeof ClientsControllerList400Code];
+
+
+export const ClientsControllerList400Code = {
+  badRequest: 'badRequest',
+} as const;
+
 export type ClientsControllerList400 = {
   statusCode: ClientsControllerList400StatusCode;
   error: string;
+  code: ClientsControllerList400Code;
   message: string[];
 };
 
@@ -2461,9 +2727,17 @@ export const ClientsControllerUpdate400StatusCode = {
   NUMBER_400: 400,
 } as const;
 
+export type ClientsControllerUpdate400Code = typeof ClientsControllerUpdate400Code[keyof typeof ClientsControllerUpdate400Code];
+
+
+export const ClientsControllerUpdate400Code = {
+  badRequest: 'badRequest',
+} as const;
+
 export type ClientsControllerUpdate400 = {
   statusCode: ClientsControllerUpdate400StatusCode;
   error: string;
+  code: ClientsControllerUpdate400Code;
   message: string[];
 };
 
@@ -2512,6 +2786,11 @@ export type ClientsControllerAppointmentsParams = {
    * @maximum 9007199254740991
    */
   offset?: number;
+  /**
+   * `nextCursor` of the previous page
+   * @maxLength 200
+   */
+  cursor?: string;
 };
 
 export type ClientsControllerAppointments200ItemsItemStatus = typeof ClientsControllerAppointments200ItemsItemStatus[keyof typeof ClientsControllerAppointments200ItemsItemStatus];
@@ -2557,6 +2836,8 @@ export type ClientsControllerAppointments200ItemsItem = {
 
 export type ClientsControllerAppointments200 = {
   items: ClientsControllerAppointments200ItemsItem[];
+  /** Send as `cursor` for the next page; absent on the last page */
+  nextCursor?: string;
   /**
      * All bookings of the client you may see, not just this page
      * @minimum -9007199254740991
@@ -2572,9 +2853,17 @@ export const ClientsControllerAppointments400StatusCode = {
   NUMBER_400: 400,
 } as const;
 
+export type ClientsControllerAppointments400Code = typeof ClientsControllerAppointments400Code[keyof typeof ClientsControllerAppointments400Code];
+
+
+export const ClientsControllerAppointments400Code = {
+  badRequest: 'badRequest',
+} as const;
+
 export type ClientsControllerAppointments400 = {
   statusCode: ClientsControllerAppointments400StatusCode;
   error: string;
+  code: ClientsControllerAppointments400Code;
   message: string[];
 };
 
@@ -2641,9 +2930,17 @@ export const MembersControllerChangeRole400StatusCode = {
   NUMBER_400: 400,
 } as const;
 
+export type MembersControllerChangeRole400Code = typeof MembersControllerChangeRole400Code[keyof typeof MembersControllerChangeRole400Code];
+
+
+export const MembersControllerChangeRole400Code = {
+  badRequest: 'badRequest',
+} as const;
+
 export type MembersControllerChangeRole400 = {
   statusCode: MembersControllerChangeRole400StatusCode;
   error: string;
+  code: MembersControllerChangeRole400Code;
   message: string[];
 };
 
@@ -2705,9 +3002,17 @@ export const InvitationsControllerCreate400StatusCode = {
   NUMBER_400: 400,
 } as const;
 
+export type InvitationsControllerCreate400Code = typeof InvitationsControllerCreate400Code[keyof typeof InvitationsControllerCreate400Code];
+
+
+export const InvitationsControllerCreate400Code = {
+  badRequest: 'badRequest',
+} as const;
+
 export type InvitationsControllerCreate400 = {
   statusCode: InvitationsControllerCreate400StatusCode;
   error: string;
+  code: InvitationsControllerCreate400Code;
   message: string[];
 };
 
@@ -2844,9 +3149,17 @@ export const InvitationLinkControllerSignUp400StatusCode = {
   NUMBER_400: 400,
 } as const;
 
+export type InvitationLinkControllerSignUp400Code = typeof InvitationLinkControllerSignUp400Code[keyof typeof InvitationLinkControllerSignUp400Code];
+
+
+export const InvitationLinkControllerSignUp400Code = {
+  badRequest: 'badRequest',
+} as const;
+
 export type InvitationLinkControllerSignUp400 = {
   statusCode: InvitationLinkControllerSignUp400StatusCode;
   error: string;
+  code: InvitationLinkControllerSignUp400Code;
   message: string[];
 };
 
@@ -2864,6 +3177,13 @@ export const InvitationLinkControllerSignUp409Error = {
   Conflict: 'Conflict',
 } as const;
 
+export type InvitationLinkControllerSignUp409Code = typeof InvitationLinkControllerSignUp409Code[keyof typeof InvitationLinkControllerSignUp409Code];
+
+
+export const InvitationLinkControllerSignUp409Code = {
+  conflict: 'conflict',
+} as const;
+
 export type InvitationLinkControllerSignUp409Field = typeof InvitationLinkControllerSignUp409Field[keyof typeof InvitationLinkControllerSignUp409Field];
 
 
@@ -2874,6 +3194,7 @@ export const InvitationLinkControllerSignUp409Field = {
 export type InvitationLinkControllerSignUp409 = {
   statusCode: InvitationLinkControllerSignUp409StatusCode;
   error: InvitationLinkControllerSignUp409Error;
+  code: InvitationLinkControllerSignUp409Code;
   message: string;
   field: InvitationLinkControllerSignUp409Field;
 };
@@ -2926,9 +3247,17 @@ export const PublicBookingControllerBusiness400StatusCode = {
   NUMBER_400: 400,
 } as const;
 
+export type PublicBookingControllerBusiness400Code = typeof PublicBookingControllerBusiness400Code[keyof typeof PublicBookingControllerBusiness400Code];
+
+
+export const PublicBookingControllerBusiness400Code = {
+  badRequest: 'badRequest',
+} as const;
+
 export type PublicBookingControllerBusiness400 = {
   statusCode: PublicBookingControllerBusiness400StatusCode;
   error: string;
+  code: PublicBookingControllerBusiness400Code;
   message: string[];
 };
 
@@ -2965,9 +3294,17 @@ export const PublicBookingControllerManifest400StatusCode = {
   NUMBER_400: 400,
 } as const;
 
+export type PublicBookingControllerManifest400Code = typeof PublicBookingControllerManifest400Code[keyof typeof PublicBookingControllerManifest400Code];
+
+
+export const PublicBookingControllerManifest400Code = {
+  badRequest: 'badRequest',
+} as const;
+
 export type PublicBookingControllerManifest400 = {
   statusCode: PublicBookingControllerManifest400StatusCode;
   error: string;
+  code: PublicBookingControllerManifest400Code;
   message: string[];
 };
 
@@ -3026,9 +3363,17 @@ export const PublicBookingControllerSlots400StatusCode = {
   NUMBER_400: 400,
 } as const;
 
+export type PublicBookingControllerSlots400Code = typeof PublicBookingControllerSlots400Code[keyof typeof PublicBookingControllerSlots400Code];
+
+
+export const PublicBookingControllerSlots400Code = {
+  badRequest: 'badRequest',
+} as const;
+
 export type PublicBookingControllerSlots400 = {
   statusCode: PublicBookingControllerSlots400StatusCode;
   error: string;
+  code: PublicBookingControllerSlots400Code;
   message: string[];
 };
 
@@ -3106,9 +3451,17 @@ export const PublicBookingControllerBook400StatusCode = {
   NUMBER_400: 400,
 } as const;
 
+export type PublicBookingControllerBook400Code = typeof PublicBookingControllerBook400Code[keyof typeof PublicBookingControllerBook400Code];
+
+
+export const PublicBookingControllerBook400Code = {
+  badRequest: 'badRequest',
+} as const;
+
 export type PublicBookingControllerBook400 = {
   statusCode: PublicBookingControllerBook400StatusCode;
   error: string;
+  code: PublicBookingControllerBook400Code;
   message: string[];
 };
 
@@ -3155,7 +3508,7 @@ export const PublicBookingControllerBook409Error = {
 } as const;
 
 /**
- * notFree: no such slot or taken; full: every seat of the meeting is taken; tooManyBookings: this phone already has 3 bookings to come
+ * notFree: no such slot or taken; full: every seat of the meeting is taken; tooManyBookings: this phone already has 3 bookings to come; inProgress: the first request with this Idempotency-Key is still running, retry after `Retry-After` seconds
  */
 export type PublicBookingControllerBook409Code = typeof PublicBookingControllerBook409Code[keyof typeof PublicBookingControllerBook409Code];
 
@@ -3164,6 +3517,7 @@ export const PublicBookingControllerBook409Code = {
   notFree: 'notFree',
   full: 'full',
   tooManyBookings: 'tooManyBookings',
+  inProgress: 'inProgress',
 } as const;
 
 export type PublicBookingControllerBook409 = {
@@ -3175,8 +3529,36 @@ export type PublicBookingControllerBook409 = {
      * @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
      */
   clientId?: string;
-  /** notFree: no such slot or taken; full: every seat of the meeting is taken; tooManyBookings: this phone already has 3 bookings to come */
+  /** notFree: no such slot or taken; full: every seat of the meeting is taken; tooManyBookings: this phone already has 3 bookings to come; inProgress: the first request with this Idempotency-Key is still running, retry after `Retry-After` seconds */
   code: PublicBookingControllerBook409Code;
+};
+
+export type PublicBookingControllerBook422StatusCode = typeof PublicBookingControllerBook422StatusCode[keyof typeof PublicBookingControllerBook422StatusCode];
+
+
+export const PublicBookingControllerBook422StatusCode = {
+  NUMBER_422: 422,
+} as const;
+
+export type PublicBookingControllerBook422Error = typeof PublicBookingControllerBook422Error[keyof typeof PublicBookingControllerBook422Error];
+
+
+export const PublicBookingControllerBook422Error = {
+  Unprocessable_Entity: 'Unprocessable Entity',
+} as const;
+
+export type PublicBookingControllerBook422Code = typeof PublicBookingControllerBook422Code[keyof typeof PublicBookingControllerBook422Code];
+
+
+export const PublicBookingControllerBook422Code = {
+  idempotencyKeyReused: 'idempotencyKeyReused',
+} as const;
+
+export type PublicBookingControllerBook422 = {
+  statusCode: PublicBookingControllerBook422StatusCode;
+  error: PublicBookingControllerBook422Error;
+  message: string;
+  code: PublicBookingControllerBook422Code;
 };
 
 export type PublicBookingControllerMyBookings200BookingsItemStatus = typeof PublicBookingControllerMyBookings200BookingsItemStatus[keyof typeof PublicBookingControllerMyBookings200BookingsItemStatus];
@@ -3233,9 +3615,17 @@ export const PublicBookingControllerMyBookings400StatusCode = {
   NUMBER_400: 400,
 } as const;
 
+export type PublicBookingControllerMyBookings400Code = typeof PublicBookingControllerMyBookings400Code[keyof typeof PublicBookingControllerMyBookings400Code];
+
+
+export const PublicBookingControllerMyBookings400Code = {
+  badRequest: 'badRequest',
+} as const;
+
 export type PublicBookingControllerMyBookings400 = {
   statusCode: PublicBookingControllerMyBookings400StatusCode;
   error: string;
+  code: PublicBookingControllerMyBookings400Code;
   message: string[];
 };
 
@@ -3317,9 +3707,17 @@ export const PublicBookingControllerCancelMine400StatusCode = {
   NUMBER_400: 400,
 } as const;
 
+export type PublicBookingControllerCancelMine400Code = typeof PublicBookingControllerCancelMine400Code[keyof typeof PublicBookingControllerCancelMine400Code];
+
+
+export const PublicBookingControllerCancelMine400Code = {
+  badRequest: 'badRequest',
+} as const;
+
 export type PublicBookingControllerCancelMine400 = {
   statusCode: PublicBookingControllerCancelMine400StatusCode;
   error: string;
+  code: PublicBookingControllerCancelMine400Code;
   message: string[];
 };
 
@@ -3460,9 +3858,17 @@ export const PublicBookingControllerMoveMine400StatusCode = {
   NUMBER_400: 400,
 } as const;
 
+export type PublicBookingControllerMoveMine400Code = typeof PublicBookingControllerMoveMine400Code[keyof typeof PublicBookingControllerMoveMine400Code];
+
+
+export const PublicBookingControllerMoveMine400Code = {
+  badRequest: 'badRequest',
+} as const;
+
 export type PublicBookingControllerMoveMine400 = {
   statusCode: PublicBookingControllerMoveMine400StatusCode;
   error: string;
+  code: PublicBookingControllerMoveMine400Code;
   message: string[];
 };
 
@@ -3600,9 +4006,17 @@ export const PublicBookingControllerManaged400StatusCode = {
   NUMBER_400: 400,
 } as const;
 
+export type PublicBookingControllerManaged400Code = typeof PublicBookingControllerManaged400Code[keyof typeof PublicBookingControllerManaged400Code];
+
+
+export const PublicBookingControllerManaged400Code = {
+  badRequest: 'badRequest',
+} as const;
+
 export type PublicBookingControllerManaged400 = {
   statusCode: PublicBookingControllerManaged400StatusCode;
   error: string;
+  code: PublicBookingControllerManaged400Code;
   message: string[];
 };
 
@@ -3699,9 +4113,17 @@ export const PublicBookingControllerMove400StatusCode = {
   NUMBER_400: 400,
 } as const;
 
+export type PublicBookingControllerMove400Code = typeof PublicBookingControllerMove400Code[keyof typeof PublicBookingControllerMove400Code];
+
+
+export const PublicBookingControllerMove400Code = {
+  badRequest: 'badRequest',
+} as const;
+
 export type PublicBookingControllerMove400 = {
   statusCode: PublicBookingControllerMove400StatusCode;
   error: string;
+  code: PublicBookingControllerMove400Code;
   message: string[];
 };
 
@@ -3811,9 +4233,17 @@ export const PublicBookingControllerCancel400StatusCode = {
   NUMBER_400: 400,
 } as const;
 
+export type PublicBookingControllerCancel400Code = typeof PublicBookingControllerCancel400Code[keyof typeof PublicBookingControllerCancel400Code];
+
+
+export const PublicBookingControllerCancel400Code = {
+  badRequest: 'badRequest',
+} as const;
+
 export type PublicBookingControllerCancel400 = {
   statusCode: PublicBookingControllerCancel400StatusCode;
   error: string;
+  code: PublicBookingControllerCancel400Code;
   message: string[];
 };
 
@@ -3877,9 +4307,17 @@ export const PublicBookingControllerTelegramLink400StatusCode = {
   NUMBER_400: 400,
 } as const;
 
+export type PublicBookingControllerTelegramLink400Code = typeof PublicBookingControllerTelegramLink400Code[keyof typeof PublicBookingControllerTelegramLink400Code];
+
+
+export const PublicBookingControllerTelegramLink400Code = {
+  badRequest: 'badRequest',
+} as const;
+
 export type PublicBookingControllerTelegramLink400 = {
   statusCode: PublicBookingControllerTelegramLink400StatusCode;
   error: string;
+  code: PublicBookingControllerTelegramLink400Code;
   message: string[];
 };
 
@@ -3970,9 +4408,17 @@ export const PublicBookingControllerPushOn400StatusCode = {
   NUMBER_400: 400,
 } as const;
 
+export type PublicBookingControllerPushOn400Code = typeof PublicBookingControllerPushOn400Code[keyof typeof PublicBookingControllerPushOn400Code];
+
+
+export const PublicBookingControllerPushOn400Code = {
+  badRequest: 'badRequest',
+} as const;
+
 export type PublicBookingControllerPushOn400 = {
   statusCode: PublicBookingControllerPushOn400StatusCode;
   error: string;
+  code: PublicBookingControllerPushOn400Code;
   message: string[];
 };
 
@@ -4039,9 +4485,17 @@ export const PublicBookingControllerPushOff400StatusCode = {
   NUMBER_400: 400,
 } as const;
 
+export type PublicBookingControllerPushOff400Code = typeof PublicBookingControllerPushOff400Code[keyof typeof PublicBookingControllerPushOff400Code];
+
+
+export const PublicBookingControllerPushOff400Code = {
+  badRequest: 'badRequest',
+} as const;
+
 export type PublicBookingControllerPushOff400 = {
   statusCode: PublicBookingControllerPushOff400StatusCode;
   error: string;
+  code: PublicBookingControllerPushOff400Code;
   message: string[];
 };
 
@@ -4064,9 +4518,17 @@ export const PublicBookingControllerWhatsappOn400StatusCode = {
   NUMBER_400: 400,
 } as const;
 
+export type PublicBookingControllerWhatsappOn400Code = typeof PublicBookingControllerWhatsappOn400Code[keyof typeof PublicBookingControllerWhatsappOn400Code];
+
+
+export const PublicBookingControllerWhatsappOn400Code = {
+  badRequest: 'badRequest',
+} as const;
+
 export type PublicBookingControllerWhatsappOn400 = {
   statusCode: PublicBookingControllerWhatsappOn400StatusCode;
   error: string;
+  code: PublicBookingControllerWhatsappOn400Code;
   message: string[];
 };
 
@@ -4125,9 +4587,17 @@ export const PublicBookingControllerWhatsappOff400StatusCode = {
   NUMBER_400: 400,
 } as const;
 
+export type PublicBookingControllerWhatsappOff400Code = typeof PublicBookingControllerWhatsappOff400Code[keyof typeof PublicBookingControllerWhatsappOff400Code];
+
+
+export const PublicBookingControllerWhatsappOff400Code = {
+  badRequest: 'badRequest',
+} as const;
+
 export type PublicBookingControllerWhatsappOff400 = {
   statusCode: PublicBookingControllerWhatsappOff400StatusCode;
   error: string;
+  code: PublicBookingControllerWhatsappOff400Code;
   message: string[];
 };
 
@@ -4138,9 +4608,17 @@ export const PublicBookingControllerTelegramOff400StatusCode = {
   NUMBER_400: 400,
 } as const;
 
+export type PublicBookingControllerTelegramOff400Code = typeof PublicBookingControllerTelegramOff400Code[keyof typeof PublicBookingControllerTelegramOff400Code];
+
+
+export const PublicBookingControllerTelegramOff400Code = {
+  badRequest: 'badRequest',
+} as const;
+
 export type PublicBookingControllerTelegramOff400 = {
   statusCode: PublicBookingControllerTelegramOff400StatusCode;
   error: string;
+  code: PublicBookingControllerTelegramOff400Code;
   message: string[];
 };
 
@@ -4168,9 +4646,17 @@ export const PublicBookingControllerEmailOn400StatusCode = {
   NUMBER_400: 400,
 } as const;
 
+export type PublicBookingControllerEmailOn400Code = typeof PublicBookingControllerEmailOn400Code[keyof typeof PublicBookingControllerEmailOn400Code];
+
+
+export const PublicBookingControllerEmailOn400Code = {
+  badRequest: 'badRequest',
+} as const;
+
 export type PublicBookingControllerEmailOn400 = {
   statusCode: PublicBookingControllerEmailOn400StatusCode;
   error: string;
+  code: PublicBookingControllerEmailOn400Code;
   message: string[];
 };
 
@@ -4229,9 +4715,17 @@ export const PublicBookingControllerEmailOff400StatusCode = {
   NUMBER_400: 400,
 } as const;
 
+export type PublicBookingControllerEmailOff400Code = typeof PublicBookingControllerEmailOff400Code[keyof typeof PublicBookingControllerEmailOff400Code];
+
+
+export const PublicBookingControllerEmailOff400Code = {
+  badRequest: 'badRequest',
+} as const;
+
 export type PublicBookingControllerEmailOff400 = {
   statusCode: PublicBookingControllerEmailOff400StatusCode;
   error: string;
+  code: PublicBookingControllerEmailOff400Code;
   message: string[];
 };
 
@@ -4260,9 +4754,17 @@ export const ClientSessionControllerStart400StatusCode = {
   NUMBER_400: 400,
 } as const;
 
+export type ClientSessionControllerStart400Code = typeof ClientSessionControllerStart400Code[keyof typeof ClientSessionControllerStart400Code];
+
+
+export const ClientSessionControllerStart400Code = {
+  badRequest: 'badRequest',
+} as const;
+
 export type ClientSessionControllerStart400 = {
   statusCode: ClientSessionControllerStart400StatusCode;
   error: string;
+  code: ClientSessionControllerStart400Code;
   message: string[];
 };
 
@@ -4363,9 +4865,17 @@ export const MyNotificationsControllerSet400StatusCode = {
   NUMBER_400: 400,
 } as const;
 
+export type MyNotificationsControllerSet400Code = typeof MyNotificationsControllerSet400Code[keyof typeof MyNotificationsControllerSet400Code];
+
+
+export const MyNotificationsControllerSet400Code = {
+  badRequest: 'badRequest',
+} as const;
+
 export type MyNotificationsControllerSet400 = {
   statusCode: MyNotificationsControllerSet400StatusCode;
   error: string;
+  code: MyNotificationsControllerSet400Code;
   message: string[];
 };
 
@@ -4399,9 +4909,17 @@ export const MyNotificationsControllerPushOn400StatusCode = {
   NUMBER_400: 400,
 } as const;
 
+export type MyNotificationsControllerPushOn400Code = typeof MyNotificationsControllerPushOn400Code[keyof typeof MyNotificationsControllerPushOn400Code];
+
+
+export const MyNotificationsControllerPushOn400Code = {
+  badRequest: 'badRequest',
+} as const;
+
 export type MyNotificationsControllerPushOn400 = {
   statusCode: MyNotificationsControllerPushOn400StatusCode;
   error: string;
+  code: MyNotificationsControllerPushOn400Code;
   message: string[];
 };
 
@@ -4448,9 +4966,17 @@ export const MyNotificationsControllerPushOff400StatusCode = {
   NUMBER_400: 400,
 } as const;
 
+export type MyNotificationsControllerPushOff400Code = typeof MyNotificationsControllerPushOff400Code[keyof typeof MyNotificationsControllerPushOff400Code];
+
+
+export const MyNotificationsControllerPushOff400Code = {
+  badRequest: 'badRequest',
+} as const;
+
 export type MyNotificationsControllerPushOff400 = {
   statusCode: MyNotificationsControllerPushOff400StatusCode;
   error: string;
+  code: MyNotificationsControllerPushOff400Code;
   message: string[];
 };
 
@@ -4475,9 +5001,17 @@ export const MyBusinessNotificationsControllerSet400StatusCode = {
   NUMBER_400: 400,
 } as const;
 
+export type MyBusinessNotificationsControllerSet400Code = typeof MyBusinessNotificationsControllerSet400Code[keyof typeof MyBusinessNotificationsControllerSet400Code];
+
+
+export const MyBusinessNotificationsControllerSet400Code = {
+  badRequest: 'badRequest',
+} as const;
+
 export type MyBusinessNotificationsControllerSet400 = {
   statusCode: MyBusinessNotificationsControllerSet400StatusCode;
   error: string;
+  code: MyBusinessNotificationsControllerSet400Code;
   message: string[];
 };
 
@@ -4511,5 +5045,209 @@ export type TelegramLinkControllerLink404 = {
   error: TelegramLinkControllerLink404Error;
   message: string;
   code: TelegramLinkControllerLink404Code;
+};
+
+export type HealthControllerCheck200Status = typeof HealthControllerCheck200Status[keyof typeof HealthControllerCheck200Status];
+
+
+export const HealthControllerCheck200Status = {
+  ok: 'ok',
+  error: 'error',
+} as const;
+
+export type HealthControllerCheck200InfoDatabaseStatus = typeof HealthControllerCheck200InfoDatabaseStatus[keyof typeof HealthControllerCheck200InfoDatabaseStatus];
+
+
+export const HealthControllerCheck200InfoDatabaseStatus = {
+  up: 'up',
+  down: 'down',
+} as const;
+
+export type HealthControllerCheck200InfoDatabase = {
+  status: HealthControllerCheck200InfoDatabaseStatus;
+};
+
+export type HealthControllerCheck200InfoRedisStatus = typeof HealthControllerCheck200InfoRedisStatus[keyof typeof HealthControllerCheck200InfoRedisStatus];
+
+
+export const HealthControllerCheck200InfoRedisStatus = {
+  up: 'up',
+  down: 'down',
+} as const;
+
+export type HealthControllerCheck200InfoRedis = {
+  status: HealthControllerCheck200InfoRedisStatus;
+};
+
+export type HealthControllerCheck200Info = {
+  database?: HealthControllerCheck200InfoDatabase;
+  redis?: HealthControllerCheck200InfoRedis;
+};
+
+export type HealthControllerCheck200ErrorDatabaseStatus = typeof HealthControllerCheck200ErrorDatabaseStatus[keyof typeof HealthControllerCheck200ErrorDatabaseStatus];
+
+
+export const HealthControllerCheck200ErrorDatabaseStatus = {
+  up: 'up',
+  down: 'down',
+} as const;
+
+export type HealthControllerCheck200ErrorDatabase = {
+  status: HealthControllerCheck200ErrorDatabaseStatus;
+};
+
+export type HealthControllerCheck200ErrorRedisStatus = typeof HealthControllerCheck200ErrorRedisStatus[keyof typeof HealthControllerCheck200ErrorRedisStatus];
+
+
+export const HealthControllerCheck200ErrorRedisStatus = {
+  up: 'up',
+  down: 'down',
+} as const;
+
+export type HealthControllerCheck200ErrorRedis = {
+  status: HealthControllerCheck200ErrorRedisStatus;
+};
+
+export type HealthControllerCheck200Error = {
+  database?: HealthControllerCheck200ErrorDatabase;
+  redis?: HealthControllerCheck200ErrorRedis;
+};
+
+export type HealthControllerCheck200DetailsDatabaseStatus = typeof HealthControllerCheck200DetailsDatabaseStatus[keyof typeof HealthControllerCheck200DetailsDatabaseStatus];
+
+
+export const HealthControllerCheck200DetailsDatabaseStatus = {
+  up: 'up',
+  down: 'down',
+} as const;
+
+export type HealthControllerCheck200DetailsDatabase = {
+  status: HealthControllerCheck200DetailsDatabaseStatus;
+};
+
+export type HealthControllerCheck200DetailsRedisStatus = typeof HealthControllerCheck200DetailsRedisStatus[keyof typeof HealthControllerCheck200DetailsRedisStatus];
+
+
+export const HealthControllerCheck200DetailsRedisStatus = {
+  up: 'up',
+  down: 'down',
+} as const;
+
+export type HealthControllerCheck200DetailsRedis = {
+  status: HealthControllerCheck200DetailsRedisStatus;
+};
+
+export type HealthControllerCheck200Details = {
+  database: HealthControllerCheck200DetailsDatabase;
+  redis: HealthControllerCheck200DetailsRedis;
+};
+
+export type HealthControllerCheck200 = {
+  status: HealthControllerCheck200Status;
+  info: HealthControllerCheck200Info;
+  error: HealthControllerCheck200Error;
+  details: HealthControllerCheck200Details;
+};
+
+export type HealthControllerCheck503Status = typeof HealthControllerCheck503Status[keyof typeof HealthControllerCheck503Status];
+
+
+export const HealthControllerCheck503Status = {
+  ok: 'ok',
+  error: 'error',
+} as const;
+
+export type HealthControllerCheck503InfoDatabaseStatus = typeof HealthControllerCheck503InfoDatabaseStatus[keyof typeof HealthControllerCheck503InfoDatabaseStatus];
+
+
+export const HealthControllerCheck503InfoDatabaseStatus = {
+  up: 'up',
+  down: 'down',
+} as const;
+
+export type HealthControllerCheck503InfoDatabase = {
+  status: HealthControllerCheck503InfoDatabaseStatus;
+};
+
+export type HealthControllerCheck503InfoRedisStatus = typeof HealthControllerCheck503InfoRedisStatus[keyof typeof HealthControllerCheck503InfoRedisStatus];
+
+
+export const HealthControllerCheck503InfoRedisStatus = {
+  up: 'up',
+  down: 'down',
+} as const;
+
+export type HealthControllerCheck503InfoRedis = {
+  status: HealthControllerCheck503InfoRedisStatus;
+};
+
+export type HealthControllerCheck503Info = {
+  database?: HealthControllerCheck503InfoDatabase;
+  redis?: HealthControllerCheck503InfoRedis;
+};
+
+export type HealthControllerCheck503ErrorDatabaseStatus = typeof HealthControllerCheck503ErrorDatabaseStatus[keyof typeof HealthControllerCheck503ErrorDatabaseStatus];
+
+
+export const HealthControllerCheck503ErrorDatabaseStatus = {
+  up: 'up',
+  down: 'down',
+} as const;
+
+export type HealthControllerCheck503ErrorDatabase = {
+  status: HealthControllerCheck503ErrorDatabaseStatus;
+};
+
+export type HealthControllerCheck503ErrorRedisStatus = typeof HealthControllerCheck503ErrorRedisStatus[keyof typeof HealthControllerCheck503ErrorRedisStatus];
+
+
+export const HealthControllerCheck503ErrorRedisStatus = {
+  up: 'up',
+  down: 'down',
+} as const;
+
+export type HealthControllerCheck503ErrorRedis = {
+  status: HealthControllerCheck503ErrorRedisStatus;
+};
+
+export type HealthControllerCheck503Error = {
+  database?: HealthControllerCheck503ErrorDatabase;
+  redis?: HealthControllerCheck503ErrorRedis;
+};
+
+export type HealthControllerCheck503DetailsDatabaseStatus = typeof HealthControllerCheck503DetailsDatabaseStatus[keyof typeof HealthControllerCheck503DetailsDatabaseStatus];
+
+
+export const HealthControllerCheck503DetailsDatabaseStatus = {
+  up: 'up',
+  down: 'down',
+} as const;
+
+export type HealthControllerCheck503DetailsDatabase = {
+  status: HealthControllerCheck503DetailsDatabaseStatus;
+};
+
+export type HealthControllerCheck503DetailsRedisStatus = typeof HealthControllerCheck503DetailsRedisStatus[keyof typeof HealthControllerCheck503DetailsRedisStatus];
+
+
+export const HealthControllerCheck503DetailsRedisStatus = {
+  up: 'up',
+  down: 'down',
+} as const;
+
+export type HealthControllerCheck503DetailsRedis = {
+  status: HealthControllerCheck503DetailsRedisStatus;
+};
+
+export type HealthControllerCheck503Details = {
+  database: HealthControllerCheck503DetailsDatabase;
+  redis: HealthControllerCheck503DetailsRedis;
+};
+
+export type HealthControllerCheck503 = {
+  status: HealthControllerCheck503Status;
+  info: HealthControllerCheck503Info;
+  error: HealthControllerCheck503Error;
+  details: HealthControllerCheck503Details;
 };
 
