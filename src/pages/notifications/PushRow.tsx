@@ -10,6 +10,7 @@ import {
 import { ChannelRow } from '@/notify/ChannelRow'
 import { PushInstallNote } from '@/notify/PushInstallNote'
 import { usePushDevice } from '@/notify/usePushDevice'
+import styles from './Notifications.module.scss'
 
 type Props = {
   pushKey: string
@@ -69,7 +70,7 @@ export function PushRow({ pushKey, endpoints, onChanged }: Props) {
       </ChannelRow>
       {/* Outside the row: it shows children only while the channel is off. */}
       {failed && (
-        <li>
+        <li className={styles.error}>
           <Typography variant="t4" color="red-300" role="alert">
             {t('notify.failed')}
           </Typography>

@@ -236,10 +236,10 @@ test('an owner sets the reminder times and turns their email off', async ({
   await expect(page.getByText('Saved', { exact: true })).toBeVisible()
 
   await page.goto('/notifications')
-  const mine = page.getByRole('checkbox', { name: 'Email' })
-  await expect(mine).toBeChecked()
-  await mine.click()
-  await expect(mine).not.toBeChecked()
+  await page.getByRole('button', { name: 'Turn off Email' }).click()
+  await expect(
+    page.getByRole('button', { name: 'Turn on Email' }),
+  ).toBeVisible()
 
   expect(requests).toEqual(['reminders 120,1440', 'my email false'])
   expect(errors).toEqual([])

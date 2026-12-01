@@ -8,6 +8,7 @@ import type {
 } from '@/api/generated.schemas'
 import { anyMasterOffered } from './anyMasterOffered'
 import { ANY_MASTER } from './bookingSearch'
+import { hasFreeTime } from './hasFreeTime'
 import styles from './BookingPage.module.scss'
 
 type Props = {
@@ -18,11 +19,10 @@ type Props = {
 }
 
 // Who to book with: «any» (hours masters only, a meeting has its own master)
-// and each master. One with nothing free in the next two weeks stays in the
+// and each master. One with nothing free in the next 2 weeks stays in the
 // list, greyed out, with the reason under the name.
 export function MasterField({ business, slots, staff, onChange }: Props) {
   const { t } = useTranslation()
-  const free = slots.filter((slot) => !slot.full)
   const options = [
     ...(anyMasterOffered(business.masters, slots) ? [ANY_MASTER] : []),
     ...business.masters.map((master) => master.id),
@@ -31,8 +31,7 @@ export function MasterField({ business, slots, staff, onChange }: Props) {
     id === ANY_MASTER
       ? t('booking.anyMaster')
       : (business.masters.find((m) => m.id === id)?.name ?? id)
-  const noTime = (id: string) =>
-    id !== ANY_MASTER && !free.some((slot) => slot.staffId === id)
+  const noTime = (id: string) => id !== ANY_MASTER && !hasFreeTime(id, slots)
 
   return (
     <Combobox
@@ -40,7 +39,7 @@ export function MasterField({ business, slots, staff, onChange }: Props) {
       label={t('booking.master')}
       options={options}
       value={staff}
-      onValueChange={(id) => id && onChange(id)}
+      onValueChange={(id) => id && id !== staff && onChange(id)}
       itemToStringLabel={nameOf}
       isItemDisabled={noTime}
       renderItem={(id) => (

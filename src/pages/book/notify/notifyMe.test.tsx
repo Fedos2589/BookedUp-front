@@ -150,7 +150,7 @@ test('Telegram: turning off sends DELETE, the row shows off without the spent li
     staleTime: 0,
   })
 
-  fireEvent.click(await screen.findByRole('button', { name: 'Turn off' }))
+  fireEvent.click(await screen.findByRole('button', { name: /^Turn off/ }))
   expect(
     await screen.findByRole('button', { name: 'Turn on Telegram' }),
   ).toBeTruthy()
@@ -203,7 +203,7 @@ test('WhatsApp: the row shows «On» after turning on and the button again after
     </QueryClientProvider>,
   )
   fireEvent.click(screen.getByRole('button', { name: /WhatsApp to/ }))
-  fireEvent.click(await screen.findByRole('button', { name: 'Turn off' }))
+  fireEvent.click(await screen.findByRole('button', { name: /^Turn off/ }))
   expect(
     await screen.findByRole('button', { name: /WhatsApp to/ }),
   ).toBeTruthy()
@@ -216,7 +216,7 @@ test('on: shows «On» and turning off sends DELETE', async () => {
   })
   show({ notifications: { ...OFF, whatsapp: true } })
   expect(screen.getByText('On')).toBeTruthy()
-  fireEvent.click(screen.getByRole('button', { name: 'Turn off' }))
+  fireEvent.click(screen.getByRole('button', { name: /^Turn off/ }))
   await waitFor(() =>
     expect(api.calls.some((c) => c.route === `DELETE ${WHATSAPP}`)).toBe(true),
   )
@@ -345,7 +345,7 @@ test("push: «On» when this device is among the booking endpoints; off deletes 
   push.currentEndpoint.mockResolvedValue(SUB.endpoint)
   const api = fakeApi({ [`DELETE ${PUSH}`]: [204], [MANAGED]: [200, {}] })
   showPush({ notifications: { ...OFF, push: [SUB.endpoint] } })
-  fireEvent.click(await screen.findByRole('button', { name: 'Turn off' }))
+  fireEvent.click(await screen.findByRole('button', { name: /^Turn off/ }))
   await waitFor(() =>
     expect(api.calls.some((c) => c.route === `DELETE ${PUSH}`)).toBe(true),
   )
@@ -403,7 +403,7 @@ test('email: on shows the masked address and turning off sends DELETE', async ()
   const api = fakeApi({ [`DELETE ${EMAIL}`]: [204], [MANAGED]: [200, {}] })
   showPush({ notifications: { ...OFF, email: 'a***@example.com' } })
   expect(await screen.findByText(/a\*\*\*@example\.com/)).toBeTruthy()
-  fireEvent.click(screen.getByRole('button', { name: 'Turn off' }))
+  fireEvent.click(screen.getByRole('button', { name: /^Turn off/ }))
   await waitFor(() =>
     expect(api.calls.some((c) => c.route === `DELETE ${EMAIL}`)).toBe(true),
   )

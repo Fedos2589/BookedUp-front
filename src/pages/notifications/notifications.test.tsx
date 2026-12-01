@@ -77,17 +77,17 @@ test('a channel the back does not have on is not shown', async () => {
   renderApp('/notifications')
   await screen.findByRole('heading', { name: 'Notifications' })
 
-  expect(screen.queryByRole('checkbox', { name: 'Email' })).toBeNull()
+  expect(screen.queryByRole('button', { name: 'Turn off Email' })).toBeNull()
   expect(screen.queryByRole('button', { name: 'Turn on Telegram' })).toBeNull()
   expect(screen.queryByText('Notifications on this device')).toBeNull()
 })
 
-test('unchecking email sends { email: false }', async () => {
+test('turning email off sends { email: false }', async () => {
   const api = page()
   api.set('PUT /api/me/notifications', [200, { ...mine, email: false }])
   renderApp('/notifications')
 
-  fireEvent.click(await screen.findByRole('checkbox', { name: 'Email' }))
+  fireEvent.click(await screen.findByRole('button', { name: 'Turn off Email' }))
 
   await waitFor(() =>
     expect(
@@ -118,7 +118,9 @@ test('Telegram connected can be disconnected', async () => {
   api.set('DELETE /api/me/notifications/telegram', [204])
   renderApp('/notifications')
 
-  fireEvent.click(await screen.findByRole('button', { name: 'Turn off' }))
+  fireEvent.click(
+    await screen.findByRole('button', { name: 'Turn off Telegram' }),
+  )
 
   await waitFor(() =>
     expect(
@@ -193,13 +195,21 @@ test('push: a failed turn-off says so, and the next try clears it', async () => 
   api.set('DELETE /api/me/notifications/push', [500])
   renderApp('/notifications')
 
-  fireEvent.click(await screen.findByRole('button', { name: 'Turn off' }))
+  fireEvent.click(
+    await screen.findByRole('button', {
+      name: 'Turn off Notifications on this device',
+    }),
+  )
   expect(
     await screen.findByText("Couldn't change this. Try again."),
   ).toBeTruthy()
 
   api.set('DELETE /api/me/notifications/push', [204])
-  fireEvent.click(screen.getByRole('button', { name: 'Turn off' }))
+  fireEvent.click(
+    screen.getByRole('button', {
+      name: 'Turn off Notifications on this device',
+    }),
+  )
   await waitFor(() =>
     expect(screen.queryByText("Couldn't change this. Try again.")).toBeNull(),
   )
@@ -268,7 +278,9 @@ test('Telegram: disconnecting does not bring the old link back', async () => {
   // Back from the bot the page refetches: it is connected now.
   api.set(ME, [200, { ...mine, telegram: true }])
   window.dispatchEvent(new Event('visibilitychange'))
-  fireEvent.click(await screen.findByRole('button', { name: 'Turn off' }))
+  fireEvent.click(
+    await screen.findByRole('button', { name: 'Turn off Telegram' }),
+  )
   api.set(ME, [200, mine])
 
   await screen.findByRole('button', { name: 'Turn on Telegram' })

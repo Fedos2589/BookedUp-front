@@ -52,6 +52,7 @@ export function ChannelRow({
                 variant="ghost"
                 colorScheme="blue"
                 loading={loading}
+                aria-label={t('notify.turnOffChannel', { label })}
                 onClick={onTurnOff}
               >
                 {t('notify.turnOff')}

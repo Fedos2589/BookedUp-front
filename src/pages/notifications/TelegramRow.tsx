@@ -53,7 +53,7 @@ export function TelegramRow({ connected, onChanged }: Props) {
         )}
       </ChannelRow>
       {(link.isError || off.isError) && (
-        <li>
+        <li className={styles.error}>
           <Typography variant="t4" color="red-300" role="alert">
             {t('notify.failed')}
           </Typography>

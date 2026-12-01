@@ -1,6 +1,6 @@
 import { useQueryClient } from '@tanstack/react-query'
+import { RiMailLine } from '@remixicon/react'
 import { useTranslation } from 'react-i18next'
-import { Checkbox } from 'ted-ui/Checkbox'
 import { Typography } from 'ted-ui/Typography'
 
 import type { MyNotificationsControllerGet200 } from '@/api/generated.schemas'
@@ -8,6 +8,7 @@ import {
   getMyNotificationsControllerGetQueryKey,
   useMyNotificationsControllerSet,
 } from '@/api/notifications/notifications'
+import { ChannelRow } from '@/notify/ChannelRow'
 import styles from './Notifications.module.scss'
 import { PushRow } from './PushRow'
 import { TelegramRow } from './TelegramRow'
@@ -35,13 +36,14 @@ export function MyChannels({ mine }: Props) {
       </Typography>
       <ul className={styles.list}>
         {available.email && (
-          <li className={styles.row}>
-            <Checkbox
-              label={t('notify.email')}
-              checked={email}
-              onCheckedChange={(on) => setEmail.mutate({ data: { email: on } })}
-            />
-          </li>
+          <ChannelRow
+            icon={<RiMailLine size={20} />}
+            label={t('notify.email')}
+            on={email}
+            loading={setEmail.isPending}
+            onTurnOn={() => setEmail.mutate({ data: { email: true } })}
+            onTurnOff={() => setEmail.mutate({ data: { email: false } })}
+          />
         )}
         {available.telegram && (
           <TelegramRow connected={mine.telegram} onChanged={reload} />

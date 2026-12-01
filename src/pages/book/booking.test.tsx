@@ -82,7 +82,7 @@ test('the step lists the masters; one without free time is greyed out with the r
   expect(anna.getAttribute('aria-disabled')).toBeNull()
   const boris = screen.getByRole('option', { name: /Boris/ })
   expect(boris.getAttribute('aria-disabled')).toBe('true')
-  expect(boris.textContent).toContain('No free time in the next two weeks')
+  expect(boris.textContent).toContain('No free time in the next 2 weeks')
 })
 
 test('without Telegram on the server there is no booking, only the way to call', async () => {
@@ -128,6 +128,36 @@ test('"Any free master" is not offered when only a groups master has time, or an
   fireEvent.keyDown(field, { key: 'ArrowDown' })
   await screen.findByRole('option', { name: /Cara/ })
   expect(screen.queryByRole('option', { name: 'Any free master' })).toBeNull()
+})
+
+test("a business with no masters still has the step heading and the client's bookings", async () => {
+  fakeApi({
+    [BUSINESS]: [200, { ...business, masters: [] }],
+    [SLOTS]: [200, []],
+    [MINE]: [200, { bookings: [mine('b1')] }],
+  })
+  renderApp('/book/judo')
+
+  const heading = await screen.findByRole('heading', {
+    name: 'When and with whom',
+  })
+  expect(document.activeElement).toBe(heading)
+  expect(await screen.findByRole('link', { name: /Anna/ })).toBeTruthy()
+  expect(screen.queryByRole('combobox', { name: 'Master' })).toBeNull()
+})
+
+test('picking the master already chosen keeps the day and the time', async () => {
+  fakeApi({
+    [BUSINESS]: [200, business],
+    [SLOTS]: [200, [slot(HOURS_ANNA)]],
+  })
+  const { router } = renderApp(`/book/judo?staff=${HOURS_ANNA}`)
+  fireEvent.click(await screen.findByRole('radio', { name: '10:00' }))
+  await waitFor(() => expect(router.state.location.search.slot).toBeTruthy())
+
+  await pickMaster(/Anna/)
+
+  expect(router.state.location.search.slot).toBeTruthy()
 })
 
 test('a business with one master has no master field', async () => {

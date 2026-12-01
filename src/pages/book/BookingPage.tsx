@@ -21,6 +21,7 @@ import { LoadFailed } from './LoadFailed'
 import { ContactsStep } from './ContactsStep'
 import { MasterField } from './MasterField'
 import { MyBookings } from './MyBookings'
+import { NoMasters } from './NoMasters'
 import { NoSuchPage } from './NoSuchPage'
 import { OnlineBookingOff } from './OnlineBookingOff'
 import { type PickerSlot, pickedSlot } from './slotsForPicker'
@@ -192,10 +193,9 @@ export function BookingPage() {
           }
         />
       ) : (
-        // A business with no masters has nothing to book.
-        <Typography variant="t2" color="grey-500">
-          {t('booking.noFreeTime')}
-        </Typography>
+        // A business with no masters has nothing to book, but the client's
+        // own bookings (to move or cancel) are still theirs.
+        <NoMasters slug={businessSlug} timeZone={business.data.timeZone} />
       )}
     </main>
   )
