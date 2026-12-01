@@ -136,7 +136,6 @@ test('a client turns email reminders on at the done screen', async ({
   const requests = await openBusiness(page)
   await page.goto('/book/judo')
 
-  await page.getByRole('button', { name: 'Any free master' }).click()
   await page
     .getByRole('radiogroup', { name: 'Day' })
     .getByRole('radio')
@@ -154,8 +153,8 @@ test('a client turns email reminders on at the done screen', async ({
     page.getByRole('heading', { name: 'You are booked' }),
   ).toBeVisible()
 
-  await page.getByRole('button', { name: 'Email' }).click()
-  await page.getByLabel('Email').fill('ira@example.com')
+  await page.getByRole('button', { name: 'Turn on Email' }).click()
+  await page.getByRole('textbox', { name: 'Email' }).fill('ira@example.com')
   await page.getByRole('button', { name: 'Save' }).click()
 
   await expect(page.getByText('Email i***@example.com')).toBeVisible()
