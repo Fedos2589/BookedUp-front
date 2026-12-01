@@ -59,7 +59,9 @@ test('/book/judo-kids renders without page errors', async ({ page }) => {
   expect(errors).toEqual([])
   const heading = page.getByRole('heading', { level: 1, name: 'Judo Kids' })
   await expect(heading).toBeVisible()
-  await expect(page.getByRole('button', { name: /Anna/ })).toBeVisible()
+  await expect(
+    page.getByRole('heading', { level: 2, name: 'When and with whom' }),
+  ).toBeVisible()
   await expectClearOfTopEdge(heading)
 })
 

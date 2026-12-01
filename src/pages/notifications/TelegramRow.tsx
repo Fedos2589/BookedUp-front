@@ -1,3 +1,4 @@
+import { RiTelegramLine } from '@remixicon/react'
 import { useTranslation } from 'react-i18next'
 import { Typography } from 'ted-ui/Typography'
 
@@ -25,6 +26,7 @@ export function TelegramRow({ connected, onChanged }: Props) {
   return (
     <>
       <ChannelRow
+        icon={<RiTelegramLine size={20} />}
         label={t('notify.telegram')}
         on={connected}
         loading={link.isPending || off.isPending}
@@ -51,7 +53,7 @@ export function TelegramRow({ connected, onChanged }: Props) {
         )}
       </ChannelRow>
       {(link.isError || off.isError) && (
-        <li>
+        <li className={styles.error}>
           <Typography variant="t4" color="red-300" role="alert">
             {t('notify.failed')}
           </Typography>

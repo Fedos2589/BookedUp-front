@@ -14,17 +14,15 @@
 .list {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-8);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--spacing-8);
+/* An error line under its channel's row, not stuck to the next one. */
+.error {
+  padding-bottom: var(--spacing-12);
+  list-style: none;
 }
 
 .link {

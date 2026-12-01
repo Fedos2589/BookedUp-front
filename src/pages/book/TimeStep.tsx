@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ActionBar } from 'ted-ui/ActionBar'
 import { Button } from 'ted-ui/Button'
@@ -29,6 +30,10 @@ type Props = {
   actionLoading?: boolean
   // A text under the times when the step's action failed (a locale key's text).
   failure?: string
+  // The step's heading; «Choose a day and a time» when the master is fixed.
+  title?: string
+  // Under the heading, above the times: the client's bookings, the master field.
+  before?: ReactNode
 }
 
 // Step 2: a day and a time. The first day with a free time is chosen until
@@ -46,6 +51,8 @@ export function TimeStep({
   actionLabel,
   actionLoading,
   failure,
+  title,
+  before,
 }: Props) {
   const { t, i18n } = useTranslation()
   const heading = useStepHeading()
@@ -83,8 +90,9 @@ export function TimeStep({
   return (
     <>
       <Typography variant="h3" component="h2" tabIndex={-1} ref={heading}>
-        {t('booking.chooseTime')}
+        {title ?? t('booking.chooseTime')}
       </Typography>
+      {before}
       {taken && (
         <Typography variant="t3" color="red-300" role="status">
           {t('booking.taken')}

@@ -1,6 +1,31 @@
 .row {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+  flex-direction: column;
+  align-items: flex-start;
   gap: var(--spacing-8);
+  padding: var(--spacing-12) 0;
+  border-top: 1px solid var(--color-grey-200);
+
+  &:first-child {
+    border-top: 0;
+  }
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-12);
+  width: 100%;
+}
+
+.icon {
+  display: flex;
+  flex: none;
+  color: var(--color-grey-500);
+}
+
+.label {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }

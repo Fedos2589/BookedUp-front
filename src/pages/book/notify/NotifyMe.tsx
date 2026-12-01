@@ -1,6 +1,7 @@
 import { useQueryClient } from '@tanstack/react-query'
 import { useEffect, useEffectEvent, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { RiTelegramLine, RiWhatsappLine } from '@remixicon/react'
 import { Typography } from 'ted-ui/Typography'
 
 import type {
@@ -112,6 +113,7 @@ export function NotifyMe({
         <ul className={styles.list}>
           {channels.telegram && (
             <ChannelRow
+              icon={<RiTelegramLine size={20} />}
               label={t('notify.telegram')}
               on={notifications.telegram}
               loading={telegram.isPending || telegramOff.isPending}
@@ -143,6 +145,7 @@ export function NotifyMe({
           )}
           {channels.whatsapp && (
             <ChannelRow
+              icon={<RiWhatsappLine size={20} />}
               label={
                 phone
                   ? t('notify.whatsapp', { phone })
