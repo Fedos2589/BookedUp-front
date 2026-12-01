@@ -79,6 +79,14 @@ export function TimeStep({
       .filter(Boolean)
       .join(' · ') || undefined
 
+  const pickerSlots = (list: PickerSlot[]) =>
+    list.map((s) => ({
+      id: s.id,
+      label: s.time,
+      hint: hintOf(s),
+      disabled: s.full,
+    }))
+
   const browserZone = Intl.DateTimeFormat().resolvedOptions().timeZone
   // The offset of the shown day: it changes inside the window at a DST switch.
   const zoneName = zoneNameIn(
@@ -109,15 +117,12 @@ export function TimeStep({
           number: d.number,
           today: d.date === today,
           empty: d.slots.length === 0,
+          slots: pickerSlots(d.slots),
         }))}
+        keepHeight
         day={current.date}
         onDayChange={(date) => onChange({ day: date, slot: undefined })}
-        slots={current.slots.map((s) => ({
-          id: s.id,
-          label: s.time,
-          hint: hintOf(s),
-          disabled: s.full,
-        }))}
+        slots={pickerSlots(current.slots)}
         value={slot ?? null}
         onChange={(id) => onChange({ day: current.date, slot: id })}
       />

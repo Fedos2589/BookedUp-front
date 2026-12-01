@@ -229,7 +229,7 @@ grey-500`) under a disabled one. Changing it navigates `{ staff }` (`replace: tr
 **Check:** `npm test -- confirmPhone notifyMe myBooking`; `grep -rn "<a " src/pages/book` lists only
 the two cards. Commit `feat(book): links are kit buttons`.
 
-### - [ ] F10: the steps centred vertically (item 1)
+### - [x] F10: the steps centred vertically (item 1)
 
 **Files:** `BookingPage.module.scss` (and `ManagePage`/`MyBookingPage` if they use `.page`),
 `TimeStep.tsx`; e2e `e2e/mobile.spec.ts` or `book.spec.ts`.
