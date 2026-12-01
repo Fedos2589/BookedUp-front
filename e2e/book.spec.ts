@@ -217,8 +217,10 @@ test('book with «any master», then move and cancel by the private link', async
   expect(await overflow(page)).toBe(390)
 
   // The link from the done screen opens the booking.
-  const link = await page.getByLabel('Your booking link').inputValue()
-  await page.goto(new URL(link).pathname)
+  const link = await page
+    .getByRole('link', { name: /Open booking/ })
+    .getAttribute('href')
+  await page.goto(new URL(link ?? '').pathname)
   await expect(page.getByText('Booked', { exact: true })).toBeVisible()
 
   await page.getByRole('button', { name: 'Change time' }).click()
