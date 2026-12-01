@@ -76,7 +76,7 @@ test("a holder's card shows phone, counters, note, dependents and the history in
     'GET /api/me': me(),
     [`GET ${base}/staff`]: staff(),
     [cardUrl(annaId)]: [200, anna],
-    [historyUrl(annaId, 'limit=20&offset=0')]: [
+    [historyUrl(annaId, 'limit=20')]: [
       200,
       { items: [booking(5), booking(4, 'NO_SHOW')], total: 2 },
     ],
@@ -104,7 +104,7 @@ test("a dependent's card links to the guardian instead of a phone", async () => 
     'GET /api/me': me(),
     [`GET ${base}/staff`]: staff(),
     [cardUrl(mashaId)]: [200, masha],
-    [historyUrl(mashaId, 'limit=20&offset=0')]: [200, { items: [], total: 0 }],
+    [historyUrl(mashaId, 'limit=20')]: [200, { items: [], total: 0 }],
   })
   renderApp(`/clients/${mashaId}`)
 
@@ -125,11 +125,11 @@ test('«Show more» adds the next page of the history', async () => {
     'GET /api/me': me(),
     [`GET ${base}/staff`]: staff(),
     [cardUrl(annaId)]: [200, anna],
-    [historyUrl(annaId, 'limit=20&offset=0')]: [
+    [historyUrl(annaId, 'limit=20')]: [
       200,
-      { items: first, total: 21 },
+      { items: first, nextCursor: 'page-2', total: 21 },
     ],
-    [historyUrl(annaId, 'limit=20&offset=20')]: [
+    [historyUrl(annaId, 'limit=20&cursor=page-2')]: [
       200,
       { items: [booking(1, 'CANCELLED')], total: 21 },
     ],

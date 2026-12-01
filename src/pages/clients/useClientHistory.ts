@@ -4,11 +4,12 @@ import {
   clientsControllerAppointments,
   getClientsControllerAppointmentsQueryKey,
 } from '@/api/clients/clients'
-import { nextOffset, PAGE_SIZE } from './paging'
+import { PAGE_SIZE } from './paging'
 
-// The client's bookings, newest first, a page at a time (offset += limit).
-// The key starts with the plain list's, so invalidating the client's
-// appointments reloads this too.
+// The client's bookings, newest first, a page at a time: each page's
+// `nextCursor` opens the next (no offset, so a booking added meanwhile
+// can't repeat a row). The key starts with the plain list's, so
+// invalidating the client's appointments reloads this too.
 export function useClientHistory(businessId: string, clientId: string) {
   return useInfiniteQuery({
     queryKey: [
@@ -19,10 +20,10 @@ export function useClientHistory(businessId: string, clientId: string) {
       clientsControllerAppointments(
         businessId,
         clientId,
-        { limit: PAGE_SIZE, offset: pageParam },
+        { limit: PAGE_SIZE, cursor: pageParam },
         { signal },
       ),
-    initialPageParam: 0,
-    getNextPageParam: nextOffset,
+    initialPageParam: undefined as string | undefined,
+    getNextPageParam: (last) => last.nextCursor,
   })
 }
