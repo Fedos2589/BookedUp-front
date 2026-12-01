@@ -80,7 +80,7 @@ export function ManagePage() {
 
   return (
     <main className={styles.page}>
-      <Typography variant="h3" component="h1">
+      <Typography variant="t2" color="grey-500" component="h1">
         {business.name}
       </Typography>
       <Typography variant="t2" color="grey-500">

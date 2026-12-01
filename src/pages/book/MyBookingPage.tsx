@@ -78,7 +78,7 @@ export function MyBookingPage() {
   if (session.phone === null) {
     return (
       <main className={styles.page}>
-        <Typography variant="h3" component="h1">
+        <Typography variant="t2" color="grey-500" component="h1">
           {business.data.name}
         </Typography>
         {business.data.clientSignIn ? (
@@ -125,7 +125,7 @@ export function MyBookingPage() {
 
   return (
     <main className={styles.page}>
-      <Typography variant="h3" component="h1">
+      <Typography variant="t2" color="grey-500" component="h1">
         {business.data.name}
       </Typography>
       <Typography variant="t2" color="grey-500">

@@ -44,7 +44,7 @@ are its items). Kit side: `~/work/ted-ui/.claude/plans/2026-12-01-book-kit.md` (
 
 ## Branch `design/book-1` — no new kit
 
-### - [ ] F1: headings and the step focus (item 8)
+### - [x] F1: headings and the step focus (item 8)
 
 **Files:** `src/pages/book/BookingPage.tsx`, `ManagePage.tsx`, `MyBookingPage.tsx`, the step
 components that render the step heading (`MastersStep.tsx`, `TimeStep.tsx`, `ContactsStep.tsx`,

@@ -37,7 +37,7 @@ export function MastersStep({
 
   return (
     <>
-      <Typography variant="t2" component="h2" tabIndex={-1} ref={heading}>
+      <Typography variant="h3" component="h2" tabIndex={-1} ref={heading}>
         {t('booking.chooseMaster')}
       </Typography>
       <MyBookings slug={slug} timeZone={timeZone} />

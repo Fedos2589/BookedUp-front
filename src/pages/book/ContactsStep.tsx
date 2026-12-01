@@ -138,7 +138,7 @@ export function ContactsStep({
       className={styles.form}
       onSubmit={form.handleSubmit(submit, invalid)}
     >
-      <Typography variant="t2" component="h2" tabIndex={-1} ref={heading}>
+      <Typography variant="h3" component="h2" tabIndex={-1} ref={heading}>
         {t('booking.contactsTitle')}
       </Typography>
       <Typography variant="t2" color="grey-500">

@@ -66,7 +66,7 @@ export function BookingPage() {
   if (business.data && !business.data.clientSignIn) {
     return (
       <main className={styles.page}>
-        <Typography variant="h3" component="h1">
+        <Typography variant="t2" color="grey-500" component="h1">
           {business.data.name}
         </Typography>
         <OnlineBookingOff />
@@ -105,7 +105,7 @@ export function BookingPage() {
 
   return (
     <main className={styles.page}>
-      <Typography variant="h3" component="h1">
+      <Typography variant="t2" color="grey-500" component="h1">
         {business.data.name}
       </Typography>
       {booked && search.done ? (

@@ -53,3 +53,9 @@ textarea,
 select {
   font: inherit;
 }
+
+// A heading the code focuses (a new booking step, `useStepHeading`) is for
+// screen readers: it draws no ring. Keyboard focus on real controls keeps its.
+:is(h1, h2, h3)[tabindex='-1']:focus {
+  outline: none;
+}
