@@ -131,7 +131,7 @@ old text). Commit `feat(book): booking cards for «my bookings» and the summary
 **Check:** `npm test -- booking` passes. Commit `feat(book): the done screen — a booking card and
 copy/share`.
 
-### - [ ] F5: manage and «my booking» pages (item 11)
+### - [x] F5: manage and «my booking» pages (item 11)
 
 **Files:** `ManagePage.tsx`, `MyBookingPage.tsx`, `CancelBooking.tsx`; tests `manage.test.tsx`,
 `myBooking.test.tsx`.

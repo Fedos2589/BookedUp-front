@@ -13,11 +13,11 @@ import {
   usePublicBookingControllerMove,
 } from '@/api/public-booking/public-booking'
 import { ApiError } from '@/apiFetch'
-import { dateTimeIn, timeIn } from '@/dates'
 import { PagePending } from '@/pages/PagePending'
 import styles from './BookingPage.module.scss'
 import { CancelBooking } from './CancelBooking'
 import { LoadFailed } from './LoadFailed'
+import { ManagedBooking } from './ManagedBooking'
 import { MoveBooking } from './MoveBooking'
 import { NotifyMe } from '@/pages/book/notify/NotifyMe'
 import { useBusinessManifest } from './useBusinessManifest'
@@ -27,7 +27,7 @@ const route = getRouteApi('/book/$businessSlug/manage/$token')
 // The client's private link: what they booked. No sign-in; the token is the key.
 export function ManagePage() {
   const { token } = route.useParams()
-  const { t, i18n } = useTranslation()
+  const { t } = useTranslation()
   const managed = usePublicBookingControllerManaged(token)
   const [moving, setMoving] = useState(false)
   const queryClient = useQueryClient()
@@ -73,10 +73,6 @@ export function ManagePage() {
   if (!managed.data) return <PagePending />
 
   const { business, booking } = managed.data
-  const when = [
-    dateTimeIn(new Date(booking.startsAt), business.timeZone, i18n.language),
-    timeIn(new Date(booking.endsAt), business.timeZone),
-  ].join('–')
 
   return (
     <main className={styles.page}>
@@ -86,12 +82,7 @@ export function ManagePage() {
       <Typography variant="h3" component="h1">
         {t('booking.manageTitle')}
       </Typography>
-      <Typography variant="t2" color="grey-500">
-        {[when, booking.title, booking.staffName].filter(Boolean).join(' · ')}
-      </Typography>
-      <Typography variant="t2">
-        {t(`booking.manageStatus.${booking.status}`)}
-      </Typography>
+      <ManagedBooking booking={booking} timeZone={business.timeZone} />
       {managed.data.canChange &&
         (moving ? (
           <MoveBooking
@@ -106,7 +97,7 @@ export function ManagePage() {
             <Button
               variant="solid"
               colorScheme="blue"
-              className={styles.retry}
+              fullWidth
               onClick={() => setMoving(true)}
             >
               {t('booking.changeTime')}
