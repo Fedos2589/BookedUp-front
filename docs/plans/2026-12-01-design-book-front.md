@@ -5,7 +5,7 @@
 > `.claude/skills/front-design/SKILL.md`. If the task turns out bigger than described, stop and say
 > so — it gets split, not pushed through. Tick the task's box when its check passes, commit, don't push.
 
-**Status:** planned 2026-12-01.
+**Status:** planned 2026-12-01; F7 (kit `v0.9.0`) done early on `design/book-1`, at the owner's request (PR #74).
 
 **Spec:** [`2026-12-01-design-book.md`](2026-12-01-design-book.md) — decisions 1–13 (numbers below
 are its items). Kit side: `~/work/ted-ui/.claude/plans/2026-12-01-book-kit.md` (K1–K5).
@@ -170,7 +170,7 @@ copy/share`.
 
 ## Branch `design/book-2` — after kit `v0.9.0`
 
-### - [ ] F7: bump the kit to v0.9.0
+### - [x] F7: bump the kit to v0.9.0
 
 **Files:** `package.json`, `package-lock.json`. Follow the skill `front-vite-ted-ui` (and the kit's
 release skill, part «BookedUp-front»).
