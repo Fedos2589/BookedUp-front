@@ -82,12 +82,17 @@ export function MyBookingPage() {
           {business.data.name}
         </Typography>
         {business.data.clientSignIn ? (
-          <ConfirmPhone
-            onConfirmed={async () => {
-              const { data } = await session.refresh()
-              return Boolean(data?.phone)
-            }}
-          />
+          <>
+            <Typography variant="h3" component="h2">
+              {t('booking.confirmPhoneTitle')}
+            </Typography>
+            <ConfirmPhone
+              onConfirmed={async () => {
+                const { data } = await session.refresh()
+                return Boolean(data?.phone)
+              }}
+            />
+          </>
         ) : (
           <OnlineBookingOff />
         )}
@@ -112,7 +117,9 @@ export function MyBookingPage() {
         <Typography variant="h3" component="h1">
           {t('booking.notMine')}
         </Typography>
-        <a href={`/book/${slug}`}>{t('booking.toBooking')}</a>
+        <Button href={`/book/${slug}`} variant="ghost" colorScheme="blue">
+          {t('booking.toBooking')}
+        </Button>
       </main>
     )
   }

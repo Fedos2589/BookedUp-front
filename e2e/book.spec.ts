@@ -313,3 +313,33 @@ test('on the details step the Book button stays above the keyboard', async ({
     })
     .toBeLessThanOrEqual(300)
 })
+
+test('the merged step is centred and does not jump when the day changes', async ({
+  page,
+}) => {
+  await openBusiness(page)
+  await page.goto('/book/judo')
+  const heading = page.getByRole('heading', { name: 'When and with whom' })
+  const days = page.getByRole('radiogroup', { name: 'Day' })
+  await expect(heading).toBeVisible()
+
+  const header = await page.locator('header').first().boundingBox()
+  const title = await heading.boundingBox()
+  expect(title!.y).toBeGreaterThan(header!.y + header!.height)
+  expect(title!.y).toBeLessThan(page.viewportSize()!.height / 2)
+
+  // Tomorrow has times, the third day none: the strip stays where it was.
+  const before = await days.boundingBox()
+  await days.getByRole('radio').nth(2).click()
+  await expect(days.getByRole('radio').nth(2)).toBeChecked()
+  expect((await days.boundingBox())!.y).toBe(before!.y)
+
+  // Choosing a time (the bar is already there) moves the strip no more.
+  await days.getByRole('radio').nth(1).click()
+  const times = page
+    .getByRole('radiogroup', { name: 'Time' })
+    .getByRole('radio')
+  await times.first().click()
+  await expect(page.getByRole('button', { name: 'Continue' })).toBeEnabled()
+  expect((await days.boundingBox())!.y).toBe(before!.y)
+})

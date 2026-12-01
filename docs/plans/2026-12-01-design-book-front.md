@@ -210,7 +210,7 @@ grey-500`) under a disabled one. Changing it navigates `{ staff }` (`replace: tr
 
 **Check:** `npm test && npm run test:e2e`. Commit `feat(book): master and time on one step`.
 
-### - [ ] F9: links as kit buttons (item 6)
+### - [x] F9: links as kit buttons (item 6)
 
 **Files:** `ConfirmPhone.tsx` + `ConfirmPhone.module.scss`, `MyBookingPage.tsx` («К записи»),
 `src/pages/book/notify/NotifyMe.tsx` (Telegram link); test `confirmPhone.test.tsx`.
@@ -229,7 +229,7 @@ grey-500`) under a disabled one. Changing it navigates `{ staff }` (`replace: tr
 **Check:** `npm test -- confirmPhone notifyMe myBooking`; `grep -rn "<a " src/pages/book` lists only
 the two cards. Commit `feat(book): links are kit buttons`.
 
-### - [ ] F10: the steps centred vertically (item 1)
+### - [x] F10: the steps centred vertically (item 1)
 
 **Files:** `BookingPage.module.scss` (and `ManagePage`/`MyBookingPage` if they use `.page`),
 `TimeStep.tsx`; e2e `e2e/mobile.spec.ts` or `book.spec.ts`.

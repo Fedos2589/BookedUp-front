@@ -178,35 +178,37 @@ export function ContactsStep({
           {t(refusal.key)}
         </Typography>
       )}
-      <ActionBar>
-        {signedIn && (
-          <Button
-            ref={bookButton}
-            type="submit"
-            fullWidth
-            size="large"
-            colorScheme="blue"
-            loading={book.isPending}
-            disabled={session.signingOut}
-          >
-            {t('booking.book')}
-          </Button>
-        )}
-        {!signedIn && confirming && <ConfirmPhone onConfirmed={confirmed} />}
-        {!signedIn && !confirming && (
-          <Button
-            ref={confirmButton}
-            type="button"
-            fullWidth
-            size="large"
-            colorScheme="blue"
-            loading={session.isLoading}
-            onClick={() => setConfirming(true)}
-          >
-            {t('booking.confirmPhone')}
-          </Button>
-        )}
-      </ActionBar>
+      {!signedIn && confirming && <ConfirmPhone onConfirmed={confirmed} />}
+      {!confirming && (
+        <ActionBar>
+          {signedIn && (
+            <Button
+              ref={bookButton}
+              type="submit"
+              fullWidth
+              size="large"
+              colorScheme="blue"
+              loading={book.isPending}
+              disabled={session.signingOut}
+            >
+              {t('booking.book')}
+            </Button>
+          )}
+          {!signedIn && (
+            <Button
+              ref={confirmButton}
+              type="button"
+              fullWidth
+              size="large"
+              colorScheme="blue"
+              loading={session.isLoading}
+              onClick={() => setConfirming(true)}
+            >
+              {t('booking.confirmPhone')}
+            </Button>
+          )}
+        </ActionBar>
+      )}
     </form>
   )
 }

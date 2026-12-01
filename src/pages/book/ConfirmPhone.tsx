@@ -1,7 +1,9 @@
 import { useQueryClient } from '@tanstack/react-query'
 import { useEffect, useEffectEvent, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { ActionBar } from 'ted-ui/ActionBar'
 import { Button } from 'ted-ui/Button'
+import { Spinner } from 'ted-ui/Spinner/Spinner'
 import { Typography } from 'ted-ui/Typography'
 
 import {
@@ -91,48 +93,68 @@ export function ConfirmPhone({
     const tooMany =
       start.error instanceof ApiError && start.error.status === 429
     return (
-      <div className={styles.block}>
-        <Typography role="alert">
-          {t(
-            tooMany
-              ? 'booking.tooManyAttempts'
-              : expired
-                ? 'booking.confirm.expired'
-                : 'booking.confirm.failed',
-          )}
-        </Typography>
-        <Button variant="solid" colorScheme="black" onClick={begin}>
-          {t('common.tryAgain')}
-        </Button>
-      </div>
+      <>
+        <div className={styles.block}>
+          <Typography role="alert">
+            {t(
+              tooMany
+                ? 'booking.tooManyAttempts'
+                : expired
+                  ? 'booking.confirm.expired'
+                  : 'booking.confirm.failed',
+            )}
+          </Typography>
+        </div>
+        <ActionBar>
+          <Button
+            type="button"
+            fullWidth
+            size="large"
+            colorScheme="blue"
+            onClick={begin}
+          >
+            {t('common.tryAgain')}
+          </Button>
+        </ActionBar>
+      </>
     )
   }
 
   return (
-    <div className={styles.block}>
+    <>
+      <div className={styles.block}>
+        {start.data?.code && (
+          <>
+            <Typography variant="h2" component="p">
+              {start.data.code}
+            </Typography>
+            <Typography variant="t3" color="grey-500">
+              {t('booking.confirm.code')}
+            </Typography>
+          </>
+        )}
+        <div className={styles.waiting} role="status">
+          <Spinner size="small" />
+          <Typography variant="t3">{t('booking.confirm.waiting')}</Typography>
+        </div>
+      </div>
       {/* A link the client taps: window.open after the answer is blocked by iOS
         Safari, which only allows it inside the tap itself. */}
       {start.data && (
-        <Typography variant="t2">
-          <a
+        <ActionBar>
+          <Button
             ref={link}
-            className={styles.link}
             href={start.data.url}
             target="_blank"
             rel="noopener noreferrer"
+            colorScheme="blue"
+            size="large"
+            fullWidth
           >
             {t('notify.openTelegram')}
-          </a>
-        </Typography>
+          </Button>
+        </ActionBar>
       )}
-      {start.data?.code && (
-        <Typography variant="t3">
-          {t('booking.confirm.code', { code: start.data.code })}
-        </Typography>
-      )}
-      <Typography variant="t3" role="status">
-        {t('booking.confirm.waiting')}
-      </Typography>
-    </div>
+    </>
   )
 }

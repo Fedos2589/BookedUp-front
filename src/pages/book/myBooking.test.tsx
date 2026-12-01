@@ -142,7 +142,12 @@ test('without a session the phone is confirmed first and nothing is asked about 
   })
   renderApp('/book/judo/my/b1')
 
-  expect(await screen.findByText('Open Telegram')).toBeTruthy()
+  expect(
+    await screen.findByRole('heading', { name: 'Confirm your phone' }),
+  ).toBeTruthy()
+  expect(
+    await screen.findByRole('link', { name: 'Open Telegram' }),
+  ).toBeTruthy()
   expect(fake.calls.some((c) => c.route === MINE)).toBe(false)
 })
 
@@ -192,4 +197,7 @@ test('with Telegram off no login is started', async () => {
 
   expect(await screen.findByText("Online booking isn't available")).toBeTruthy()
   expect(fake.calls.some((c) => c.route === START)).toBe(false)
+  expect(
+    screen.queryByRole('heading', { name: 'Confirm your phone' }),
+  ).toBeNull()
 })
