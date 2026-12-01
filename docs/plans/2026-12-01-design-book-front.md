@@ -78,7 +78,7 @@ the step heading. Commit `style(book): the step is the heading, the business is 
 **Check:** `npx vitest run src/pages/book/zoneLabel.test.ts` passes. Commit
 `fix(book): name the time zone in words`.
 
-### - [ ] F3: booking cards, «Мои записи», the contacts summary (item 5)
+### - [x] F3: booking cards, «Мои записи», the contacts summary (item 5)
 
 **Files:** create `src/pages/book/BookingCard.tsx` + `BookingCard.module.scss` +
 `bookingCard.test.tsx`; `src/dates.ts` + `src/dates.test.ts`; `MyBookings.tsx`, `ContactsStep.tsx`,
