@@ -10,6 +10,7 @@ import type {
 } from '@/api/generated.schemas'
 import styles from './BookingPage.module.scss'
 import { useStepHeading } from './useStepHeading'
+import { zoneLabel } from './zoneLabel'
 import { slotsForPicker, type PickerSlot } from './slotsForPicker'
 
 type Props = {
@@ -108,7 +109,14 @@ export function TimeStep({
       />
       {business.timeZone !== browserZone && (
         <Typography variant="t4" color="grey-500" className={styles.zone}>
-          {t('booking.zoneNote', { zone: business.timeZone })}
+          {t(
+            'booking.zoneNote',
+            zoneLabel(
+              business.timeZone,
+              i18n.language,
+              new Date(`${today}T12:00:00Z`),
+            ),
+          )}
         </Typography>
       )}
       {failure && (

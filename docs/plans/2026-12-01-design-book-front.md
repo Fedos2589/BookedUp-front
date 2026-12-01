@@ -61,7 +61,7 @@ components that render the step heading (`MastersStep.tsx`, `TimeStep.tsx`, `Con
 **Check:** `npm test -- booking` passes; on `npm run dev`, `/book/<slug>` shows no blue box around
 the step heading. Commit `style(book): the step is the heading, the business is context`.
 
-### - [ ] F2: the time zone line (item 10)
+### - [x] F2: the time zone line (item 10)
 
 **Files:** create `src/pages/book/zoneLabel.ts` + `zoneLabel.test.ts`; `TimeStep.tsx`; locales
 (`booking.zoneNote`).
