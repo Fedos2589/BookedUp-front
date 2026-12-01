@@ -130,9 +130,13 @@ test('shows the code while waiting', async () => {
     [STATUS]: [200, { status: 'pending' }],
   })
   show()
+  expect(await screen.findByText('4821')).toBeTruthy()
   expect(
-    await screen.findByText('Code: 4821 — the bot will ask you to compare it'),
+    screen.getByText('the bot will ask you to check this code'),
   ).toBeTruthy()
+  expect(screen.getByRole('status').textContent).toContain(
+    'Waiting for confirmation…',
+  )
 })
 
 test('shows no code line when the start answer has no code', async () => {
@@ -142,7 +146,7 @@ test('shows no code line when the start answer has no code', async () => {
   })
   show()
   await screen.findByRole('link', { name: 'Open Telegram' })
-  expect(screen.queryByText(/^Code:/)).toBeNull()
+  expect(screen.queryByText(/the bot will ask you/)).toBeNull()
 })
 
 test('says so when Telegram is off or there were too many tries', async () => {

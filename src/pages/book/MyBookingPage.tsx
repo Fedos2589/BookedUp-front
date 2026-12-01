@@ -81,6 +81,9 @@ export function MyBookingPage() {
         <Typography variant="t2" color="grey-500" component="h1">
           {business.data.name}
         </Typography>
+        <Typography variant="h3" component="h2">
+          {t('booking.confirmPhoneTitle')}
+        </Typography>
         {business.data.clientSignIn ? (
           <ConfirmPhone
             onConfirmed={async () => {
@@ -112,7 +115,9 @@ export function MyBookingPage() {
         <Typography variant="h3" component="h1">
           {t('booking.notMine')}
         </Typography>
-        <a href={`/book/${slug}`}>{t('booking.toBooking')}</a>
+        <Button href={`/book/${slug}`} variant="ghost" colorScheme="blue">
+          {t('booking.toBooking')}
+        </Button>
       </main>
     )
   }

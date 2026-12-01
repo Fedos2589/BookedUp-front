@@ -2,6 +2,7 @@ import { useQueryClient } from '@tanstack/react-query'
 import { useEffect, useEffectEvent, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { RiTelegramLine, RiWhatsappLine } from '@remixicon/react'
+import { Button } from 'ted-ui/Button'
 import { Typography } from 'ted-ui/Typography'
 
 import type {
@@ -130,16 +131,15 @@ export function NotifyMe({
               {/* A link the client taps: window.open after the answer is blocked
                 by iOS Safari, which only allows it inside the tap itself. */}
               {telegram.data && (
-                <Typography variant="t2">
-                  <a
-                    className={styles.link}
-                    href={telegram.data.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {t('notify.openTelegram')}
-                  </a>
-                </Typography>
+                <Button
+                  href={telegram.data.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  variant="ghost"
+                  colorScheme="blue"
+                >
+                  {t('notify.openTelegram')}
+                </Button>
               )}
             </ChannelRow>
           )}
