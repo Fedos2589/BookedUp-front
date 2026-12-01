@@ -23,6 +23,11 @@ import type {
   UseSuspenseQueryResult
 } from '@tanstack/react-query';
 
+import type {
+  HealthControllerCheck200,
+  HealthControllerCheck503
+} from '../generated.schemas';
+
 import { apiFetch } from '../../apiFetch';
 import type { ErrorType } from '../../apiFetch';
 
@@ -54,9 +59,9 @@ export const getHealthControllerCheckUrl = () => {
   return `/api/health`
 }
 
-export const healthControllerCheck = async ( options?: Parameters<typeof apiFetch>[1]): Promise<void> => {
+export const healthControllerCheck = async ( options?: Parameters<typeof apiFetch>[1]): Promise<HealthControllerCheck200> => {
 
-  return apiFetch<void>(getHealthControllerCheckUrl(),
+  return apiFetch<HealthControllerCheck200>(getHealthControllerCheckUrl(),
   {
     ...options,
     method: 'GET'
@@ -76,7 +81,7 @@ export const getHealthControllerCheckQueryKey = () => {
     }
 
 
-export const getHealthControllerCheckQueryOptions = <TData = Awaited<ReturnType<typeof healthControllerCheck>>, TError = ErrorType<unknown>>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof healthControllerCheck>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+export const getHealthControllerCheckQueryOptions = <TData = Awaited<ReturnType<typeof healthControllerCheck>>, TError = ErrorType<HealthControllerCheck503>>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof healthControllerCheck>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
 ) => {
 
 const {query: queryOptions, request: requestOptions} = options ?? {};
@@ -95,10 +100,10 @@ const {query: queryOptions, request: requestOptions} = options ?? {};
 }
 
 export type HealthControllerCheckQueryResult = NonNullable<Awaited<ReturnType<typeof healthControllerCheck>>>
-export type HealthControllerCheckQueryError = ErrorType<unknown>
+export type HealthControllerCheckQueryError = ErrorType<HealthControllerCheck503>
 
 
-export function useHealthControllerCheck<TData = Awaited<ReturnType<typeof healthControllerCheck>>, TError = ErrorType<unknown>>(
+export function useHealthControllerCheck<TData = Awaited<ReturnType<typeof healthControllerCheck>>, TError = ErrorType<HealthControllerCheck503>>(
   options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof healthControllerCheck>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
           Awaited<ReturnType<typeof healthControllerCheck>>,
@@ -108,7 +113,7 @@ export function useHealthControllerCheck<TData = Awaited<ReturnType<typeof healt
       >, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useHealthControllerCheck<TData = Awaited<ReturnType<typeof healthControllerCheck>>, TError = ErrorType<unknown>>(
+export function useHealthControllerCheck<TData = Awaited<ReturnType<typeof healthControllerCheck>>, TError = ErrorType<HealthControllerCheck503>>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof healthControllerCheck>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
           Awaited<ReturnType<typeof healthControllerCheck>>,
@@ -118,11 +123,11 @@ export function useHealthControllerCheck<TData = Awaited<ReturnType<typeof healt
       >, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useHealthControllerCheck<TData = Awaited<ReturnType<typeof healthControllerCheck>>, TError = ErrorType<unknown>>(
+export function useHealthControllerCheck<TData = Awaited<ReturnType<typeof healthControllerCheck>>, TError = ErrorType<HealthControllerCheck503>>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof healthControllerCheck>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useHealthControllerCheck<TData = Awaited<ReturnType<typeof healthControllerCheck>>, TError = ErrorType<unknown>>(
+export function useHealthControllerCheck<TData = Awaited<ReturnType<typeof healthControllerCheck>>, TError = ErrorType<HealthControllerCheck503>>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof healthControllerCheck>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
@@ -139,7 +144,7 @@ export function useHealthControllerCheck<TData = Awaited<ReturnType<typeof healt
 
 
 
-export const getHealthControllerCheckSuspenseQueryOptions = <TData = Awaited<ReturnType<typeof healthControllerCheck>>, TError = ErrorType<unknown>>( options?: { query?:Partial<UseSuspenseQueryOptions<Awaited<ReturnType<typeof healthControllerCheck>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+export const getHealthControllerCheckSuspenseQueryOptions = <TData = Awaited<ReturnType<typeof healthControllerCheck>>, TError = ErrorType<HealthControllerCheck503>>( options?: { query?:Partial<UseSuspenseQueryOptions<Awaited<ReturnType<typeof healthControllerCheck>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
 ) => {
 
 const {query: queryOptions, request: requestOptions} = options ?? {};
@@ -158,22 +163,22 @@ const {query: queryOptions, request: requestOptions} = options ?? {};
 }
 
 export type HealthControllerCheckSuspenseQueryResult = NonNullable<Awaited<ReturnType<typeof healthControllerCheck>>>
-export type HealthControllerCheckSuspenseQueryError = ErrorType<unknown>
+export type HealthControllerCheckSuspenseQueryError = ErrorType<HealthControllerCheck503>
 
 
-export function useHealthControllerCheckSuspense<TData = Awaited<ReturnType<typeof healthControllerCheck>>, TError = ErrorType<unknown>>(
+export function useHealthControllerCheckSuspense<TData = Awaited<ReturnType<typeof healthControllerCheck>>, TError = ErrorType<HealthControllerCheck503>>(
   options: { query:Partial<UseSuspenseQueryOptions<Awaited<ReturnType<typeof healthControllerCheck>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
   ):  UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useHealthControllerCheckSuspense<TData = Awaited<ReturnType<typeof healthControllerCheck>>, TError = ErrorType<unknown>>(
+export function useHealthControllerCheckSuspense<TData = Awaited<ReturnType<typeof healthControllerCheck>>, TError = ErrorType<HealthControllerCheck503>>(
   options?: { query?:Partial<UseSuspenseQueryOptions<Awaited<ReturnType<typeof healthControllerCheck>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
   ):  UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useHealthControllerCheckSuspense<TData = Awaited<ReturnType<typeof healthControllerCheck>>, TError = ErrorType<unknown>>(
+export function useHealthControllerCheckSuspense<TData = Awaited<ReturnType<typeof healthControllerCheck>>, TError = ErrorType<HealthControllerCheck503>>(
   options?: { query?:Partial<UseSuspenseQueryOptions<Awaited<ReturnType<typeof healthControllerCheck>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
   ):  UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useHealthControllerCheckSuspense<TData = Awaited<ReturnType<typeof healthControllerCheck>>, TError = ErrorType<unknown>>(
+export function useHealthControllerCheckSuspense<TData = Awaited<ReturnType<typeof healthControllerCheck>>, TError = ErrorType<HealthControllerCheck503>>(
   options?: { query?:Partial<UseSuspenseQueryOptions<Awaited<ReturnType<typeof healthControllerCheck>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
  ):  UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
