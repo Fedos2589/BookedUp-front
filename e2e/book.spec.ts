@@ -205,8 +205,7 @@ test('book with «any master», then move and cancel by the private link', async
   const { requests } = await openBusiness(page)
   await page.goto('/book/judo')
 
-  // Four screens: master → time → details → done.
-  await page.getByRole('button', { name: 'Any free master' }).click()
+  // Three screens: master and time → details → done.
   await (await times(page)).first().click()
   await page.getByRole('button', { name: 'Continue' }).click()
   await page.getByLabel('Name').fill('Ira')
@@ -243,7 +242,6 @@ test('confirm the phone in Telegram, then book: the done screen says which phone
   back.phone = null
   await page.goto('/book/judo')
 
-  await page.getByRole('button', { name: 'Any free master' }).click()
   await (await times(page)).first().click()
   await page.getByRole('button', { name: 'Continue' }).click()
   await page.getByLabel('Name').fill('Ira')
@@ -298,7 +296,6 @@ test('on the details step the Book button stays above the keyboard', async ({
   })()`)
   await openBusiness(page)
   await page.goto('/book/judo')
-  await page.getByRole('button', { name: 'Any free master' }).click()
   await (await times(page)).first().click()
   await page.getByRole('button', { name: 'Continue' }).click()
   await page.getByLabel('Name').focus()

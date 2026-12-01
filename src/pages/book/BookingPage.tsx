@@ -14,11 +14,13 @@ import { ApiError } from '@/apiFetch'
 import { PagePending } from '@/pages/PagePending'
 import { anyMasterOffered } from './anyMasterOffered'
 import { ANY_MASTER } from './bookingSearch'
+import { defaultStaff } from './defaultStaff'
 import styles from './BookingPage.module.scss'
 import { DoneStep } from './DoneStep'
 import { LoadFailed } from './LoadFailed'
 import { ContactsStep } from './ContactsStep'
-import { MastersStep } from './MastersStep'
+import { MasterField } from './MasterField'
+import { MyBookings } from './MyBookings'
 import { NoSuchPage } from './NoSuchPage'
 import { OnlineBookingOff } from './OnlineBookingOff'
 import { type PickerSlot, pickedSlot } from './slotsForPicker'
@@ -26,7 +28,8 @@ import { TimeStep } from './TimeStep'
 import { useBookingData } from './useBookingData'
 import { useBusinessManifest } from './useBusinessManifest'
 
-// An address naming a master the business doesn't have is the first step.
+// An address naming a master the business doesn't have names nobody: the step
+// then starts with the default one.
 const knownStaff = (
   staff: string | undefined,
   business: PublicBookingControllerBusiness200,
@@ -48,7 +51,7 @@ export function BookingPage() {
   const router = useRouter()
   const queryClient = useQueryClient()
   const search = route.useSearch()
-  const { i18n } = useTranslation()
+  const { t, i18n } = useTranslation()
   const { business, slots, today } = useBookingData(businessSlug)
   // The time the client had chosen was taken by someone else meanwhile.
   const [taken, setTaken] = useState(false)
@@ -86,7 +89,9 @@ export function BookingPage() {
   }
   if (!business.data || !slots.data) return <PagePending />
 
-  const staff = knownStaff(search.staff, business.data, slots.data)
+  const staff =
+    knownStaff(search.staff, business.data, slots.data) ??
+    defaultStaff(business.data.masters, slots.data)
 
   const wanted =
     staff && search.contacts && chosen?.id !== search.slot
@@ -142,6 +147,27 @@ export function BookingPage() {
         />
       ) : staff ? (
         <TimeStep
+          title={t('booking.whenAndWho')}
+          before={
+            <>
+              <MyBookings
+                slug={businessSlug}
+                timeZone={business.data.timeZone}
+              />
+              {business.data.masters.length > 1 && (
+                <MasterField
+                  business={business.data}
+                  slots={slots.data}
+                  staff={staff}
+                  // Another master, other times: the day and the time go.
+                  onChange={(next) => {
+                    setTaken(false)
+                    void navigate({ search: { staff: next }, replace: true })
+                  }}
+                />
+              )}
+            </>
+          }
           taken={taken}
           business={business.data}
           slots={slots.data}
@@ -166,16 +192,10 @@ export function BookingPage() {
           }
         />
       ) : (
-        <MastersStep
-          slug={businessSlug}
-          timeZone={business.data.timeZone}
-          business={business.data}
-          slots={slots.data}
-          onPick={(staff) => {
-            setTaken(false)
-            void navigate({ search: { staff } })
-          }}
-        />
+        // A business with no masters has nothing to book.
+        <Typography variant="t2" color="grey-500">
+          {t('booking.noFreeTime')}
+        </Typography>
       )}
     </main>
   )

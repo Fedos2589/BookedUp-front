@@ -32,6 +32,13 @@ const fakeApi = (routes: Parameters<typeof stubApi>[0]) =>
 const SLOTS =
   'GET /api/public/businesses/judo/slots?from=2026-11-23&to=2026-12-06'
 
+// The master field: opened from the keyboard, then an option by its name.
+const masterField = () => screen.findByRole('combobox', { name: 'Master' })
+const pickMaster = async (name: RegExp | string) => {
+  fireEvent.keyDown(await masterField(), { key: 'ArrowDown' })
+  fireEvent.click(await screen.findByRole('option', { name }))
+}
+
 const business = {
   name: 'Judo Kids',
   slug: 'judo',
@@ -60,7 +67,7 @@ const slot = (staffId: string, over = {}) => ({
   ...over,
 })
 
-test('shows the business and its masters; one without free time is dimmed', async () => {
+test('the step lists the masters; one without free time is greyed out with the reason', async () => {
   fakeApi({
     [BUSINESS]: [200, business],
     [SLOTS]: [200, [slot(HOURS_ANNA)]],
@@ -70,13 +77,11 @@ test('shows the business and its masters; one without free time is dimmed', asyn
   expect(
     await screen.findByRole('heading', { level: 1, name: 'Judo Kids' }),
   ).toBeTruthy()
-  expect(
-    (await screen.findByRole('button', { name: /Anna/ })).hasAttribute(
-      'disabled',
-    ),
-  ).toBe(false)
-  const boris = screen.getByRole('button', { name: /Boris/ })
-  expect(boris.hasAttribute('disabled')).toBe(true)
+  fireEvent.keyDown(await masterField(), { key: 'ArrowDown' })
+  const anna = await screen.findByRole('option', { name: /Anna/ })
+  expect(anna.getAttribute('aria-disabled')).toBeNull()
+  const boris = screen.getByRole('option', { name: /Boris/ })
+  expect(boris.getAttribute('aria-disabled')).toBe('true')
   expect(boris.textContent).toContain('No free time in the next two weeks')
 })
 
@@ -93,19 +98,22 @@ test('without Telegram on the server there is no booking, only the way to call',
   expect(api.calls.some((c) => c.route === SLOTS)).toBe(false)
 })
 
-test('"Any free master" is offered when an hours master has a free time', async () => {
+test('"Any free master" is chosen and offered when an hours master has a free time', async () => {
   fakeApi({
     [BUSINESS]: [200, business],
     [SLOTS]: [200, [slot(HOURS_BORIS)]],
   })
   renderApp('/book/judo')
 
+  const field = (await masterField()) as HTMLInputElement
+  expect(field.value).toBe('Any free master')
+  fireEvent.keyDown(field, { key: 'ArrowDown' })
   expect(
-    await screen.findByRole('button', { name: 'Any free master' }),
+    await screen.findByRole('option', { name: 'Any free master' }),
   ).toBeTruthy()
 })
 
-test('"Any free master" is hidden when only a groups master has time, or an hours slot is full', async () => {
+test('"Any free master" is not offered when only a groups master has time, or an hours slot is full; that master is chosen', async () => {
   fakeApi({
     [BUSINESS]: [200, business],
     [SLOTS]: [
@@ -115,8 +123,22 @@ test('"Any free master" is hidden when only a groups master has time, or an hour
   })
   renderApp('/book/judo')
 
-  await screen.findByRole('button', { name: /Cara/ })
-  expect(screen.queryByRole('button', { name: 'Any free master' })).toBeNull()
+  const field = (await masterField()) as HTMLInputElement
+  expect(field.value).toBe('Cara')
+  fireEvent.keyDown(field, { key: 'ArrowDown' })
+  await screen.findByRole('option', { name: /Cara/ })
+  expect(screen.queryByRole('option', { name: 'Any free master' })).toBeNull()
+})
+
+test('a business with one master has no master field', async () => {
+  fakeApi({
+    [BUSINESS]: [200, { ...business, masters: [business.masters[0]] }],
+    [SLOTS]: [200, [slot(HOURS_ANNA)]],
+  })
+  renderApp('/book/judo')
+
+  await screen.findByRole('radio', { name: '10:00' })
+  expect(screen.queryByRole('combobox', { name: 'Master' })).toBeNull()
 })
 
 test('an unknown business is "No such page", with no way into the cabinet', async () => {
@@ -127,16 +149,40 @@ test('an unknown business is "No such page", with no way into the cabinet', asyn
   expect(screen.queryByRole('link', { name: /sign in/i })).toBeNull()
 })
 
-test('picking a master puts it in the address', async () => {
+test('picking a master puts it in the address and shows only their times', async () => {
   fakeApi({
     [BUSINESS]: [200, business],
-    [SLOTS]: [200, [slot(HOURS_ANNA)]],
+    [SLOTS]: [
+      200,
+      [
+        slot(HOURS_ANNA),
+        slot(HOURS_BORIS, {
+          startsAt: '2026-11-24T11:00:00.000Z',
+          endsAt: '2026-11-24T12:00:00.000Z',
+        }),
+      ],
+    ],
   })
   const { router } = renderApp('/book/judo')
+  await screen.findByRole('radio', { name: '12:00' })
 
-  fireEvent.click(await screen.findByRole('button', { name: /Anna/ }))
+  await pickMaster(/Anna/)
 
-  expect(router.state.location.search).toEqual({ staff: HOURS_ANNA })
+  await waitFor(() =>
+    expect(router.state.location.search).toEqual({ staff: HOURS_ANNA }),
+  )
+  expect(screen.queryByRole('radio', { name: '12:00' })).toBeNull()
+  expect(screen.getByRole('radio', { name: '10:00' })).toBeTruthy()
+})
+
+test('an address with a master opens with that master chosen', async () => {
+  fakeApi({
+    [BUSINESS]: [200, business],
+    [SLOTS]: [200, [slot(HOURS_ANNA), slot(HOURS_BORIS)]],
+  })
+  renderApp(`/book/judo?staff=${HOURS_BORIS}`)
+
+  expect(((await masterField()) as HTMLInputElement).value).toBe('Boris')
 })
 
 test('step 2: the first day with time is chosen; picking a time puts day and time in the address', async () => {
@@ -151,7 +197,7 @@ test('step 2: the first day with time is chosen; picking a time puts day and tim
   const { router } = renderApp(`/book/judo?staff=${HOURS_ANNA}`)
 
   expect(
-    await screen.findByRole('heading', { name: 'Choose a day and a time' }),
+    await screen.findByRole('heading', { name: 'When and with whom' }),
   ).toBeTruthy()
   const time = await screen.findByRole('radio', { name: '10:00' })
   fireEvent.click(time)
@@ -184,11 +230,12 @@ test("step 2 names the business zone when it is not the browser's", async () => 
   expect(screen.queryByText(/Pacific\/Kiritimati/)).toBeNull()
 })
 
-test('an address naming an unknown master shows step 1', async () => {
+test('an address naming an unknown master opens with the default master', async () => {
   fakeApi({ [BUSINESS]: [200, business], [SLOTS]: [200, []] })
   renderApp('/book/judo?staff=nobody')
 
-  expect(await screen.findByText('Choose a master')).toBeTruthy()
+  expect(await screen.findByText('When and with whom')).toBeTruthy()
+  expect(((await masterField()) as HTMLInputElement).value).toBe('Anna')
 })
 
 test('a failed load is a screen with a heading and "Try again", which asks only what failed', async () => {
@@ -205,7 +252,7 @@ test('a failed load is a screen with a heading and "Try again", which asks only 
   api.set(SLOTS, [200, [slot(HOURS_ANNA)]])
   fireEvent.click(screen.getByRole('button', { name: 'Try again' }))
 
-  expect(await screen.findByRole('button', { name: /Anna/ })).toBeTruthy()
+  expect(await masterField()).toBeTruthy()
   expect(api.calls.map((call) => call.route)).not.toContain(
     'GET /api/public/businesses/judo/slots?from=&to=Invalid%20Date',
   )
@@ -228,14 +275,14 @@ test('a slots refetch that fails keeps the chosen step on screen', async () => {
   expect(screen.getByRole('radio', { name: '10:00' })).toBeTruthy()
 })
 
-test('choosing a day or a time replaces the history entry; choosing a master adds one', async () => {
+test('choosing a master, a day or a time replaces the history entry', async () => {
   fakeApi({
     [BUSINESS]: [200, business],
     [SLOTS]: [200, [slot(HOURS_ANNA)]],
   })
   const { router } = renderApp('/book/judo')
 
-  fireEvent.click(await screen.findByRole('button', { name: /Anna/ }))
+  await pickMaster(/Anna/)
   await screen.findByRole('radio', { name: '10:00' })
   const length = router.history.length
   fireEvent.click(screen.getByRole('radio', { name: '10:00' }))
@@ -251,27 +298,29 @@ test('each step puts focus on its heading', async () => {
   })
   const { router } = renderApp('/book/judo')
 
-  const step1 = await screen.findByRole('heading', { name: 'Choose a master' })
-  expect(document.activeElement).toBe(step1)
-  fireEvent.click(screen.getByRole('button', { name: /Anna/ }))
-  const step2 = await screen.findByRole('heading', {
-    name: 'Choose a day and a time',
+  const step1 = await screen.findByRole('heading', {
+    name: 'When and with whom',
   })
+  expect(document.activeElement).toBe(step1)
+  fireEvent.click(await screen.findByRole('radio', { name: '10:00' }))
+  fireEvent.click(await screen.findByRole('button', { name: 'Continue' }))
+  const step2 = await screen.findByRole('heading', { name: 'Your details' })
   expect(document.activeElement).toBe(step2)
   router.history.back()
-  const back = await screen.findByRole('heading', { name: 'Choose a master' })
+  const back = await screen.findByRole('heading', {
+    name: 'When and with whom',
+  })
   expect(document.activeElement).toBe(back)
 })
 
-test('?staff=any with no free hours shows step 1, as "any" is not offered', async () => {
+test('?staff=any with no free hours opens with the default master, as "any" is not offered', async () => {
   fakeApi({
     [BUSINESS]: [200, business],
     [SLOTS]: [200, [slot(GROUPS_CARA, { groupId: 'g' })]],
   })
   renderApp('/book/judo?staff=any')
 
-  expect(await screen.findByText('Choose a master')).toBeTruthy()
-  expect(screen.queryByText('Choose a day and a time')).toBeNull()
+  expect(((await masterField()) as HTMLInputElement).value).toBe('Cara')
 })
 
 const BOOK = 'POST /api/public/businesses/judo/bookings'
@@ -297,10 +346,14 @@ const booked = (staffId: string) =>
 const typeInto = (label: string, value: string) =>
   fireEvent.change(screen.getByLabelText(label), { target: { value } })
 
-// From the first step, so the history holds step 1 behind step 2.
+// From the first step, so the history holds the step behind the contacts.
 const toContactsFromStart = async (master: RegExp) => {
   const rendered = renderApp('/book/judo')
-  fireEvent.click(await screen.findByRole('button', { name: master }))
+  await pickMaster(master)
+  // The same time may be on screen before and after: wait for the address.
+  await waitFor(() =>
+    expect(rendered.router.state.location.search.staff).not.toBe(undefined),
+  )
   fireEvent.click(await screen.findByRole('radio', { name: '10:00' }))
   fireEvent.click(await screen.findByRole('button', { name: 'Continue' }))
   return rendered
@@ -384,7 +437,7 @@ test('the contacts step without a chosen time is step 2', async () => {
   })
   renderApp(`/book/judo?staff=${HOURS_ANNA}&contacts=true`)
 
-  expect(await screen.findByText('Choose a day and a time')).toBeTruthy()
+  expect(await screen.findByText('When and with whom')).toBeTruthy()
   expect(screen.queryByText('Your details')).toBeNull()
 })
 
@@ -409,7 +462,7 @@ test.each(['notFree', 'full'])(
     await fillAndBook()
 
     expect(
-      await screen.findByRole('heading', { name: 'Choose a day and a time' }),
+      await screen.findByRole('heading', { name: 'When and with whom' }),
     ).toBeTruthy()
     expect(screen.getByText(/That time was just taken/)).toBeTruthy()
     await waitFor(() =>
@@ -571,7 +624,7 @@ const mine = (id: string, over = {}) => ({
   ...over,
 })
 
-test('a signed-in client sees their bookings on step 1, each a link', async () => {
+test('a signed-in client sees their bookings on the step, each a link', async () => {
   fakeApi({
     [BUSINESS]: [200, business],
     [SLOTS]: [200, [slot(HOURS_ANNA)]],
@@ -599,7 +652,7 @@ test('a signed-in client sees their bookings on step 1, each a link', async () =
   expect(links[1].textContent).toContain('Kid')
 })
 
-test('with no session step 1 has no list and asks nothing about bookings', async () => {
+test('with no session the step has no list and asks nothing about bookings', async () => {
   const api = stubApi({
     [SESSION]: [200, { phone: null }],
     [BUSINESS]: [200, business],
@@ -607,7 +660,7 @@ test('with no session step 1 has no list and asks nothing about bookings', async
   })
   renderApp('/book/judo')
 
-  await screen.findByRole('button', { name: /Anna/ })
+  await masterField()
   expect(screen.queryByText('My bookings')).toBeNull()
   expect(api.calls.some((c) => c.route === MINE)).toBe(false)
 })
@@ -636,7 +689,7 @@ test('the contacts form and what is typed survive a slots refetch that no longer
   await refetchWithoutTimes(api, queryClient)
 
   expect((screen.getByLabelText('Name') as HTMLInputElement).value).toBe('Ira')
-  expect(screen.queryByText('Choose a day and a time')).toBeNull()
+  expect(screen.queryByText('When and with whom')).toBeNull()
 })
 
 test('a booking made while the slots refetch still shows the link', async () => {
@@ -674,24 +727,24 @@ test('Back from the done screen leaves it; the address no longer holds the time'
   router.history.back()
 
   expect(
-    await screen.findByRole('heading', { name: 'Choose a day and a time' }),
+    await screen.findByRole('heading', { name: 'When and with whom' }),
   ).toBeTruthy()
   expect(screen.queryByText('You are booked')).toBeNull()
 })
 
-test('after a refusal Back goes to step 1, not to a second step 2', async () => {
+test('after a refusal the step is shown once: no contacts in the address, no extra entry', async () => {
   fakeApi({
     [BUSINESS]: [200, business],
     [SLOTS]: [200, [slot(HOURS_ANNA)]],
     [BOOK]: [409, { statusCode: 409, error: 'Conflict', code: 'notFree' }],
   })
   const { router } = await toContactsFromStart(/Anna/)
+  const before = router.history.length
   await fillAndBook()
   await screen.findByText(/That time was just taken/)
 
-  router.history.back()
-
-  expect(await screen.findByText('Choose a master')).toBeTruthy()
+  expect(router.state.location.search).not.toHaveProperty('contacts')
+  expect(router.history.length).toBe(before)
 })
 
 test('the "just taken" note does not follow the client to another master', async () => {
@@ -700,14 +753,14 @@ test('the "just taken" note does not follow the client to another master', async
     [SLOTS]: [200, [slot(HOURS_ANNA), slot(HOURS_BORIS)]],
     [BOOK]: [409, { statusCode: 409, error: 'Conflict', code: 'notFree' }],
   })
-  const { router } = await toContactsFromStart(/Anna/)
+  await toContactsFromStart(/Anna/)
   await fillAndBook()
   await screen.findByText(/That time was just taken/)
-  router.history.back()
-  fireEvent.click(await screen.findByRole('button', { name: /Boris/ }))
+  await pickMaster(/Boris/)
 
-  await screen.findByRole('heading', { name: 'Choose a day and a time' })
-  expect(screen.queryByText(/That time was just taken/)).toBeNull()
+  await waitFor(() =>
+    expect(screen.queryByText(/That time was just taken/)).toBeNull(),
+  )
 })
 
 test('a field the back refused is focused, and clears when the client edits it', async () => {
@@ -748,7 +801,7 @@ test('a full meeting named in the address is not bookable: step 2', async () => 
     `/book/judo?staff=${GROUPS_CARA}&slot=${encodeURIComponent(key)}&contacts=true`,
   )
 
-  expect(await screen.findByText('Choose a day and a time')).toBeTruthy()
+  expect(await screen.findByText('When and with whom')).toBeTruthy()
   expect(screen.queryByText('Your details')).toBeNull()
 })
 

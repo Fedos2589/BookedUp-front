@@ -181,7 +181,7 @@ release skill, part «BookedUp-front»).
 **Check:** `npm run typecheck && npm test && npm run build && npm run check:chunks && npm run test:e2e`.
 Commit `chore(deps): ted-ui v0.9.0`.
 
-### - [ ] F8: one step «Когда и к кому» (items 3, 4)
+### - [x] F8: one step «Когда и к кому» (items 3, 4)
 
 **Files:** `BookingPage.tsx`, `TimeStep.tsx`, create `MasterField.tsx` and `defaultStaff.ts` +
 `defaultStaff.test.ts`; delete `MastersStep.tsx`; `MyBookings.tsx` placement; locales
