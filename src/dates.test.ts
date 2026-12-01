@@ -9,6 +9,7 @@ import {
   endFromInput,
   endToInput,
   timeIn,
+  weekdayDateIn,
   weekdayLabel,
   zoneNameIn,
 } from './dates'
@@ -132,4 +133,21 @@ test('a zone without a name is its offset alone, not said twice', () => {
 
 test('a zone this browser does not know gives no name instead of throwing', () => {
   expect(zoneNameIn('Mars/Olympus', 'en', winter)).toBeUndefined()
+})
+
+test('a weekday and a date in the business’s zone, worded in the app’s language', () => {
+  const moment = new Date('2026-12-03T11:00:00Z')
+
+  expect(weekdayDateIn(moment, 'Europe/Moscow', 'ru', 'short')).toBe(
+    'чт, 3 декабря',
+  )
+  expect(weekdayDateIn(moment, 'Europe/Moscow', 'ru', 'long')).toBe(
+    'четверг, 3 декабря',
+  )
+  expect(weekdayDateIn(moment, 'Europe/Moscow', 'en', 'short')).toBe(
+    'Thu, December 3',
+  )
+  expect(weekdayDateIn(moment, 'Mars/Olympus_Mons', 'en', 'short')).toBe(
+    undefined,
+  )
 })

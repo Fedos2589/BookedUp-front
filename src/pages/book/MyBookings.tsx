@@ -2,9 +2,12 @@ import { useTranslation } from 'react-i18next'
 import { Typography } from 'ted-ui/Typography'
 
 import { usePublicBookingControllerMyBookings } from '@/api/public-booking/public-booking'
-import { dateTimeIn } from '@/dates'
+import { timeIn, weekdayDateIn } from '@/dates'
+import { BookingCard } from './BookingCard'
 import styles from './BookingPage.module.scss'
 import { useClientSession } from './useClientSession'
+
+const start = (iso: string) => new Date(iso)
 
 type Props = { slug: string; timeZone: string }
 
@@ -29,11 +32,23 @@ export function MyBookings({ slug, timeZone }: Props) {
       <ul className={styles.mine}>
         {bookings.map((b) => (
           <li key={b.id}>
-            <a className={styles.myBooking} href={`/book/${slug}/my/${b.id}`}>
-              {dateTimeIn(new Date(b.startsAt), timeZone, i18n.language)}
-              {` · ${b.title ?? b.staffName}`}
-              {several && ` · ${b.clientName}`}
-            </a>
+            <BookingCard
+              title={[
+                weekdayDateIn(
+                  start(b.startsAt),
+                  timeZone,
+                  i18n.language,
+                  'short',
+                ),
+                timeIn(start(b.startsAt), timeZone),
+              ]
+                .filter(Boolean)
+                .join(' · ')}
+              subtitle={[b.title ?? b.staffName, several && b.clientName]
+                .filter(Boolean)
+                .join(', ')}
+              href={`/book/${slug}/my/${b.id}`}
+            />
           </li>
         ))}
       </ul>
