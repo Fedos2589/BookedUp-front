@@ -125,8 +125,11 @@ export function MyBookingPage() {
 
   return (
     <main className={styles.page}>
-      <Typography variant="t2" color="grey-500" component="h1">
+      <Typography variant="t2" color="grey-500" component="p">
         {business.data.name}
+      </Typography>
+      <Typography variant="h3" component="h1">
+        {t('booking.manageTitle')}
       </Typography>
       <Typography variant="t2" color="grey-500">
         {[when, booking.title, booking.staffName].filter(Boolean).join(' · ')}

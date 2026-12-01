@@ -10,6 +10,7 @@ import {
   endToInput,
   timeIn,
   weekdayLabel,
+  zoneNameIn,
 } from './dates'
 
 test('the wall-clock time in a time zone, not the browser’s', () => {
@@ -108,4 +109,27 @@ test('instantOf: past 24h is the next day; DST is the zone’s own', () => {
 
 test('instantOf: undefined for a zone this browser does not know', () => {
   expect(instantOf('2026-11-17', 600, 'Mars/Olympus')).toBeUndefined()
+})
+
+const winter = new Date('2026-01-15T12:00:00Z')
+
+test('a zone is named in words with its offset, never as the IANA name', () => {
+  const ru = zoneNameIn('Europe/Moscow', 'ru', winter)
+  expect(ru).toMatch(/\(UTC\+3\)$/)
+  expect(ru).not.toContain('/')
+  expect(zoneNameIn('Europe/Berlin', 'en', winter)).toMatch(/\(UTC\+1\)$/)
+})
+
+test('the offset follows daylight saving time of the given day', () => {
+  const summer = new Date('2026-07-15T12:00:00Z')
+  expect(zoneNameIn('Europe/Berlin', 'en', summer)).toMatch(/\(UTC\+2\)$/)
+})
+
+test('a zone without a name is its offset alone, not said twice', () => {
+  expect(zoneNameIn('UTC', 'en', winter)).toBe('UTC')
+  expect(zoneNameIn('Etc/GMT-3', 'en', winter)).toBe('UTC+3')
+})
+
+test('a zone this browser does not know gives no name instead of throwing', () => {
+  expect(zoneNameIn('Mars/Olympus', 'en', winter)).toBeUndefined()
 })

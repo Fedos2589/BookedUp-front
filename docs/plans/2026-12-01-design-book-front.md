@@ -142,6 +142,7 @@ copy/share`.
   `weekdayDateIn(start,'long')`, `time` = start–end, `who`, `status` = kit `Tag` with
   `booking.manageStatus.*`. «Изменить время» `Button` blue `fullWidth`; `CancelBooking`'s opening
   button → `variant="ghost" colorScheme="red" fullWidth`, its confirm step unchanged.
+- The pages' main `h1` «Ваша запись» (`booking.manageTitle`) already exists (review of #74); the business name above it is `t2 grey-500`.
 - Tests: the status is visible inside the card; «Отменить запись» still opens the confirmation.
 
 **Check:** `npm test -- manage myBooking`. Commit `style(book): the manage page is a booking card`.
@@ -222,6 +223,7 @@ grey-500`) under a disabled one. Changing it navigates `{ staff }` (`replace: tr
   `Button href target="_blank" rel="noopener noreferrer" colorScheme="blue" size="large" fullWidth`
   inside the step's `ActionBar` (it replaces the «Confirm» button there).
 - «К записи» and the reminders' Telegram link → `Button href variant="ghost" colorScheme="blue"`.
+- `ConfirmPhone`'s screen (`MyBookingPage` with no session) has no `h3` heading yet: add one («Подтвердите телефон») and make the business name `t2 grey-500` `p` there, as on the manage page.
 - Test: `getByRole('link', { name: 'Открыть Telegram' })` has the bot `href` (as today).
 
 **Check:** `npm test -- confirmPhone notifyMe myBooking`; `grep -rn "<a " src/pages/book` lists only

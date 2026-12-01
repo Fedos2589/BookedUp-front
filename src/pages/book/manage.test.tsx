@@ -51,7 +51,10 @@ test('shows the booking in the business time zone', async () => {
   fakeApi({ [MANAGED]: [200, managed()] })
   renderApp('/book/judo/manage/secret-token')
 
-  expect(await screen.findByRole('heading', { name: 'Judo Kids' })).toBeTruthy()
+  expect(
+    await screen.findByRole('heading', { name: 'Your booking' }),
+  ).toBeTruthy()
+  expect(screen.getByText('Judo Kids')).toBeTruthy()
   // 09:00Z is 10:00 in Berlin.
   expect(await screen.findByText(/10:00–11:00/)).toBeTruthy()
   expect(screen.getByText(/Anna/)).toBeTruthy()
