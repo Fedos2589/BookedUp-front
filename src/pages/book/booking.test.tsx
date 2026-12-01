@@ -481,7 +481,7 @@ test('any other failure says it could not book', async () => {
   expect(await screen.findByText("Couldn't book. Try again.")).toBeTruthy()
 })
 
-test('step 4: the booking, who, where, and the private link to copy', async () => {
+test('step 4: the booking as a card linking to its page, and the link to copy', async () => {
   fakeApi({
     [BUSINESS]: [200, business],
     [SLOTS]: [200, [slot(HOURS_ANNA)]],
@@ -494,19 +494,60 @@ test('step 4: the booking, who, where, and the private link to copy', async () =
 
   const heading = await screen.findByRole('heading', { name: 'You are booked' })
   expect(document.activeElement).toBe(heading)
-  expect(screen.getByText(/10:00–11:00/)).toBeTruthy()
-  expect(screen.getByText(/Anna/)).toBeTruthy()
-  expect(screen.getByText(/Judo Kids/, { selector: 'p, span' })).toBeTruthy()
-  expect(
-    (screen.getByLabelText('Your booking link') as HTMLInputElement).value,
-  ).toBe('https://x.test/manage/abc')
-  expect(
-    screen.getByText(/Save this link .* also under My bookings/),
-  ).toBeTruthy()
+  const card = screen.getByRole('link', { name: /Open booking/ })
+  expect(card.getAttribute('href')).toBe('https://x.test/manage/abc')
+  expect(card.textContent).toMatch(/10:00–11:00/)
+  expect(card.textContent).toMatch(/Anna/)
+  expect(screen.queryByText(/Judo Kids/, { selector: 'p, span' })).toBeNull()
+  expect(screen.queryByRole('textbox')).toBeNull()
+  expect(screen.getByText(/Use the link to move or cancel/)).toBeTruthy()
 
   fireEvent.click(screen.getByRole('button', { name: 'Copy link' }))
   await waitFor(() =>
     expect(writeText).toHaveBeenCalledWith('https://x.test/manage/abc'),
+  )
+  expect(await screen.findByRole('button', { name: 'Copied' })).toBeTruthy()
+})
+
+test('step 4: when copying fails the link is shown to copy by hand', async () => {
+  fakeApi({
+    [BUSINESS]: [200, business],
+    [SLOTS]: [200, [slot(HOURS_ANNA)]],
+    [BOOK]: booked(HOURS_ANNA),
+  })
+  const writeText = vi.fn(async () => {
+    throw new Error('denied')
+  })
+  vi.stubGlobal('navigator', { ...navigator, clipboard: { writeText } })
+  await toContacts(HOURS_ANNA)
+  await fillAndBook()
+  await screen.findByRole('heading', { name: 'You are booked' })
+
+  fireEvent.click(screen.getByRole('button', { name: 'Copy link' }))
+
+  const field = (await screen.findByLabelText(
+    'Your booking link',
+  )) as HTMLInputElement
+  expect(field.value).toBe('https://x.test/manage/abc')
+  expect(field.readOnly).toBe(true)
+})
+
+test('step 4: «Share» appears only where the browser can share', async () => {
+  fakeApi({
+    [BUSINESS]: [200, business],
+    [SLOTS]: [200, [slot(HOURS_ANNA)]],
+    [BOOK]: booked(HOURS_ANNA),
+  })
+  const share = vi.fn(async () => {})
+  vi.stubGlobal('navigator', { ...navigator, share })
+  await toContacts(HOURS_ANNA)
+  await fillAndBook()
+  await screen.findByRole('heading', { name: 'You are booked' })
+
+  fireEvent.click(screen.getByRole('button', { name: 'Share' }))
+
+  await waitFor(() =>
+    expect(share).toHaveBeenCalledWith({ url: 'https://x.test/manage/abc' }),
   )
 })
 

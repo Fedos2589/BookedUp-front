@@ -105,7 +105,7 @@ the step heading. Commit `style(book): the step is the heading, the business is 
 **Check:** `npm test -- book` passes (update `myBooking`/`booking` assertions that looked for the
 old text). Commit `feat(book): booking cards for «my bookings» and the summary`.
 
-### - [ ] F4: the done screen (item 7)
+### - [x] F4: the done screen (item 7)
 
 **Files:** create `src/pages/book/BookingCardLarge.tsx` + `.module.scss`, `ShareLink.tsx`; modify
 `DoneStep.tsx`, locales; test in `booking.test.tsx`.
