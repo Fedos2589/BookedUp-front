@@ -32,6 +32,7 @@
     "linkLabel": "Your booking link",
     "saveLink": "Save this link to cancel or move your booking. While you are signed in on this phone, it is also under My bookings on the first step.",
     "myBookings": "My bookings",
+    "manageTitle": "Your booking",
     "badLink": "This link doesn't work",
     "notMine": "This booking isn't yours or is gone",
     "toBooking": "Book online",

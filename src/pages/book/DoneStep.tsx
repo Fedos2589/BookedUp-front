@@ -52,7 +52,7 @@ export function DoneStep({ booked, business }: Props) {
 
   return (
     <div className={styles.form}>
-      <Typography variant="t2" component="h2" tabIndex={-1} ref={heading}>
+      <Typography variant="h3" component="h2" tabIndex={-1} ref={heading}>
         {t('booking.doneTitle')}
       </Typography>
       <Typography variant="t2" color="grey-500">

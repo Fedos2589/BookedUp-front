@@ -8,6 +8,7 @@ import type {
   PublicBookingControllerBusiness200,
   PublicBookingControllerSlots200Item,
 } from '@/api/generated.schemas'
+import { zoneNameIn } from '@/dates'
 import styles from './BookingPage.module.scss'
 import { useStepHeading } from './useStepHeading'
 import { slotsForPicker, type PickerSlot } from './slotsForPicker'
@@ -72,10 +73,16 @@ export function TimeStep({
       .join(' · ') || undefined
 
   const browserZone = Intl.DateTimeFormat().resolvedOptions().timeZone
+  // The offset of the shown day: it changes inside the window at a DST switch.
+  const zoneName = zoneNameIn(
+    business.timeZone,
+    i18n.language,
+    new Date(`${current?.date ?? today}T12:00:00Z`),
+  )
 
   return (
     <>
-      <Typography variant="t2" component="h2" tabIndex={-1} ref={heading}>
+      <Typography variant="h3" component="h2" tabIndex={-1} ref={heading}>
         {t('booking.chooseTime')}
       </Typography>
       {taken && (
@@ -106,9 +113,9 @@ export function TimeStep({
         value={slot ?? null}
         onChange={(id) => onChange({ day: current.date, slot: id })}
       />
-      {business.timeZone !== browserZone && (
+      {zoneName && business.timeZone !== browserZone && (
         <Typography variant="t4" color="grey-500" className={styles.zone}>
-          {t('booking.zoneNote', { zone: business.timeZone })}
+          {t('booking.zoneNote', { zone: zoneName })}
         </Typography>
       )}
       {failure && (

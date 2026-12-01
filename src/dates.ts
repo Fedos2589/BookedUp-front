@@ -142,3 +142,28 @@ export function localMoment(
     throw error
   }
 }
+
+// A time zone the way a client reads it: «Москва, стандартное время (UTC+3)»,
+// not the IANA name. `at` picks winter/summer time. A zone CLDR has no name for
+// comes back as its offset alone («UTC+14»); undefined when this browser's
+// Intl does not know the zone or the name styles (as timeIn).
+export function zoneNameIn(
+  timeZone: string,
+  language: string,
+  at: Date,
+): string | undefined {
+  try {
+    const part = (timeZoneName: 'longGeneric' | 'shortOffset') =>
+      new Intl.DateTimeFormat(language, { timeZone, timeZoneName })
+        .formatToParts(at)
+        .find((p) => p.type === 'timeZoneName')?.value
+    const zone = part('longGeneric')
+    const shortOffset = part('shortOffset')
+    if (!zone || !shortOffset) return undefined
+    const offset = shortOffset.replace('GMT', 'UTC').replace(/[+−-]0$/, '')
+    return zone.startsWith('GMT') ? offset : `${zone} (${offset})`
+  } catch (error) {
+    if (error instanceof RangeError) return undefined
+    throw error
+  }
+}

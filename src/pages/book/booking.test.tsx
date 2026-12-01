@@ -179,9 +179,9 @@ test("step 2 names the business zone when it is not the browser's", async () => 
   })
   renderApp(`/book/judo?staff=${HOURS_ANNA}`)
 
-  expect(
-    await screen.findByText('Times are in Pacific/Kiritimati'),
-  ).toBeTruthy()
+  // Named in words with its offset, not as the IANA name.
+  expect(await screen.findByText(/^Times are in .*\(UTC\+14\)$/)).toBeTruthy()
+  expect(screen.queryByText(/Pacific\/Kiritimati/)).toBeNull()
 })
 
 test('an address naming an unknown master shows step 1', async () => {
