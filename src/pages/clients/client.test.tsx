@@ -1,5 +1,11 @@
 // @vitest-environment happy-dom
-import { cleanup, fireEvent, screen, within } from '@testing-library/react'
+import {
+  cleanup,
+  fireEvent,
+  screen,
+  waitFor,
+  within,
+} from '@testing-library/react'
 import { afterEach, expect, test, vi } from 'vitest'
 
 import { account, fakeApi } from '@/test/fakeApi'
@@ -144,6 +150,31 @@ test('«Show more» adds the next page of the history', async () => {
   await within(history).findByText(/Cancelled/)
   expect(history.querySelectorAll(':scope > li')).toHaveLength(21)
   expect(screen.queryByRole('button', { name: 'Show more' })).toBeNull()
+})
+
+test('an empty page ends the history even if it still carries a cursor', async () => {
+  fakeApi({
+    'GET /api/me': me(),
+    [`GET ${base}/staff`]: staff(),
+    [cardUrl(annaId)]: [200, anna],
+    [historyUrl(annaId, 'limit=20')]: [
+      200,
+      { items: [booking(5)], nextCursor: 'page-2', total: 2 },
+    ],
+    [historyUrl(annaId, 'limit=20&cursor=page-2')]: [
+      200,
+      { items: [], nextCursor: 'page-3', total: 2 },
+    ],
+  })
+  renderApp(`/clients/${annaId}`)
+
+  const history = await screen.findByRole('list', { name: 'History' })
+  fireEvent.click(screen.getByRole('button', { name: 'Show more' }))
+
+  await waitFor(() =>
+    expect(screen.queryByRole('button', { name: 'Show more' })).toBeNull(),
+  )
+  expect(history.querySelectorAll(':scope > li')).toHaveLength(1)
 })
 
 test('an unknown client says so and links to the list', async () => {

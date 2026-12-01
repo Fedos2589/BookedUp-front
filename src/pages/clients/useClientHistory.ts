@@ -24,6 +24,8 @@ export function useClientHistory(businessId: string, clientId: string) {
         { signal },
       ),
     initialPageParam: undefined as string | undefined,
-    getNextPageParam: (last) => last.nextCursor,
+    // An empty page ends the paging, as in nextOffset, even with a cursor.
+    getNextPageParam: (last) =>
+      last.items.length > 0 ? last.nextCursor : undefined,
   })
 }

@@ -9,8 +9,9 @@ export function nextOffset(last: Page, pages: Page[]): number | undefined {
   return shown < last.total && last.items.length > 0 ? shown : undefined
 }
 
-// The pages as one list. A row added between two «Show more» shifts the
-// offset and the next page repeats one: keep it once.
+// The pages as one list, each row once. An offset page (the clients list)
+// repeats a row when one is added between two «Show more»; a cursor page
+// (the history) shouldn't, this keeps it safe if it does.
 export function rowsOf<T extends { id: string }>(pages: { items: T[] }[]): T[] {
   const seen = new Set<string>()
   return pages
