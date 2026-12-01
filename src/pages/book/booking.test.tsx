@@ -530,6 +530,9 @@ test('step 4: when copying fails the link is shown to copy by hand', async () =>
   )) as HTMLInputElement
   expect(field.value).toBe('https://x.test/manage/abc')
   expect(field.readOnly).toBe(true)
+  expect((await screen.findByText(/Couldn’t copy/)).getAttribute('role')).toBe(
+    'alert',
+  )
 })
 
 test('step 4: «Share» appears only where the browser can share', async () => {

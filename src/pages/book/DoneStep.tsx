@@ -33,7 +33,8 @@ const NOTHING_ON: PublicBookingControllerManaged200Notifications = {
 
 // Step 4: the booking is made. The manage link cancels or moves it from any
 // device; «My bookings» on step 1 does too, but only while the client's
-// session lives. So the link is shown big and can be copied.
+// session lives. So the booking is a card linking to it, and the link can be
+// copied or shared.
 export function DoneStep({ booked, business }: Props) {
   const { timeZone } = business
   const { t, i18n } = useTranslation()

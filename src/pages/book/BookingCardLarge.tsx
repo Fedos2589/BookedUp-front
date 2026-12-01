@@ -27,8 +27,8 @@ export function BookingCardLarge({
   const { t } = useTranslation()
   const body = (
     <>
-      <span className={styles.head}>
-        <span className={styles.when}>
+      <div className={styles.head}>
+        <div className={styles.when}>
           <Typography variant="h4">{day}</Typography>
           <Typography variant="h2">{time}</Typography>
           {who && (
@@ -36,21 +36,21 @@ export function BookingCardLarge({
               {who}
             </Typography>
           )}
-        </span>
+        </div>
         {status}
-      </span>
+      </div>
       {(footer || href) && (
-        <span className={styles.footer}>
+        <div className={styles.footer}>
           <Typography variant="t3" color="grey-500">
             {footer}
           </Typography>
           {href && (
-            <Typography variant="t3" className={styles.open}>
+            <Typography variant="t3" color="blue-300" className={styles.open}>
               {t('booking.openBooking')}
               <RiArrowRightSLine size={16} aria-hidden />
             </Typography>
           )}
-        </span>
+        </div>
       )}
     </>
   )

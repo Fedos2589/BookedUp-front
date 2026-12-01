@@ -7,8 +7,6 @@ import { BookingCard } from './BookingCard'
 import styles from './BookingPage.module.scss'
 import { useClientSession } from './useClientSession'
 
-const start = (iso: string) => new Date(iso)
-
 type Props = { slug: string; timeZone: string }
 
 // The signed-in client's bookings at this business: each opens its own page
@@ -30,27 +28,25 @@ export function MyBookings({ slug, timeZone }: Props) {
         {t('booking.myBookings')}
       </Typography>
       <ul className={styles.mine}>
-        {bookings.map((b) => (
-          <li key={b.id}>
-            <BookingCard
-              title={[
-                weekdayDateIn(
-                  start(b.startsAt),
-                  timeZone,
-                  i18n.language,
-                  'short',
-                ),
-                timeIn(start(b.startsAt), timeZone),
-              ]
-                .filter(Boolean)
-                .join(' · ')}
-              subtitle={[b.title ?? b.staffName, several && b.clientName]
-                .filter(Boolean)
-                .join(', ')}
-              href={`/book/${slug}/my/${b.id}`}
-            />
-          </li>
-        ))}
+        {bookings.map((b) => {
+          const startsAt = new Date(b.startsAt)
+          return (
+            <li key={b.id}>
+              <BookingCard
+                title={[
+                  weekdayDateIn(startsAt, timeZone, i18n.language, 'short'),
+                  timeIn(startsAt, timeZone),
+                ]
+                  .filter(Boolean)
+                  .join(' · ')}
+                subtitle={[b.title ?? b.staffName, several && b.clientName]
+                  .filter(Boolean)
+                  .join(', ')}
+                href={`/book/${slug}/my/${b.id}`}
+              />
+            </li>
+          )
+        })}
       </ul>
     </section>
   )

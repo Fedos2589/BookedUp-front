@@ -102,7 +102,9 @@ export function ContactsStep({
       timeIn(new Date(startsAt), timeZone),
       timeIn(new Date(endsAt), timeZone),
     ].join('–'),
-  ].join(' · ')
+  ]
+    .filter(Boolean)
+    .join(' · ')
   const who = master ?? slot.master ?? t('booking.anyMaster')
 
   const refusal = book.isError ? refusalOf(book.error) : undefined
