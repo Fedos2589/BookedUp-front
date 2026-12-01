@@ -210,7 +210,7 @@ grey-500`) under a disabled one. Changing it navigates `{ staff }` (`replace: tr
 
 **Check:** `npm test && npm run test:e2e`. Commit `feat(book): master and time on one step`.
 
-### - [ ] F9: links as kit buttons (item 6)
+### - [x] F9: links as kit buttons (item 6)
 
 **Files:** `ConfirmPhone.tsx` + `ConfirmPhone.module.scss`, `MyBookingPage.tsx` («К записи»),
 `src/pages/book/notify/NotifyMe.tsx` (Telegram link); test `confirmPhone.test.tsx`.
