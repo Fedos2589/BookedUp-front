@@ -73,6 +73,8 @@
     "whatsappPlain": "WhatsApp",
     "whatsappNote": "Covers all your bookings with this business.",
     "on": "On",
+    "turnOn": "Turn on",
+    "turnOnChannel": "Turn on {{label}}",
     "turnOff": "Turn off",
     "locked": "This booking can't change any more.",
     "failed": "Couldn't change this. Try again.",

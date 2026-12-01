@@ -778,7 +778,9 @@ test('step 4: turning on WhatsApp for the new booking switches the row to «On»
   await fillAndBook()
 
   // Nothing is fetched until the first switch.
-  fireEvent.click(await screen.findByRole('button', { name: 'WhatsApp' }))
+  fireEvent.click(
+    await screen.findByRole('button', { name: 'Turn on WhatsApp' }),
+  )
   expect(await screen.findByText('On')).toBeTruthy()
   expect(
     api.calls.find((c) => c.route === 'PUT /api/public/bookings/abc/whatsapp')

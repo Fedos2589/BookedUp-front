@@ -1,3 +1,4 @@
+import { RiNotification3Line } from '@remixicon/react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Typography } from 'ted-ui/Typography'
@@ -42,6 +43,7 @@ export function PushRow({ pushKey, endpoints, onChanged }: Props) {
   return (
     <>
       <ChannelRow
+        icon={<RiNotification3Line size={20} />}
         label={t('notify.push')}
         note={
           others > 0

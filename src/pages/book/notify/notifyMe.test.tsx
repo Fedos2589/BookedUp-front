@@ -55,7 +55,7 @@ function show(over: Partial<React.ComponentProps<typeof NotifyMe>> = {}) {
 
 test('shows a row only for the channels the business has on', () => {
   show({ channels: { ...ALL, whatsapp: false } })
-  expect(screen.getByRole('button', { name: 'Telegram' })).toBeTruthy()
+  expect(screen.getByRole('button', { name: 'Turn on Telegram' })).toBeTruthy()
   expect(screen.queryByText(/WhatsApp/)).toBeNull()
 })
 
@@ -65,7 +65,7 @@ test('Telegram: asks for the link and offers it as a link to tap', async () => {
     [MANAGED]: [200, {}],
   })
   show()
-  fireEvent.click(screen.getByRole('button', { name: 'Telegram' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Turn on Telegram' }))
   const link = await screen.findByRole('link', { name: 'Open Telegram' })
   expect(link.getAttribute('href')).toBe('https://t.me/bot?start=abc')
   expect(link.getAttribute('target')).toBe('_blank')
@@ -141,7 +141,7 @@ test('Telegram: turning off sends DELETE, the row shows off without the spent li
       <WithBooking />
     </QueryClientProvider>,
   )
-  fireEvent.click(screen.getByRole('button', { name: 'Telegram' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Turn on Telegram' }))
   await screen.findByRole('link', { name: 'Open Telegram' })
   // The bot connected; coming back to the tab asks for the booking.
   on = true
@@ -151,7 +151,9 @@ test('Telegram: turning off sends DELETE, the row shows off without the spent li
   })
 
   fireEvent.click(await screen.findByRole('button', { name: 'Turn off' }))
-  expect(await screen.findByRole('button', { name: 'Telegram' })).toBeTruthy()
+  expect(
+    await screen.findByRole('button', { name: 'Turn on Telegram' }),
+  ).toBeTruthy()
   expect(api.calls.some((c) => c.route === `DELETE ${TELEGRAM_OFF}`)).toBe(true)
   // Its start token is spent: the old link is never offered again.
   expect(screen.queryByRole('link', { name: 'Open Telegram' })).toBeNull()
@@ -286,14 +288,16 @@ beforeEach(() => {
 test('push: a browser that can shows the button', async () => {
   showPush()
   expect(
-    await screen.findByRole('button', { name: 'Notifications on this device' }),
+    await screen.findByRole('button', {
+      name: 'Turn on Notifications on this device',
+    }),
   ).toBeTruthy()
 })
 
 test('push: no PushManager shows nothing, an iOS tab says to install first', async () => {
   push.pushSupport.mockReturnValue('no')
   showPush()
-  await screen.findByRole('button', { name: 'Email' })
+  await screen.findByRole('button', { name: 'Turn on Email' })
   expect(screen.queryByText(/this device/)).toBeNull()
   cleanup()
   push.pushSupport.mockReturnValue('installFirst')
@@ -323,7 +327,9 @@ test('push: turning on subscribes with the key and sends the subscription', asyn
   const api = fakeApi({ [`PUT ${PUSH}`]: [204], [MANAGED]: [200, {}] })
   showPush()
   fireEvent.click(
-    await screen.findByRole('button', { name: 'Notifications on this device' }),
+    await screen.findByRole('button', {
+      name: 'Turn on Notifications on this device',
+    }),
   )
   await waitFor(() =>
     expect(api.calls.some((c) => c.route === `PUT ${PUSH}`)).toBe(true),
@@ -353,7 +359,9 @@ test('push: another device on the booking does not make this one «On»', async 
   push.currentEndpoint.mockResolvedValue('https://push/other-browser')
   showPush({ notifications: { ...OFF, push: [SUB.endpoint] } })
   expect(
-    await screen.findByRole('button', { name: 'Notifications on this device' }),
+    await screen.findByRole('button', {
+      name: 'Turn on Notifications on this device',
+    }),
   ).toBeTruthy()
 })
 
@@ -362,7 +370,9 @@ test('push: a denied permission says so and leaves no request', async () => {
   const api = fakeApi({ [`PUT ${PUSH}`]: [204], [MANAGED]: [200, {}] })
   showPush()
   fireEvent.click(
-    await screen.findByRole('button', { name: 'Notifications on this device' }),
+    await screen.findByRole('button', {
+      name: 'Turn on Notifications on this device',
+    }),
   )
   expect(
     await screen.findByText(
@@ -375,7 +385,7 @@ test('push: a denied permission says so and leaves no request', async () => {
 test('email: the button opens a field, saving sends the address', async () => {
   const api = fakeApi({ [`PUT ${EMAIL}`]: [204], [MANAGED]: [200, {}] })
   showPush()
-  fireEvent.click(await screen.findByRole('button', { name: 'Email' }))
+  fireEvent.click(await screen.findByRole('button', { name: 'Turn on Email' }))
   fireEvent.change(screen.getByLabelText('Email'), {
     target: { value: 'ann@example.com' },
   })
@@ -405,7 +415,7 @@ test('email: a bad address is refused on the page, a 400 shows the field error',
     [MANAGED]: [200, {}],
   })
   showPush()
-  fireEvent.click(await screen.findByRole('button', { name: 'Email' }))
+  fireEvent.click(await screen.findByRole('button', { name: 'Turn on Email' }))
   fireEvent.change(screen.getByLabelText('Email'), {
     target: { value: 'nope' },
   })

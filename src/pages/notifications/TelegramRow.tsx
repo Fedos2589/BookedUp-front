@@ -1,3 +1,4 @@
+import { RiTelegramLine } from '@remixicon/react'
 import { useTranslation } from 'react-i18next'
 import { Typography } from 'ted-ui/Typography'
 
@@ -25,6 +26,7 @@ export function TelegramRow({ connected, onChanged }: Props) {
   return (
     <>
       <ChannelRow
+        icon={<RiTelegramLine size={20} />}
         label={t('notify.telegram')}
         on={connected}
         loading={link.isPending || off.isPending}

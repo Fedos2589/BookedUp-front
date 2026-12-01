@@ -315,7 +315,7 @@ test('a booking that can change offers reminders in the business channels', asyn
   expect(
     await screen.findByRole('heading', { name: 'Get a reminder' }),
   ).toBeTruthy()
-  expect(screen.getByRole('button', { name: 'WhatsApp' })).toBeTruthy()
+  expect(screen.getByRole('button', { name: 'Turn on WhatsApp' })).toBeTruthy()
 })
 
 test('a cancelled or started booking offers no reminders', async () => {

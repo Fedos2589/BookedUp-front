@@ -1,3 +1,4 @@
+import { RiMailLine } from '@remixicon/react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -23,6 +24,7 @@ export function EmailRow({ token, locale, email, mutation }: Props) {
   const label = t('notify.email')
   return (
     <ChannelRow
+      icon={<RiMailLine size={20} />}
       label={email ? `${label} ${email}` : label}
       on={email !== null}
       loading={emailOff.isPending}

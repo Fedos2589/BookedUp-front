@@ -78,7 +78,7 @@ test('a channel the back does not have on is not shown', async () => {
   await screen.findByRole('heading', { name: 'Notifications' })
 
   expect(screen.queryByRole('checkbox', { name: 'Email' })).toBeNull()
-  expect(screen.queryByRole('button', { name: 'Telegram' })).toBeNull()
+  expect(screen.queryByRole('button', { name: 'Turn on Telegram' })).toBeNull()
   expect(screen.queryByText('Notifications on this device')).toBeNull()
 })
 
@@ -104,7 +104,9 @@ test('Telegram: connect gives the link to tap', async () => {
   ])
   renderApp('/notifications')
 
-  fireEvent.click(await screen.findByRole('button', { name: 'Telegram' }))
+  fireEvent.click(
+    await screen.findByRole('button', { name: 'Turn on Telegram' }),
+  )
 
   const link = await screen.findByRole('link', { name: 'Open Telegram' })
   expect(link.getAttribute('href')).toBe('https://t.me/bot?start=abc')
@@ -134,7 +136,9 @@ test('push: this device vs another one', async () => {
 
   // Another device has it, this one does not: the button, and a note.
   expect(
-    await screen.findByRole('button', { name: 'Notifications on this device' }),
+    await screen.findByRole('button', {
+      name: 'Turn on Notifications on this device',
+    }),
   ).toBeTruthy()
   expect(screen.getByText('Also on 1 other device')).toBeTruthy()
 })
@@ -154,7 +158,9 @@ test('push: turning on subscribes with the cabinet key and sends it', async () =
   renderApp('/notifications')
 
   fireEvent.click(
-    await screen.findByRole('button', { name: 'Notifications on this device' }),
+    await screen.findByRole('button', {
+      name: 'Turn on Notifications on this device',
+    }),
   )
 
   await waitFor(() =>
@@ -210,7 +216,9 @@ test('push: on iOS outside the installed app, the note replaces the button', asy
     ),
   ).toBeTruthy()
   expect(
-    screen.queryByRole('button', { name: 'Notifications on this device' }),
+    screen.queryByRole('button', {
+      name: 'Turn on Notifications on this device',
+    }),
   ).toBeNull()
 })
 
@@ -220,7 +228,9 @@ test('push: a blocked permission says so in the row', async () => {
   renderApp('/notifications')
 
   fireEvent.click(
-    await screen.findByRole('button', { name: 'Notifications on this device' }),
+    await screen.findByRole('button', {
+      name: 'Turn on Notifications on this device',
+    }),
   )
   expect(
     await screen.findByText(
@@ -234,7 +244,9 @@ test('Telegram: a failed link request says so', async () => {
   api.set('POST /api/me/telegram-link', [500])
   renderApp('/notifications')
 
-  fireEvent.click(await screen.findByRole('button', { name: 'Telegram' }))
+  fireEvent.click(
+    await screen.findByRole('button', { name: 'Turn on Telegram' }),
+  )
   expect(
     await screen.findByText("Couldn't change this. Try again."),
   ).toBeTruthy()
@@ -248,7 +260,9 @@ test('Telegram: disconnecting does not bring the old link back', async () => {
   ])
   api.set('DELETE /api/me/notifications/telegram', [204])
   renderApp('/notifications')
-  fireEvent.click(await screen.findByRole('button', { name: 'Telegram' }))
+  fireEvent.click(
+    await screen.findByRole('button', { name: 'Turn on Telegram' }),
+  )
   await screen.findByRole('link', { name: 'Open Telegram' })
 
   // Back from the bot the page refetches: it is connected now.
@@ -257,7 +271,7 @@ test('Telegram: disconnecting does not bring the old link back', async () => {
   fireEvent.click(await screen.findByRole('button', { name: 'Turn off' }))
   api.set(ME, [200, mine])
 
-  await screen.findByRole('button', { name: 'Telegram' })
+  await screen.findByRole('button', { name: 'Turn on Telegram' })
   expect(screen.queryByRole('link', { name: 'Open Telegram' })).toBeNull()
 })
 

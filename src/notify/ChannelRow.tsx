@@ -6,6 +6,8 @@ import { Typography } from 'ted-ui/Typography'
 import styles from './ChannelRow.module.scss'
 
 type Props = {
+  // A Remix icon of the channel; decorative, the label names it.
+  icon: ReactNode
   label: string
   note?: string
   on: boolean
@@ -17,8 +19,10 @@ type Props = {
   children?: ReactNode
 }
 
-// One channel: a button while it is off, «On» and «Turn off» once it is on.
+// One channel: icon and name, then «Turn on» while it is off, «On» and
+// «Turn off» once it is on.
 export function ChannelRow({
+  icon,
   label,
   note,
   on,
@@ -30,33 +34,43 @@ export function ChannelRow({
   const { t } = useTranslation()
   return (
     <li className={styles.row}>
-      {on ? (
-        <>
-          <Typography variant="t2">{label}</Typography>
-          <Typography variant="t2" color="grey-500">
-            {t('notify.on')}
-          </Typography>
-          {onTurnOff && (
-            <Button
-              variant="ghost"
-              colorScheme="blue"
-              loading={loading}
-              onClick={onTurnOff}
-            >
-              {t('notify.turnOff')}
-            </Button>
-          )}
-        </>
-      ) : (
-        <Button
-          variant="solid"
-          colorScheme="grey"
-          loading={loading}
-          onClick={onTurnOn}
-        >
+      <div className={styles.head}>
+        <span className={styles.icon} aria-hidden="true">
+          {icon}
+        </span>
+        <Typography variant="t2" className={styles.label}>
           {label}
-        </Button>
-      )}
+        </Typography>
+        {on ? (
+          <>
+            <Typography variant="t3" color="grey-500">
+              {t('notify.on')}
+            </Typography>
+            {onTurnOff && (
+              <Button
+                size="small"
+                variant="ghost"
+                colorScheme="blue"
+                loading={loading}
+                onClick={onTurnOff}
+              >
+                {t('notify.turnOff')}
+              </Button>
+            )}
+          </>
+        ) : (
+          <Button
+            size="small"
+            variant="solid"
+            colorScheme="outline"
+            loading={loading}
+            aria-label={t('notify.turnOnChannel', { label })}
+            onClick={onTurnOn}
+          >
+            {t('notify.turnOn')}
+          </Button>
+        )}
+      </div>
       {!on && children}
       {note && (
         <Typography variant="t4" color="grey-500">

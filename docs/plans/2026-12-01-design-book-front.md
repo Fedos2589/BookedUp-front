@@ -147,7 +147,7 @@ copy/share`.
 
 **Check:** `npm test -- manage myBooking`. Commit `style(book): the manage page is a booking card`.
 
-### - [ ] F6: reminder rows (item 12)
+### - [x] F6: reminder rows (item 12)
 
 **Files:** `src/notify/ChannelRow.tsx` + `ChannelRow.module.scss`; `src/pages/book/notify/NotifyMe.tsx`,
 `PushRow.tsx`, `EmailRow.tsx`; `src/pages/notifications/TelegramRow.tsx`, `PushRow.tsx`; locales
