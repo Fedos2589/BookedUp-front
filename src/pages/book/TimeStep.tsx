@@ -87,6 +87,9 @@ export function TimeStep({
       disabled: s.full,
     }))
 
+  const chosen =
+    slot !== undefined && current.slots.some((s) => s.id === slot && !s.full)
+
   const browserZone = Intl.DateTimeFormat().resolvedOptions().timeZone
   // The offset of the shown day: it changes inside the window at a DST switch.
   const zoneName = zoneNameIn(
@@ -136,19 +139,20 @@ export function TimeStep({
           {failure}
         </Typography>
       )}
-      {slot && current.slots.some((s) => s.id === slot && !s.full) && (
-        <ActionBar>
-          <Button
-            fullWidth
-            size="large"
-            colorScheme="blue"
-            loading={actionLoading}
-            onClick={onContinue}
-          >
-            {actionLabel ?? t('booking.continue')}
-          </Button>
-        </ActionBar>
-      )}
+      {/* Always there, off until a time is chosen: a bar that appeared with the
+        choice would lift the centred screen under the finger. */}
+      <ActionBar>
+        <Button
+          fullWidth
+          size="large"
+          colorScheme="blue"
+          disabled={!chosen}
+          loading={actionLoading}
+          onClick={onContinue}
+        >
+          {actionLabel ?? t('booking.continue')}
+        </Button>
+      </ActionBar>
     </>
   )
 }

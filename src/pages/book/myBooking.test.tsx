@@ -197,4 +197,7 @@ test('with Telegram off no login is started', async () => {
 
   expect(await screen.findByText("Online booking isn't available")).toBeTruthy()
   expect(fake.calls.some((c) => c.route === START)).toBe(false)
+  expect(
+    screen.queryByRole('heading', { name: 'Confirm your phone' }),
+  ).toBeNull()
 })

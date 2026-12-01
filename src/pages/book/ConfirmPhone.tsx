@@ -93,20 +93,30 @@ export function ConfirmPhone({
     const tooMany =
       start.error instanceof ApiError && start.error.status === 429
     return (
-      <div className={styles.block}>
-        <Typography role="alert">
-          {t(
-            tooMany
-              ? 'booking.tooManyAttempts'
-              : expired
-                ? 'booking.confirm.expired'
-                : 'booking.confirm.failed',
-          )}
-        </Typography>
-        <Button variant="solid" colorScheme="black" onClick={begin}>
-          {t('common.tryAgain')}
-        </Button>
-      </div>
+      <>
+        <div className={styles.block}>
+          <Typography role="alert">
+            {t(
+              tooMany
+                ? 'booking.tooManyAttempts'
+                : expired
+                  ? 'booking.confirm.expired'
+                  : 'booking.confirm.failed',
+            )}
+          </Typography>
+        </div>
+        <ActionBar>
+          <Button
+            type="button"
+            fullWidth
+            size="large"
+            colorScheme="blue"
+            onClick={begin}
+          >
+            {t('common.tryAgain')}
+          </Button>
+        </ActionBar>
+      </>
     )
   }
 

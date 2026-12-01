@@ -132,7 +132,7 @@ test('shows the code while waiting', async () => {
   show()
   expect(await screen.findByText('4821')).toBeTruthy()
   expect(
-    screen.getByText('the bot will ask you to check this code'),
+    screen.getByText('The bot will ask you to check this code'),
   ).toBeTruthy()
   expect(screen.getByRole('status').textContent).toContain(
     'Waiting for confirmation…',
@@ -146,7 +146,7 @@ test('shows no code line when the start answer has no code', async () => {
   })
   show()
   await screen.findByRole('link', { name: 'Open Telegram' })
-  expect(screen.queryByText(/the bot will ask you/)).toBeNull()
+  expect(screen.queryByText(/bot will ask you/)).toBeNull()
 })
 
 test('says so when Telegram is off or there were too many tries', async () => {
@@ -185,7 +185,9 @@ test('confirmed but no session behind it says so and offers a new try', async ()
   expect(
     await screen.findByText("Couldn't confirm the phone. Try again."),
   ).toBeTruthy()
-  expect(screen.getByRole('button', { name: 'Try again' })).toBeTruthy()
+  // The retry is the step's main action: in the pinned ActionBar, not in the flow.
+  const retry = screen.getByRole('button', { name: 'Try again' })
+  expect(retry.closest('[style*="--keyboard-inset"]')).toBeTruthy()
 })
 
 test('a login confirmed before is not this login’s answer', async () => {

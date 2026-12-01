@@ -332,8 +332,12 @@ test('each step puts focus on its heading', async () => {
     name: 'When and with whom',
   })
   expect(document.activeElement).toBe(step1)
+  // The bar is there from the start (so choosing a time moves nothing): off until a time.
+  const next = await screen.findByRole('button', { name: 'Continue' })
+  expect(next.getAttribute('disabled')).not.toBeNull()
   fireEvent.click(await screen.findByRole('radio', { name: '10:00' }))
-  fireEvent.click(await screen.findByRole('button', { name: 'Continue' }))
+  await waitFor(() => expect(next.getAttribute('disabled')).toBeNull())
+  fireEvent.click(next)
   const step2 = await screen.findByRole('heading', { name: 'Your details' })
   expect(document.activeElement).toBe(step2)
   router.history.back()
