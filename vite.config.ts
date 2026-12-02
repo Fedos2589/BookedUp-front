@@ -99,6 +99,10 @@ export default defineConfig(({ mode }) => {
       }),
     ],
     server: {
+      // ted-ui sits in node_modules, which Vite does not watch: after an
+      // `npm install` of a new kit version a running dev server would go on
+      // serving the old styles until restarted.
+      watch: { ignored: ['!**/node_modules/ted-ui/**'] },
       proxy: {
         // The API on the app's own origin: the back's CSRF check refuses writes from
         // any other. No `changeOrigin`: it would rewrite Host, and from a phone on the
