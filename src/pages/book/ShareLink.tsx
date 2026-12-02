@@ -37,7 +37,7 @@ export function ShareLink({ url }: { url: string }) {
 
   return (
     <>
-      <div className={styles.actions}>
+      <div className={styles.pair}>
         <Button
           type="button"
           variant="solid"

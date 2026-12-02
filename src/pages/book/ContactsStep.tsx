@@ -180,7 +180,7 @@ export function ContactsStep({
       )}
       {!signedIn && confirming && <ConfirmPhone onConfirmed={confirmed} />}
       {!confirming && (
-        <ActionBar className={styles.actions}>
+        <ActionBar flush>
           {signedIn && (
             <Button
               ref={bookButton}

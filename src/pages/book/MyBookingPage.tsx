@@ -118,7 +118,7 @@ export function MyBookingPage() {
         <Typography variant="h3" component="h1">
           {t('booking.notMine')}
         </Typography>
-        <ActionBar className={styles.actions}>
+        <ActionBar flush>
           <Button
             href={`/book/${slug}`}
             variant="solid"
@@ -154,7 +154,7 @@ export function MyBookingPage() {
           />
         ) : (
           <>
-            <ActionBar className={styles.actions}>
+            <ActionBar row flush>
               <Button
                 variant="solid"
                 colorScheme="blue"

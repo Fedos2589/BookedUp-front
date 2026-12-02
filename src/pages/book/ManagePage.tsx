@@ -95,7 +95,7 @@ export function ManagePage() {
           />
         ) : (
           <>
-            <ActionBar className={styles.actions}>
+            <ActionBar row flush>
               <Button
                 variant="solid"
                 colorScheme="blue"

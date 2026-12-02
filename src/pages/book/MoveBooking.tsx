@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { ActionBar } from 'ted-ui/ActionBar'
 import { Button } from 'ted-ui/Button'
 import { Spinner } from 'ted-ui/Spinner/Spinner'
 import { Typography } from 'ted-ui/Typography'
@@ -8,7 +9,6 @@ import type {
   PublicBookingControllerManaged200Booking,
   PublicBookingControllerMoveBody,
 } from '@/api/generated.schemas'
-import styles from './BookingPage.module.scss'
 import { changeFailureKey, refusalOf } from './bookRefusal'
 import { movableSlots } from './movableSlots'
 import { slotOfKey } from './slotsForPicker'
@@ -45,7 +45,8 @@ export function MoveBooking({
     <Button
       variant="ghost"
       colorScheme="grey"
-      className={styles.retry}
+      size="large"
+      fullWidth
       onClick={onBack}
     >
       {t('booking.back')}
@@ -58,18 +59,21 @@ export function MoveBooking({
         <Typography variant="t2" role="alert">
           {t('booking.loadFailed')}
         </Typography>
-        <Button
-          variant="solid"
-          colorScheme="black"
-          className={styles.retry}
-          onClick={() => {
-            if (business.isError) void business.refetch()
-            if (slots.isError) void slots.refetch()
-          }}
-        >
-          {t('common.tryAgain')}
-        </Button>
-        {back}
+        <ActionBar row flush>
+          <Button
+            variant="solid"
+            colorScheme="black"
+            size="large"
+            fullWidth
+            onClick={() => {
+              if (business.isError) void business.refetch()
+              if (slots.isError) void slots.refetch()
+            }}
+          >
+            {t('common.tryAgain')}
+          </Button>
+          {back}
+        </ActionBar>
       </>
     )
   }
@@ -77,49 +81,43 @@ export function MoveBooking({
     return <Spinner size="large" aria-label={t('common.loading')} />
 
   return (
-    <>
-      <TimeStep
-        business={business.data}
-        slots={movableSlots(slots.data, booking)}
-        today={today}
-        staff={booking.staffId}
-        day={choice.day}
-        slot={choice.slot}
-        taken={taken}
-        secondary={
-          <Button variant="ghost" colorScheme="grey" fullWidth onClick={onBack}>
-            {t('booking.back')}
-          </Button>
-        }
-        actionLabel={t('booking.move')}
-        actionLoading={isPending}
-        failure={
-          error !== undefined && !taken ? t(changeFailureKey(error)) : undefined
-        }
-        onChange={(next) => {
-          setTaken(false)
-          setChoice(next)
-        }}
-        onContinue={() => {
-          if (!choice.slot) return
-          const { startsAt, endsAt, groupId, oneOffSessionId } = slotOfKey(
-            choice.slot,
-          )
-          setError(undefined)
-          onMove({
-            staffId: booking.staffId,
-            startsAt,
-            endsAt,
-            groupId,
-            oneOffSessionId,
-          }).catch((failure: unknown) => {
-            if (refusalOf(failure).kind === 'taken') {
-              setTaken(true)
-              void slots.refetch()
-            } else setError(failure)
-          })
-        }}
-      />
-    </>
+    <TimeStep
+      business={business.data}
+      slots={movableSlots(slots.data, booking)}
+      today={today}
+      staff={booking.staffId}
+      day={choice.day}
+      slot={choice.slot}
+      taken={taken}
+      secondary={back}
+      actionLabel={t('booking.move')}
+      actionLoading={isPending}
+      failure={
+        error !== undefined && !taken ? t(changeFailureKey(error)) : undefined
+      }
+      onChange={(next) => {
+        setTaken(false)
+        setChoice(next)
+      }}
+      onContinue={() => {
+        if (!choice.slot) return
+        const { startsAt, endsAt, groupId, oneOffSessionId } = slotOfKey(
+          choice.slot,
+        )
+        setError(undefined)
+        onMove({
+          staffId: booking.staffId,
+          startsAt,
+          endsAt,
+          groupId,
+          oneOffSessionId,
+        }).catch((failure: unknown) => {
+          if (refusalOf(failure).kind === 'taken') {
+            setTaken(true)
+            void slots.refetch()
+          } else setError(failure)
+        })
+      }}
+    />
   )
 }

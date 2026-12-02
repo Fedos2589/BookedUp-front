@@ -53,24 +53,21 @@
   gap: var(--spacing-12);
 }
 
-// Two ways to go on («Change time» / «Cancel», «Copy link» / «Share»): side by
-// side on desktop, stacked full width on a phone.
-.actions {
+// «Copy link» and «Share»: side by side on desktop, stacked full width on a phone.
+.pair {
   display: flex;
   flex-direction: column;
   gap: var(--spacing-8);
 
-  // Doubled: the kit bar's own rules (a column, side padding) must lose
-  // whichever stylesheet loads first.
-  &.actions {
-    // The bar's own side padding would double the page's: the buttons line up
-    // with the rest of the content.
-    @include mobile {
-      padding-inline: 0;
-    }
-
-    @include desktop {
-      flex-direction: row;
-    }
+  @include desktop {
+    flex-direction: row;
   }
+}
+
+// «Cancel booking» and its error: one item in the action bar's row.
+.cancel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
 }

@@ -9,7 +9,6 @@ import type {
 import { anyMasterOffered } from './anyMasterOffered'
 import { ANY_MASTER } from './bookingSearch'
 import { hasFreeTime } from './hasFreeTime'
-import styles from './BookingPage.module.scss'
 
 type Props = {
   business: PublicBookingControllerBusiness200
@@ -35,7 +34,6 @@ export function MasterField({ business, slots, staff, onChange }: Props) {
 
   return (
     <Combobox
-      className={styles.master}
       label={t('booking.master')}
       options={options}
       value={staff}

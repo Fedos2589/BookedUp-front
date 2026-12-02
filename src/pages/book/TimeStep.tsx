@@ -10,7 +10,6 @@ import type {
   PublicBookingControllerSlots200Item,
 } from '@/api/generated.schemas'
 import { zoneNameIn } from '@/dates'
-import styles from './BookingPage.module.scss'
 import { useStepHeading } from './useStepHeading'
 import { slotsForPicker, type PickerSlot } from './slotsForPicker'
 
@@ -114,7 +113,6 @@ export function TimeStep({
         </Typography>
       )}
       <SlotPicker
-        className={styles.picker}
         daysLabel={t('booking.daysLabel')}
         slotsLabel={t('booking.timesLabel')}
         emptyText={t('booking.noTimesThisDay')}
@@ -145,7 +143,7 @@ export function TimeStep({
       )}
       {/* Always there, off until a time is chosen: a bar that appeared with the
         choice would lift the centred screen under the finger. */}
-      <ActionBar className={styles.actions}>
+      <ActionBar row={secondary !== undefined} flush>
         <Button
           fullWidth
           size="large"

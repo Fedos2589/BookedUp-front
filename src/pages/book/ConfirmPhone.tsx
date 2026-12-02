@@ -13,7 +13,6 @@ import {
 } from '@/api/client-session/client-session'
 import { ApiError } from '@/apiFetch'
 import { currentLanguage } from '@/language'
-import pageStyles from './BookingPage.module.scss'
 import styles from './ConfirmPhone.module.scss'
 
 const POLL_MS = 2000
@@ -106,7 +105,7 @@ export function ConfirmPhone({
             )}
           </Typography>
         </div>
-        <ActionBar className={pageStyles.actions}>
+        <ActionBar flush>
           <Button
             type="button"
             fullWidth
@@ -142,7 +141,7 @@ export function ConfirmPhone({
       {/* A link the client taps: window.open after the answer is blocked by iOS
         Safari, which only allows it inside the tap itself. */}
       {start.data && (
-        <ActionBar className={pageStyles.actions}>
+        <ActionBar flush>
           <Button
             ref={link}
             href={start.data.url}
