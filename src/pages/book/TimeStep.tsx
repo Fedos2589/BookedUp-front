@@ -10,7 +10,6 @@ import type {
   PublicBookingControllerSlots200Item,
 } from '@/api/generated.schemas'
 import { zoneNameIn } from '@/dates'
-import styles from './BookingPage.module.scss'
 import { useStepHeading } from './useStepHeading'
 import { slotsForPicker, type PickerSlot } from './slotsForPicker'
 
@@ -34,6 +33,9 @@ type Props = {
   title?: string
   // Under the heading, above the times: the client's bookings, the master field.
   before?: ReactNode
+  // A second way out beside the button («Back»): in one row on desktop,
+  // under it on a phone.
+  secondary?: ReactNode
 }
 
 // Step 2: a day and a time. The first day with a free time is chosen until
@@ -53,6 +55,7 @@ export function TimeStep({
   failure,
   title,
   before,
+  secondary,
 }: Props) {
   const { t, i18n } = useTranslation()
   const heading = useStepHeading()
@@ -110,7 +113,6 @@ export function TimeStep({
         </Typography>
       )}
       <SlotPicker
-        className={styles.picker}
         daysLabel={t('booking.daysLabel')}
         slotsLabel={t('booking.timesLabel')}
         emptyText={t('booking.noTimesThisDay')}
@@ -120,9 +122,7 @@ export function TimeStep({
           number: d.number,
           today: d.date === today,
           empty: d.slots.length === 0,
-          slots: pickerSlots(d.slots),
         }))}
-        keepHeight
         day={current.date}
         onDayChange={(date) => onChange({ day: date, slot: undefined })}
         slots={pickerSlots(current.slots)}
@@ -130,7 +130,7 @@ export function TimeStep({
         onChange={(id) => onChange({ day: current.date, slot: id })}
       />
       {zoneName && business.timeZone !== browserZone && (
-        <Typography variant="t4" color="grey-500" className={styles.zone}>
+        <Typography variant="t4" color="grey-500">
           {t('booking.zoneNote', { zone: zoneName })}
         </Typography>
       )}
@@ -141,7 +141,7 @@ export function TimeStep({
       )}
       {/* Always there, off until a time is chosen: a bar that appeared with the
         choice would lift the centred screen under the finger. */}
-      <ActionBar>
+      <ActionBar row={secondary !== undefined} flush>
         <Button
           fullWidth
           size="large"
@@ -152,6 +152,7 @@ export function TimeStep({
         >
           {actionLabel ?? t('booking.continue')}
         </Button>
+        {secondary}
       </ActionBar>
     </>
   )

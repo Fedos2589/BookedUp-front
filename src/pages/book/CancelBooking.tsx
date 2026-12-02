@@ -4,6 +4,7 @@ import { Button } from 'ted-ui/Button'
 import { ConfirmDialog } from 'ted-ui/ConfirmDialog'
 import { Typography } from 'ted-ui/Typography'
 
+import styles from './BookingPage.module.scss'
 import { changeFailureKey } from './bookRefusal'
 
 type Props = {
@@ -22,20 +23,24 @@ export function CancelBooking({ onCancel, isPending }: Props) {
 
   return (
     <>
-      <Button
-        ref={opener}
-        variant="ghost"
-        colorScheme="red"
-        fullWidth
-        onClick={() => setAsking(true)}
-      >
-        {t('booking.cancelBooking')}
-      </Button>
-      {error !== undefined && (
-        <Typography variant="t4" color="red-300" role="alert">
-          {t(changeFailureKey(error))}
-        </Typography>
-      )}
+      {/* The button and its error are one item of whatever row or column
+        this sits in. */}
+      <div className={styles.cancel}>
+        <Button
+          ref={opener}
+          variant="ghost"
+          colorScheme="red"
+          fullWidth
+          onClick={() => setAsking(true)}
+        >
+          {t('booking.cancelBooking')}
+        </Button>
+        {error !== undefined && (
+          <Typography variant="t4" color="red-300" role="alert">
+            {t(changeFailureKey(error))}
+          </Typography>
+        )}
+      </div>
       <ConfirmDialog
         isVisible={asking}
         colorScheme="red"

@@ -314,7 +314,7 @@ test('on the details step the Book button stays above the keyboard', async ({
     .toBeLessThanOrEqual(300)
 })
 
-test('the merged step is centred and does not jump when the day changes', async ({
+test('the merged step is centred, and choosing a time does not move it', async ({
   page,
 }) => {
   await openBusiness(page)
@@ -328,14 +328,11 @@ test('the merged step is centred and does not jump when the day changes', async 
   expect(title!.y).toBeGreaterThan(header!.y + header!.height)
   expect(title!.y).toBeLessThan(page.viewportSize()!.height / 2)
 
-  // Tomorrow has times, the third day none: the strip stays where it was.
-  const before = await days.boundingBox()
-  await days.getByRole('radio').nth(2).click()
-  await expect(days.getByRole('radio').nth(2)).toBeChecked()
-  expect((await days.boundingBox())!.y).toBe(before!.y)
-
-  // Choosing a time (the bar is already there) moves the strip no more.
+  // Choosing a time (the bar is already there) moves the strip not at all.
+  // The times area follows the day (no reserved height: it pushed a short
+  // screen past the viewport), so only the choice of a time is held still.
   await days.getByRole('radio').nth(1).click()
+  const before = await days.boundingBox()
   const times = page
     .getByRole('radiogroup', { name: 'Time' })
     .getByRole('radio')

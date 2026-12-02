@@ -2,6 +2,7 @@ import { useQueryClient } from '@tanstack/react-query'
 import { getRouteApi } from '@tanstack/react-router'
 import { useEffect, useEffectEvent, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { ActionBar } from 'ted-ui/ActionBar'
 import { Button } from 'ted-ui/Button'
 import { Typography } from 'ted-ui/Typography'
 
@@ -117,9 +118,16 @@ export function MyBookingPage() {
         <Typography variant="h3" component="h1">
           {t('booking.notMine')}
         </Typography>
-        <Button href={`/book/${slug}`} variant="ghost" colorScheme="blue">
-          {t('booking.toBooking')}
-        </Button>
+        <ActionBar flush>
+          <Button
+            href={`/book/${slug}`}
+            variant="solid"
+            colorScheme="blue"
+            fullWidth
+          >
+            {t('booking.toBooking')}
+          </Button>
+        </ActionBar>
       </main>
     )
   }
@@ -146,18 +154,20 @@ export function MyBookingPage() {
           />
         ) : (
           <>
-            <Button
-              variant="solid"
-              colorScheme="blue"
-              fullWidth
-              onClick={() => setMoving(true)}
-            >
-              {t('booking.changeTime')}
-            </Button>
-            <CancelBooking
-              onCancel={() => cancel.mutateAsync({ slug, id: booking.id })}
-              isPending={cancel.isPending}
-            />
+            <ActionBar row flush>
+              <Button
+                variant="solid"
+                colorScheme="blue"
+                fullWidth
+                onClick={() => setMoving(true)}
+              >
+                {t('booking.changeTime')}
+              </Button>
+              <CancelBooking
+                onCancel={() => cancel.mutateAsync({ slug, id: booking.id })}
+                isPending={cancel.isPending}
+              />
+            </ActionBar>
           </>
         ))}
     </main>

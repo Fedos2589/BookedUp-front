@@ -2,6 +2,7 @@ import { useQueryClient } from '@tanstack/react-query'
 import { getRouteApi } from '@tanstack/react-router'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { ActionBar } from 'ted-ui/ActionBar'
 import { Button } from 'ted-ui/Button'
 import { Typography } from 'ted-ui/Typography'
 
@@ -94,18 +95,20 @@ export function ManagePage() {
           />
         ) : (
           <>
-            <Button
-              variant="solid"
-              colorScheme="blue"
-              fullWidth
-              onClick={() => setMoving(true)}
-            >
-              {t('booking.changeTime')}
-            </Button>
-            <CancelBooking
-              onCancel={() => cancel.mutateAsync({ token })}
-              isPending={cancel.isPending}
-            />
+            <ActionBar row flush>
+              <Button
+                variant="solid"
+                colorScheme="blue"
+                fullWidth
+                onClick={() => setMoving(true)}
+              >
+                {t('booking.changeTime')}
+              </Button>
+              <CancelBooking
+                onCancel={() => cancel.mutateAsync({ token })}
+                isPending={cancel.isPending}
+              />
+            </ActionBar>
             {channels.data && (
               <NotifyMe
                 slug={business.slug}

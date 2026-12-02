@@ -17,3 +17,10 @@ description: Используй при правке vite.config.ts, tsconfig, ma
 - `registerUIKitTranslations(i18n)` в `src/i18n.ts`.
 
 Кит ставится по тегу (`github:Fedos2589/TedUI#vX.Y.Z`); `node_modules/ted-ui` не редактировать.
+
+## Обновление кита и dev-сервер
+
+- `server.watch.ignored: ['!**/node_modules/ted-ui/**']` в `vite.config.ts` — тоже не «чистить»: Vite по умолчанию не следит за `node_modules`, и dev-сервер после обновления кита держит старые стили до перезапуска.
+- Обновление: поменять тег в `package.json`, затем `rm -rf node_modules/ted-ui && npm install "github:Fedos2589/TedUI#vX.Y.Z"`. Просто `npm install` папку не заменит, если версия в ней уже совпадает (например, после локального `--install-links`), а `npm install` без аргумента может не перерезолвить lock.
+- Проверить, что sha в `package-lock.json` (`resolved: …TedUI.git#<sha>`) равен `git -C ../ted-ui rev-list -n1 vX.Y.Z`; после этого `typecheck`, `lint`, `test`, `build`, `check:chunks`, `test:e2e`.
+- Пока тег не выпущен, фронт в PR на локальной копии кита (`--install-links`) ломает CI: сначала релиз кита, потом коммит фронта.

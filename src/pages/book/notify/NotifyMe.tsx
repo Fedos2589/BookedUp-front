@@ -135,8 +135,9 @@ export function NotifyMe({
                   href={telegram.data.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  variant="ghost"
+                  variant="solid"
                   colorScheme="blue"
+                  fullWidth
                 >
                   {t('notify.openTelegram')}
                 </Button>

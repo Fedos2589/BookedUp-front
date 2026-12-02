@@ -57,12 +57,14 @@ export function DoneStep({ booked, business }: Props) {
 
   return (
     <div className={styles.form}>
-      <FeaturedIcon color="green" aria-hidden>
-        <RiCheckLine />
-      </FeaturedIcon>
-      <Typography variant="h3" component="h2" tabIndex={-1} ref={heading}>
-        {t('booking.doneTitle')}
-      </Typography>
+      <div className={styles.doneHead}>
+        <FeaturedIcon color="green" size="m" aria-hidden>
+          <RiCheckLine />
+        </FeaturedIcon>
+        <Typography variant="h3" component="h2" tabIndex={-1} ref={heading}>
+          {t('booking.doneTitle')}
+        </Typography>
+      </div>
       <BookingCardLarge
         day={weekdayDateIn(start, timeZone, i18n.language, 'long') ?? ''}
         time={time}

@@ -6,6 +6,8 @@ import { Input } from 'ted-ui/Input'
 import { LiveRegion } from 'ted-ui/LiveRegion/LiveRegion'
 import { Typography } from 'ted-ui/Typography'
 
+import styles from './BookingPage.module.scss'
+
 // «Copy link» (and «Share» where the browser can). No toast: /book stays light,
 // so the button's own label says it worked (and a live region says it aloud).
 // If copying fails, the link shows in a read-only field to copy by hand.
@@ -35,33 +37,35 @@ export function ShareLink({ url }: { url: string }) {
 
   return (
     <>
-      <Button
-        type="button"
-        variant="solid"
-        colorScheme="outline"
-        fullWidth
-        onClick={() => void copy()}
-      >
-        {copied ? (
-          <>
-            <RiCheckLine size={16} aria-hidden />
-            {t('common.copied')}
-          </>
-        ) : (
-          t('booking.copyLink')
-        )}
-      </Button>
-      {typeof navigator.share === 'function' && (
+      <div className={styles.pair}>
         <Button
           type="button"
           variant="solid"
           colorScheme="outline"
           fullWidth
-          onClick={share}
+          onClick={() => void copy()}
         >
-          {t('booking.share')}
+          {copied ? (
+            <>
+              <RiCheckLine size={16} aria-hidden />
+              {t('common.copied')}
+            </>
+          ) : (
+            t('booking.copyLink')
+          )}
         </Button>
-      )}
+        {typeof navigator.share === 'function' && (
+          <Button
+            type="button"
+            variant="solid"
+            colorScheme="outline"
+            fullWidth
+            onClick={share}
+          >
+            {t('booking.share')}
+          </Button>
+        )}
+      </div>
       <LiveRegion
         politeness="polite"
         message={copied ? t('common.copied') : undefined}

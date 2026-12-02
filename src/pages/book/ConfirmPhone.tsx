@@ -105,7 +105,7 @@ export function ConfirmPhone({
             )}
           </Typography>
         </div>
-        <ActionBar>
+        <ActionBar flush>
           <Button
             type="button"
             fullWidth
@@ -141,7 +141,7 @@ export function ConfirmPhone({
       {/* A link the client taps: window.open after the answer is blocked by iOS
         Safari, which only allows it inside the tap itself. */}
       {start.data && (
-        <ActionBar>
+        <ActionBar flush>
           <Button
             ref={link}
             href={start.data.url}
