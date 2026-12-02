@@ -122,9 +122,7 @@ export function TimeStep({
           number: d.number,
           today: d.date === today,
           empty: d.slots.length === 0,
-          slots: pickerSlots(d.slots),
         }))}
-        keepHeight
         day={current.date}
         onDayChange={(date) => onChange({ day: date, slot: undefined })}
         slots={pickerSlots(current.slots)}
