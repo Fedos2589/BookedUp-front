@@ -34,6 +34,9 @@ type Props = {
   title?: string
   // Under the heading, above the times: the client's bookings, the master field.
   before?: ReactNode
+  // A second way out beside the button («Back»): in one row on desktop,
+  // under it on a phone.
+  secondary?: ReactNode
 }
 
 // Step 2: a day and a time. The first day with a free time is chosen until
@@ -53,6 +56,7 @@ export function TimeStep({
   failure,
   title,
   before,
+  secondary,
 }: Props) {
   const { t, i18n } = useTranslation()
   const heading = useStepHeading()
@@ -130,7 +134,7 @@ export function TimeStep({
         onChange={(id) => onChange({ day: current.date, slot: id })}
       />
       {zoneName && business.timeZone !== browserZone && (
-        <Typography variant="t4" color="grey-500" className={styles.zone}>
+        <Typography variant="t4" color="grey-500">
           {t('booking.zoneNote', { zone: zoneName })}
         </Typography>
       )}
@@ -141,7 +145,7 @@ export function TimeStep({
       )}
       {/* Always there, off until a time is chosen: a bar that appeared with the
         choice would lift the centred screen under the finger. */}
-      <ActionBar>
+      <ActionBar className={styles.actions}>
         <Button
           fullWidth
           size="large"
@@ -152,6 +156,7 @@ export function TimeStep({
         >
           {actionLabel ?? t('booking.continue')}
         </Button>
+        {secondary}
       </ActionBar>
     </>
   )

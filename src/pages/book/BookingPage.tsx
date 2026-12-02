@@ -110,7 +110,9 @@ export function BookingPage() {
     search.contacts && chosen?.id === search.slot ? chosen : undefined
 
   return (
-    <main className={styles.page}>
+    <main
+      className={`${styles.page} ${booked && search.done ? styles.narrow : ''}`}
+    >
       <Typography variant="t2" color="grey-500" component="h1">
         {business.data.name}
       </Typography>

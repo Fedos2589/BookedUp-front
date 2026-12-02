@@ -86,6 +86,11 @@ export function MoveBooking({
         day={choice.day}
         slot={choice.slot}
         taken={taken}
+        secondary={
+          <Button variant="ghost" colorScheme="grey" fullWidth onClick={onBack}>
+            {t('booking.back')}
+          </Button>
+        }
         actionLabel={t('booking.move')}
         actionLoading={isPending}
         failure={
@@ -115,7 +120,6 @@ export function MoveBooking({
           })
         }}
       />
-      {back}
     </>
   )
 }
