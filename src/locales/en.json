@@ -201,6 +201,9 @@
       "saved": "Saved"
     }
   },
+  "bookingLink": {
+    "title": "Your booking page"
+  },
   "cabinet": {
     "navigation": "Cabinet",
     "dashboard": "Dashboard",

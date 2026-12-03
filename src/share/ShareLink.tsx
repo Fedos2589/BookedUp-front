@@ -6,7 +6,7 @@ import { Input } from 'ted-ui/Input'
 import { LiveRegion } from 'ted-ui/LiveRegion/LiveRegion'
 import { Typography } from 'ted-ui/Typography'
 
-import styles from './BookingPage.module.scss'
+import styles from './ShareLink.module.scss'
 
 // «Copy link» (and «Share» where the browser can). No toast: /book stays light,
 // so the button's own label says it worked (and a live region says it aloud).

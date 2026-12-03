@@ -103,7 +103,7 @@ test`. Commit `style: the main button is blue everywhere`.
 **Check:** `npm test -- formatPhone book`; `npm run build && npm run check:chunks`. Commit
 `refactor: formatPhone is shared`.
 
-### - [ ] C4: the booking-link card (items 3, 11)
+### - [x] C4: the booking-link card (items 3, 11)
 
 **Files:** move `src/pages/book/ShareLink.tsx` → `src/share/ShareLink.tsx` (update `DoneStep.tsx`);
 create `src/business/BookingLinkCard.tsx` + `.module.scss` + `bookingLinkCard.test.tsx`; locales
