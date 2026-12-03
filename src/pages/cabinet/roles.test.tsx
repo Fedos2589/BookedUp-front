@@ -49,7 +49,7 @@ test('the settings of no business are the same screen, not an error', async () =
 test('a member removed while the app is open sees the screen on the next /me', async () => {
   const api = fakeApi({ 'GET /api/me': [200, account] })
   const { queryClient } = renderApp('/')
-  await screen.findByRole('heading', { name: 'Judo Kids' })
+  await screen.findByRole('heading', { name: /^Today, / })
 
   api.set('GET /api/me', [200, noBusiness])
   await queryClient.refetchQueries()
@@ -63,8 +63,8 @@ test('a master has no settings in the navigation', async () => {
   fakeApi({ 'GET /api/me': [200, withRole('MASTER')] })
   renderApp('/')
 
-  await screen.findByRole('heading', { name: 'Judo Kids' })
-  expect(screen.getByRole('link', { name: 'Dashboard' })).toBeTruthy()
+  await screen.findByRole('heading', { name: /^Today, / })
+  expect(screen.getByRole('link', { name: 'Today' })).toBeTruthy()
   expect(screen.queryByRole('link', { name: 'Settings' })).toBeNull()
 })
 
@@ -72,7 +72,7 @@ test('a master opening the settings by address lands on the dashboard', async ()
   fakeApi({ 'GET /api/me': [200, withRole('MASTER')] })
   const { router } = renderApp('/settings')
 
-  await screen.findByRole('heading', { name: 'Judo Kids' })
+  await screen.findByRole('heading', { name: /^Today, / })
   await waitFor(() => expect(router.state.location.pathname).toBe('/'))
   expect(
     screen.queryByRole('heading', { name: 'Business settings' }),
@@ -93,7 +93,7 @@ test('a role the front does not know yet sees no settings', async () => {
   fakeApi({ 'GET /api/me': [200, withRole('RECEPTIONIST')] })
   const { router } = renderApp('/settings')
 
-  await screen.findByRole('heading', { name: 'Judo Kids' })
+  await screen.findByRole('heading', { name: /^Today, / })
   await waitFor(() => expect(router.state.location.pathname).toBe('/'))
   expect(screen.queryByRole('link', { name: 'Settings' })).toBeNull()
 })

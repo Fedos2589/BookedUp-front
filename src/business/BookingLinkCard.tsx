@@ -10,7 +10,7 @@ export function BookingLinkCard({ slug }: { slug: string }) {
   const { t } = useTranslation()
   const path = `/book/${slug}`
   return (
-    <section className={styles.card}>
+    <section id="booking-link" className={styles.card}>
       <Typography variant="h5" component="h2">
         {t('bookingLink.title')}
       </Typography>

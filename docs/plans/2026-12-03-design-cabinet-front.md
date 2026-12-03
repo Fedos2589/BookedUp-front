@@ -144,7 +144,7 @@ the header is one row. `npm run test:e2e`. Commit
 
 ## Branch `design/cabinet-2`
 
-### - [ ] C6: the home page is «Сегодня» (item 3)
+### - [x] C6: the home page is «Сегодня» (item 3)
 
 **Files:** `src/pages/DashboardPage.tsx` → `src/pages/today/TodayPage.tsx` (+ `TodayBookings.tsx`,
 `todayBookings.ts`, `today.test.tsx`); `src/app/router.tsx`; `src/business/cabinetLinks.ts` (label

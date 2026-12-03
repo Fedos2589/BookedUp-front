@@ -1,6 +1,5 @@
 {
   "dashboard": {
-    "subtitle": "Business dashboard",
     "loadFailed": "Couldn't load your account"
   },
   "booking": {
@@ -206,7 +205,7 @@
   },
   "cabinet": {
     "navigation": "Cabinet",
-    "dashboard": "Dashboard",
+    "today": "Today",
     "calendar": "Calendar",
     "schedule": "Schedule",
     "settings": "Settings",
@@ -546,5 +545,11 @@
       "saveFailed": "Couldn't save the session. Try again.",
       "zoneUnknown": "This browser doesn't know your business's time zone. Update the browser and try again."
     }
+  },
+  "today": {
+    "title": "Today, {{day}}",
+    "empty": "No bookings today",
+    "share": "Share the link",
+    "loadFailed": "Couldn’t load today’s bookings."
   }
 }

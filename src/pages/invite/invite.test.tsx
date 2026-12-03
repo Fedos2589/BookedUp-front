@@ -136,7 +136,7 @@ test('a guest signs up through the link and lands in the business', async () => 
     screen.getByRole('button', { name: 'Create account and join' }),
   )
 
-  expect(await screen.findByRole('heading', { name: 'Judo Kids' })).toBeTruthy()
+  expect(await screen.findByRole('heading', { name: /^Today, / })).toBeTruthy()
   expect(router.state.location.pathname).toBe('/')
   expect(api.calls).toContainEqual({
     route: `POST /api/invitations/${TOKEN}/sign-up`,
@@ -252,7 +252,7 @@ test('a signed-in account joins with one button and lands in the business', asyn
   expect(await screen.findByText('Signed in as boris@example.com')).toBeTruthy()
   fireEvent.click(screen.getByRole('button', { name: 'Join' }))
 
-  expect(await screen.findByRole('heading', { name: 'Judo Kids' })).toBeTruthy()
+  expect(await screen.findByRole('heading', { name: /^Today, / })).toBeTruthy()
   expect(router.state.location.pathname).toBe('/')
   expect(api.calls.map((c) => c.route)).toContain(
     `POST /api/invitations/${TOKEN}/accept`,
@@ -344,7 +344,7 @@ test('sign in returns only to an invitation, not to any address it is given', as
   fill('Password', 'correct horse')
   fireEvent.click(screen.getByRole('button', { name: 'Sign in' }))
 
-  expect(await screen.findByRole('heading', { name: 'Judo Kids' })).toBeTruthy()
+  expect(await screen.findByRole('heading', { name: /^Today, / })).toBeTruthy()
   expect(router.state.location.pathname).toBe('/')
 })
 
@@ -426,7 +426,7 @@ test('signing up goes to the cabinet without showing «Join» on the way', async
   fireEvent.click(
     screen.getByRole('button', { name: 'Create account and join' }),
   )
-  await screen.findByRole('heading', { name: 'Judo Kids' })
+  await screen.findByRole('heading', { name: /^Today, / })
   watch.disconnect()
 
   expect(joinShown).toBe(false)

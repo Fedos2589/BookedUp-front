@@ -39,13 +39,13 @@ test('the cabinet links to the settings and back', async () => {
     'GET /api/me': [200, account],
   })
   const { router } = renderApp('/')
-  await screen.findByRole('heading', { name: 'Judo Kids' })
+  await screen.findByRole('heading', { name: /^Today, / })
 
   fireEvent.click(screen.getByRole('link', { name: 'Settings' }))
   await screen.findByRole('heading', { name: 'Business settings' })
   expect(router.state.location.pathname).toBe('/settings')
 
-  fireEvent.click(screen.getByRole('link', { name: 'Dashboard' }))
+  fireEvent.click(screen.getByRole('link', { name: 'Today' }))
   await waitFor(() => expect(router.state.location.pathname).toBe('/'))
 })
 
