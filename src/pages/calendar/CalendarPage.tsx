@@ -11,7 +11,6 @@ import { roleCan } from '@/business/roles'
 import { dateIn } from '@/dates'
 import { useNow } from '@/useNow'
 import { CalendarGrid } from './CalendarGrid'
-import { CalendarHeader } from './CalendarHeader'
 import styles from './Calendar.module.scss'
 
 const route = getRouteApi('/cabinet/calendar')
@@ -72,23 +71,15 @@ export function CalendarPage() {
         </Typography>
       )}
       {staff.data && master && (
-        <>
-          <CalendarHeader
-            view={view}
-            date={date}
-            today={today}
-            masters={masters}
-            master={master}
-          />
-          <CalendarGrid
-            businessId={business.id}
-            timeZone={business.timeZone}
-            view={view}
-            date={date}
-            masters={masters}
-            master={master}
-          />
-        </>
+        <CalendarGrid
+          businessId={business.id}
+          timeZone={business.timeZone}
+          view={view}
+          date={date}
+          today={today}
+          masters={masters}
+          master={master}
+        />
       )}
     </main>
   )

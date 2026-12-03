@@ -17,7 +17,7 @@ test('a 401 from a public route is not the cabinet session ending', async () => 
     'GET /api/public/businesses/judo': [401, { code: 'clientSignIn' }],
   })
   const { router, queryClient } = renderApp('/')
-  await screen.findByRole('heading', { name: 'Judo Kids' })
+  await screen.findByRole('heading', { name: /^Today, / })
 
   await router.navigate({
     to: '/book/$businessSlug',

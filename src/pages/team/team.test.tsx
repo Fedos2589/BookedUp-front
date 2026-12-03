@@ -93,7 +93,7 @@ const team = (me: typeof account = account) => ({
 test('the owner opens the team from the navigation and sees its members', async () => {
   fakeApi(team())
   const { router } = renderApp('/')
-  await screen.findByRole('heading', { name: 'Judo Kids' })
+  await screen.findByRole('heading', { name: /^Today, / })
 
   fireEvent.click(screen.getByRole('link', { name: 'Team' }))
   expect(await screen.findByRole('heading', { name: 'Team' })).toBeTruthy()
@@ -120,7 +120,7 @@ test('a master has no team: no link, and the address lands on the dashboard', as
   const calls = fakeApi(team(withRole('MASTER'))).calls
   const { router } = renderApp('/team')
 
-  await screen.findByRole('heading', { name: 'Judo Kids' })
+  await screen.findByRole('heading', { name: /^Today, / })
   await waitFor(() => expect(router.state.location.pathname).toBe('/'))
   expect(screen.queryByRole('link', { name: 'Team' })).toBeNull()
   // The back would refuse it with 403: it is not even asked.

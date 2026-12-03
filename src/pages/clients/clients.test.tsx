@@ -79,7 +79,7 @@ test('the navigation links to the clients', async () => {
     'GET /api/businesses/00000000-0000-4000-8000-000000000002/staff': [200, []],
   })
   const { router } = renderApp('/')
-  await screen.findByRole('heading', { name: 'Judo Kids' })
+  await screen.findByRole('heading', { name: /^Today, / })
 
   fireEvent.click(screen.getByRole('link', { name: 'Clients' }))
 

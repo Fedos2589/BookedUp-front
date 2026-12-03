@@ -1,4 +1,5 @@
 import { useNavigate } from '@tanstack/react-router'
+import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from 'ted-ui/Button'
 import { IconButton } from 'ted-ui/IconButton/IconButton'
@@ -22,12 +23,15 @@ export function CalendarHeader({
   today,
   masters,
   master,
+  action,
 }: {
   view: CalendarView
   date: string
   today: string
   masters: StaffControllerList200Item[]
   master: StaffControllerList200Item | undefined
+  // The page's main action («New booking»), at the end of the toolbar.
+  action: ReactNode
 }) {
   const { t, i18n } = useTranslation()
   const navigate = useNavigate({ from: '/calendar' })
@@ -41,45 +45,57 @@ export function CalendarHeader({
   return (
     <div className={styles.header}>
       <div className={styles.steps}>
-        <IconButton
-          aria-label={t(`calendar.prev.${view}`)}
-          onClick={() => go({ date: shiftDate(date, view, -1) })}
-        >
-          <RiArrowLeftSLine />
-        </IconButton>
-        <Button
-          variant="ghost"
-          colorScheme="black"
-          disabled={date === today}
-          onClick={() => go({ date: today })}
-        >
-          {t('calendar.today')}
-        </Button>
-        <IconButton
-          aria-label={t(`calendar.next.${view}`)}
-          onClick={() => go({ date: shiftDate(date, view, 1) })}
-        >
-          <RiArrowRightSLine />
-        </IconButton>
-        <Typography variant="h5" component="p">
+        <Typography variant="h4" component="p">
           {view === 'week'
             ? `${dayLabel(week[0], i18n.language)} – ${dayLabel(week[6], i18n.language)}`
             : dayLabel(date, i18n.language)}
         </Typography>
+        <div className={styles.arrows}>
+          <IconButton
+            size="small"
+            colorScheme="transparent"
+            aria-label={t(`calendar.prev.${view}`)}
+            onClick={() => go({ date: shiftDate(date, view, -1) })}
+          >
+            <RiArrowLeftSLine />
+          </IconButton>
+          <IconButton
+            size="small"
+            colorScheme="transparent"
+            aria-label={t(`calendar.next.${view}`)}
+            onClick={() => go({ date: shiftDate(date, view, 1) })}
+          >
+            <RiArrowRightSLine />
+          </IconButton>
+        </div>
+        <Button
+          size="small"
+          variant="solid"
+          colorScheme="outline"
+          onClick={() => go({ date: today })}
+        >
+          {t('calendar.today')}
+        </Button>
       </div>
-      <TabsRounded
-        aria-label={t('calendar.view.label')}
-        data={views.map((v) => ({ value: v, label: t(`calendar.view.${v}`) }))}
-        value={view}
-        onChange={(v) => go({ view: v })}
-      />
-      {view === 'week' && master && masters.length > 1 && (
-        <StaffPicker
-          options={masters}
-          value={master}
-          onChange={(s) => go({ staffId: s.id })}
+      <div className={styles.options}>
+        {view === 'week' && master && masters.length > 1 && (
+          <StaffPicker
+            options={masters}
+            value={master}
+            onChange={(s) => go({ staffId: s.id })}
+          />
+        )}
+        <TabsRounded
+          aria-label={t('calendar.view.label')}
+          data={views.map((v) => ({
+            value: v,
+            label: t(`calendar.view.${v}`),
+          }))}
+          value={view}
+          onChange={(v) => go({ view: v })}
         />
-      )}
+        <div className={styles.action}>{action}</div>
+      </div>
     </div>
   )
 }

@@ -37,7 +37,7 @@ test('signing in opens the dashboard of the business', async () => {
   fill('Password', 'correct horse')
   fireEvent.click(screen.getByRole('button', { name: 'Sign in' }))
 
-  expect(await screen.findByRole('heading', { name: 'Judo Kids' })).toBeTruthy()
+  expect(await screen.findByRole('heading', { name: /^Today, / })).toBeTruthy()
   expect(router.state.location.pathname).toBe('/')
   expect(api.calls).toContainEqual({
     route: 'POST /api/auth/sign-in',
@@ -75,7 +75,7 @@ test('a signed-in owner opening sign in lands on the dashboard', async () => {
   fakeApi({ 'GET /api/me': [200, account] })
   const { router } = renderApp('/sign-in')
 
-  expect(await screen.findByRole('heading', { name: 'Judo Kids' })).toBeTruthy()
+  expect(await screen.findByRole('heading', { name: /^Today, / })).toBeTruthy()
   expect(router.state.location.pathname).toBe('/')
 })
 
@@ -85,7 +85,7 @@ test('signing out returns to sign in and forgets the account', async () => {
     'POST /api/auth/sign-out': [204],
   })
   const { router, queryClient } = renderApp('/')
-  await screen.findByRole('heading', { name: 'Judo Kids' })
+  await screen.findByRole('heading', { name: /^Today, / })
   api.set('GET /api/me', [401])
 
   fireEvent.click(screen.getByRole('button', { name: 'Sign out' }))
@@ -103,7 +103,7 @@ test('when the session check fails, the cabinet offers to try again', async () =
   api.set('GET /api/me', [200, account])
   fireEvent.click(retry)
 
-  expect(await screen.findByRole('heading', { name: 'Judo Kids' })).toBeTruthy()
+  expect(await screen.findByRole('heading', { name: /^Today, / })).toBeTruthy()
 })
 
 // Review #1: every retry of the session check is seconds of blank page.
@@ -129,7 +129,7 @@ test('a guest is redirected after one session check per page', async () => {
 test('a session that ended elsewhere sends the cabinet to sign in on its next check', async () => {
   const api = fakeApi({ 'GET /api/me': [200, account] })
   const { router, queryClient } = renderApp('/')
-  await screen.findByRole('heading', { name: 'Judo Kids' })
+  await screen.findByRole('heading', { name: /^Today, / })
   api.set('GET /api/me', [401])
 
   await queryClient.invalidateQueries()
@@ -143,7 +143,7 @@ test('a cached account older than 30 s is checked again before bouncing from sig
   try {
     const api = fakeApi({ 'GET /api/me': [200, account] })
     const { router } = renderApp('/')
-    await screen.findByRole('heading', { name: 'Judo Kids' })
+    await screen.findByRole('heading', { name: /^Today, / })
     api.set('GET /api/me', [401])
     vi.setSystemTime(Date.now() + 31_000)
 
@@ -163,7 +163,7 @@ test('a failed sign out is reported and the owner stays', async () => {
     'POST /api/auth/sign-out': [503],
   })
   const { router } = renderApp('/')
-  await screen.findByRole('heading', { name: 'Judo Kids' })
+  await screen.findByRole('heading', { name: /^Today, / })
 
   fireEvent.click(screen.getByRole('button', { name: 'Sign out' }))
 
@@ -188,7 +188,7 @@ test('typed input holds back an app update until the form is gone', async () => 
 
   fill('Password', 'correct horse')
   fireEvent.click(screen.getByRole('button', { name: 'Sign in' }))
-  await screen.findByRole('heading', { name: 'Judo Kids' })
+  await screen.findByRole('heading', { name: /^Today, / })
   expect(hasUnsavedInput()).toBe(false)
 })
 

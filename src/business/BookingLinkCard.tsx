@@ -1,3 +1,4 @@
+import type { Ref } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Typography } from 'ted-ui/Typography'
 
@@ -6,7 +7,13 @@ import { ShareLink } from '@/share/ShareLink'
 import styles from './BookingLinkCard.module.scss'
 
 // The business's public booking page: its address and «Copy link» / «Share».
-export function BookingLinkCard({ slug }: { slug: string }) {
+export function BookingLinkCard({
+  slug,
+  copyRef,
+}: {
+  slug: string
+  copyRef?: Ref<HTMLButtonElement>
+}) {
   const { t } = useTranslation()
   const path = `/book/${slug}`
   return (
@@ -20,6 +27,7 @@ export function BookingLinkCard({ slug }: { slug: string }) {
       <ShareLink
         url={`${location.origin}${path}`}
         label={t('bookingLink.title')}
+        copyRef={copyRef}
       />
     </section>
   )

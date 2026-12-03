@@ -29,7 +29,7 @@ beforeEach(() => {
 
 async function signOut() {
   const { router } = renderApp('/')
-  await screen.findByRole('heading', { name: 'Judo Kids' })
+  await screen.findByRole('heading', { name: /^Today, / })
   fireEvent.click(screen.getByRole('button', { name: 'Sign out' }))
   return router
 }
@@ -91,7 +91,7 @@ test('a second click while the push is turned off signs out once', async () => {
     [SIGN_OUT]: [204],
   })
   renderApp('/')
-  await screen.findByRole('heading', { name: 'Judo Kids' })
+  await screen.findByRole('heading', { name: /^Today, / })
   const button = screen.getByRole('button', { name: 'Sign out' })
   fireEvent.click(button)
   fireEvent.click(button)

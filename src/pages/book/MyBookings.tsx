@@ -3,7 +3,7 @@ import { Typography } from 'ted-ui/Typography'
 
 import { usePublicBookingControllerMyBookings } from '@/api/public-booking/public-booking'
 import { timeIn, weekdayDateIn } from '@/dates'
-import { BookingCard } from './BookingCard'
+import { BookingCard } from '@/booking/BookingCard'
 import styles from './BookingPage.module.scss'
 import { useClientSession } from './useClientSession'
 

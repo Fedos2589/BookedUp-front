@@ -144,7 +144,7 @@ the header is one row. `npm run test:e2e`. Commit
 
 ## Branch `design/cabinet-2`
 
-### - [ ] C6: the home page is «Сегодня» (item 3)
+### - [x] C6: the home page is «Сегодня» (item 3)
 
 **Files:** `src/pages/DashboardPage.tsx` → `src/pages/today/TodayPage.tsx` (+ `TodayBookings.tsx`,
 `todayBookings.ts`, `today.test.tsx`); `src/app/router.tsx`; `src/business/cabinetLinks.ts` (label
@@ -168,7 +168,7 @@ the header is one row. `npm run test:e2e`. Commit
 
 **Check:** `npm test -- today roles`. Commit `feat(cabinet): the home page is «Сегодня»`.
 
-### - [ ] C7: calendar toolbar (item 5, without the sticky header)
+### - [x] C7: calendar toolbar (item 5, without the sticky header)
 
 **Files:** `src/pages/calendar/CalendarHeader.tsx`, `CalendarGrid.tsx` (the «Новая запись» button
 moves to the toolbar — pass it in or lift it to `CalendarPage.tsx`), `Calendar.module.scss`;

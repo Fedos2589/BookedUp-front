@@ -43,12 +43,12 @@ const cabinetRoute = createRoute({
   ),
 })
 
-const dashboardRoute = createRoute({
+const todayRoute = createRoute({
   getParentRoute: () => cabinetRoute,
   path: '/',
   component: lazyRouteComponent(
-    () => import('@/pages/DashboardPage'),
-    'DashboardPage',
+    () => import('@/pages/today/TodayPage'),
+    'TodayPage',
   ),
 })
 
@@ -232,7 +232,7 @@ const myBookingRoute = createRoute({
 
 export const routeTree = rootRoute.addChildren([
   cabinetRoute.addChildren([
-    dashboardRoute,
+    todayRoute,
     calendarRoute,
     clientsRoute,
     clientRoute,
