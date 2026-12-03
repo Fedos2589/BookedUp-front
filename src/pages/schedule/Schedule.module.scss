@@ -163,3 +163,15 @@
 .link {
   color: var(--color-blue-300);
 }
+
+// «Separate dates» and «Time off»: each its own block under a divider.
+.block {
+  gap: var(--spacing-8);
+  padding-top: var(--spacing-32);
+  border-top: 1px solid var(--color-grey-200);
+}
+
+// The add button sits left, right under the text, not stretched.
+.add {
+  align-self: flex-start;
+}

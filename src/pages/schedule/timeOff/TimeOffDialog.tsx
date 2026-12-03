@@ -76,7 +76,7 @@ export function TimeOffDialog({
   return (
     <Modal
       isVisible
-      title={t('schedule.timeOff.addTitle')}
+      title={t('schedule.timeOff.add')}
       onClose={onClose}
       buttons={[
         {

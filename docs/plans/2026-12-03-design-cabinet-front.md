@@ -216,7 +216,7 @@ schedule tests.
 **Check:** `npm test -- schedule`; screenshot 390 and 1440: a week fits one desktop screen. Commit
 `style(schedule): a day is one row`.
 
-### - [ ] C10: «Шаг записи» on top, dates and time off apart (item 7, rest)
+### - [x] C10: «Шаг записи» on top, dates and time off apart (item 7, rest)
 
 **Files:** `WeeklyHours.tsx` / `WeekForm.tsx` (the step's place), `DayOverrides.tsx`,
 `timeOff/TimeOff.tsx`, `Schedule.module.scss`; locales (`schedule.addDate` «Добавить дату»,
@@ -229,7 +229,7 @@ schedule tests.
 
 **Check:** `npm test -- schedule`. Commit `style(schedule): the step on top, dates and time off apart`.
 
-### - [ ] C11: «Группы» tab check
+### - [x] C11: «Группы» tab check
 
 **Files:** `src/pages/schedule/groups/*` — read only, screenshot.
 
@@ -425,3 +425,18 @@ string | undefined` — username → `https://t.me/<username>`; on Telegram with
   `target="_blank" rel="noopener"`.
 
 **Check:** `npm test -- clients telegramLink`. Commit `feat(clients): write in Telegram`.
+
+---
+
+## Left from the review of #86
+
+### - [x] C23: `align` on the kit's `TagSelect`, then drop `.chips.chips`
+
+**Files:** kit `TagSelect` (`~/work/ted-ui`, a kit task + tag); here after the bump:
+`src/pages/schedule/hours/SlotStep.tsx`, `groups/GroupDialog.tsx`, `Schedule.module.scss`.
+
+- Kit: `align?: 'center' | 'start'` (default `center`). Here: `<TagSelect align="start" />` in both
+  places, delete `.chips` from `Schedule.module.scss`.
+
+**Check:** `npm test -- schedule groups`; screenshots 390 of the week and the group dialog: chips start
+left. Commit `chore: TagSelect align from the kit`.

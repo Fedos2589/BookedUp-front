@@ -39,7 +39,7 @@ export function TimeOff({ staffId }: { staffId: string }) {
   })
 
   return (
-    <section className={styles.hours}>
+    <section className={`${styles.hours} ${styles.block}`}>
       <Typography variant="h5" component="h2">
         {t('schedule.timeOff.title')}
       </Typography>
@@ -106,6 +106,7 @@ export function TimeOff({ staffId }: { staffId: string }) {
         variant="ghost"
         colorScheme="black"
         size="small"
+        className={styles.add}
         onClick={() => {
           remove.reset()
           setAdding(true)

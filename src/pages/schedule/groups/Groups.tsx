@@ -92,6 +92,7 @@ export function Groups({ staffId }: { staffId: string }) {
         variant="ghost"
         colorScheme="black"
         size="small"
+        className={styles.add}
         onClick={() => {
           remove.reset()
           setEditing(true)

@@ -28,6 +28,7 @@ export function SlotStep() {
               {t('schedule.hours.slotStep')}
             </Typography>
             <TagSelect
+              align="start"
               multiple={false}
               aria-labelledby={labelId}
               options={steps.map((step) => ({

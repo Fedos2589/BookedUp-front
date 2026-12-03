@@ -95,9 +95,7 @@ export function DayOverrideDialog({
     <Modal
       isVisible
       title={t(
-        override
-          ? 'schedule.overrides.editTitle'
-          : 'schedule.overrides.addTitle',
+        override ? 'schedule.overrides.editTitle' : 'schedule.overrides.add',
       )}
       onClose={onClose}
       buttons={[

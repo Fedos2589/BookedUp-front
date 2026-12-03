@@ -44,7 +44,7 @@ export function OneOffSessions({ staffId }: { staffId: string }) {
   const coming = list.data?.filter((s) => Date.parse(s.endsAt) > now.getTime())
 
   return (
-    <section className={styles.hours}>
+    <section className={`${styles.hours} ${styles.block}`}>
       <Typography variant="h5" component="h2">
         {t('schedule.sessions.title')}
       </Typography>
@@ -103,6 +103,7 @@ export function OneOffSessions({ staffId }: { staffId: string }) {
         variant="ghost"
         colorScheme="black"
         size="small"
+        className={styles.add}
         onClick={() => setAdding(true)}
       >
         {t('schedule.sessions.add')}
