@@ -5,6 +5,7 @@ import { Button } from 'ted-ui/Button'
 import { Typography } from 'ted-ui/Typography'
 
 import authStyles from './AuthLayout.module.scss'
+import { AuthSwitch } from './AuthSwitch'
 import { useResendCountdown } from './useResendCountdown'
 
 // After the request: where the link went, and «Send again» once a minute has
@@ -39,7 +40,7 @@ export function ForgotPasswordSent({
         <Button
           type="button"
           variant="solid"
-          colorScheme="black"
+          colorScheme="blue"
           fullWidth
           disabled={left > 0}
           loading={resending}
@@ -50,11 +51,9 @@ export function ForgotPasswordSent({
             : t('auth.forgot.sendAgain')}
         </Button>
       </ActionBar>
-      <Typography variant="t4">
-        <Link to="/sign-in" className={authStyles.link}>
-          {t('auth.forgot.backToSignIn')}
-        </Link>
-      </Typography>
+      <AuthSwitch link={<Link to="/sign-in" />}>
+        {t('auth.forgot.backToSignIn')}
+      </AuthSwitch>
     </div>
   )
 }

@@ -20,6 +20,7 @@ import { AuthLayout } from './AuthLayout'
 import authStyles from './AuthLayout.module.scss'
 import { emailSchema } from './authEmail'
 import { authErrorText } from './authErrorText'
+import { AuthSwitch } from './AuthSwitch'
 
 const signInSchema = z.object({
   email: emailSchema,
@@ -91,15 +92,23 @@ export function SignInPage() {
           errorText={fieldErrorText(t, errors.password)}
           {...form.register('password')}
         />
-        <Typography variant="t4">
-          <Link
-            to="/forgot-password"
-            search={{ email: typedEmail.trim() || undefined }}
-            className={authStyles.link}
+        <div className={authStyles.forgot}>
+          <Button
+            variant="ghost"
+            colorScheme="blue"
+            size="small"
+            nativeButton={false}
+            role="link"
+            render={
+              <Link
+                to="/forgot-password"
+                search={{ email: typedEmail.trim() || undefined }}
+              />
+            }
           >
             {t('auth.signIn.forgot')}
-          </Link>
-        </Typography>
+          </Button>
+        </div>
         {signIn.isError && (
           <Typography variant="t4" color="red-300" role="alert">
             {signInErrorText(t, signIn.error)}
@@ -109,7 +118,7 @@ export function SignInPage() {
           <Button
             type="submit"
             variant="solid"
-            colorScheme="black"
+            colorScheme="blue"
             fullWidth
             loading={signIn.isPending}
           >
@@ -117,23 +126,19 @@ export function SignInPage() {
           </Button>
         </ActionBar>
       </form>
-      <Typography variant="t4">
-        {t('auth.signIn.noAccount')}{' '}
-        {invitation ? (
-          // Came from an invitation: an account is made there, joining it.
-          <Link
-            to="/invite/$token"
-            params={{ token: invitation }}
-            className={authStyles.link}
-          >
-            {t('auth.signIn.toSignUp')}
-          </Link>
-        ) : (
-          <Link to="/sign-up" className={authStyles.link}>
-            {t('auth.signIn.toSignUp')}
-          </Link>
-        )}
-      </Typography>
+      <AuthSwitch
+        question={t('auth.signIn.noAccount')}
+        link={
+          invitation ? (
+            // Came from an invitation: an account is made there, joining it.
+            <Link to="/invite/$token" params={{ token: invitation }} />
+          ) : (
+            <Link to="/sign-up" />
+          )
+        }
+      >
+        {t('auth.signIn.toSignUp')}
+      </AuthSwitch>
     </AuthLayout>
   )
 }

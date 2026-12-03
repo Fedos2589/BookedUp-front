@@ -11,6 +11,7 @@ import { useInvitationLinkControllerSignUp } from '@/api/invitations/invitations
 import { fieldErrorText } from '@/forms/fieldError'
 import { PasswordInput } from '@/forms/PasswordInput'
 import authStyles from '@/pages/auth/AuthLayout.module.scss'
+import { AuthSwitch } from '@/pages/auth/AuthSwitch'
 import { useUnsavedInput } from '@/pwa/unsavedInput'
 import { joinErrorText } from './joinErrors'
 import { type JoinForm, joinFieldsOf, joinSchema } from './joinForm'
@@ -93,7 +94,7 @@ export function SignUpToJoin({ token }: { token: string }) {
           <Button
             type="submit"
             variant="solid"
-            colorScheme="black"
+            colorScheme="blue"
             fullWidth
             loading={signUp.isPending}
           >
@@ -101,16 +102,12 @@ export function SignUpToJoin({ token }: { token: string }) {
           </Button>
         </ActionBar>
       </form>
-      <Typography variant="t4">
-        {t('auth.signUp.hasAccount')}{' '}
-        <Link
-          to="/sign-in"
-          search={{ invitation: token }}
-          className={authStyles.link}
-        >
-          {t('auth.signUp.toSignIn')}
-        </Link>
-      </Typography>
+      <AuthSwitch
+        question={t('auth.signUp.hasAccount')}
+        link={<Link to="/sign-in" search={{ invitation: token }} />}
+      >
+        {t('auth.signUp.toSignIn')}
+      </AuthSwitch>
     </>
   )
 }

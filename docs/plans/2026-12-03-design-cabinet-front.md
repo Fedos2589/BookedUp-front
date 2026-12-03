@@ -56,7 +56,7 @@ npm run check:chunks` passes.
 
 ## Branch `design/cabinet-1`
 
-### - [ ] C1: sign-in links are kit button-links (item 1)
+### - [x] C1: sign-in links are kit button-links (item 1)
 
 **Files:** `src/pages/auth/SignInPage.tsx`, `ForgotPasswordSent.tsx`, `ResetLinkGone.tsx`,
 `AuthLayout.module.scss` (drop `.link`, add layout classes), `src/pages/signUp/SignUpPage.tsx`;
@@ -77,7 +77,7 @@ fullWidth size="large"` inside `<ActionBar flush>`.
 **Check:** `npm test -- auth signUp` passes; `grep -rn "authStyles.link" src` → nothing. Commit
 `style(auth): links are kit buttons`.
 
-### - [ ] C2: the main button is blue (item 2)
+### - [x] C2: the main button is blue (item 2)
 
 **Files:** every `src/**/*.tsx` with `variant="solid"` + `colorScheme="black"` (35 files today —
 `grep -rln 'colorScheme="black"' src`); `.claude/skills/front-design/SKILL.md`.
@@ -93,7 +93,7 @@ Button.tsx:47-48`). So the black solid buttons are: `colorScheme="black"` with `
 **Check:** `grep -rn -B3 -A3 'colorScheme="black"' src | grep 'variant="solid"'` → nothing; `npm
 test`. Commit `style: the main button is blue everywhere`.
 
-### - [ ] C3: shared phone format (item 8)
+### - [x] C3: shared phone format (item 8)
 
 **Files:** move `src/pages/book/formatPhone.ts` → `src/phone/formatPhone.ts` (+ a test
 `formatPhone.test.ts` if there is none); update its importers in `src/pages/book/`.

@@ -24,8 +24,18 @@
   gap: var(--spacing-16);
 }
 
-.link {
-  color: var(--color-blue-300);
+.forgot {
+  display: flex;
+  justify-content: flex-end;
+}
+
+// «Question?» and the ghost button-link answering it, one centred row.
+.switch {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--spacing-4);
 }
 
 // Around the kit's ActionBar: on mobile the pinned bar spans the screen,

@@ -64,7 +64,7 @@ export function ClientPage() {
         <Button
           ref={editButton}
           variant="solid"
-          colorScheme="black"
+          colorScheme="blue"
           onClick={() => setEditing(true)}
         >
           {t('clients.edit')}

@@ -62,7 +62,7 @@ export function MoveBooking({
         <ActionBar row flush>
           <Button
             variant="solid"
-            colorScheme="black"
+            colorScheme="blue"
             size="large"
             fullWidth
             onClick={() => {

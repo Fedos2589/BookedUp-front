@@ -83,7 +83,7 @@ export function ResetPasswordPage() {
           <Button
             type="submit"
             variant="solid"
-            colorScheme="black"
+            colorScheme="blue"
             fullWidth
             loading={confirm.isPending}
           >

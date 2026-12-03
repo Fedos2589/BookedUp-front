@@ -110,7 +110,7 @@ export function DayOverrideDialog({
         },
         {
           variant: 'solid',
-          colorScheme: 'black',
+          colorScheme: 'blue',
           type: 'submit',
           form: formId,
           loading: put.isPending,

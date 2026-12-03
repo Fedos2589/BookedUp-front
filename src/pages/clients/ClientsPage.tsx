@@ -50,7 +50,7 @@ export function ClientsPage() {
         <Button
           ref={addButton}
           variant="solid"
-          colorScheme="black"
+          colorScheme="blue"
           onClick={() => setCreating(true)}
         >
           {t('clients.add')}

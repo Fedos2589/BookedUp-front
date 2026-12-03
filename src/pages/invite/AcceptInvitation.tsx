@@ -62,7 +62,7 @@ export function AcceptInvitation({
       <ActionBar className={authStyles.actions}>
         <Button
           variant="solid"
-          colorScheme="black"
+          colorScheme="blue"
           fullWidth
           loading={accept.isPending}
           onClick={() => accept.mutate({ token })}

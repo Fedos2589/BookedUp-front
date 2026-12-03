@@ -105,7 +105,7 @@ export function StaffWithoutAccount({
           type="submit"
           className={styles.addButton}
           variant="solid"
-          colorScheme="black"
+          colorScheme="blue"
           loading={add.isPending}
         >
           {t('team.staff.add')}

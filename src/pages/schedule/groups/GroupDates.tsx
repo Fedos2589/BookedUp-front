@@ -54,7 +54,7 @@ export function GroupDates({
       buttons={[
         {
           variant: 'solid',
-          colorScheme: 'black',
+          colorScheme: 'blue',
           type: 'button',
           children: t('common.close'),
           onClick: onClose,

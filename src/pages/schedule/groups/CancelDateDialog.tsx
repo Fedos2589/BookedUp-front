@@ -64,7 +64,7 @@ export function CancelDateDialog({
         },
         {
           variant: 'solid',
-          colorScheme: 'black',
+          colorScheme: 'blue',
           type: 'submit',
           form: formId,
           disabled: !date,
