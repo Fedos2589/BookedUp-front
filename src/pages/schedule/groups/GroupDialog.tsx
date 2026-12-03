@@ -148,7 +148,7 @@ export function GroupDialog({
                 {t('schedule.groups.days')}
               </Typography>
               <TagSelect
-                className={styles.chips}
+                align="start"
                 aria-labelledby={daysId}
                 options={WEEKDAYS.map((d) => ({
                   value: d,

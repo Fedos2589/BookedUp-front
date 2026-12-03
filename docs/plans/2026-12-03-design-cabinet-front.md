@@ -430,7 +430,7 @@ string | undefined` — username → `https://t.me/<username>`; on Telegram with
 
 ## Left from the review of #86
 
-### - [ ] C23: `align` on the kit's `TagSelect`, then drop `.chips.chips`
+### - [x] C23: `align` on the kit's `TagSelect`, then drop `.chips.chips`
 
 **Files:** kit `TagSelect` (`~/work/ted-ui`, a kit task + tag); here after the bump:
 `src/pages/schedule/hours/SlotStep.tsx`, `groups/GroupDialog.tsx`, `Schedule.module.scss`.

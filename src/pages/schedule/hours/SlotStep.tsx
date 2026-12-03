@@ -4,7 +4,6 @@ import { useTranslation } from 'react-i18next'
 import { TagSelect } from 'ted-ui/TagSelect'
 import { Typography } from 'ted-ui/Typography'
 
-import styles from '@/pages/schedule/Schedule.module.scss'
 import type { Week } from './weekModel'
 
 const STEPS = [10, 15, 20, 30, 45, 60]
@@ -29,7 +28,7 @@ export function SlotStep() {
               {t('schedule.hours.slotStep')}
             </Typography>
             <TagSelect
-              className={styles.chips}
+              align="start"
               multiple={false}
               aria-labelledby={labelId}
               options={steps.map((step) => ({
