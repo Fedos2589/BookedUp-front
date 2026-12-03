@@ -216,7 +216,7 @@ schedule tests.
 **Check:** `npm test -- schedule`; screenshot 390 and 1440: a week fits one desktop screen. Commit
 `style(schedule): a day is one row`.
 
-### - [ ] C10: «Шаг записи» on top, dates and time off apart (item 7, rest)
+### - [x] C10: «Шаг записи» on top, dates and time off apart (item 7, rest)
 
 **Files:** `WeeklyHours.tsx` / `WeekForm.tsx` (the step's place), `DayOverrides.tsx`,
 `timeOff/TimeOff.tsx`, `Schedule.module.scss`; locales (`schedule.addDate` «Добавить дату»,
