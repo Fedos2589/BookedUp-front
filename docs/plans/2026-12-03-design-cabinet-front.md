@@ -119,7 +119,7 @@ heading `h5` «Ваша страница записи», the address `${location
 **Check:** `npm test -- bookingLinkCard booking`; `npm run build && npm run check:chunks`. Commit
 `feat(cabinet): the booking-link card`.
 
-### - [ ] C5: the cabinet frame is a centred column (item 4, without the nav look)
+### - [x] C5: the cabinet frame is a centred column (item 4, without the nav look)
 
 **Files:** `src/pages/cabinet/Cabinet.module.scss`, `src/app/AppHeader.module.scss`,
 `src/app/RootLayout.module.scss` if needed; the pages' own `max-width`s

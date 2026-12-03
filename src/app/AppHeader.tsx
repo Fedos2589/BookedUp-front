@@ -8,6 +8,7 @@ import { CabinetNav } from './CabinetNav'
 import { LanguageSelect } from './LanguageSelect'
 import { SignOut } from './SignOut'
 import { useCabinetLinks } from './useCabinetLinks'
+import { useFillsScreen } from './useFillsScreen'
 
 // The top of every page: the logo and the language. The logo leads to the
 // business's home, so a page that isn't the business's (the public booking
@@ -19,6 +20,7 @@ import { useCabinetLinks } from './useCabinetLinks'
 export function AppHeader({ linkedLogo }: { linkedLogo: boolean }) {
   const links = useCabinetLinks()
   const { isMobile } = useBreakpoints()
+  const wide = useFillsScreen()
   const burger = isMobile && links
   const logo = (
     <>
@@ -30,7 +32,11 @@ export function AppHeader({ linkedLogo }: { linkedLogo: boolean }) {
   )
 
   return (
-    <header className={styles.header}>
+    <header
+      className={
+        links && !wide ? `${styles.header} ${styles.column}` : styles.header
+      }
+    >
       {linkedLogo ? (
         <Link to="/" className={styles.logo}>
           {logo}
