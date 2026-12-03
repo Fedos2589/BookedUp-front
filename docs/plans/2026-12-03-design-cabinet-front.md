@@ -56,7 +56,7 @@ npm run check:chunks` passes.
 
 ## Branch `design/cabinet-1`
 
-### - [ ] C1: sign-in links are kit button-links (item 1)
+### - [x] C1: sign-in links are kit button-links (item 1)
 
 **Files:** `src/pages/auth/SignInPage.tsx`, `ForgotPasswordSent.tsx`, `ResetLinkGone.tsx`,
 `AuthLayout.module.scss` (drop `.link`, add layout classes), `src/pages/signUp/SignUpPage.tsx`;

@@ -101,16 +101,19 @@ export function SignUpToJoin({ token }: { token: string }) {
           </Button>
         </ActionBar>
       </form>
-      <Typography variant="t4">
-        {t('auth.signUp.hasAccount')}{' '}
-        <Link
-          to="/sign-in"
-          search={{ invitation: token }}
-          className={authStyles.link}
+      <div className={authStyles.switch}>
+        <Typography variant="t2" color="grey-500">
+          {t('auth.signUp.hasAccount')}
+        </Typography>
+        <Button
+          variant="ghost"
+          colorScheme="blue"
+          size="small"
+          render={<Link to="/sign-in" search={{ invitation: token }} />}
         >
           {t('auth.signUp.toSignIn')}
-        </Link>
-      </Typography>
+        </Button>
+      </div>
     </>
   )
 }

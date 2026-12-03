@@ -1,6 +1,8 @@
 import { Link } from '@tanstack/react-router'
 import { useEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
+import { ActionBar } from 'ted-ui/ActionBar'
+import { Button } from 'ted-ui/Button'
 import { Typography } from 'ted-ui/Typography'
 
 import { AuthLayout } from './AuthLayout'
@@ -19,11 +21,17 @@ export function ResetLinkGone({ reason }: { reason: 'invalid' | 'expired' }) {
   return (
     <AuthLayout title={t(`auth.reset.${reason}Title`)} headingRef={headingRef}>
       <Typography variant="t3">{t(`auth.reset.${reason}Text`)}</Typography>
-      <Typography variant="t4">
-        <Link to="/forgot-password" className={authStyles.link}>
+      <ActionBar flush className={authStyles.actions}>
+        <Button
+          variant="solid"
+          colorScheme="blue"
+          size="large"
+          fullWidth
+          render={<Link to="/forgot-password" />}
+        >
           {t('auth.reset.askAgain')}
-        </Link>
-      </Typography>
+        </Button>
+      </ActionBar>
     </AuthLayout>
   )
 }

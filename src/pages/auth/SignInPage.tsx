@@ -91,15 +91,21 @@ export function SignInPage() {
           errorText={fieldErrorText(t, errors.password)}
           {...form.register('password')}
         />
-        <Typography variant="t4">
-          <Link
-            to="/forgot-password"
-            search={{ email: typedEmail.trim() || undefined }}
-            className={authStyles.link}
+        <div className={authStyles.forgot}>
+          <Button
+            variant="ghost"
+            colorScheme="blue"
+            size="small"
+            render={
+              <Link
+                to="/forgot-password"
+                search={{ email: typedEmail.trim() || undefined }}
+              />
+            }
           >
             {t('auth.signIn.forgot')}
-          </Link>
-        </Typography>
+          </Button>
+        </div>
         {signIn.isError && (
           <Typography variant="t4" color="red-300" role="alert">
             {signInErrorText(t, signIn.error)}
@@ -109,7 +115,7 @@ export function SignInPage() {
           <Button
             type="submit"
             variant="solid"
-            colorScheme="black"
+            colorScheme="blue"
             fullWidth
             loading={signIn.isPending}
           >
@@ -117,23 +123,26 @@ export function SignInPage() {
           </Button>
         </ActionBar>
       </form>
-      <Typography variant="t4">
-        {t('auth.signIn.noAccount')}{' '}
-        {invitation ? (
-          // Came from an invitation: an account is made there, joining it.
-          <Link
-            to="/invite/$token"
-            params={{ token: invitation }}
-            className={authStyles.link}
-          >
-            {t('auth.signIn.toSignUp')}
-          </Link>
-        ) : (
-          <Link to="/sign-up" className={authStyles.link}>
-            {t('auth.signIn.toSignUp')}
-          </Link>
-        )}
-      </Typography>
+      <div className={authStyles.switch}>
+        <Typography variant="t2" color="grey-500">
+          {t('auth.signIn.noAccount')}
+        </Typography>
+        <Button
+          variant="ghost"
+          colorScheme="blue"
+          size="small"
+          render={
+            invitation ? (
+              // Came from an invitation: an account is made there, joining it.
+              <Link to="/invite/$token" params={{ token: invitation }} />
+            ) : (
+              <Link to="/sign-up" />
+            )
+          }
+        >
+          {t('auth.signIn.toSignUp')}
+        </Button>
+      </div>
     </AuthLayout>
   )
 }

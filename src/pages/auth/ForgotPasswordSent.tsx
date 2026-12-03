@@ -39,7 +39,7 @@ export function ForgotPasswordSent({
         <Button
           type="button"
           variant="solid"
-          colorScheme="black"
+          colorScheme="blue"
           fullWidth
           disabled={left > 0}
           loading={resending}
@@ -50,11 +50,16 @@ export function ForgotPasswordSent({
             : t('auth.forgot.sendAgain')}
         </Button>
       </ActionBar>
-      <Typography variant="t4">
-        <Link to="/sign-in" className={authStyles.link}>
+      <div className={authStyles.switch}>
+        <Button
+          variant="ghost"
+          colorScheme="blue"
+          size="small"
+          render={<Link to="/sign-in" />}
+        >
           {t('auth.forgot.backToSignIn')}
-        </Link>
-      </Typography>
+        </Button>
+      </div>
     </div>
   )
 }

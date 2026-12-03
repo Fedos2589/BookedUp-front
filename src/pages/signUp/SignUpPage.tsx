@@ -282,12 +282,19 @@ export function SignUpPage() {
           </Fragment>
         )}
       </form>
-      <Typography variant="t4">
-        {t('auth.signUp.hasAccount')}{' '}
-        <Link to="/sign-in" className={authStyles.link}>
+      <div className={authStyles.switch}>
+        <Typography variant="t2" color="grey-500">
+          {t('auth.signUp.hasAccount')}
+        </Typography>
+        <Button
+          variant="ghost"
+          colorScheme="blue"
+          size="small"
+          render={<Link to="/sign-in" />}
+        >
           {t('auth.signUp.toSignIn')}
-        </Link>
-      </Typography>
+        </Button>
+      </div>
     </AuthLayout>
   )
 }
