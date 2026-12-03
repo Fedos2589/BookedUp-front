@@ -10,9 +10,8 @@
 
 // Every page's column (the <main> of each) is centred in the frame: equal
 // space left and right, 720px at most. A new page gets this without styling
-// it (see the front-cabinet skill); the header lines up with the same column
-// (AppHeader.module.scss: keep the two 720s equal). Pages stay at the top:
-// only whole-screen states (.error) are centred vertically.
+// it (see the front-cabinet skill). Pages stay at the top: only whole-screen
+// states (.error) are centred vertically.
 .shell > main {
   width: 100%;
   max-width: 720px;

@@ -32,15 +32,28 @@ test('copies the full address', async () => {
   expect(writeText).toHaveBeenCalledWith(`${location.origin}/book/judo`)
 })
 
-test('when the clipboard is missing the link is shown to copy by hand', async () => {
-  vi.stubGlobal('navigator', { ...navigator, clipboard: undefined })
-  render(<BookingLinkCard slug="judo" />)
+test.each([
+  ['is missing', undefined],
+  [
+    'refuses to write',
+    {
+      writeText: vi.fn(async () => {
+        throw new Error('denied')
+      }),
+    },
+  ],
+])(
+  'when the clipboard %s the link is shown to copy by hand',
+  async (_, clipboard) => {
+    vi.stubGlobal('navigator', { ...navigator, clipboard })
+    render(<BookingLinkCard slug="judo" />)
 
-  fireEvent.click(screen.getByRole('button', { name: 'Copy link' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Copy link' }))
 
-  const field = (await screen.findByLabelText(
-    'Your booking link',
-  )) as HTMLInputElement
-  expect(field.value).toBe(`${location.origin}/book/judo`)
-  expect(field.readOnly).toBe(true)
-})
+    const field = (await screen.findByLabelText(
+      'Your booking page',
+    )) as HTMLInputElement
+    expect(field.value).toBe(`${location.origin}/book/judo`)
+    expect(field.readOnly).toBe(true)
+  },
+)

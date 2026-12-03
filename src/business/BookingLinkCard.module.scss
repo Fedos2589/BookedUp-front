@@ -6,3 +6,8 @@
   border-radius: var(--radius-md);
   background: var(--color-grey-100);
 }
+
+// A slug is one long word: it wraps anywhere rather than widening the page.
+.address {
+  overflow-wrap: anywhere;
+}

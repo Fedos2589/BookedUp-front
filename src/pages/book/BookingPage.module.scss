@@ -1,5 +1,3 @@
-@use 'ted-ui/styles/breakpoints' as *;
-
 // A client's page, not the cabinet's, so it has no frame and centres itself
 // the same way: equal space at the sides. Under the app's header (AppHeader), which
 // clears the installed iOS app's 8px top strip (AGENTS.md). Takes the screen below

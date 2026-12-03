@@ -7,13 +7,6 @@
   padding: var(--spacing-16) var(--spacing-16) 0;
 }
 
-// In the cabinet the header's content stands in the page's 720px column
-// (.shell > main, Cabinet.module.scss); the calendar is full width, so is its
-// header.
-.column {
-  padding-inline: max(var(--spacing-16), (100% - 720px) / 2);
-}
-
 .logo {
   display: flex;
   align-items: center;
@@ -22,7 +15,10 @@
   text-decoration: none;
 }
 
+// The links fill the space between the logo and the language.
 .nav {
+  flex: 1;
+  justify-content: space-around;
   display: flex;
   flex-wrap: wrap;
   align-items: center;

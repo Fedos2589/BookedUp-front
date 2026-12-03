@@ -1,5 +1,5 @@
 import { Link } from '@tanstack/react-router'
-import useBreakpoints from 'ted-ui/hooks/useBreakpoints'
+import { minWidth, useMediaQuery } from 'ted-ui/hooks/useMediaQuery'
 import { Typography } from 'ted-ui/Typography'
 
 import styles from './AppHeader.module.scss'
@@ -8,7 +8,6 @@ import { CabinetNav } from './CabinetNav'
 import { LanguageSelect } from './LanguageSelect'
 import { SignOut } from './SignOut'
 import { useCabinetLinks } from './useCabinetLinks'
-import { useFillsScreen } from './useFillsScreen'
 
 // The top of every page: the logo and the language. The logo leads to the
 // business's home, so a page that isn't the business's (the public booking
@@ -19,9 +18,9 @@ import { useFillsScreen } from './useFillsScreen'
 // so the first frame already has the real width and nothing flashes.
 export function AppHeader({ linkedLogo }: { linkedLogo: boolean }) {
   const links = useCabinetLinks()
-  const { isMobile } = useBreakpoints()
-  const wide = useFillsScreen()
-  const burger = isMobile && links
+  // The navigation needs about 880px beside the logo and the language: on a
+  // tablet and a phone it folds into the burger.
+  const burger = !useMediaQuery(minWidth('lg')) && links
   const logo = (
     <>
       <img src="/favicon.svg" alt="" width="28" height="28" />
@@ -32,11 +31,7 @@ export function AppHeader({ linkedLogo }: { linkedLogo: boolean }) {
   )
 
   return (
-    <header
-      className={
-        links && !wide ? `${styles.header} ${styles.column}` : styles.header
-      }
-    >
+    <header className={styles.header}>
       {linkedLogo ? (
         <Link to="/" className={styles.logo}>
           {logo}

@@ -75,7 +75,7 @@ export function DoneStep({ booked, business }: Props) {
       <Typography variant="t3" color="grey-500">
         {t('booking.saveLink')}
       </Typography>
-      <ShareLink url={manageLink} />
+      <ShareLink url={manageLink} label={t('booking.linkLabel')} />
       <NotifyMe
         slug={business.slug}
         token={token}

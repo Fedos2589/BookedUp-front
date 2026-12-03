@@ -1,3 +1,4 @@
+import { beforeEach } from 'vitest'
 import { configure } from '@testing-library/react'
 
 // Первый тест файла грузит страницу lazy-чанком; на медленном CI это дольше
@@ -12,3 +13,16 @@ console.error = (...args: unknown[]) => {
     throw new Error(args[0])
   reportError(...args)
 }
+
+// The cabinet's header folds its navigation into a burger below 1280px, and
+// happy-dom's window is 1024 wide: tests start on a desktop, the ones about a
+// tablet or a phone set their own size (and put this one back).
+beforeEach(() => {
+  if (typeof window === 'undefined') return
+  const happyDOM = (
+    window as unknown as {
+      happyDOM?: { setViewport: (size: object) => void }
+    }
+  ).happyDOM
+  happyDOM?.setViewport({ width: 1440, height: 900 })
+})

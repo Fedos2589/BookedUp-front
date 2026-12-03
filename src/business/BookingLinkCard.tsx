@@ -14,8 +14,13 @@ export function BookingLinkCard({ slug }: { slug: string }) {
       <Typography variant="h5" component="h2">
         {t('bookingLink.title')}
       </Typography>
-      <Typography variant="t2">{`${location.host}${path}`}</Typography>
-      <ShareLink url={`${location.origin}${path}`} />
+      <Typography variant="t2" className={styles.address}>
+        {`${location.host}${path}`}
+      </Typography>
+      <ShareLink
+        url={`${location.origin}${path}`}
+        label={t('bookingLink.title')}
+      />
     </section>
   )
 }
