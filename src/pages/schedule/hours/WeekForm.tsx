@@ -79,6 +79,7 @@ export function WeekForm({
         </Typography>
         {/* Typed while the request runs would be wiped by its answer. */}
         <fieldset disabled={save.isPending} className={styles.group}>
+          <SlotStep />
           {WEEKDAYS.map((day, index) => (
             <DayRow
               key={day}
@@ -87,7 +88,6 @@ export function WeekForm({
               shortName={t(`schedule.weekdayShort.${day}`)}
             />
           ))}
-          <SlotStep />
         </fieldset>
         {save.isError && (
           <Typography variant="t4" color="red-300" role="alert">

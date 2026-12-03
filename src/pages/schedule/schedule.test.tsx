@@ -164,6 +164,21 @@ const monday = {
   title: null,
 }
 
+test('the booking step is above the days of the week', async () => {
+  fakeApi({
+    'GET /api/me': [200, asMaster],
+    [`GET ${api('/staff')}`]: [200, [vera]],
+    [`GET ${api(weeklyRoute(vera.id))}`]: [200, { windows: [monday] }],
+  })
+  renderApp('/schedule')
+
+  const step = await screen.findByText('Booking step')
+  const firstDay = screen.getByLabelText('Monday: from')
+  expect(
+    step.compareDocumentPosition(firstDay) & Node.DOCUMENT_POSITION_FOLLOWING,
+  ).toBeTruthy()
+})
+
 test('weekly hours: change a day, save, and the saved week replaces the form', async () => {
   const { calls } = fakeApi({
     'GET /api/me': [200, asMaster],
@@ -418,7 +433,7 @@ test('separate dates: a new date the back calls past is shown on the date field'
   })
   renderApp('/schedule')
 
-  fireEvent.click(await screen.findByRole('button', { name: '+ Date' }))
+  fireEvent.click(await screen.findByRole('button', { name: 'Add a date' }))
   fireEvent.keyDown(await screen.findByLabelText('Date'), { key: 'Enter' })
   await pickDay(today)
   fireEvent.click(screen.getByRole('button', { name: 'Save' }))
@@ -461,7 +476,7 @@ test('separate dates: adding a date that is already in the list is refused, not 
   })
   renderApp('/schedule')
 
-  fireEvent.click(await screen.findByRole('button', { name: '+ Date' }))
+  fireEvent.click(await screen.findByRole('button', { name: 'Add a date' }))
   const field = await screen.findByLabelText('Date')
   fireEvent.keyDown(field, { key: 'Enter' })
   await pickDay(today)
@@ -545,7 +560,7 @@ test('time off: picked days go to the back as the business midnights, note trimm
   })
   renderApp('/schedule')
 
-  fireEvent.click(await screen.findByRole('button', { name: '+ Time off' }))
+  fireEvent.click(await screen.findByRole('button', { name: 'Add time off' }))
   fireEvent.keyDown(await screen.findByLabelText(/^Days off/), {
     key: 'Enter',
   })
@@ -570,7 +585,7 @@ test('time off: saving without picking days asks for them and sends nothing', as
   const { calls } = withTimeOff()
   renderApp('/schedule')
 
-  fireEvent.click(await screen.findByRole('button', { name: '+ Time off' }))
+  fireEvent.click(await screen.findByRole('button', { name: 'Add time off' }))
   await screen.findByLabelText(/^Days off/)
   fireEvent.click(screen.getByRole('button', { name: 'Save' }))
 
@@ -587,7 +602,7 @@ test('time off: closing the dialog while it saves still refreshes the list', asy
   })
   renderApp('/schedule')
 
-  fireEvent.click(await screen.findByRole('button', { name: '+ Time off' }))
+  fireEvent.click(await screen.findByRole('button', { name: 'Add time off' }))
   const today = new Intl.DateTimeFormat('en-CA', {
     timeZone: 'Asia/Bangkok',
   }).format(new Date())
@@ -616,7 +631,7 @@ test('time off: a refused save keeps the dialog and says so', async () => {
   withTimeOff({ [`POST ${api(timeOffRoute(vera.id))}`]: [500] })
   renderApp('/schedule')
 
-  fireEvent.click(await screen.findByRole('button', { name: '+ Time off' }))
+  fireEvent.click(await screen.findByRole('button', { name: 'Add time off' }))
   const today = new Intl.DateTimeFormat('en-CA', {
     timeZone: 'Asia/Bangkok',
   }).format(new Date())
@@ -640,7 +655,7 @@ test("time off: a save over live bookings says how many and links to the master'
   })
   renderApp('/schedule')
 
-  fireEvent.click(await screen.findByRole('button', { name: '+ Time off' }))
+  fireEvent.click(await screen.findByRole('button', { name: 'Add time off' }))
   const today = new Intl.DateTimeFormat('en-CA', {
     timeZone: 'Asia/Bangkok',
   }).format(new Date())
@@ -717,7 +732,7 @@ test("time off: the note field stops at the back's 200 characters", async () => 
   withTimeOff()
   renderApp('/schedule')
 
-  fireEvent.click(await screen.findByRole('button', { name: '+ Time off' }))
+  fireEvent.click(await screen.findByRole('button', { name: 'Add time off' }))
 
   expect(
     (await screen.findByLabelText('Note (optional)')).getAttribute('maxlength'),
