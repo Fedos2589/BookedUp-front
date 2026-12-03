@@ -84,6 +84,7 @@ export function WeekForm({
               key={day}
               index={index}
               name={t(`schedule.weekday.${day}`)}
+              shortName={t(`schedule.weekdayShort.${day}`)}
             />
           ))}
           <SlotStep />

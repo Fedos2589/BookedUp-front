@@ -200,7 +200,7 @@ compact toolbar`.
 **Check:** `npm test -- calendar`; `npm run test:e2e` (390px: one column, the picker). Commit
 `feat(calendar): one master at a time on the phone`.
 
-### - [ ] C9: the week in rows (item 7, rows)
+### - [x] C9: the week in rows (item 7, rows)
 
 **Files:** `src/pages/schedule/hours/DayRow.tsx`, `WeekForm.tsx`, `WeeklyHours.tsx`, their scss;
 schedule tests.

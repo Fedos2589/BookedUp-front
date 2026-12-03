@@ -146,7 +146,11 @@ export function DayOverrideDialog({
               />
             )}
           />
-          <DayRow index={0} name={t('schedule.overrides.day')} />
+          <DayRow
+            index={0}
+            name={t('schedule.overrides.day')}
+            shortName={t('schedule.overrides.day')}
+          />
           {working && <SlotStep />}
         </FormProvider>
         {put.isError && (override || !isPastDateAnswer(put.error)) && (
