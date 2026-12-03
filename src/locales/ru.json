@@ -205,6 +205,9 @@
       "saved": "Сохранено"
     }
   },
+  "bookingLink": {
+    "title": "Ваша страница записи"
+  },
   "cabinet": {
     "navigation": "Кабинет",
     "dashboard": "Кабинет",

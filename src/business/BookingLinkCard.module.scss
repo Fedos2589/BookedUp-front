@@ -1,0 +1,13 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+  padding: var(--spacing-16);
+  border-radius: var(--radius-md);
+  background: var(--color-grey-100);
+}
+
+// A slug is one long word: it wraps anywhere rather than widening the page.
+.address {
+  overflow-wrap: anywhere;
+}

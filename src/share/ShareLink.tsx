@@ -6,12 +6,13 @@ import { Input } from 'ted-ui/Input'
 import { LiveRegion } from 'ted-ui/LiveRegion/LiveRegion'
 import { Typography } from 'ted-ui/Typography'
 
-import styles from './BookingPage.module.scss'
+import styles from './ShareLink.module.scss'
 
 // «Copy link» (and «Share» where the browser can). No toast: /book stays light,
 // so the button's own label says it worked (and a live region says it aloud).
 // If copying fails, the link shows in a read-only field to copy by hand.
-export function ShareLink({ url }: { url: string }) {
+// `label` names the read-only field: whose link this is depends on the place.
+export function ShareLink({ url, label }: { url: string; label: string }) {
   const { t } = useTranslation()
   const [copied, setCopied] = useState<boolean>()
 
@@ -76,7 +77,7 @@ export function ShareLink({ url }: { url: string }) {
             {t('common.copyFailed')}
           </Typography>
           <Input
-            label={t('booking.linkLabel')}
+            label={label}
             value={url}
             readOnly
             fullWidth

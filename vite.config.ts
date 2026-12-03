@@ -134,6 +134,7 @@ export default defineConfig(({ mode }) => {
           'popover',
           'radio',
           'radio-group',
+          'switch',
           'tabs',
           'tooltip',
         ].map((part) => `ted-ui > @base-ui/react/${part}`),

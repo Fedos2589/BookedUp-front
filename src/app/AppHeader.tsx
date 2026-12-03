@@ -1,5 +1,5 @@
 import { Link } from '@tanstack/react-router'
-import useBreakpoints from 'ted-ui/hooks/useBreakpoints'
+import { minWidth, useMediaQuery } from 'ted-ui/hooks/useMediaQuery'
 import { Typography } from 'ted-ui/Typography'
 
 import styles from './AppHeader.module.scss'
@@ -18,8 +18,9 @@ import { useCabinetLinks } from './useCabinetLinks'
 // so the first frame already has the real width and nothing flashes.
 export function AppHeader({ linkedLogo }: { linkedLogo: boolean }) {
   const links = useCabinetLinks()
-  const { isMobile } = useBreakpoints()
-  const burger = isMobile && links
+  // The navigation needs about 880px beside the logo and the language: on a
+  // tablet and a phone it folds into the burger.
+  const burger = !useMediaQuery(minWidth('lg')) && links
   const logo = (
     <>
       <img src="/favicon.svg" alt="" width="28" height="28" />

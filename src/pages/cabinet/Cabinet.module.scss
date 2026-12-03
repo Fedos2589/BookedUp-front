@@ -9,11 +9,12 @@
 }
 
 // Every page's column (the <main> of each) is centred in the frame: equal
-// space left and right (its own max-width only caps it). A new page gets this
-// without styling it (see the front-cabinet skill). Pages stay at the top: only
-// whole-screen states (.error) are centred vertically.
+// space left and right, 720px at most. A new page gets this without styling
+// it (see the front-cabinet skill). Pages stay at the top: only whole-screen
+// states (.error) are centred vertically.
 .shell > main {
   width: 100%;
+  max-width: 720px;
   margin-inline: auto;
 }
 
@@ -25,7 +26,9 @@
   min-height: 0;
 }
 
+// The calendar is the exception to the column: it takes the whole width.
 .screenShell > main {
+  max-width: none;
   flex: 1;
   min-height: 0;
 }

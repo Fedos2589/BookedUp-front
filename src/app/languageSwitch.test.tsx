@@ -13,6 +13,8 @@ import { account, deferredAnswer, fakeApi } from '@/test/fakeApi'
 import { renderApp } from '@/test/renderApp'
 
 // happy-dom's window knows its size; the DOM typings do not know happy-dom.
+// The tests' default screen: wide enough for the cabinet's navigation (setup.ts).
+const DESKTOP = { width: 1440, height: 900 }
 const setViewport = (size: { width: number; height: number }) =>
   (
     window as unknown as {
@@ -117,7 +119,7 @@ test('the interface returns when the back refuses, though the menu with the drop
     later.send([500])
     await waitFor(() => expect(document.documentElement.lang).toBe('en'))
   } finally {
-    setViewport({ width: 1024, height: 768 })
+    setViewport(DESKTOP)
   }
 })
 

@@ -13,7 +13,7 @@ import { getPublicBookingControllerManagedQueryOptions } from '@/api/public-book
 import { timeIn, weekdayDateIn } from '@/dates'
 import styles from './BookingPage.module.scss'
 import { BookingCardLarge } from './BookingCardLarge'
-import { ShareLink } from './ShareLink'
+import { ShareLink } from '@/share/ShareLink'
 import { NotifyMe } from '@/pages/book/notify/NotifyMe'
 import { formatPhone } from '@/phone/formatPhone'
 import { useStepHeading } from './useStepHeading'
@@ -75,7 +75,7 @@ export function DoneStep({ booked, business }: Props) {
       <Typography variant="t3" color="grey-500">
         {t('booking.saveLink')}
       </Typography>
-      <ShareLink url={manageLink} />
+      <ShareLink url={manageLink} label={t('booking.linkLabel')} />
       <NotifyMe
         slug={business.slug}
         token={token}

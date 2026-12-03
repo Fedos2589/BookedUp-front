@@ -1,0 +1,11 @@
+@use 'ted-ui/styles/breakpoints' as *;
+
+.pair {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+
+  @include desktop {
+    flex-direction: row;
+  }
+}

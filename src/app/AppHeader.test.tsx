@@ -15,6 +15,8 @@ import { renderApp } from '@/test/renderApp'
 afterEach(cleanup)
 
 // happy-dom's window knows its size; the DOM typings do not know happy-dom.
+// The tests' default screen: wide enough for the cabinet's navigation (setup.ts).
+const DESKTOP = { width: 1440, height: 900 }
 const setViewport = (size: { width: number; height: number }) =>
   (
     window as unknown as {
@@ -22,7 +24,7 @@ const setViewport = (size: { width: number; height: number }) =>
     }
   ).happyDOM.setViewport(size)
 
-test('in the cabinet the one header holds the navigation, the language and sign out', async () => {
+test('on a wide screen the one header holds the navigation, the language and sign out', async () => {
   fakeApi({ 'GET /api/me': [200, account] })
   renderApp('/')
   const header = await screen.findByRole('banner')
@@ -31,6 +33,22 @@ test('in the cabinet the one header holds the navigation, the language and sign 
   expect(within(header).getByRole('link', { name: 'Calendar' })).toBeTruthy()
   expect(within(header).getByRole('button', { name: 'Sign out' })).toBeTruthy()
   expect(screen.getAllByRole('button', { name: 'Sign out' })).toHaveLength(1)
+})
+
+test('on a tablet the cabinet header is a burger too: the navigation does not fit', async () => {
+  setViewport({ width: 1024, height: 768 })
+  try {
+    fakeApi({ 'GET /api/me': [200, account] })
+    renderApp('/')
+    const header = await screen.findByRole('banner')
+
+    expect(
+      await within(header).findByRole('button', { name: 'Menu' }),
+    ).toBeTruthy()
+    expect(within(header).queryByRole('navigation')).toBeNull()
+  } finally {
+    setViewport(DESKTOP)
+  }
 })
 
 test('the sign-in screen keeps the logo and the language only', async () => {
@@ -65,7 +83,7 @@ test('on a phone the cabinet header is the logo and a burger that opens the menu
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
     expect(document.activeElement).toBe(burger)
   } finally {
-    setViewport({ width: 1024, height: 768 })
+    setViewport(DESKTOP)
   }
 })
 
@@ -82,7 +100,7 @@ test('on a phone the menu closes when the page changes without it (the Back butt
 
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
   } finally {
-    setViewport({ width: 1024, height: 768 })
+    setViewport(DESKTOP)
   }
 })
 
@@ -98,6 +116,6 @@ test('on a phone the menu of an account without a business has sign out and no n
     expect(within(menu).getByRole('button', { name: 'Sign out' })).toBeTruthy()
     expect(within(menu).queryByRole('navigation')).toBeNull()
   } finally {
-    setViewport({ width: 1024, height: 768 })
+    setViewport(DESKTOP)
   }
 })

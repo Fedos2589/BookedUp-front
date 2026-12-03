@@ -15,7 +15,10 @@
   text-decoration: none;
 }
 
+// The links fill the space between the logo and the language.
 .nav {
+  flex: 1;
+  justify-content: space-around;
   display: flex;
   flex-wrap: wrap;
   align-items: center;

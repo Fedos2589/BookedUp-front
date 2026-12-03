@@ -103,7 +103,7 @@ test`. Commit `style: the main button is blue everywhere`.
 **Check:** `npm test -- formatPhone book`; `npm run build && npm run check:chunks`. Commit
 `refactor: formatPhone is shared`.
 
-### - [ ] C4: the booking-link card (items 3, 11)
+### - [x] C4: the booking-link card (items 3, 11)
 
 **Files:** move `src/pages/book/ShareLink.tsx` → `src/share/ShareLink.tsx` (update `DoneStep.tsx`);
 create `src/business/BookingLinkCard.tsx` + `.module.scss` + `bookingLinkCard.test.tsx`; locales
@@ -119,7 +119,7 @@ heading `h5` «Ваша страница записи», the address `${location
 **Check:** `npm test -- bookingLinkCard booking`; `npm run build && npm run check:chunks`. Commit
 `feat(cabinet): the booking-link card`.
 
-### - [ ] C5: the cabinet frame is a centred column (item 4, without the nav look)
+### - [x] C5: the cabinet frame is a centred column (item 4, without the nav look)
 
 **Files:** `src/pages/cabinet/Cabinet.module.scss`, `src/app/AppHeader.module.scss`,
 `src/app/RootLayout.module.scss` if needed; the pages' own `max-width`s
@@ -129,13 +129,13 @@ heading `h5` «Ваша страница записи», the address `${location
 - `.shell > main`: `max-width: 720px` by default (pages drop their own 640/720 unless they need
   narrower — keep 640 on settings/notifications if it reads better; builder's call on a screenshot).
 - The calendar page opts out: full width (a class on its `main`, e.g. `.wide`).
-- `AppHeader` inner content lines up with the same 720 column on cabinet pages, and with full width
-  on the calendar. If that needs the header to know the page — a `data-wide` on the route or a
-  context; builder's call, keep it simple.
+- `AppHeader` is **not** in the column (decided in the review of #82: the owner's seven links need
+  ~880px): full width everywhere, the navigation fills the space between the logo and the language,
+  and below 1280px (tablet, phone) the cabinet's navigation is the burger.
 - `front-cabinet` skill: one line on the column and the calendar's exception.
 
-**Check:** screenshots (desktop 1440) of `/`, `/clients`, `/calendar`: header and content start at
-the same x; nothing at 16px from the left except on the calendar. `npm run test:e2e`. Commit
+**Check:** screenshots (desktop 1440) of `/`, `/clients`, `/calendar`: the content column is centred;
+the header is one row. `npm run test:e2e`. Commit
 `style(cabinet): one centred column, the header lines up`.
 
 **After C5:** push `design/cabinet-1`, open the PR.
