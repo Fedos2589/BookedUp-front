@@ -425,3 +425,18 @@ string | undefined` — username → `https://t.me/<username>`; on Telegram with
   `target="_blank" rel="noopener"`.
 
 **Check:** `npm test -- clients telegramLink`. Commit `feat(clients): write in Telegram`.
+
+---
+
+## Left from the review of #86
+
+### - [ ] C23: `align` on the kit's `TagSelect`, then drop `.chips.chips`
+
+**Files:** kit `TagSelect` (`~/work/ted-ui`, a kit task + tag); here after the bump:
+`src/pages/schedule/hours/SlotStep.tsx`, `groups/GroupDialog.tsx`, `Schedule.module.scss`.
+
+- Kit: `align?: 'center' | 'start'` (default `center`). Here: `<TagSelect align="start" />` in both
+  places, delete `.chips` from `Schedule.module.scss`.
+
+**Check:** `npm test -- schedule groups`; screenshots 390 of the week and the group dialog: chips start
+left. Commit `chore: TagSelect align from the kit`.

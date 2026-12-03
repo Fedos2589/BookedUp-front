@@ -178,6 +178,7 @@
 
 // The kit centres a chip group; here the chips start under their label. Doubled
 // class: the kit's own rule has the same weight and may load later.
+// TODO(kit): an `align` prop on TagSelect would replace this — plan C23.
 .chips.chips {
   justify-content: flex-start;
 }
