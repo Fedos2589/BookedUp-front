@@ -70,7 +70,7 @@ export function NewBookingModal({
         },
         {
           variant: 'solid',
-          colorScheme: 'black',
+          colorScheme: 'blue',
           type: 'submit',
           form: formId,
           loading: create.isPending,

@@ -80,7 +80,7 @@ export function SessionModal({
           : [
               {
                 variant: 'solid' as const,
-                colorScheme: 'black' as const,
+                colorScheme: 'blue' as const,
                 type: 'submit' as const,
                 form: formId,
                 loading: add.isPending,

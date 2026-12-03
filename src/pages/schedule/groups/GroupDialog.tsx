@@ -109,7 +109,7 @@ export function GroupDialog({
         },
         {
           variant: 'solid',
-          colorScheme: 'black',
+          colorScheme: 'blue',
           type: 'submit',
           form: formId,
           loading: save.isPending,

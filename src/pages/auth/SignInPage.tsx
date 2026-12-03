@@ -20,6 +20,7 @@ import { AuthLayout } from './AuthLayout'
 import authStyles from './AuthLayout.module.scss'
 import { emailSchema } from './authEmail'
 import { authErrorText } from './authErrorText'
+import { AuthSwitch } from './AuthSwitch'
 
 const signInSchema = z.object({
   email: emailSchema,
@@ -96,6 +97,8 @@ export function SignInPage() {
             variant="ghost"
             colorScheme="blue"
             size="small"
+            nativeButton={false}
+            role="link"
             render={
               <Link
                 to="/forgot-password"
@@ -123,26 +126,19 @@ export function SignInPage() {
           </Button>
         </ActionBar>
       </form>
-      <div className={authStyles.switch}>
-        <Typography variant="t2" color="grey-500">
-          {t('auth.signIn.noAccount')}
-        </Typography>
-        <Button
-          variant="ghost"
-          colorScheme="blue"
-          size="small"
-          render={
-            invitation ? (
-              // Came from an invitation: an account is made there, joining it.
-              <Link to="/invite/$token" params={{ token: invitation }} />
-            ) : (
-              <Link to="/sign-up" />
-            )
-          }
-        >
-          {t('auth.signIn.toSignUp')}
-        </Button>
-      </div>
+      <AuthSwitch
+        question={t('auth.signIn.noAccount')}
+        link={
+          invitation ? (
+            // Came from an invitation: an account is made there, joining it.
+            <Link to="/invite/$token" params={{ token: invitation }} />
+          ) : (
+            <Link to="/sign-up" />
+          )
+        }
+      >
+        {t('auth.signIn.toSignUp')}
+      </AuthSwitch>
     </AuthLayout>
   )
 }

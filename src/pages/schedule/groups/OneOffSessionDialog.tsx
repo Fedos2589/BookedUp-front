@@ -92,7 +92,7 @@ export function OneOffSessionDialog({
         },
         {
           variant: 'solid',
-          colorScheme: 'black',
+          colorScheme: 'blue',
           type: 'submit',
           form: formId,
           loading: add.isPending,

@@ -94,7 +94,7 @@ export function BookingModal({
           },
           {
             variant: 'solid',
-            colorScheme: 'black',
+            colorScheme: 'blue',
             type: 'submit',
             form: formId,
             loading: moving.move.isPending,
@@ -154,7 +154,7 @@ export function BookingModal({
         }
       : {
           variant: 'solid' as const,
-          colorScheme: 'black' as const,
+          colorScheme: 'blue' as const,
           loading: change.isPending && change.variables?.data.status === status,
           disabled: busy,
           children: t(`calendar.booking.move.${status}`),

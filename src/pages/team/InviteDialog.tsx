@@ -81,7 +81,7 @@ export function InviteDialog({
           ? [
               {
                 variant: 'solid',
-                colorScheme: 'black',
+                colorScheme: 'blue',
                 children: t('team.invite.done'),
                 onClick: close,
               },
@@ -95,7 +95,7 @@ export function InviteDialog({
               },
               {
                 variant: 'solid',
-                colorScheme: 'black',
+                colorScheme: 'blue',
                 type: 'submit',
                 form: formId,
                 loading: create.isPending,

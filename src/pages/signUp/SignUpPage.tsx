@@ -23,6 +23,7 @@ import { authErrorText } from '@/pages/auth/authErrorText'
 import { useUnsavedInput } from '@/pwa/unsavedInput'
 import { AuthLayout } from '@/pages/auth/AuthLayout'
 import authStyles from '@/pages/auth/AuthLayout.module.scss'
+import { AuthSwitch } from '@/pages/auth/AuthSwitch'
 import { fieldsOfSignUpError, type SignUpField } from './badRequest'
 import {
   ACCOUNT_FIELDS,
@@ -282,19 +283,12 @@ export function SignUpPage() {
           </Fragment>
         )}
       </form>
-      <div className={authStyles.switch}>
-        <Typography variant="t2" color="grey-500">
-          {t('auth.signUp.hasAccount')}
-        </Typography>
-        <Button
-          variant="ghost"
-          colorScheme="blue"
-          size="small"
-          render={<Link to="/sign-in" />}
-        >
-          {t('auth.signUp.toSignIn')}
-        </Button>
-      </div>
+      <AuthSwitch
+        question={t('auth.signUp.hasAccount')}
+        link={<Link to="/sign-in" />}
+      >
+        {t('auth.signUp.toSignIn')}
+      </AuthSwitch>
     </AuthLayout>
   )
 }

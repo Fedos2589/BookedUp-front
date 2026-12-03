@@ -21,12 +21,13 @@ export function ResetLinkGone({ reason }: { reason: 'invalid' | 'expired' }) {
   return (
     <AuthLayout title={t(`auth.reset.${reason}Title`)} headingRef={headingRef}>
       <Typography variant="t3">{t(`auth.reset.${reason}Text`)}</Typography>
-      <ActionBar flush className={authStyles.actions}>
+      <ActionBar className={authStyles.actions}>
         <Button
           variant="solid"
           colorScheme="blue"
-          size="large"
           fullWidth
+          nativeButton={false}
+          role="link"
           render={<Link to="/forgot-password" />}
         >
           {t('auth.reset.askAgain')}
