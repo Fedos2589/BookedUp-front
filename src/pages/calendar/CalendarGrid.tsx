@@ -58,6 +58,9 @@ export function CalendarGrid({
   const [booking, setBooking] = useState<{ slot?: Slot }>()
   // The grid item whose dialog is open: a meeting's seats, or one booking.
   const [openItem, setOpenItem] = useState<string>()
+  // One master at a time where the screen is narrow (a column per master does
+  // not fit a phone) and always in the week view.
+  const oneMaster = view === 'week' || isMobile
   const dates = view === 'week' ? weekDates(date) : [date]
   const data = useCalendarData(businessId, {
     from: dates[0],
@@ -86,6 +89,7 @@ export function CalendarGrid({
       today={today}
       masters={masters}
       master={master}
+      oneMaster={oneMaster}
       action={action}
     />
   )
@@ -118,7 +122,7 @@ export function CalendarGrid({
     range:
       view === 'week'
         ? { view, dates, master }
-        : { view, date, staff: masters },
+        : { view, date, staff: oneMaster ? [master] : masters },
     appointments: data.appointments,
     slots: data.slots,
     timeZone,
@@ -140,7 +144,7 @@ export function CalendarGrid({
   )
 
   // What can be booked: ahead of now, and of a master with a column on screen.
-  const free = freeSlotsOf(data.slots, masters, now)
+  const free = freeSlotsOf(data.slots, oneMaster ? [master] : masters, now)
   // A column is a master (day view) or a date (week view).
   const bookAt = (columnId: string, minute: number) => {
     const slot = slotAt(
@@ -166,7 +170,11 @@ export function CalendarGrid({
     <>
       {toolbar(newBooking(free.length === 0))}
       <GridBox
-        key={view === 'week' ? `week|${dates[0]}|${master.id}` : `day|${date}`}
+        key={
+          view === 'week'
+            ? `week|${dates[0]}|${master.id}`
+            : `day|${date}${oneMaster ? `|${master.id}` : ''}`
+        }
         ref={gridBox}
         openAt={firstLook.startMinute}
       >

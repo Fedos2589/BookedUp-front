@@ -186,7 +186,7 @@ moves to the toolbar — pass it in or lift it to `CalendarPage.tsx`), `Calendar
 **Check:** `npm test -- calendar`; desktop screenshot: one toolbar row. Commit `style(calendar): a
 compact toolbar`.
 
-### - [ ] C8: the phone calendar shows one master (item 6)
+### - [x] C8: the phone calendar shows one master (item 6)
 
 **Files:** `CalendarPage.tsx`, `CalendarHeader.tsx`, `CalendarGrid.tsx`, `calendarSearch.ts` (+ test);
 `calendar.test.tsx`; `e2e/mobile.spec.ts` or `calendar.spec.ts`.
@@ -200,7 +200,7 @@ compact toolbar`.
 **Check:** `npm test -- calendar`; `npm run test:e2e` (390px: one column, the picker). Commit
 `feat(calendar): one master at a time on the phone`.
 
-### - [ ] C9: the week in rows (item 7, rows)
+### - [x] C9: the week in rows (item 7, rows)
 
 **Files:** `src/pages/schedule/hours/DayRow.tsx`, `WeekForm.tsx`, `WeeklyHours.tsx`, their scss;
 schedule tests.

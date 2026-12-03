@@ -1,6 +1,11 @@
 import { expect, test } from 'vitest'
 
-import { calendarSearchOf, shiftDate, weekDates } from './calendarSearch'
+import {
+  calendarSearchOf,
+  defaultMaster,
+  shiftDate,
+  weekDates,
+} from './calendarSearch'
 
 const staffId = '00000000-0000-4000-8000-000000000021'
 
@@ -42,4 +47,15 @@ test('a week is the calendar week, Monday to Sunday, whichever day is asked', ()
   expect(weekDates('2026-11-16')).toEqual(week) // the Monday
   expect(weekDates('2026-11-22')).toEqual(week) // the Sunday
   expect(weekDates('2026-12-02')[0]).toBe('2026-11-30') // across a month end
+})
+
+test('the default master is the signed-in user’s own, else the first', () => {
+  const masters = [
+    { id: 'a', userId: 'u1' },
+    { id: 'b', userId: 'u2' },
+    { id: 'c', userId: null },
+  ]
+  expect(defaultMaster(masters, 'u2')?.id).toBe('b')
+  expect(defaultMaster(masters, 'nobody')?.id).toBe('a')
+  expect(defaultMaster([], 'u1')).toBeUndefined()
 })

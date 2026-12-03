@@ -1,3 +1,5 @@
+@use 'ted-ui/styles/breakpoints' as *;
+
 .page {
   display: flex;
   flex-direction: column;
@@ -19,21 +21,72 @@
 
 .day {
   display: flex;
-  flex-direction: column;
-  gap: var(--spacing-8);
-  margin: 0;
-  padding: 0;
-  border: 0;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--spacing-8) var(--spacing-16);
+  padding-bottom: var(--spacing-8);
+  border-bottom: 1px solid var(--color-grey-200);
+}
+
+// The day's name and «I work», one cell; the same width on every day so the
+// times line up. On a phone it takes the whole row and the times go under it.
+.dayHead {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-16);
+  width: 220px;
+  min-height: 40px;
+
+  @include mobile {
+    width: 100%;
+    min-height: 0;
+  }
 }
 
 .dayName {
-  padding: 0;
+  width: 7rem;
+
+  @include mobile {
+    width: 4ch;
+  }
+}
+
+.shortName {
+  display: none;
+
+  @include mobile {
+    display: inline;
+  }
+}
+
+.longName {
+  @include mobile {
+    display: none;
+  }
+}
+
+// «Day off» level with the middle of a time field's 40px.
+.dayOff {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+}
+
+// A time field takes what is left of the row (the dash and the buttons keep
+// their size), so a phone's row never reaches past the screen.
+.time {
+  flex: 1 1 0;
+  min-width: 0;
 }
 
 .intervals {
   display: flex;
   flex-direction: column;
   gap: var(--spacing-8);
+
+  @include mobile {
+    width: 100%;
+  }
 }
 
 .interval {
@@ -42,11 +95,17 @@
   gap: var(--spacing-8);
 }
 
-// Level with the middle of the time field's box, not the whole column: the
-// label (20px) and its gap (4px) sit above the 40px box, and an error under
-// it must not move the button. (40px box - 20px button) / 2 = 10px.
-.removeInterval {
-  margin-top: 34px;
+.dash {
+  line-height: 40px;
+}
+
+// Level with the middle of the 40px time field (no label above it now).
+.intervalButton {
+  margin-top: 10px;
+}
+
+.placeholder {
+  visibility: hidden;
 }
 
 .overrides {
@@ -66,6 +125,8 @@
 }
 
 .group {
+  // A fieldset is as wide as its widest content unless told otherwise.
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: var(--spacing-16);

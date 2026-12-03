@@ -440,12 +440,22 @@
       "working": "Working",
       "from": "{{day}}: from",
       "to": "{{day}}: to",
-      "addInterval": "+ Interval",
+      "dayOff": "Day off",
+      "addInterval": "{{day}}: add interval",
       "removeInterval": "{{day}}: remove interval",
       "slotStep": "Booking step",
       "minutes": "{{count}} min",
       "loadFailed": "Couldn't load the weekly hours",
       "saveFailed": "Couldn't save the hours. Try again."
+    },
+    "weekdayShort": {
+      "mon": "Mon",
+      "tue": "Tue",
+      "wed": "Wed",
+      "thu": "Thu",
+      "fri": "Fri",
+      "sat": "Sat",
+      "sun": "Sun"
     },
     "weekday": {
       "mon": "Monday",

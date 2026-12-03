@@ -450,12 +450,22 @@
       "working": "Работаю",
       "from": "{{day}}: с",
       "to": "{{day}}: до",
-      "addInterval": "+ Интервал",
+      "dayOff": "Выходной",
+      "addInterval": "{{day}}: добавить интервал",
       "removeInterval": "{{day}}: убрать интервал",
       "slotStep": "Шаг записи",
       "minutes": "{{count}} мин",
       "loadFailed": "Не удалось загрузить часы работы",
       "saveFailed": "Не удалось сохранить часы. Попробуйте ещё раз."
+    },
+    "weekdayShort": {
+      "mon": "Пн",
+      "tue": "Вт",
+      "wed": "Ср",
+      "thu": "Чт",
+      "fri": "Пт",
+      "sat": "Сб",
+      "sun": "Вс"
     },
     "weekday": {
       "mon": "Понедельник",

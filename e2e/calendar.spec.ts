@@ -27,6 +27,7 @@ async function openCalendar(
   page: Page,
   day: string,
   hourOn: (day: string) => number,
+  masters = ['Vera'],
 ) {
   const bookingOn = (date: string) => {
     const hour = String(hourOn(date)).padStart(2, '0')
@@ -61,15 +62,15 @@ async function openCalendar(
   )
   await page.route('**/api/businesses/*/staff', (route) =>
     route.fulfill(
-      json([
-        {
-          id: staffId,
-          name: 'Vera',
+      json(
+        masters.map((name, i) => ({
+          id: i === 0 ? staffId : `00000000-0000-4000-8000-00000000002${i + 1}`,
+          name,
           userId: null,
           archived: false,
           scheduleMode: 'HOURS',
-        },
-      ]),
+        })),
+      ),
     ),
   )
   await page.route('**/api/businesses/*/appointments?*', (route) => {
@@ -167,4 +168,17 @@ test('on a short screen the day grid keeps its height', async ({ page }) => {
 
   const grid = page.locator('[class*="gridBox"]')
   expect((await grid.boundingBox())!.height).toBeGreaterThanOrEqual(240)
+})
+
+// A column per master does not fit a phone: the day shows one, picked in a list.
+test('the day view on a phone is one master’s column with a picker', async ({
+  page,
+}) => {
+  await openCalendar(page, bangkokDay(), () => 0, ['Vera', 'Petr'])
+
+  await expect(page.getByRole('combobox', { name: 'Master' })).toBeVisible()
+  const grid = page.getByRole('group', { name: 'Bookings' })
+  await expect(grid.getByRole('group', { name: 'Vera' })).toBeVisible()
+  await expect(grid.getByRole('group', { name: 'Petr' })).toHaveCount(0)
+  expect(await page.evaluate('document.documentElement.scrollWidth')).toBe(390)
 })

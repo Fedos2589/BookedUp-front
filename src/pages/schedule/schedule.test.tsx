@@ -1,5 +1,11 @@
 // @vitest-environment happy-dom
-import { cleanup, fireEvent, screen, waitFor } from '@testing-library/react'
+import {
+  cleanup,
+  fireEvent,
+  screen,
+  waitFor,
+  within,
+} from '@testing-library/react'
 import { afterEach, expect, test, vi } from 'vitest'
 
 import { account, deferredAnswer, fakeApi } from '@/test/fakeApi'
@@ -239,8 +245,10 @@ test('separate dates: listed with their hours or as a day off', async () => {
   withOverrides()
   renderApp('/schedule')
 
-  expect(await screen.findByText('10:00–14:00')).toBeTruthy()
-  expect(screen.getByText('Day off')).toBeTruthy()
+  const hours = await screen.findByText('10:00–14:00')
+  // The week's own days off say so too: only the list's is meant here.
+  const dates = within(hours.closest('ul')!)
+  expect(dates.getByText('Day off')).toBeTruthy()
 })
 
 test('separate dates: a changed date is saved with its windows and the list reloads', async () => {
@@ -774,6 +782,30 @@ test('weekly hours: removing the only interval of a day makes it a day off', asy
       windows: [],
     }),
   )
+})
+
+test('weekly hours: a day is one row, a second interval is added from it, a day off says so', async () => {
+  fakeApi({
+    'GET /api/me': [200, asMaster],
+    [`GET ${api('/staff')}`]: [200, [vera]],
+    [`GET ${api(weeklyRoute(vera.id))}`]: [200, { windows: [monday] }],
+  })
+  renderApp('/schedule')
+
+  const mondayRow = within(await screen.findByRole('group', { name: 'Monday' }))
+  expect(mondayRow.getAllByLabelText(/^Monday: from/)).toHaveLength(1)
+  fireEvent.click(
+    mondayRow.getByRole('button', { name: 'Monday: add interval' }),
+  )
+  expect(mondayRow.getAllByLabelText(/^Monday: from/)).toHaveLength(2)
+  // Only the last interval of a day carries «add».
+  expect(
+    mondayRow.getAllByRole('button', { name: 'Monday: add interval' }),
+  ).toHaveLength(1)
+
+  const tuesdayRow = within(screen.getByRole('group', { name: 'Tuesday' }))
+  expect(tuesdayRow.getByText('Day off')).toBeTruthy()
+  expect(tuesdayRow.queryByLabelText('Tuesday: from')).toBeNull()
 })
 
 const twoIntervals = {

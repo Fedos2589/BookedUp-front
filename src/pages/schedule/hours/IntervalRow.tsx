@@ -1,4 +1,4 @@
-import { RiDeleteBinLine } from '@remixicon/react'
+import { RiAddLine, RiDeleteBinLine } from '@remixicon/react'
 import { Controller, useFormContext, useWatch } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { IconButton } from 'ted-ui/IconButton/IconButton'
@@ -14,11 +14,14 @@ export function IntervalRow({
   dayIndex,
   at,
   dayName,
+  onAdd,
   onRemove,
 }: {
   dayIndex: number
   at: number
   dayName: string
+  // Only on the day's last interval.
+  onAdd?: () => void
   onRemove: () => void
 }) {
   const { t } = useTranslation()
@@ -38,7 +41,8 @@ export function IntervalRow({
         name={`${base}.start`}
         render={({ field }) => (
           <TimePicker
-            label={t('schedule.hours.from', { day: dayName })}
+            className={styles.time}
+            aria-label={t('schedule.hours.from', { day: dayName })}
             value={field.value}
             step={step}
             error={!!error}
@@ -51,12 +55,16 @@ export function IntervalRow({
           />
         )}
       />
+      <span aria-hidden className={styles.dash}>
+        –
+      </span>
       <Controller
         control={control}
         name={`${base}.end`}
         render={({ field }) => (
           <TimePicker
-            label={t('schedule.hours.to', { day: dayName })}
+            className={styles.time}
+            aria-label={t('schedule.hours.to', { day: dayName })}
             value={endToInput(field.value)}
             step={step}
             error={!!error}
@@ -70,12 +78,24 @@ export function IntervalRow({
       />
       <IconButton
         size="small"
-        className={styles.removeInterval}
+        className={styles.intervalButton}
         colorScheme="transparent"
         aria-label={t('schedule.hours.removeInterval', { day: dayName })}
         onClick={onRemove}
       >
         <RiDeleteBinLine />
+      </IconButton>
+      {/* The other intervals keep the place, so the times line up. */}
+      <IconButton
+        size="small"
+        className={`${styles.intervalButton} ${onAdd ? '' : styles.placeholder}`}
+        colorScheme="transparent"
+        aria-label={t('schedule.hours.addInterval', { day: dayName })}
+        aria-hidden={onAdd ? undefined : true}
+        inert={!onAdd}
+        onClick={onAdd}
+      >
+        <RiAddLine />
       </IconButton>
     </div>
   )

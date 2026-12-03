@@ -10,6 +10,7 @@ import { useCurrentBusiness } from '@/business/currentBusiness'
 import { roleCan } from '@/business/roles'
 import { dateIn } from '@/dates'
 import { useNow } from '@/useNow'
+import { defaultMaster } from './calendarSearch'
 import { CalendarGrid } from './CalendarGrid'
 import styles from './Calendar.module.scss'
 
@@ -36,8 +37,7 @@ export function CalendarPage() {
   )
   const master =
     masters.find((s) => s.id === search.staffId) ??
-    masters.find((s) => s.userId === account.user.id) ??
-    masters[0]
+    defaultMaster(masters, account.user.id)
 
   return (
     <main className={styles.page}>
