@@ -104,10 +104,18 @@ test('the cabinet renders for a signed-in owner without page errors', async ({
     }),
   )
 
+  // The home page lists today's bookings: stub what it asks for.
+  await page.route('**/api/businesses/*/staff', (route) =>
+    route.fulfill({ status: 200, contentType: 'application/json', body: '[]' }),
+  )
+  await page.route('**/api/businesses/*/appointments?*', (route) =>
+    route.fulfill({ status: 200, contentType: 'application/json', body: '[]' }),
+  )
+
   await page.goto('/', { waitUntil: 'networkidle' })
 
   expect(errors).toEqual([])
-  const heading = page.getByRole('heading', { name: 'Judo Kids' })
+  const heading = page.getByRole('heading', { name: /^Today, / })
   await expect(heading).toBeVisible()
   await expectClearOfTopEdge(heading)
 })
