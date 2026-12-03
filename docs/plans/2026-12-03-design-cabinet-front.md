@@ -93,7 +93,7 @@ Button.tsx:47-48`). So the black solid buttons are: `colorScheme="black"` with `
 **Check:** `grep -rn -B3 -A3 'colorScheme="black"' src | grep 'variant="solid"'` → nothing; `npm
 test`. Commit `style: the main button is blue everywhere`.
 
-### - [ ] C3: shared phone format (item 8)
+### - [x] C3: shared phone format (item 8)
 
 **Files:** move `src/pages/book/formatPhone.ts` → `src/phone/formatPhone.ts` (+ a test
 `formatPhone.test.ts` if there is none); update its importers in `src/pages/book/`.

@@ -15,7 +15,7 @@ import styles from './BookingPage.module.scss'
 import { BookingCardLarge } from './BookingCardLarge'
 import { ShareLink } from './ShareLink'
 import { NotifyMe } from '@/pages/book/notify/NotifyMe'
-import { formatPhone } from './formatPhone'
+import { formatPhone } from '@/phone/formatPhone'
 import { useStepHeading } from './useStepHeading'
 
 type Props = {

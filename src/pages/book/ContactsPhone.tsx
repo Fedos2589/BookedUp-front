@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { Button } from 'ted-ui/Button'
 import { Typography } from 'ted-ui/Typography'
 
-import { formatPhone } from './formatPhone'
+import { formatPhone } from '@/phone/formatPhone'
 import styles from './ContactsPhone.module.scss'
 
 // The phone confirmed in Telegram, with a way out when it is someone else's.
