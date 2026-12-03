@@ -170,7 +170,11 @@ export function CalendarGrid({
     <>
       {toolbar(newBooking(free.length === 0))}
       <GridBox
-        key={view === 'week' ? `week|${dates[0]}|${master.id}` : `day|${date}`}
+        key={
+          view === 'week'
+            ? `week|${dates[0]}|${master.id}`
+            : `day|${date}${oneMaster ? `|${master.id}` : ''}`
+        }
         ref={gridBox}
         openAt={firstLook.startMinute}
       >

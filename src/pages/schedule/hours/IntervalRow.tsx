@@ -85,17 +85,18 @@ export function IntervalRow({
       >
         <RiDeleteBinLine />
       </IconButton>
-      {onAdd && (
-        <IconButton
-          size="small"
-          className={styles.intervalButton}
-          colorScheme="transparent"
-          aria-label={t('schedule.hours.addInterval', { day: dayName })}
-          onClick={onAdd}
-        >
-          <RiAddLine />
-        </IconButton>
-      )}
+      {/* The other intervals keep the place, so the times line up. */}
+      <IconButton
+        size="small"
+        className={`${styles.intervalButton} ${onAdd ? '' : styles.placeholder}`}
+        colorScheme="transparent"
+        aria-label={t('schedule.hours.addInterval', { day: dayName })}
+        aria-hidden={onAdd ? undefined : true}
+        inert={!onAdd}
+        onClick={onAdd}
+      >
+        <RiAddLine />
+      </IconButton>
     </div>
   )
 }

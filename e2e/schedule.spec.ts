@@ -14,7 +14,7 @@ const json = (body: unknown) => ({
   contentType: 'application/json',
   body: JSON.stringify(body),
 })
-const window = (
+const weeklyWindow = (
   weekday: number,
   startMinute: number,
   durationMinutes: number,
@@ -66,9 +66,9 @@ test('the week fits a phone: a day is a row and nothing overflows sideways', asy
     route.fulfill(
       json({
         windows: [
-          window(1, 540, 240),
-          window(1, 780, 240),
-          window(2, 540, 480),
+          weeklyWindow(1, 540, 240),
+          weeklyWindow(1, 780, 240),
+          weeklyWindow(2, 540, 480),
         ],
       }),
     ),
@@ -79,4 +79,14 @@ test('the week fits a phone: a day is a row and nothing overflows sideways', asy
 
   await expect(page.getByLabel('Monday: from')).toHaveCount(2)
   expect(await page.evaluate('document.documentElement.scrollWidth')).toBe(390)
+
+  // The first interval has no «add» but keeps its place: the times line up.
+  const [first, second] = await page.getByLabel('Monday: from').all()
+  expect((await first.boundingBox())!.width).toBeCloseTo(
+    (await second.boundingBox())!.width,
+    0,
+  )
+  expect(
+    await page.getByRole('group', { name: 'Monday', exact: true }).count(),
+  ).toBe(1)
 })

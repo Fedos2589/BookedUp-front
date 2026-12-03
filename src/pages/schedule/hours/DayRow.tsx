@@ -1,4 +1,3 @@
-import { useId } from 'react'
 import {
   Controller,
   useFieldArray,
@@ -7,7 +6,6 @@ import {
 } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { Checkbox } from 'ted-ui/Checkbox'
-import useBreakpoints from 'ted-ui/hooks/useBreakpoints'
 import { Typography } from 'ted-ui/Typography'
 
 import { fieldErrorText } from '@/forms/fieldError'
@@ -19,15 +17,14 @@ import { DEFAULT_INTERVAL, nextInterval, type Week } from './weekModel'
 export function DayRow({
   index,
   name,
-  shortName,
+  shortName = name,
 }: {
   index: number
   name: string
-  shortName: string
+  // Where the day's name must be short (a phone); the group is named in full.
+  shortName?: string
 }) {
   const { t } = useTranslation()
-  const { isMobile } = useBreakpoints()
-  const nameId = useId()
   const {
     control,
     getValues,
@@ -41,10 +38,11 @@ export function DayRow({
   const working = useWatch({ control, name: `days.${index}.working` })
   const emptyDay = errors.days?.[index]
   return (
-    <div role="group" aria-labelledby={nameId} className={styles.day}>
+    <div role="group" aria-label={name} className={styles.day}>
       <div className={styles.dayHead}>
-        <Typography variant="t2" id={nameId} className={styles.dayName}>
-          {isMobile ? shortName : name}
+        <Typography variant="h6" aria-hidden className={styles.dayName}>
+          <span className={styles.longName}>{name}</span>
+          <span className={styles.shortName}>{shortName}</span>
         </Typography>
         <Controller
           control={control}

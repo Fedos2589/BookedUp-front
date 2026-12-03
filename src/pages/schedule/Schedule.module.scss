@@ -44,11 +44,24 @@
 }
 
 .dayName {
-  font-weight: 700;
   width: 7rem;
 
   @include mobile {
     width: 4ch;
+  }
+}
+
+.shortName {
+  display: none;
+
+  @include mobile {
+    display: inline;
+  }
+}
+
+.longName {
+  @include mobile {
+    display: none;
   }
 }
 
@@ -89,6 +102,10 @@
 // Level with the middle of the 40px time field (no label above it now).
 .intervalButton {
   margin-top: 10px;
+}
+
+.placeholder {
+  visibility: hidden;
 }
 
 .overrides {
