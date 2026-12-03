@@ -186,7 +186,7 @@ moves to the toolbar — pass it in or lift it to `CalendarPage.tsx`), `Calendar
 **Check:** `npm test -- calendar`; desktop screenshot: one toolbar row. Commit `style(calendar): a
 compact toolbar`.
 
-### - [ ] C8: the phone calendar shows one master (item 6)
+### - [x] C8: the phone calendar shows one master (item 6)
 
 **Files:** `CalendarPage.tsx`, `CalendarHeader.tsx`, `CalendarGrid.tsx`, `calendarSearch.ts` (+ test);
 `calendar.test.tsx`; `e2e/mobile.spec.ts` or `calendar.spec.ts`.

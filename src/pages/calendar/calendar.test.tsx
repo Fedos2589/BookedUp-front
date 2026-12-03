@@ -12,7 +12,17 @@ import { addDays, dateIn } from '@/dates'
 import { account, fakeApi } from '@/test/fakeApi'
 import { renderApp } from '@/test/renderApp'
 
+// The kit reads the screen width; a test says whether this is a phone.
+const screenIs = vi.hoisted(() => ({ phone: false }))
+vi.mock('ted-ui/hooks/useBreakpoints', () => ({
+  default: () => ({
+    isMobile: screenIs.phone,
+    isDesktop: !screenIs.phone,
+  }),
+}))
+
 afterEach(() => {
+  screenIs.phone = false
   cleanup()
   vi.unstubAllGlobals()
   vi.useRealTimers()
@@ -131,6 +141,30 @@ test('the grid is the whole day, whatever the bookings, so the morning can be sc
   await within(grid).findByText(/Olga/)
   expect(within(grid).getByText('00:00')).toBeTruthy()
   expect(within(grid).getByText('23:00')).toBeTruthy()
+})
+
+test('on a phone the day view shows one master, chosen in a picker, whatever the address says', async () => {
+  screenIs.phone = true
+  fakeApi({
+    'GET /api/me': [200, account],
+    ...clientRoutes,
+    [`GET /api/businesses/${businessId}/staff`]: [200, [...staff, petr]],
+    [`GET /api/businesses/${businessId}/appointments?${query(day, day)}`]: [
+      200,
+      [booking],
+    ],
+    [`GET /api/businesses/${businessId}/slots?${query(day, day)}`]: [200, []],
+  })
+  // An address from the desktop: a master who is no longer in the team.
+  renderApp(
+    `/calendar?date=${day}&staffId=00000000-0000-4000-8000-0000000000ff`,
+  )
+
+  const grid = await screen.findByRole('group', { name: 'Bookings' })
+  expect(await within(grid).findByText(/Olga/)).toBeTruthy()
+  expect(within(grid).getByRole('group', { name: 'Vera' })).toBeTruthy()
+  expect(within(grid).queryByRole('group', { name: 'Petr' })).toBeNull()
+  expect(screen.getByRole('combobox', { name: 'Master' })).toBeTruthy()
 })
 
 test('the week view has a column per day of one master', async () => {

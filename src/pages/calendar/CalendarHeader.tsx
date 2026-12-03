@@ -23,6 +23,7 @@ export function CalendarHeader({
   today,
   masters,
   master,
+  oneMaster,
   action,
 }: {
   view: CalendarView
@@ -30,6 +31,8 @@ export function CalendarHeader({
   today: string
   masters: StaffControllerList200Item[]
   master: StaffControllerList200Item | undefined
+  // Whose column is on screen is chosen here (the week, or a phone's day).
+  oneMaster: boolean
   // The page's main action («New booking»), at the end of the toolbar.
   action: ReactNode
 }) {
@@ -78,7 +81,7 @@ export function CalendarHeader({
         </Button>
       </div>
       <div className={styles.options}>
-        {view === 'week' && master && masters.length > 1 && (
+        {oneMaster && master && masters.length > 1 && (
           <StaffPicker
             options={masters}
             value={master}

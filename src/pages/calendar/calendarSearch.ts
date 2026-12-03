@@ -46,3 +46,10 @@ export const weekDates = (date: string): string[] => {
   const monday = addDays(date, 1 - isoWeekday(date))
   return Array.from({ length: 7 }, (_, i) => addDays(monday, i))
 }
+
+// The master shown when the address names none (or one no longer in the team):
+// the signed-in user's own, else the first.
+export const defaultMaster = <M extends { userId?: string | null }>(
+  masters: M[],
+  userId: string,
+): M | undefined => masters.find((m) => m.userId === userId) ?? masters[0]
