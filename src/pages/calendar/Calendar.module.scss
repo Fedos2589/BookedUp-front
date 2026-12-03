@@ -1,3 +1,5 @@
+@use 'ted-ui/styles/breakpoints' as *;
+
 .page {
   display: flex;
   flex-direction: column;
@@ -8,13 +10,35 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--spacing-16);
+  justify-content: space-between;
+  gap: var(--spacing-8) var(--spacing-16);
 }
 
-.steps {
+.steps,
+.arrows,
+.options {
   display: flex;
   align-items: center;
   gap: var(--spacing-8);
+}
+
+.steps {
+  flex-wrap: wrap;
+}
+
+.arrows {
+  gap: 0;
+}
+
+.options {
+  flex-wrap: wrap;
+}
+
+@include mobile {
+  // «New booking» sits under the toolbar, the whole width.
+  .options > button:last-child {
+    flex-basis: 100%;
+  }
 }
 
 .failed {

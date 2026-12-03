@@ -1094,3 +1094,27 @@ test('Back from the move keeps the chosen hour, in the same single dialog', asyn
     ).toContain('Petr'),
   )
 })
+
+test('Today is never disabled: on today it keeps the date', async () => {
+  vi.useFakeTimers({ toFake: ['Date'] })
+  vi.setSystemTime(new Date('2026-11-17T12:00:00Z'))
+  fakeApi({
+    'GET /api/me': [200, account],
+    ...clientRoutes,
+    [`GET /api/businesses/${businessId}/staff`]: [200, staff],
+    [`GET /api/businesses/${businessId}/appointments?${query(day, day)}`]: [
+      200,
+      [],
+    ],
+    [`GET /api/businesses/${businessId}/slots?${query(day, day)}`]: [200, []],
+  })
+  const { router } = renderApp(`/calendar?date=${day}`)
+
+  const today = (await screen.findByRole('button', {
+    name: 'Today',
+  })) as HTMLButtonElement
+  expect(today.disabled).toBe(false)
+  fireEvent.click(today)
+  await screen.findByRole('group', { name: 'Bookings' })
+  expect((router.state.location.search as { date?: string }).date).toBe(day)
+})

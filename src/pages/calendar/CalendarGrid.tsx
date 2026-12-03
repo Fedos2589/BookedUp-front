@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { type ReactNode, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from 'ted-ui/Button'
 import { ScheduleGrid, visibleRange } from 'ted-ui/ScheduleGrid'
@@ -9,9 +9,10 @@ import type {
   SlotsControllerSlots200Item as Slot,
   StaffControllerList200Item,
 } from '@/api/generated.schemas'
-import { dayLabel } from '@/dates'
+import { dateIn, dayLabel } from '@/dates'
 import { useNow } from '@/useNow'
 import { type CalendarView, weekDates } from './calendarSearch'
+import { CalendarHeader } from './CalendarHeader'
 import { BookingModal } from './BookingModal'
 import { NewBookingModal } from './NewBookingModal'
 import { joinMode, meetingOf } from './meetingOf'
@@ -60,20 +61,41 @@ export function CalendarGrid({
     staffId: view === 'week' ? master.id : undefined,
   })
 
+  // The toolbar stays while the grid loads or fails; «New booking» waits for
+  // the data (what can be booked).
+  const toolbar = (action?: ReactNode) => (
+    <CalendarHeader
+      view={view}
+      date={date}
+      today={dateIn(now, timeZone) ?? dateIn(now, 'UTC')!}
+      masters={masters}
+      master={master}
+      action={action}
+    />
+  )
+
   if (data.isError) {
     return (
-      <div className={styles.failed}>
-        <Typography variant="t4" color="red-300" role="alert">
-          {t('calendar.loadFailed')}
-        </Typography>
-        <Button variant="ghost" colorScheme="black" onClick={data.refetch}>
-          {t('common.tryAgain')}
-        </Button>
-      </div>
+      <>
+        {toolbar()}
+        <div className={styles.failed}>
+          <Typography variant="t4" color="red-300" role="alert">
+            {t('calendar.loadFailed')}
+          </Typography>
+          <Button variant="ghost" colorScheme="black" onClick={data.refetch}>
+            {t('common.tryAgain')}
+          </Button>
+        </div>
+      </>
     )
   }
   if (!data.appointments || !data.slots) {
-    return <Spinner size="medium" aria-label={t('common.loading')} />
+    return (
+      <>
+        {toolbar()}
+        <Spinner size="medium" aria-label={t('common.loading')} />
+      </>
+    )
   }
 
   const columns = toColumns({
@@ -126,15 +148,17 @@ export function CalendarGrid({
 
   return (
     <>
-      <Button
-        ref={newButton}
-        variant="solid"
-        colorScheme="blue"
-        disabled={free.length === 0}
-        onClick={() => setBooking({})}
-      >
-        {t('calendar.new.button')}
-      </Button>
+      {toolbar(
+        <Button
+          ref={newButton}
+          variant="solid"
+          colorScheme="blue"
+          disabled={free.length === 0}
+          onClick={() => setBooking({})}
+        >
+          {t('calendar.new.button')}
+        </Button>,
+      )}
       <GridBox
         key={view === 'week' ? `week|${dates[0]}|${master.id}` : `day|${date}`}
         ref={gridBox}

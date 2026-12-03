@@ -168,7 +168,7 @@ the header is one row. `npm run test:e2e`. Commit
 
 **Check:** `npm test -- today roles`. Commit `feat(cabinet): the home page is «Сегодня»`.
 
-### - [ ] C7: calendar toolbar (item 5, without the sticky header)
+### - [x] C7: calendar toolbar (item 5, without the sticky header)
 
 **Files:** `src/pages/calendar/CalendarHeader.tsx`, `CalendarGrid.tsx` (the «Новая запись» button
 moves to the toolbar — pass it in or lift it to `CalendarPage.tsx`), `Calendar.module.scss`;
