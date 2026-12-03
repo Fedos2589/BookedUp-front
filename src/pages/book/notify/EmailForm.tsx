@@ -66,7 +66,7 @@ export function EmailForm({ token, locale, mutation, onSaved }: Props) {
       <Button
         type="submit"
         variant="solid"
-        colorScheme="black"
+        colorScheme="blue"
         loading={emailOn.isPending}
       >
         {t('notify.save')}

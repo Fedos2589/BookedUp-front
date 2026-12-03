@@ -90,7 +90,7 @@ export function ForgotPasswordPage() {
             <Button
               type="submit"
               variant="solid"
-              colorScheme="black"
+              colorScheme="blue"
               fullWidth
               loading={request.isPending}
             >

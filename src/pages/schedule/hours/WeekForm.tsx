@@ -97,7 +97,7 @@ export function WeekForm({
           <Button
             type="submit"
             variant="solid"
-            colorScheme="black"
+            colorScheme="blue"
             disabled={!dirty}
             loading={save.isPending}
           >

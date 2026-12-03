@@ -96,7 +96,7 @@ export function ReminderTimes() {
         <Button
           type="submit"
           variant="solid"
-          colorScheme="black"
+          colorScheme="blue"
           loading={save.isPending}
           disabled={!changed}
         >

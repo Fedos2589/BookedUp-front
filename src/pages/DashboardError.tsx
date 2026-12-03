@@ -18,7 +18,7 @@ export function DashboardError() {
       </Typography>
       <Button
         variant="solid"
-        colorScheme="black"
+        colorScheme="blue"
         onClick={() => void router.invalidate()}
       >
         {t('common.tryAgain')}

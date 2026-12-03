@@ -129,7 +129,7 @@ export function CalendarGrid({
       <Button
         ref={newButton}
         variant="solid"
-        colorScheme="black"
+        colorScheme="blue"
         disabled={free.length === 0}
         onClick={() => setBooking({})}
       >

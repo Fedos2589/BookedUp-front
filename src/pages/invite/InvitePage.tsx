@@ -39,7 +39,7 @@ export function InvitePage({ token }: { token: string }) {
       <AuthLayout title={t('invite.loadFailed')}>
         <Button
           variant="solid"
-          colorScheme="black"
+          colorScheme="blue"
           onClick={() => void preview.refetch()}
         >
           {t('common.tryAgain')}

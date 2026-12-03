@@ -15,7 +15,7 @@ export function LoadFailed({ onRetry }: { onRetry: () => void }) {
       </Typography>
       <Button
         variant="solid"
-        colorScheme="black"
+        colorScheme="blue"
         className={styles.retry}
         onClick={onRetry}
       >

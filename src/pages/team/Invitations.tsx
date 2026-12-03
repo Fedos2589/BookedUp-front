@@ -37,7 +37,7 @@ export function Invitations({ onInvite }: { onInvite: () => void }) {
         </Typography>
         <Button
           variant="solid"
-          colorScheme="black"
+          colorScheme="blue"
           size="small"
           onClick={onInvite}
         >

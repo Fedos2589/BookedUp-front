@@ -196,7 +196,7 @@ export function SignUpPage() {
               <Button
                 type="submit"
                 variant="solid"
-                colorScheme="black"
+                colorScheme="blue"
                 fullWidth
               >
                 {t('auth.signUp.continue')}
@@ -263,7 +263,7 @@ export function SignUpPage() {
               <Button
                 type="submit"
                 variant="solid"
-                colorScheme="black"
+                colorScheme="blue"
                 fullWidth
                 loading={signUp.isPending}
               >

@@ -93,7 +93,7 @@ export function SignUpToJoin({ token }: { token: string }) {
           <Button
             type="submit"
             variant="solid"
-            colorScheme="black"
+            colorScheme="blue"
             fullWidth
             loading={signUp.isPending}
           >

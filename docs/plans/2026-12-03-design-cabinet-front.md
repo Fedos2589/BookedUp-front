@@ -77,7 +77,7 @@ fullWidth size="large"` inside `<ActionBar flush>`.
 **Check:** `npm test -- auth signUp` passes; `grep -rn "authStyles.link" src` → nothing. Commit
 `style(auth): links are kit buttons`.
 
-### - [ ] C2: the main button is blue (item 2)
+### - [x] C2: the main button is blue (item 2)
 
 **Files:** every `src/**/*.tsx` with `variant="solid"` + `colorScheme="black"` (35 files today —
 `grep -rln 'colorScheme="black"' src`); `.claude/skills/front-design/SKILL.md`.
