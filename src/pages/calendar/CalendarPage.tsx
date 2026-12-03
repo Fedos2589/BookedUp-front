@@ -76,6 +76,7 @@ export function CalendarPage() {
           timeZone={business.timeZone}
           view={view}
           date={date}
+          today={today}
           masters={masters}
           master={master}
         />

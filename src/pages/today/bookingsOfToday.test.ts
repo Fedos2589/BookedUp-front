@@ -6,9 +6,6 @@ import { bookingsOfToday } from './bookingsOfToday'
 const booking = (id: string, startsAt: string, status = 'BOOKED') =>
   ({ id, startsAt, status }) as Appointment
 
-// 2026-11-17 12:00 UTC is 19:00 in Bangkok (UTC+7).
-const now = new Date('2026-11-17T12:00:00Z')
-
 test("keeps today's bookings on the business's clock, earliest first, without cancelled ones", () => {
   const result = bookingsOfToday(
     [
@@ -19,7 +16,7 @@ test("keeps today's bookings on the business's clock, earliest first, without ca
       booking('yesterday', '2026-11-16T16:00:00Z'), // 23:00 on the 16th Bangkok
     ],
     'Asia/Bangkok',
-    now,
+    '2026-11-17',
   ).map((a) => a.id)
 
   expect(result).toEqual(['early', 'late'])

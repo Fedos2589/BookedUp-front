@@ -242,8 +242,15 @@ const clientRoutes: Record<string, [number, unknown]> = {
   ],
 }
 
+// The button is on the toolbar from the start but off until the grid's data is
+// in, so wait for the grid.
+async function newBookingButton() {
+  await screen.findByRole('group', { name: 'Bookings' })
+  return screen.findByRole('button', { name: 'New booking' })
+}
+
 async function fillNewBooking() {
-  fireEvent.click(await screen.findByRole('button', { name: 'New booking' }))
+  fireEvent.click(await newBookingButton())
   const dialog = await screen.findByRole('dialog')
   await fillNewClient(dialog)
   return dialog
@@ -344,7 +351,7 @@ test('hours that have passed, or are the masters of nobody on screen, are not of
   })
   renderApp(`/calendar?date=${day}`)
 
-  const button = await screen.findByRole('button', { name: 'New booking' })
+  const button = await newBookingButton()
   expect((button as HTMLButtonElement).disabled).toBe(true)
 })
 
@@ -598,7 +605,7 @@ test('a client from the base is booked by id', async () => {
     [`POST /api/businesses/${businessId}/appointments`]: [201, booking],
   })
   renderApp(`/calendar?date=${day}`)
-  fireEvent.click(await screen.findByRole('button', { name: 'New booking' }))
+  fireEvent.click(await newBookingButton())
   const dialog = await screen.findByRole('dialog')
   const book = () =>
     within(dialog).getByRole('button', { name: 'Book' }) as HTMLButtonElement
@@ -633,7 +640,7 @@ test('a new person on a known phone is booked with the holder as guardian', asyn
     [`POST /api/businesses/${businessId}/appointments`]: [201, booking],
   })
   renderApp(`/calendar?date=${day}`)
-  fireEvent.click(await screen.findByRole('button', { name: 'New booking' }))
+  fireEvent.click(await newBookingButton())
   const dialog = await screen.findByRole('dialog')
   fireEvent.click(within(dialog).getByRole('button', { name: 'New client' }))
   fireEvent.change(within(dialog).getByLabelText('Phone'), {

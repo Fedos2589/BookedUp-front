@@ -36,7 +36,7 @@
 
 @include mobile {
   // «New booking» sits under the toolbar, the whole width.
-  .options > button:last-child {
+  .action {
     flex-basis: 100%;
   }
 }

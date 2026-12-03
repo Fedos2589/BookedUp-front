@@ -1,13 +1,21 @@
 import { RiArrowRightSLine } from '@remixicon/react'
+import { cloneElement, type ReactElement, type ReactNode } from 'react'
 import { Typography } from 'ted-ui/Typography'
 
 import styles from './BookingCard.module.scss'
 
-type Props = { title: string; subtitle?: string; href?: string }
+type Props = {
+  title: string
+  subtitle?: string
+  href?: string
+  // A router link (`<Link to=… />`) to be the card: no page reload.
+  render?: ReactElement<{ className?: string; children?: ReactNode }>
+}
 
 // A booking at a glance: when in bold, who/what under it. With `href` the whole
-// card is the link to the booking's page and ends in a chevron.
-export function BookingCard({ title, subtitle, href }: Props) {
+// card is the link to the booking's page and ends in a chevron; `render` does
+// the same through the router.
+export function BookingCard({ title, subtitle, href, render }: Props) {
   const body = (
     <>
       <span className={styles.text}>
@@ -18,9 +26,13 @@ export function BookingCard({ title, subtitle, href }: Props) {
           </Typography>
         )}
       </span>
-      {href && <RiArrowRightSLine className={styles.chevron} aria-hidden />}
+      {(href || render) && (
+        <RiArrowRightSLine className={styles.chevron} aria-hidden />
+      )}
     </>
   )
+  if (render)
+    return cloneElement(render, { className: styles.card, children: body })
   return href ? (
     <a className={styles.card} href={href}>
       {body}

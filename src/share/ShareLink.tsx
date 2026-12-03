@@ -1,5 +1,5 @@
 import { RiCheckLine } from '@remixicon/react'
-import { useEffect, useState } from 'react'
+import { type Ref, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from 'ted-ui/Button'
 import { Input } from 'ted-ui/Input'
@@ -12,7 +12,16 @@ import styles from './ShareLink.module.scss'
 // so the button's own label says it worked (and a live region says it aloud).
 // If copying fails, the link shows in a read-only field to copy by hand.
 // `label` names the read-only field: whose link this is depends on the place.
-export function ShareLink({ url, label }: { url: string; label: string }) {
+export function ShareLink({
+  url,
+  label,
+  copyRef,
+}: {
+  url: string
+  label: string
+  // The «Copy link» button, for a page that sends the eye to it.
+  copyRef?: Ref<HTMLButtonElement>
+}) {
   const { t } = useTranslation()
   const [copied, setCopied] = useState<boolean>()
 
@@ -40,6 +49,7 @@ export function ShareLink({ url, label }: { url: string; label: string }) {
     <>
       <div className={styles.pair}>
         <Button
+          ref={copyRef}
           type="button"
           variant="solid"
           colorScheme="outline"

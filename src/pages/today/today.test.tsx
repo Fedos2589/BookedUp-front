@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { cleanup, screen } from '@testing-library/react'
+import { cleanup, fireEvent, screen, waitFor } from '@testing-library/react'
 import { afterEach, expect, test, vi } from 'vitest'
 
 import { account, fakeApi } from '@/test/fakeApi'
@@ -111,11 +111,40 @@ test('a day without bookings says so; the owner can go to the link, a master can
     name: 'No bookings today',
   })
   expect(empty).toBeTruthy()
-  expect(screen.getByRole('link', { name: 'Share the link' })).toBeTruthy()
+  expect(screen.getByRole('button', { name: 'Share the link' })).toBeTruthy()
 
   cleanup()
   fakeApi(routes(asMaster))
   open()
   await screen.findByRole('heading', { name: 'No bookings today' })
-  expect(screen.queryByRole('link', { name: 'Share the link' })).toBeNull()
+  expect(screen.queryByRole('button', { name: 'Share the link' })).toBeNull()
+})
+
+test('«Share the link» on an empty day takes the eye to the card’s «Copy link»', async () => {
+  fakeApi({
+    'GET /api/me': [200, account],
+    [staffUrl]: [200, [vera]],
+    [listUrl]: [200, []],
+  })
+  open()
+
+  fireEvent.click(await screen.findByRole('button', { name: 'Share the link' }))
+
+  expect(document.activeElement).toBe(
+    screen.getByRole('button', { name: 'Copy link' }),
+  )
+})
+
+test('a failed list of masters says so and can be asked again', async () => {
+  const api = fakeApi({
+    'GET /api/me': [200, account],
+    [staffUrl]: [500],
+    [listUrl]: [200, [veras]],
+  })
+  open()
+
+  expect(await screen.findByRole('alert')).toBeTruthy()
+  api.set(staffUrl, [200, [vera]])
+  fireEvent.click(screen.getByRole('button', { name: 'Try again' }))
+  await waitFor(() => expect(screen.getByText(/Olga/)).toBeTruthy())
 })

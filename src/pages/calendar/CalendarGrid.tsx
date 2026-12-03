@@ -1,6 +1,7 @@
 import { type ReactNode, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from 'ted-ui/Button'
+import useBreakpoints from 'ted-ui/hooks/useBreakpoints'
 import { ScheduleGrid, visibleRange } from 'ted-ui/ScheduleGrid'
 import { Spinner } from 'ted-ui/Spinner/Spinner'
 import { Typography } from 'ted-ui/Typography'
@@ -9,7 +10,7 @@ import type {
   SlotsControllerSlots200Item as Slot,
   StaffControllerList200Item,
 } from '@/api/generated.schemas'
-import { dateIn, dayLabel } from '@/dates'
+import { dayLabel } from '@/dates'
 import { useNow } from '@/useNow'
 import { type CalendarView, weekDates } from './calendarSearch'
 import { CalendarHeader } from './CalendarHeader'
@@ -35,6 +36,7 @@ export function CalendarGrid({
   timeZone,
   view,
   date,
+  today,
   masters,
   master,
 }: {
@@ -42,12 +44,14 @@ export function CalendarGrid({
   timeZone: string
   view: CalendarView
   date: string
+  today: string
   masters: StaffControllerList200Item[]
   master: StaffControllerList200Item
 }) {
   const { t, i18n } = useTranslation()
   const now = useNow()
   const newButton = useRef<HTMLButtonElement>(null)
+  const { isMobile } = useBreakpoints()
   // Where focus returns after a meeting's dialog: the grid items cannot take it.
   const gridBox = useRef<HTMLDivElement>(null)
   // The new-booking dialog, for the slot that was clicked, if any.
@@ -61,13 +65,25 @@ export function CalendarGrid({
     staffId: view === 'week' ? master.id : undefined,
   })
 
-  // The toolbar stays while the grid loads or fails; «New booking» waits for
-  // the data (what can be booked).
-  const toolbar = (action?: ReactNode) => (
+  // The toolbar stays while the grid loads or fails; «New booking» is off until
+  // the data says what can be booked.
+  const newBooking = (disabled: boolean) => (
+    <Button
+      ref={newButton}
+      variant="solid"
+      colorScheme="blue"
+      fullWidth={isMobile}
+      disabled={disabled}
+      onClick={() => setBooking({})}
+    >
+      {t('calendar.new.button')}
+    </Button>
+  )
+  const toolbar = (action: ReactNode) => (
     <CalendarHeader
       view={view}
       date={date}
-      today={dateIn(now, timeZone) ?? dateIn(now, 'UTC')!}
+      today={today}
       masters={masters}
       master={master}
       action={action}
@@ -77,7 +93,7 @@ export function CalendarGrid({
   if (data.isError) {
     return (
       <>
-        {toolbar()}
+        {toolbar(newBooking(true))}
         <div className={styles.failed}>
           <Typography variant="t4" color="red-300" role="alert">
             {t('calendar.loadFailed')}
@@ -92,7 +108,7 @@ export function CalendarGrid({
   if (!data.appointments || !data.slots) {
     return (
       <>
-        {toolbar()}
+        {toolbar(newBooking(true))}
         <Spinner size="medium" aria-label={t('common.loading')} />
       </>
     )
@@ -148,17 +164,7 @@ export function CalendarGrid({
 
   return (
     <>
-      {toolbar(
-        <Button
-          ref={newButton}
-          variant="solid"
-          colorScheme="blue"
-          disabled={free.length === 0}
-          onClick={() => setBooking({})}
-        >
-          {t('calendar.new.button')}
-        </Button>,
-      )}
+      {toolbar(newBooking(free.length === 0))}
       <GridBox
         key={view === 'week' ? `week|${dates[0]}|${master.id}` : `day|${date}`}
         ref={gridBox}

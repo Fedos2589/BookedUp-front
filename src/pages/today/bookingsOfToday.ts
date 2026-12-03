@@ -1,14 +1,13 @@
 import type { AppointmentsControllerList200Item as Appointment } from '@/api/generated.schemas'
 import { dateIn } from '@/dates'
 
-// The bookings that happen on the business's current day, earliest first; a
-// cancelled one is not "today's".
+// The bookings that happen on the calendar day `today` (the business's clock),
+// earliest first; a cancelled one is not "today's".
 export function bookingsOfToday(
   appointments: Appointment[],
   timeZone: string,
-  now: Date,
+  today: string,
 ): Appointment[] {
-  const today = dateIn(now, timeZone) ?? dateIn(now, 'UTC')
   return appointments
     .filter(
       (a) =>

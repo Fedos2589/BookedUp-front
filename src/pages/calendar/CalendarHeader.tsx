@@ -31,7 +31,7 @@ export function CalendarHeader({
   masters: StaffControllerList200Item[]
   master: StaffControllerList200Item | undefined
   // The page's main action («New booking»), at the end of the toolbar.
-  action?: ReactNode
+  action: ReactNode
 }) {
   const { t, i18n } = useTranslation()
   const navigate = useNavigate({ from: '/calendar' })
@@ -94,7 +94,7 @@ export function CalendarHeader({
           value={view}
           onChange={(v) => go({ view: v })}
         />
-        {action}
+        <div className={styles.action}>{action}</div>
       </div>
     </div>
   )
