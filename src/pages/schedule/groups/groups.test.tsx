@@ -149,7 +149,7 @@ test('groups: a new group is posted with the days, the length and the seats', as
   })
   renderApp('/schedule')
 
-  fireEvent.click(await screen.findByRole('button', { name: '+ Group' }))
+  fireEvent.click(await screen.findByRole('button', { name: 'Add a group' }))
   await fillGroup()
   set(`GET ${api(groupsRoute)}`, [
     200,
@@ -172,7 +172,7 @@ test('groups: saving an empty form asks for the fields and sends nothing', async
   const { calls } = withGroups()
   renderApp('/schedule')
 
-  fireEvent.click(await screen.findByRole('button', { name: '+ Group' }))
+  fireEvent.click(await screen.findByRole('button', { name: 'Add a group' }))
   fireEvent.click(await screen.findByRole('button', { name: 'Save' }))
 
   expect(await screen.findByText('Pick at least one day')).toBeTruthy()
@@ -228,7 +228,7 @@ test('groups: a clash with another session names it and keeps the dialog', async
   })
   renderApp('/schedule')
 
-  fireEvent.click(await screen.findByRole('button', { name: '+ Group' }))
+  fireEvent.click(await screen.findByRole('button', { name: 'Add a group' }))
   await fillGroup()
   fireEvent.click(screen.getByRole('button', { name: 'Save' }))
 
@@ -266,7 +266,7 @@ test('groups: with only the days missing, focus goes to the days', async () => {
   withGroups()
   renderApp('/schedule')
 
-  fireEvent.click(await screen.findByRole('button', { name: '+ Group' }))
+  fireEvent.click(await screen.findByRole('button', { name: 'Add a group' }))
   fireEvent.change(await screen.findByLabelText('Name'), {
     target: { value: 'Chess' },
   })
@@ -304,7 +304,7 @@ test('groups: a 409 without a name for the clash gets the general message', asyn
   withGroups({ [`POST ${api(groupsRoute)}`]: [409, { statusCode: 409 }] })
   renderApp('/schedule')
 
-  fireEvent.click(await screen.findByRole('button', { name: '+ Group' }))
+  fireEvent.click(await screen.findByRole('button', { name: 'Add a group' }))
   await fillGroup()
   fireEvent.click(screen.getByRole('button', { name: 'Save' }))
 
@@ -583,7 +583,7 @@ test('one-off sessions: deleting one over live bookings says how many', async ()
 
 async function fillSession() {
   fireEvent.click(
-    await screen.findByRole('button', { name: '+ One-off session' }),
+    await screen.findByRole('button', { name: 'Add a one-off session' }),
   )
   fireEvent.change(await screen.findByLabelText('Name'), {
     target: { value: ' Open day ' },
@@ -652,7 +652,7 @@ test('one-off sessions: an empty form says what is missing and sends nothing', a
   renderApp('/schedule')
 
   fireEvent.click(
-    await screen.findByRole('button', { name: '+ One-off session' }),
+    await screen.findByRole('button', { name: 'Add a one-off session' }),
   )
   fireEvent.click(await screen.findByRole('button', { name: 'Save' }))
 
@@ -666,7 +666,7 @@ test('one-off sessions: a session that is already over is refused before the req
   renderApp('/schedule')
 
   fireEvent.click(
-    await screen.findByRole('button', { name: '+ One-off session' }),
+    await screen.findByRole('button', { name: 'Add a one-off session' }),
   )
   fireEvent.change(await screen.findByLabelText('Name'), {
     target: { value: 'Open day' },

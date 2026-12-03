@@ -229,7 +229,7 @@ schedule tests.
 
 **Check:** `npm test -- schedule`. Commit `style(schedule): the step on top, dates and time off apart`.
 
-### - [ ] C11: «Группы» tab check
+### - [x] C11: «Группы» tab check
 
 **Files:** `src/pages/schedule/groups/*` — read only, screenshot.
 
