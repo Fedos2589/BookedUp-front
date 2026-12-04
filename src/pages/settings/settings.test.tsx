@@ -20,11 +20,13 @@ test('the settings show the business, its booking page and its time zone', async
     await screen.findByRole('heading', { name: 'Business settings' }),
   ).toBeTruthy()
   expect(screen.getByText('Judo Kids')).toBeTruthy()
-  const bookingPage = screen.getByRole('link', {
-    name: `${window.location.host}/book/judo-kids`,
-  })
-  expect(bookingPage.getAttribute('href')).toBe('/book/judo-kids')
-  expect(screen.getByText('Asia/Bangkok')).toBeTruthy()
+  expect(
+    screen.getByText(`${window.location.host}/book/judo-kids`),
+  ).toBeTruthy()
+  expect(screen.getByRole('button', { name: 'Copy link' })).toBeTruthy()
+  // The zone in words, not the IANA id.
+  expect(screen.getByText(/^Indochina Time \(UTC\+7\)$/)).toBeTruthy()
+  expect(screen.queryByText('Asia/Bangkok')).toBeNull()
   expect(screen.getByText(/^It’s \d\d:\d\d there now$/)).toBeTruthy()
   // Everything shown comes with GET /me (review of #4): no other request.
   await waitFor(() =>

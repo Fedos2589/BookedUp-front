@@ -8,25 +8,24 @@ import { renderApp } from '@/test/renderApp'
 afterEach(cleanup)
 
 const REMINDERS = `PUT /api/businesses/${account.businesses[0].id}/reminders`
-const box = (name: string) => screen.getByRole('checkbox', { name })
-// happy-dom runs a click on the box inside its label twice; the label's text once.
-const tick = (name: string) => fireEvent.click(screen.getByText(name))
+const chip = (name: string) => screen.getByRole('button', { name })
+const tick = (name: string) => fireEvent.click(chip(name))
 
 test('the settings show the business reminder times, a 4th is not allowed', async () => {
   fakeApi({ 'GET /api/me': [200, account] })
   renderApp('/settings')
   await screen.findByRole('heading', { name: 'Reminders to clients' })
 
-  expect(box('24 hours before').getAttribute('aria-checked')).toBe('true')
+  expect(chip('24 hours before').getAttribute('aria-pressed')).toBe('true')
   tick('1 hour before')
   tick('2 hours before')
   await waitFor(() =>
-    expect(box('3 hours before').getAttribute('aria-disabled')).toBe('true'),
+    expect(chip('3 hours before').getAttribute('aria-disabled')).toBe('true'),
   )
-  expect(box('48 hours before').getAttribute('aria-disabled')).toBe('true')
+  expect(chip('48 hours before').getAttribute('aria-disabled')).toBe('true')
   // A checked one can still be unchecked.
-  expect(box('24 hours before').getAttribute('aria-disabled')).not.toBe('true')
-  expect(screen.getByText('Up to 3')).toBeTruthy()
+  expect(chip('24 hours before').getAttribute('aria-disabled')).not.toBe('true')
+  expect(screen.getByText('Up to 3 times')).toBeTruthy()
 })
 
 test('save sends the offsets sorted and says so', async () => {
@@ -101,7 +100,7 @@ test('a newer saved choice from /me replaces the untouched form', async () => {
   await queryClient.invalidateQueries()
 
   await waitFor(() =>
-    expect(box('1 hour before').getAttribute('aria-checked')).toBe('true'),
+    expect(chip('1 hour before').getAttribute('aria-pressed')).toBe('true'),
   )
   // Nothing was typed, so there is nothing to save.
   expect(

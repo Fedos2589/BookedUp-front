@@ -3,20 +3,15 @@ import { useId, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ActionBar } from 'ted-ui/ActionBar'
 import { Button } from 'ted-ui/Button'
-import { Checkbox } from 'ted-ui/Checkbox'
 import { LiveRegion } from 'ted-ui/LiveRegion/LiveRegion'
+import { TagSelect } from 'ted-ui/TagSelect'
 import { Typography } from 'ted-ui/Typography'
 
 import { getMeControllerMeQueryKey } from '@/api/account/account'
 import { useBusinessControllerSetReminders } from '@/api/businesses/businesses'
 import { useCurrentBusiness } from '@/business/currentBusiness'
 import { useUnsavedInput } from '@/pwa/unsavedInput'
-import {
-  knownOffsets,
-  MAX_OFFSETS,
-  REMINDER_OFFSETS,
-  withOffset,
-} from './reminderOffsets'
+import { knownOffsets, MAX_OFFSETS, REMINDER_OFFSETS } from './reminderOffsets'
 import styles from './SettingsPage.module.scss'
 
 // When the clients' reminders go out: up to three of the back's fixed times.
@@ -64,24 +59,28 @@ export function ReminderTimes() {
       <Typography variant="h5" component="h2">
         {t('settings.reminders.title')}
       </Typography>
-      {REMINDER_OFFSETS.map((offset) => (
-        <Checkbox
-          key={offset}
-          label={t('settings.reminders.before', { count: offset / 60 })}
-          checked={chosen.includes(offset)}
-          disabled={full && !chosen.includes(offset)}
-          aria-describedby={hintId}
-          onCheckedChange={(on) => {
-            save.reset()
-            setChosen(withOffset(chosen, offset, on))
-          }}
-        />
-      ))}
-      <Typography variant="t4" color="grey-400" id={hintId}>
-        {chosen.length
-          ? t('settings.reminders.limit', { max: MAX_OFFSETS })
-          : t('settings.reminders.none')}
+      <Typography variant="t3" color="grey-500" id={hintId}>
+        {t('settings.reminders.hint', { max: MAX_OFFSETS })}
       </Typography>
+      <TagSelect
+        align="start"
+        aria-labelledby={hintId}
+        options={REMINDER_OFFSETS.map((offset) => ({
+          value: offset,
+          label: t('settings.reminders.before', { count: offset / 60 }),
+          disabled: full && !chosen.includes(offset),
+        }))}
+        value={chosen}
+        onChange={(next) => {
+          save.reset()
+          setChosen(knownOffsets(next))
+        }}
+      />
+      {!chosen.length && (
+        <Typography variant="t4" color="grey-400">
+          {t('settings.reminders.none')}
+        </Typography>
+      )}
       {save.isError && (
         <Typography variant="t4" color="red-300">
           {failed}
@@ -92,7 +91,7 @@ export function ReminderTimes() {
         message={failed || savedNote}
         politeness={failed ? 'assertive' : 'polite'}
       />
-      <ActionBar>
+      <ActionBar flush>
         <Button
           type="submit"
           variant="solid"

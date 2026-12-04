@@ -188,14 +188,13 @@
   "settings": {
     "title": "Business settings",
     "name": "Name",
-    "bookingPage": "Booking page",
     "timeZone": "Time zone",
     "localTime": "It’s {{time}} there now",
     "reminders": {
       "title": "Reminders to clients",
       "before_one": "{{count}} hour before",
       "before_other": "{{count}} hours before",
-      "limit": "Up to {{max}}",
+      "hint": "Up to {{max}} times",
       "none": "Clients get no reminders",
       "saved": "Saved"
     }

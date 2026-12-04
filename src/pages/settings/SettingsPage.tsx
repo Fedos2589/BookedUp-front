@@ -1,10 +1,11 @@
-import { Link, Navigate } from '@tanstack/react-router'
+import { Navigate } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
 import { Typography } from 'ted-ui/Typography'
 
+import { BookingLinkCard } from '@/business/BookingLinkCard'
 import { useCurrentBusiness } from '@/business/currentBusiness'
 import { roleCan } from '@/business/roles'
-import { timeIn } from '@/dates'
+import { timeIn, zoneNameIn } from '@/dates'
 import { useNow } from '@/useNow'
 import { ReminderTimes } from './ReminderTimes'
 import styles from './SettingsPage.module.scss'
@@ -13,7 +14,7 @@ import styles from './SettingsPage.module.scss'
 // come with GET /me and are read-only; the reminder times are edited here.
 // The owner's and the admins' page, not a master's (roles.ts).
 export function SettingsPage() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const business = useCurrentBusiness()
   const now = useNow()
 
@@ -40,24 +41,13 @@ export function SettingsPage() {
         </div>
         <div className={styles.field}>
           <Typography variant="t4" component="dt" color="grey-400">
-            {t('settings.bookingPage')}
-          </Typography>
-          <Typography variant="t3" component="dd" className={styles.value}>
-            <Link
-              to="/book/$businessSlug"
-              params={{ businessSlug: business.slug }}
-              className={styles.link}
-            >
-              {`${window.location.host}/book/${business.slug}`}
-            </Link>
-          </Typography>
-        </div>
-        <div className={styles.field}>
-          <Typography variant="t4" component="dt" color="grey-400">
             {t('settings.timeZone')}
           </Typography>
           <dd className={styles.value}>
-            <Typography variant="t3">{business.timeZone}</Typography>
+            <Typography variant="t3">
+              {zoneNameIn(business.timeZone, i18n.language, now) ??
+                business.timeZone}
+            </Typography>
             {localTime && (
               <Typography variant="t4" color="grey-400">
                 {t('settings.localTime', { time: localTime })}
@@ -66,6 +56,7 @@ export function SettingsPage() {
           </dd>
         </div>
       </dl>
+      <BookingLinkCard slug={business.slug} />
       <ReminderTimes />
     </main>
   )

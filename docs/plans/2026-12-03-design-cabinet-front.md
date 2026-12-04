@@ -308,7 +308,7 @@ schedule tests.
 
 **Check:** `npm test -- team`. Commit `feat(team): one «add» and «I'm a master too»`.
 
-### - [ ] C16: settings (item 11, without the kit)
+### - [x] C16: settings (item 11, without the kit)
 
 **Files:** `src/pages/settings/SettingsPage.tsx`, `ReminderTimes.tsx`, `SettingsPage.module.scss`;
 locales (`settings.reminders.hint` «Можно выбрать до трёх»); tests.
