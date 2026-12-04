@@ -52,7 +52,7 @@ export function PushRow({ pushKey, endpoints, onChanged }: Props) {
             : undefined
         }
         on={on}
-        loading={asking || pushOn.isPending || pushOff.isPending}
+        pending={asking || pushOn.isPending || pushOff.isPending}
         onTurnOn={() => {
           setFailed(false)
           void turnOn(

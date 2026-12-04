@@ -153,7 +153,7 @@ test('a client turns email reminders on at the done screen', async ({
     page.getByRole('heading', { name: 'You are booked' }),
   ).toBeVisible()
 
-  await page.getByRole('button', { name: 'Turn on Email' }).click()
+  await page.getByRole('switch', { name: 'Email', checked: false }).click()
   await page.getByRole('textbox', { name: 'Email' }).fill('ira@example.com')
   await page.getByRole('button', { name: 'Save' }).click()
 
@@ -161,7 +161,7 @@ test('a client turns email reminders on at the done screen', async ({
     page.getByText('i***@example.com', { exact: true }),
   ).toBeVisible()
   await expect(
-    page.getByRole('button', { name: 'Turn off Email' }),
+    page.getByRole('switch', { name: 'Email', checked: true }),
   ).toBeVisible()
   expect(requests).toEqual(['email on ira@example.com'])
 })
@@ -240,9 +240,9 @@ test('an owner sets the reminder times and turns their email off', async ({
   await expect(page.getByText('Saved', { exact: true })).toBeVisible()
 
   await page.goto('/notifications')
-  await page.getByRole('button', { name: 'Turn off Email' }).click()
+  await page.getByRole('switch', { name: 'Email', checked: true }).click()
   await expect(
-    page.getByRole('button', { name: 'Turn on Email' }),
+    page.getByRole('switch', { name: 'Email', checked: false }),
   ).toBeVisible()
 
   expect(requests).toEqual(['reminders 120,1440', 'my email false'])

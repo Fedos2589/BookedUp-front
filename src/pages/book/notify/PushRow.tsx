@@ -48,7 +48,7 @@ export function PushRow({
       icon={<RiNotification3Line size={20} />}
       label={t('notify.push')}
       on={!!here && endpoints.includes(here)}
-      loading={asking || pushOn.isPending || pushOff.isPending}
+      pending={asking || pushOn.isPending || pushOff.isPending}
       onTurnOn={() =>
         void turnOn(
           (subscription) =>

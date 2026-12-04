@@ -117,7 +117,7 @@ export function NotifyMe({
               icon={<RiTelegramLine size={20} />}
               label={t('notify.telegram')}
               on={notifications.telegram}
-              loading={telegram.isPending || telegramOff.isPending}
+              pending={telegram.isPending || telegramOff.isPending}
               onTurnOn={() => {
                 telegramOff.reset()
                 telegram.mutate({ token, data: { locale } })
@@ -154,7 +154,7 @@ export function NotifyMe({
               }
               note={t('notify.whatsappNote')}
               on={notifications.whatsapp}
-              loading={whatsappOn.isPending || whatsappOff.isPending}
+              pending={whatsappOn.isPending || whatsappOff.isPending}
               onTurnOn={() => whatsappOn.mutate({ token, data: { locale } })}
               onTurnOff={() => whatsappOff.mutate({ token })}
             />

@@ -393,7 +393,7 @@ is really on; `pending` while its follow-up runs; giving up → back to off. Fli
 follow-up** (what «Включить» did); flipping off = today's «Выключить». Children (links, forms, hints)
 show while the row is off or pending. Check for each: `npm test -- <its files>`; commit as named.
 
-### - [ ] C21a: `ChannelRow` is a switch; the one-step channels
+### - [x] C21a: `ChannelRow` is a switch; the one-step channels
 
 **Files:** `src/notify/ChannelRow.tsx` (+ scss) — prop `loading` → `pending`, `Switch` instead of the
 two buttons; the users that just call the back: `src/pages/notifications/MyChannels.tsx` (email),

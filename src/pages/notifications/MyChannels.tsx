@@ -45,7 +45,7 @@ export function MyChannels({ mine, address }: Props) {
             label={t('notify.email')}
             address={address}
             on={email}
-            loading={setEmail.isPending}
+            pending={setEmail.isPending}
             onTurnOn={() => setEmail.mutate({ data: { email: true } })}
             onTurnOff={() => setEmail.mutate({ data: { email: false } })}
           />

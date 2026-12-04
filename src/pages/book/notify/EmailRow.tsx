@@ -28,7 +28,7 @@ export function EmailRow({ token, locale, email, mutation }: Props) {
       label={label}
       address={email ?? undefined}
       on={email !== null}
-      loading={emailOff.isPending}
+      pending={emailOff.isPending}
       onTurnOn={() => setOpen(true)}
       onTurnOff={() => emailOff.mutate({ token })}
     >
