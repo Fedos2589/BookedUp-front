@@ -839,7 +839,7 @@ test('a full meeting named in the address is not bookable: step 2', async () => 
   expect(screen.queryByText('Your details')).toBeNull()
 })
 
-test('step 4: turning on WhatsApp for the new booking switches the row to «On»', async () => {
+test('step 4: turning on WhatsApp for the new booking switches the row to «Turn off»', async () => {
   let on = false
   const api = fakeApi({
     [BUSINESS]: [200, business],
@@ -868,7 +868,9 @@ test('step 4: turning on WhatsApp for the new booking switches the row to «On»
   fireEvent.click(
     await screen.findByRole('button', { name: 'Turn on WhatsApp' }),
   )
-  expect(await screen.findByText('On')).toBeTruthy()
+  expect(
+    await screen.findByRole('button', { name: 'Turn off WhatsApp' }),
+  ).toBeTruthy()
   expect(
     api.calls.find((c) => c.route === 'PUT /api/public/bookings/abc/whatsapp')
       ?.body,

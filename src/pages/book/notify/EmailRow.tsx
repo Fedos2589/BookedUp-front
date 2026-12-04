@@ -25,7 +25,8 @@ export function EmailRow({ token, locale, email, mutation }: Props) {
   return (
     <ChannelRow
       icon={<RiMailLine size={20} />}
-      label={email ? `${label} ${email}` : label}
+      label={label}
+      address={email ?? undefined}
       on={email !== null}
       loading={emailOff.isPending}
       onTurnOn={() => setOpen(true)}

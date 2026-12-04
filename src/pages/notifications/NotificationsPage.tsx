@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { Spinner } from 'ted-ui/Spinner/Spinner'
 import { Typography } from 'ted-ui/Typography'
 
+import { useMeControllerMe } from '@/api/account/account'
 import { useMyNotificationsControllerGet } from '@/api/notifications/notifications'
 import { AllOnline } from './AllOnline'
 import { MyChannels } from './MyChannels'
@@ -13,6 +14,7 @@ import styles from './Notifications.module.scss'
 export function NotificationsPage() {
   const { t } = useTranslation()
   const mine = useMyNotificationsControllerGet()
+  const { data: account } = useMeControllerMe()
 
   return (
     <main className={styles.page}>
@@ -25,7 +27,9 @@ export function NotificationsPage() {
           {t('notifications.loadFailed')}
         </Typography>
       )}
-      {mine.data && <MyChannels mine={mine.data} />}
+      {mine.data && account && (
+        <MyChannels mine={mine.data} address={account.user.email} />
+      )}
       <AllOnline />
     </main>
   )

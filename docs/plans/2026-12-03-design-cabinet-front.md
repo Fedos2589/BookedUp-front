@@ -323,7 +323,7 @@ locales (`settings.reminders.hint` «Можно выбрать до трёх»);
 
 **Check:** `npm test -- settings`. Commit `style(settings): link card, zone in words, chips`.
 
-### - [ ] C17: notifications — the address instead of «Включено», «О чём сообщать» (item 12)
+### - [x] C17: notifications — the address instead of «Включено», «О чём сообщать» (item 12)
 
 **Files:** `src/notify/ChannelRow.tsx` (+ scss), `src/pages/notifications/MyChannels.tsx`,
 `TelegramRow.tsx`, `AllOnline.tsx`, `src/pages/book/notify/EmailRow.tsx` (and other `ChannelRow`

@@ -9,6 +9,8 @@ type Props = {
   // A Remix icon of the channel; decorative, the label names it.
   icon: ReactNode
   label: string
+  // What the channel reaches (an email, a @username), shown while it is on.
+  address?: string
   note?: string
   on: boolean
   loading: boolean
@@ -19,11 +21,12 @@ type Props = {
   children?: ReactNode
 }
 
-// One channel: icon and name, then «Turn on» while it is off, «On» and
-// «Turn off» once it is on.
+// One channel: icon and name, then «Turn on» while it is off; once it is on,
+// its address under the name (if known) and «Turn off».
 export function ChannelRow({
   icon,
   label,
+  address,
   note,
   on,
   loading,
@@ -38,27 +41,29 @@ export function ChannelRow({
         <span className={styles.icon} aria-hidden="true">
           {icon}
         </span>
-        <Typography variant="t2" className={styles.label}>
-          {label}
-        </Typography>
-        {on ? (
-          <>
-            <Typography variant="t3" color="grey-500">
-              {t('notify.on')}
+        <div className={styles.label}>
+          <Typography variant="t2" component="div">
+            {label}
+          </Typography>
+          {on && address && (
+            <Typography variant="t3" color="grey-500" component="div">
+              {address}
             </Typography>
-            {onTurnOff && (
-              <Button
-                size="small"
-                variant="ghost"
-                colorScheme="blue"
-                loading={loading}
-                aria-label={t('notify.turnOffChannel', { label })}
-                onClick={onTurnOff}
-              >
-                {t('notify.turnOff')}
-              </Button>
-            )}
-          </>
+          )}
+        </div>
+        {on ? (
+          onTurnOff && (
+            <Button
+              size="small"
+              variant="ghost"
+              colorScheme="blue"
+              loading={loading}
+              aria-label={t('notify.turnOffChannel', { label })}
+              onClick={onTurnOff}
+            >
+              {t('notify.turnOff')}
+            </Button>
+          )
         ) : (
           <Button
             size="small"
