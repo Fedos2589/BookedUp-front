@@ -1,5 +1,5 @@
 import { RiMailLine } from '@remixicon/react'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { usePublicBookingControllerEmailOff } from '@/api/public-booking/public-booking'
@@ -21,6 +21,7 @@ type Props = {
 export function EmailRow({ token, locale, email, mutation }: Props) {
   const { t } = useTranslation()
   const [open, setOpen] = useState(false)
+  const switchRef = useRef<HTMLButtonElement>(null)
   const emailOff = usePublicBookingControllerEmailOff({ mutation })
   const label = t('notify.email')
   return (
@@ -29,8 +30,10 @@ export function EmailRow({ token, locale, email, mutation }: Props) {
       label={label}
       address={email ?? undefined}
       on={email !== null}
-      // The open field is the follow-up the switch waits for.
-      pending={open || emailOff.isPending}
+      switchRef={switchRef}
+      // The open field is the follow-up the switch waits for; once the booking
+      // says the address is saved (also from another tab) there is nothing to wait for.
+      pending={(open && email === null) || emailOff.isPending}
       onTurnOn={() => setOpen(true)}
       onTurnOff={() => emailOff.mutate({ token })}
     >
@@ -40,7 +43,11 @@ export function EmailRow({ token, locale, email, mutation }: Props) {
           locale={locale}
           mutation={mutation}
           onSaved={() => setOpen(false)}
-          onCancel={() => setOpen(false)}
+          onCancel={() => {
+            setOpen(false)
+            // The button that had the focus goes away with the field.
+            switchRef.current?.focus()
+          }}
         />
       )}
     </ChannelRow>

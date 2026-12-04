@@ -191,7 +191,7 @@ test('Telegram: turning off sends DELETE, the row shows off without the spent li
 })
 
 // The booking is read like the parent does: the row follows its answers.
-function WithBooking() {
+function WithBooking({ channels = ALL }: { channels?: typeof ALL }) {
   const booking = useQuery({
     ...getPublicBookingControllerManagedQueryOptions('tok'),
     enabled: false,
@@ -203,7 +203,7 @@ function WithBooking() {
     <NotifyMe
       slug="judo"
       token="tok"
-      channels={ALL}
+      channels={channels}
       notifications={notifications}
       pushKey={null}
       phone="+7 *** ***-12-34"
@@ -485,6 +485,138 @@ test('email: the switch waits while the field is open, Cancel returns it to off'
       .getByRole('switch', { name: 'Email', checked: false })
       .getAttribute('aria-busy'),
   ).toBeNull()
+})
+
+const WITH_EMAIL = { ...ALL, email: true }
+
+test('email: Save keeps the switch waiting until the booking says it is on', async () => {
+  let release: () => void = () => {}
+  let saved = false
+  fakeApi({
+    [`PUT ${EMAIL}`]: () => {
+      saved = true
+      return [204]
+    },
+    [MANAGED]: () =>
+      new Promise((resolve) => {
+        release = () =>
+          resolve([
+            200,
+            {
+              notifications: {
+                ...OFF,
+                email: saved ? 'a***@example.com' : null,
+              },
+            },
+          ])
+      }),
+  })
+  render(
+    <QueryClientProvider
+      client={
+        new QueryClient({ defaultOptions: { queries: { retry: false } } })
+      }
+    >
+      <WithBooking channels={WITH_EMAIL} />
+    </QueryClientProvider>,
+  )
+  fireEvent.click(screen.getByRole('switch', { name: 'Email' }))
+  fireEvent.change(screen.getByRole('textbox', { name: 'Email' }), {
+    target: { value: 'ann@example.com' },
+  })
+  fireEvent.click(screen.getByRole('button', { name: 'Save' }))
+
+  // Saved, the booking is being read again: still waiting, never «off».
+  await waitFor(() => expect(saved).toBe(true))
+  await waitFor(() => expect(release).not.toBe(undefined))
+  expect(
+    screen.getByRole('switch', { name: 'Email' }).getAttribute('aria-busy'),
+  ).toBe('true')
+
+  release()
+  expect(
+    await screen.findByRole('switch', { name: 'Email', checked: true }),
+  ).toBeTruthy()
+})
+
+test('email: the booking turning out to have an address ends the wait, the field open or not', async () => {
+  let saved = false
+  fakeApi({
+    [MANAGED]: () => [
+      200,
+      { notifications: { ...OFF, email: saved ? 'a***@example.com' : null } },
+    ],
+  })
+  const queryClient = new QueryClient({
+    defaultOptions: { queries: { retry: false } },
+  })
+  render(
+    <QueryClientProvider client={queryClient}>
+      <WithBooking channels={WITH_EMAIL} />
+    </QueryClientProvider>,
+  )
+  fireEvent.click(screen.getByRole('switch', { name: 'Email' }))
+  expect(screen.getByRole('textbox', { name: 'Email' })).toBeTruthy()
+
+  // Saved in another tab; this one reads the booking again.
+  saved = true
+  await queryClient.fetchQuery({
+    ...getPublicBookingControllerManagedQueryOptions('tok'),
+    staleTime: 0,
+  })
+  const row = await screen.findByRole('switch', {
+    name: 'Email',
+    checked: true,
+  })
+  expect(row.getAttribute('aria-busy')).toBeNull()
+})
+
+test('email: Cancel gives the focus back to the switch', async () => {
+  fakeApi({ [MANAGED]: [200, {}] })
+  showPush()
+  fireEvent.click(await screen.findByRole('switch', { name: 'Email' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Cancel' }))
+  expect(document.activeElement).toBe(
+    screen.getByRole('switch', { name: 'Email' }),
+  )
+})
+
+test('Telegram: Cancel gives the focus back to the switch, and the bot connecting later is still noticed', async () => {
+  let on = false
+  fakeApi({
+    [TELEGRAM]: [201, { url: 'https://t.me/bot?start=abc' }],
+    [MANAGED]: () => [200, { notifications: { ...OFF, telegram: on } }],
+  })
+  render(
+    <QueryClientProvider
+      client={
+        new QueryClient({ defaultOptions: { queries: { retry: false } } })
+      }
+    >
+      <WithBooking />
+    </QueryClientProvider>,
+  )
+  fireEvent.click(screen.getByRole('switch', { name: 'Telegram' }))
+  await screen.findByRole('link', { name: 'Open Telegram' })
+  fireEvent.click(screen.getByRole('button', { name: 'Cancel' }))
+  await waitFor(() =>
+    expect(screen.queryByRole('link', { name: 'Open Telegram' })).toBeNull(),
+  )
+  expect(document.activeElement).toBe(
+    screen.getByRole('switch', { name: 'Telegram' }),
+  )
+
+  // The bot was started from the tab that was already open; coming back
+  // to this one reads the booking again.
+  on = true
+  Object.defineProperty(document, 'visibilityState', {
+    value: 'visible',
+    configurable: true,
+  })
+  document.dispatchEvent(new Event('visibilitychange'))
+  expect(
+    await screen.findByRole('switch', { name: 'Telegram', checked: true }),
+  ).toBeTruthy()
 })
 
 test('email: on shows the masked address and turning off sends DELETE', async () => {

@@ -50,6 +50,7 @@ export function AllOnline() {
       <Switch
         label={t('notifications.allOnline')}
         checked={checked}
+        pending={save.isPending}
         onCheckedChange={(allOnline) =>
           save.mutate({ businessId: business.id, data: { allOnline } })
         }

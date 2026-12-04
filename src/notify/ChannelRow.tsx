@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import type { ReactNode, Ref } from 'react'
 import { Switch } from 'ted-ui/Switch'
 import { Typography } from 'ted-ui/Typography'
 
@@ -16,6 +16,8 @@ type Props = {
   pending: boolean
   onTurnOn: () => void
   onTurnOff: () => void
+  // For giving the focus back to the switch when a follow-up is cancelled.
+  switchRef?: Ref<HTMLButtonElement>
   // Shown under the row while the channel is off (e.g. a link to follow).
   children?: ReactNode
 }
@@ -31,6 +33,7 @@ export function ChannelRow({
   pending,
   onTurnOn,
   onTurnOff,
+  switchRef,
   children,
 }: Props) {
   return (
@@ -42,7 +45,8 @@ export function ChannelRow({
         <Switch
           className={styles.switch}
           label={label}
-          hint={on ? address : undefined}
+          ref={switchRef}
+          hint={on && address ? address : undefined}
           checked={on}
           pending={pending}
           onCheckedChange={(next) => (next ? onTurnOn() : onTurnOff())}

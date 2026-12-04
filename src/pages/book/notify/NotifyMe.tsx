@@ -1,5 +1,5 @@
 import { useQueryClient } from '@tanstack/react-query'
-import { useEffect, useEffectEvent, useState } from 'react'
+import { useEffect, useEffectEvent, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { RiTelegramLine, RiWhatsappLine } from '@remixicon/react'
 import { Button } from 'ted-ui/Button'
@@ -50,6 +50,9 @@ export function NotifyMe({
   const queryClient = useQueryClient()
   const [locked, setLocked] = useState(false)
   const [failed, setFailed] = useState(false)
+  // A link was given out and the channel is not off again: «Cancel» hides the
+  // link, but the bot may still be started from the tab that is already open.
+  const [telegramAsked, setTelegramAsked] = useState(false)
   const locale = currentLanguage(i18n.language)
 
   // fetchQuery, not refetch/invalidate: those skip a query nobody watches or
@@ -81,7 +84,10 @@ export function NotifyMe({
   }
   const mutation = { onMutate: () => setFailed(false), onError }
   // A telegram-link answer changes nothing on the booking: no refetch after it.
-  const telegram = usePublicBookingControllerTelegramLink({ mutation })
+  const telegram = usePublicBookingControllerTelegramLink({
+    mutation: { ...mutation, onSuccess: () => setTelegramAsked(true) },
+  })
+  const telegramSwitch = useRef<HTMLButtonElement>(null)
   const rowMutation = { ...mutation, onSettled: refetchBooking }
   const rowOptions = { mutation: rowMutation }
   const telegramOff = usePublicBookingControllerTelegramOff(rowOptions)
@@ -93,7 +99,6 @@ export function NotifyMe({
   const onVisible = useEffectEvent(() => {
     if (document.visibilityState === 'visible') void refetchBooking()
   })
-  const telegramAsked = telegram.data !== undefined
   useEffect(() => {
     if (!telegramAsked) return
     document.addEventListener('visibilitychange', onVisible)
@@ -117,6 +122,7 @@ export function NotifyMe({
               icon={<RiTelegramLine size={20} />}
               label={t('notify.telegram')}
               on={notifications.telegram}
+              switchRef={telegramSwitch}
               // The link is offered and the bot has not confirmed yet: waiting.
               pending={
                 telegram.isPending ||
@@ -130,6 +136,7 @@ export function NotifyMe({
               onTurnOff={() => {
                 // The old link's token is spent: never offer it again.
                 telegram.reset()
+                setTelegramAsked(false)
                 telegramOff.mutate({ token })
               }}
             >
@@ -149,9 +156,13 @@ export function NotifyMe({
                   </Button>
                   <Button
                     variant="ghost"
-                    colorScheme="blue"
+                    colorScheme="grey"
                     fullWidth
-                    onClick={() => telegram.reset()}
+                    onClick={() => {
+                      telegram.reset()
+                      // The button that had the focus goes away with the link.
+                      telegramSwitch.current?.focus()
+                    }}
                   >
                     {t('common.cancel')}
                   </Button>

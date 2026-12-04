@@ -40,7 +40,6 @@ export function EmailForm({
   const emailOn = usePublicBookingControllerEmailOn({
     mutation: {
       ...mutation,
-      onSuccess: onSaved,
       onError: (error) => {
         if (error instanceof ApiError && error.status === 400)
           form.setError(
@@ -58,7 +57,12 @@ export function EmailForm({
       className={styles.emailForm}
       noValidate
       onSubmit={form.handleSubmit((data) =>
-        emailOn.mutate({ token, data: { ...data, locale } }),
+        emailOn.mutate(
+          { token, data: { ...data, locale } },
+          // After the hook's onSettled has refetched the booking: until then the
+          // switch keeps waiting instead of showing «off».
+          { onSuccess: onSaved },
+        ),
       )}
     >
       <Input
@@ -82,7 +86,7 @@ export function EmailForm({
         <Button
           type="button"
           variant="ghost"
-          colorScheme="blue"
+          colorScheme="grey"
           onClick={onCancel}
         >
           {t('common.cancel')}

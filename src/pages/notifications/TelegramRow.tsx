@@ -1,4 +1,5 @@
 import { RiTelegramLine } from '@remixicon/react'
+import { useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from 'ted-ui/Button'
 import { Typography } from 'ted-ui/Typography'
@@ -19,6 +20,7 @@ type Props = { connected: boolean; onChanged: () => void }
 export function TelegramRow({ connected, onChanged }: Props) {
   const { t } = useTranslation()
   const link = useTelegramLinkControllerLink()
+  const switchRef = useRef<HTMLButtonElement>(null)
   const off = useMyNotificationsControllerTelegramOff({
     // The old link's token is spent: never offer it again.
     mutation: { onSuccess: () => link.reset(), onSettled: onChanged },
@@ -30,6 +32,7 @@ export function TelegramRow({ connected, onChanged }: Props) {
         icon={<RiTelegramLine size={20} />}
         label={t('notify.telegram')}
         on={connected}
+        switchRef={switchRef}
         // The link is offered and the bot has not confirmed yet: waiting.
         pending={link.isPending || off.isPending || (!connected && !!link.data)}
         onTurnOn={() => {
@@ -43,21 +46,25 @@ export function TelegramRow({ connected, onChanged }: Props) {
       >
         {link.data && (
           <div className={styles.wait}>
-            <Typography variant="t2">
-              <a
-                className={styles.link}
-                href={link.data.url}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {t('notify.openTelegram')}
-              </a>
-            </Typography>
+            <Button
+              size="small"
+              href={link.data.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              variant="solid"
+              colorScheme="blue"
+            >
+              {t('notify.openTelegram')}
+            </Button>
             <Button
               size="small"
               variant="ghost"
-              colorScheme="blue"
-              onClick={() => link.reset()}
+              colorScheme="grey"
+              onClick={() => {
+                link.reset()
+                // The button that had the focus goes away with the link.
+                switchRef.current?.focus()
+              }}
             >
               {t('common.cancel')}
             </Button>

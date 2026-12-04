@@ -172,6 +172,24 @@ test('Telegram: the switch waits for the bot, Cancel puts it back off', async ()
   ).toBeNull()
 })
 
+test('Telegram: Cancel gives the focus back to the switch', async () => {
+  const api = page()
+  api.set('POST /api/me/telegram-link', [
+    201,
+    { url: 'https://t.me/bot?start=abc' },
+  ])
+  renderApp('/notifications')
+
+  fireEvent.click(
+    await screen.findByRole('switch', { name: 'Telegram', checked: false }),
+  )
+  await screen.findByRole('link', { name: 'Open Telegram' })
+  fireEvent.click(screen.getByRole('button', { name: 'Cancel' }))
+  expect(document.activeElement).toBe(
+    screen.getByRole('switch', { name: 'Telegram' }),
+  )
+})
+
 test('Telegram connected can be disconnected', async () => {
   const api = page({ telegram: true })
   api.set('DELETE /api/me/notifications/telegram', [204])
