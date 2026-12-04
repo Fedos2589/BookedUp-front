@@ -1,6 +1,7 @@
 import { RiAddLine, RiDeleteBinLine } from '@remixicon/react'
 import { Controller, useFormContext, useWatch } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
+import useBreakpoints from 'ted-ui/hooks/useBreakpoints'
 import { IconButton } from 'ted-ui/IconButton/IconButton'
 import { TimePicker } from 'ted-ui/TimePicker'
 
@@ -25,6 +26,8 @@ export function IntervalRow({
   onRemove: () => void
 }) {
   const { t } = useTranslation()
+  // 32px fields on a phone: two of them and the buttons are a row there.
+  const size = useBreakpoints().isMobile ? 'small' : undefined
   const {
     control,
     getValues,
@@ -42,6 +45,7 @@ export function IntervalRow({
         render={({ field }) => (
           <TimePicker
             className={styles.time}
+            size={size}
             aria-label={t('schedule.hours.from', { day: dayName })}
             value={field.value}
             step={step}
@@ -64,6 +68,7 @@ export function IntervalRow({
         render={({ field }) => (
           <TimePicker
             className={styles.time}
+            size={size}
             aria-label={t('schedule.hours.to', { day: dayName })}
             value={endToInput(field.value)}
             step={step}
@@ -81,6 +86,7 @@ export function IntervalRow({
         className={styles.intervalButton}
         colorScheme="transparent"
         aria-label={t('schedule.hours.removeInterval', { day: dayName })}
+        title={t('schedule.hours.removeIntervalHint')}
         onClick={onRemove}
       >
         <RiDeleteBinLine />
@@ -91,6 +97,7 @@ export function IntervalRow({
         className={`${styles.intervalButton} ${onAdd ? '' : styles.placeholder}`}
         colorScheme="transparent"
         aria-label={t('schedule.hours.addInterval', { day: dayName })}
+        title={t('schedule.hours.addIntervalHint')}
         aria-hidden={onAdd ? undefined : true}
         inert={!onAdd}
         onClick={onAdd}

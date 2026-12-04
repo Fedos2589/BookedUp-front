@@ -1,6 +1,6 @@
 <!-- The BookedUp app icon (bookedup-app-icon.png): rounded square, the logo's mark. -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="110" fill="#5B47FB"/>
+  <rect width="512" height="512" rx="110" fill="#4959DC"/>
   <path transform="translate(4 -28) scale(8)" d="M17 35 L27 45 L46 26 M35 26 H46 V37"
         fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

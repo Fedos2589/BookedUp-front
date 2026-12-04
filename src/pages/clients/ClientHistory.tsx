@@ -63,9 +63,12 @@ export function ClientHistory({ clientId }: { clientId: string }) {
                   i18n.language,
                 ) ?? booking.startsAt
               }
-              subtitle={masterName(booking.staffId)}
+              subtitle={t('clients.history.master', {
+                name: masterName(booking.staffId),
+              })}
               status={
                 <Tag
+                  variant="tinted"
                   colorScheme={STATUS_TONE[booking.status]}
                   label={t(`calendar.booking.status.${booking.status}`)}
                 />

@@ -30,33 +30,33 @@ export function SettingsPage() {
       <Typography variant="h3" component="h1">
         {t('settings.title')}
       </Typography>
+      <BookingLinkCard slug={business.slug} />
       <dl className={styles.fields}>
         <div className={styles.field}>
-          <Typography variant="t4" component="dt" color="grey-400">
+          <Typography variant="t3" component="dt" color="grey-500">
             {t('settings.name')}
           </Typography>
-          <Typography variant="t3" component="dd" className={styles.value}>
+          <Typography variant="t2" component="dd" className={styles.value}>
             {business.name}
           </Typography>
         </div>
         <div className={styles.field}>
-          <Typography variant="t4" component="dt" color="grey-400">
+          <Typography variant="t3" component="dt" color="grey-500">
             {t('settings.timeZone')}
           </Typography>
           <dd className={styles.value}>
-            <Typography variant="t3">
+            <Typography variant="t2">
               {zoneNameIn(business.timeZone, i18n.language, now) ??
                 business.timeZone}
             </Typography>
             {localTime && (
-              <Typography variant="t4" color="grey-400">
+              <Typography variant="t3" color="grey-500">
                 {t('settings.localTime', { time: localTime })}
               </Typography>
             )}
           </dd>
         </div>
       </dl>
-      <BookingLinkCard slug={business.slug} />
       <ReminderTimes />
     </main>
   )

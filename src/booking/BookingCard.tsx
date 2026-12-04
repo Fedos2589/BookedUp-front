@@ -6,7 +6,7 @@ import styles from './BookingCard.module.scss'
 
 type Props = {
   title: string
-  subtitle?: string
+  subtitle?: ReactNode
   // Shown at the end of the card, before the chevron (a status `Tag`).
   status?: ReactNode
   href?: string
@@ -21,7 +21,9 @@ export function BookingCard({ title, subtitle, status, href, render }: Props) {
   const body = (
     <>
       <span className={styles.text}>
-        <Typography variant="h5">{title}</Typography>
+        <Typography variant="h5" className={styles.title}>
+          {title}
+        </Typography>
         {subtitle && (
           <Typography variant="t3" color="grey-500">
             {subtitle}

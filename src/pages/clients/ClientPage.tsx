@@ -1,4 +1,4 @@
-import { RiPhoneLine, RiTelegramLine } from '@remixicon/react'
+import { RiPencilLine, RiPhoneLine, RiTelegramLine } from '@remixicon/react'
 import { getRouteApi, Link } from '@tanstack/react-router'
 import { useRef, useState } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
@@ -62,19 +62,9 @@ export function ClientPage() {
   const telegram = telegramLink(client)
   return (
     <main className={styles.page}>
-      <div className={styles.header}>
-        <Typography variant="h3" component="h1">
-          {client.name}
-        </Typography>
-        <Button
-          ref={editButton}
-          variant="ghost"
-          colorScheme="black"
-          onClick={() => setEditing(true)}
-        >
-          {t('clients.edit')}
-        </Button>
-      </div>
+      <Typography variant="h3" component="h1">
+        {client.name}
+      </Typography>
       {client.guardian ? (
         <Typography variant="t2">
           <Trans
@@ -82,55 +72,87 @@ export function ClientPage() {
             values={{ name: client.guardian.name }}
             components={{
               guardian: (
-                <Link
-                  to="/clients/$clientId"
-                  params={{ clientId: client.guardian.id }}
-                  className={styles.link}
-                />
+                <Button
+                  variant="ghost"
+                  colorScheme="blue"
+                  size="small"
+                  nativeButton={false}
+                  render={
+                    <Link
+                      to="/clients/$clientId"
+                      params={{ clientId: client.guardian.id }}
+                    />
+                  }
+                >
+                  {null}
+                </Button>
               ),
             }}
           />
         </Typography>
-      ) : (
-        client.phone && (
+      ) : null}
+      <div className={styles.contacts}>
+        {!client.guardian && client.phone && (
           <Button
-            variant="ghost"
-            colorScheme="black"
+            variant="solid"
+            colorScheme="outline"
+            size="small"
             href={`tel:${client.phone}`}
           >
-            <RiPhoneLine aria-hidden />
+            <RiPhoneLine size={16} aria-hidden />
             {formatPhone(client.phone)}
           </Button>
-        )
-      )}
-      {telegram && (
+        )}
+        {telegram && (
+          <Button
+            variant="solid"
+            colorScheme="outline"
+            size="small"
+            href={telegram}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <RiTelegramLine size={16} aria-hidden />
+            {t('clients.writeTelegram')}
+          </Button>
+        )}
         <Button
-          variant="ghost"
-          colorScheme="black"
-          href={telegram}
-          target="_blank"
-          rel="noopener noreferrer"
+          ref={editButton}
+          variant="solid"
+          colorScheme="outline"
+          size="small"
+          onClick={() => setEditing(true)}
         >
-          <RiTelegramLine aria-hidden />
-          {t('clients.writeTelegram')}
+          <RiPencilLine size={16} aria-hidden />
+          {t('clients.edit')}
         </Button>
-      )}
+      </div>
       {client.dependents.length > 0 && (
-        <ul className={styles.list} aria-label={t('clients.dependents')}>
-          {client.dependents.map((dependent) => (
-            <li key={dependent.id} className={styles.row}>
-              <Typography variant="t2">
-                <Link
-                  to="/clients/$clientId"
-                  params={{ clientId: dependent.id }}
-                  className={styles.link}
+        <section className={styles.dependentsBlock}>
+          <Typography variant="h5" component="h2">
+            {t('clients.dependents')}
+          </Typography>
+          <ul className={styles.dependents}>
+            {client.dependents.map((dependent) => (
+              <li key={dependent.id}>
+                <Button
+                  variant="solid"
+                  colorScheme="outline"
+                  size="small"
+                  nativeButton={false}
+                  render={
+                    <Link
+                      to="/clients/$clientId"
+                      params={{ clientId: dependent.id }}
+                    />
+                  }
                 >
                   {dependent.name}
-                </Link>
-              </Typography>
-            </li>
-          ))}
-        </ul>
+                </Button>
+              </li>
+            ))}
+          </ul>
+        </section>
       )}
       <ClientStats visits={client.visitCount} noShows={client.noShowCount} />
       {client.note && <Typography variant="t3">{client.note}</Typography>}

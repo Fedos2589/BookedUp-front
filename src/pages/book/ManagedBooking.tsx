@@ -31,6 +31,7 @@ export function ManagedBooking({ booking, timeZone }: Props) {
       who={booking.title ?? booking.staffName}
       status={
         <Tag
+          variant="tinted"
           colorScheme={STATUS_TONE[booking.status]}
           label={t(`booking.manageStatus.${booking.status}`)}
         />

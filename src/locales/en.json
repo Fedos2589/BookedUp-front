@@ -245,6 +245,7 @@
     "cardFailed": "Couldn't load the client",
     "all": "All clients",
     "history": {
+      "master": "Master: {{name}}",
       "title": "History",
       "empty": "No bookings yet",
       "loadFailed": "Couldn't load the history"
@@ -281,6 +282,7 @@
       "remove": "Remove",
       "removeTitle": "Remove {{name}} from the team?",
       "removeText": "They will no longer sign in to {{business}}. Their schedule stays, without an account.",
+      "actions": "Actions for {{name}}",
       "takesClients": "Takes clients",
       "addSchedule": "Add a schedule"
     },
@@ -310,8 +312,8 @@
       "add": "Add"
     },
     "state": {
-      "invited": "Invitation created, waiting for a reply",
-      "noAccount": "No sign-in to the app"
+      "invited": "Invited",
+      "noAccount": "No sign-in"
     },
     "add": {
       "title": "Add to the team",
@@ -452,6 +454,8 @@
       "to": "{{day}}: to",
       "dayOff": "Day off",
       "addInterval": "{{day}}: add interval",
+      "addIntervalHint": "Add another interval (after a break)",
+      "removeIntervalHint": "Remove this interval",
       "removeInterval": "{{day}}: remove interval",
       "slotStep": "Booking step",
       "minutes": "{{count}} min",
@@ -568,6 +572,15 @@
     "title": "Today, {{day}}",
     "empty": "No bookings today",
     "share": "Share the link",
+    "master": "Master: {{name}}",
+    "ended": "Ended",
+    "status": {
+      "CONFIRMED": "Confirmed",
+      "DONE": "Done",
+      "NO_SHOW": "No-show"
+    },
+    "now": "Now",
+    "next": "Next",
     "loadFailed": "Couldn’t load today’s bookings."
   }
 }

@@ -10,14 +10,17 @@ import styles from './BookingLinkCard.module.scss'
 export function BookingLinkCard({
   slug,
   copyRef,
+  compact,
 }: {
   slug: string
   copyRef?: Ref<HTMLButtonElement>
+  // A line on a page that has other things to do, not a card of its own.
+  compact?: boolean
 }) {
   const { t } = useTranslation()
   const path = `/book/${slug}`
   return (
-    <section className={styles.card}>
+    <section className={compact ? styles.compact : styles.card}>
       <Typography variant="h5" component="h2">
         {t('bookingLink.title')}
       </Typography>
@@ -28,6 +31,7 @@ export function BookingLinkCard({
         url={`${location.origin}${path}`}
         label={t('bookingLink.title')}
         copyRef={copyRef}
+        compact={compact}
       />
     </section>
   )

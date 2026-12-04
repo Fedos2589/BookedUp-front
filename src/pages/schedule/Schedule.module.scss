@@ -6,6 +6,31 @@
   gap: var(--spacing-16);
 }
 
+.toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-16);
+
+  // The master's field and the mode switch share one row, on the bottom line.
+  @include desktop {
+    flex-direction: row;
+    align-items: flex-end;
+  }
+}
+
+.master {
+  @include desktop {
+    flex: 1;
+    min-width: 240px;
+  }
+}
+
+.mode {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+}
+
 .failed {
   display: flex;
   flex-wrap: wrap;
@@ -17,6 +42,28 @@
   display: flex;
   flex-direction: column;
   gap: var(--spacing-16);
+}
+
+.hours .group {
+  gap: var(--spacing-8);
+}
+
+// Read by a screen reader, not shown.
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.slotStep {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+  // The days' list has tighter rows; the step is a setting of its own.
+  margin-bottom: var(--spacing-8);
 }
 
 .day {
@@ -34,12 +81,14 @@
   display: flex;
   align-items: center;
   gap: var(--spacing-16);
-  width: 220px;
+  width: 176px;
   min-height: 40px;
 
   @include mobile {
     width: 100%;
     min-height: 0;
+    // The name's own box (4ch) is the only space before the switch.
+    gap: 0;
   }
 }
 
@@ -83,6 +132,9 @@
   display: flex;
   flex-direction: column;
   gap: var(--spacing-8);
+  // The day's intervals take the rest of its row; the time fields stretch.
+  flex: 1;
+  min-width: 0;
 
   @include mobile {
     width: 100%;
@@ -97,11 +149,19 @@
 
 .dash {
   line-height: 40px;
+
+  @include mobile {
+    line-height: 32px;
+  }
 }
 
 // Level with the middle of the 40px time field (no label above it now).
 .intervalButton {
   margin-top: 10px;
+
+  @include mobile {
+    margin-top: 6px;
+  }
 }
 
 .placeholder {

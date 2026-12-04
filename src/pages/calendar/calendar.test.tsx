@@ -139,7 +139,9 @@ test('the grid is the whole day, whatever the bookings, so the morning can be sc
 
   const grid = await screen.findByRole('group', { name: 'Bookings' })
   await within(grid).findByText(/Olga/)
-  expect(within(grid).getByText('00:00')).toBeTruthy()
+  // The grid starts at midnight, but the first hour's label is not drawn.
+  expect(within(grid).queryByText('00:00')).toBeNull()
+  expect(within(grid).getByText('01:00')).toBeTruthy()
   expect(within(grid).getByText('23:00')).toBeTruthy()
 })
 
@@ -289,6 +291,21 @@ async function fillNewBooking() {
   await fillNewClient(dialog)
   return dialog
 }
+
+test('an address with newBooking opens the New booking dialog (from the cabinet home)', async () => {
+  beforeFree()
+  fakeApi({
+    'GET /api/me': [200, account],
+    ...clientRoutes,
+    [`GET /api/businesses/${businessId}/staff`]: [200, staff],
+    [listUrl]: [200, []],
+    [slotsUrl]: [200, [free]],
+  })
+  renderApp(`/calendar?date=${day}&newBooking=true`)
+
+  const dialog = await screen.findByRole('dialog')
+  expect(within(dialog).getByRole('button', { name: 'Book' })).toBeTruthy()
+})
 
 test('a free hour is booked from the New booking button and shows on the grid', async () => {
   beforeFree()

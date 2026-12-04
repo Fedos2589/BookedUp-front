@@ -12,6 +12,7 @@ import {
   useStaffScheduleControllerTimeOff,
 } from '@/api/schedule/schedule'
 import { useCurrentBusiness } from '@/business/currentBusiness'
+import { AddButton } from '@/pages/schedule/AddButton'
 import styles from '@/pages/schedule/Schedule.module.scss'
 import { TimeOffDialog } from './TimeOffDialog'
 import { rangeOfInstants, rangeText } from './timeOffRange'
@@ -101,19 +102,14 @@ export function TimeOff({ staffId }: { staffId: string }) {
           {t('schedule.timeOff.deleteFailed')}
         </Typography>
       )}
-      <Button
-        type="button"
-        variant="ghost"
-        colorScheme="black"
-        size="small"
-        className={styles.add}
+      <AddButton
         onClick={() => {
           remove.reset()
           setAdding(true)
         }}
       >
         {t('schedule.timeOff.add')}
-      </Button>
+      </AddButton>
       {removing && (
         <ConfirmDialog
           isVisible

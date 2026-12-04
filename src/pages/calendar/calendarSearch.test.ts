@@ -19,6 +19,11 @@ test('a valid address is kept', () => {
   ).toEqual({ view: 'week', date: '2026-11-17', staffId })
 })
 
+test('«new booking» in the address is kept only as true', () => {
+  expect(calendarSearchOf({ newBooking: true })).toEqual({ newBooking: true })
+  expect(calendarSearchOf({ newBooking: 'yes' })).toEqual({})
+})
+
 test('junk falls back to the defaults', () => {
   expect(
     calendarSearchOf({ view: 'month', date: '2026-02-30', staffId: 42 }),

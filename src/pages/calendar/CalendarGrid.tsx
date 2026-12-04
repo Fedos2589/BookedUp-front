@@ -39,6 +39,7 @@ export function CalendarGrid({
   today,
   masters,
   master,
+  openNewBooking,
 }: {
   businessId: string
   timeZone: string
@@ -47,6 +48,7 @@ export function CalendarGrid({
   today: string
   masters: StaffControllerList200Item[]
   master: StaffControllerList200Item
+  openNewBooking?: boolean
 }) {
   const { t, i18n } = useTranslation()
   const now = useNow()
@@ -55,7 +57,9 @@ export function CalendarGrid({
   // Where focus returns after a meeting's dialog: the grid items cannot take it.
   const gridBox = useRef<HTMLDivElement>(null)
   // The new-booking dialog, for the slot that was clicked, if any.
-  const [booking, setBooking] = useState<{ slot?: Slot }>()
+  const [booking, setBooking] = useState<{ slot?: Slot } | undefined>(
+    openNewBooking ? {} : undefined,
+  )
   // The grid item whose dialog is open: a meeting's seats, or one booking.
   const [openItem, setOpenItem] = useState<string>()
   // One master at a time where the screen is narrow (a column per master does

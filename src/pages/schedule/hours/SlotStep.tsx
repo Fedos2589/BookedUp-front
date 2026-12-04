@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { TagSelect } from 'ted-ui/TagSelect'
 import { Typography } from 'ted-ui/Typography'
 
+import styles from '@/pages/schedule/Schedule.module.scss'
 import type { Week } from './weekModel'
 
 const STEPS = [10, 15, 20, 30, 45, 60]
@@ -23,7 +24,7 @@ export function SlotStep() {
           ? STEPS
           : [...STEPS, field.value].sort((a, b) => a - b)
         return (
-          <div>
+          <div className={styles.slotStep}>
             <Typography variant="t4" component="p" id={labelId}>
               {t('schedule.hours.slotStep')}
             </Typography>

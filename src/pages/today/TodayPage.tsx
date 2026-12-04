@@ -1,5 +1,7 @@
 import { useRef } from 'react'
 import { useTranslation } from 'react-i18next'
+import { Link } from '@tanstack/react-router'
+import { Button } from 'ted-ui/Button'
 import { Typography } from 'ted-ui/Typography'
 
 import { BookingLinkCard } from '@/business/BookingLinkCard'
@@ -36,8 +38,24 @@ export function TodayPage() {
       <Typography variant="h3" component="h1">
         {t('today.title', { day })}
       </Typography>
-      {manages && <BookingLinkCard slug={business.slug} copyRef={copyLink} />}
       <TodayBookings today={today} onShare={manages ? showShare : undefined} />
+      <Button
+        variant="solid"
+        colorScheme="blue"
+        nativeButton={false}
+        fullWidth
+        render={
+          <Link
+            to="/calendar"
+            search={{ view: 'day', date: today, newBooking: true }}
+          />
+        }
+      >
+        {t('calendar.new.button')}
+      </Button>
+      {manages && (
+        <BookingLinkCard slug={business.slug} copyRef={copyLink} compact />
+      )}
     </main>
   )
 }

@@ -4,6 +4,7 @@ import { Avatar } from 'ted-ui/Avatar'
 import { Tag } from 'ted-ui/Tag'
 import { Typography } from 'ted-ui/Typography'
 
+import { ROLE_TONE } from './roleTone'
 import { useCurrentBusiness } from '@/business/currentBusiness'
 import { dateTimeIn } from '@/dates'
 import styles from './Team.module.scss'
@@ -37,15 +38,16 @@ export function TeamRow({
       i18n.language,
     )
     lines.push(
-      t('team.state.invited'),
-      row.invitation.invitedBy &&
-        t('team.invitations.invitedBy', { name: row.invitation.invitedBy }),
-      until && t('team.invitations.until', { date: until }),
+      [
+        row.invitation.invitedBy &&
+          t('team.invitations.invitedBy', { name: row.invitation.invitedBy }),
+        until && t('team.invitations.until', { date: until }),
+      ]
+        .filter(Boolean)
+        .join(' · '),
       row.scheduleName &&
         t('team.invite.forSchedule', { name: row.scheduleName }),
     )
-  } else {
-    lines.push(t('team.state.noAccount'))
   }
 
   return (
@@ -56,9 +58,17 @@ export function TeamRow({
           <Typography variant="t1">{row.name}</Typography>
           <Tag
             size="small"
-            colorScheme="grey"
+            colorScheme={ROLE_TONE[row.role]}
             label={t(`team.role.${row.role}`)}
           />
+          {row.state !== 'member' && (
+            <Tag
+              size="small"
+              variant="outlined"
+              colorScheme={row.state === 'invited' ? 'orange' : 'grey'}
+              label={t(`team.state.${row.state}`)}
+            />
+          )}
         </div>
         {lines
           .filter((line): line is string => !!line)

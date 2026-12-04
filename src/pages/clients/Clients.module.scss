@@ -64,3 +64,25 @@
   padding: 0;
   border: 0;
 }
+
+// Phone and Telegram: buttons in a row at the left, like the rest of the page.
+.contacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-8);
+}
+
+.dependentsBlock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+}
+
+.dependents {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

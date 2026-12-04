@@ -94,9 +94,10 @@ export function WeekForm({
             {t('schedule.hours.saveFailed')}
           </Typography>
         )}
-        <ActionBar>
+        <ActionBar row flush>
           <Button
             type="submit"
+            fullWidth
             variant="solid"
             colorScheme="blue"
             disabled={!dirty}
@@ -106,8 +107,9 @@ export function WeekForm({
           </Button>
           <Button
             type="button"
+            fullWidth
             variant="ghost"
-            colorScheme="black"
+            colorScheme="grey"
             disabled={!dirty || save.isPending}
             onClick={cancel}
           >

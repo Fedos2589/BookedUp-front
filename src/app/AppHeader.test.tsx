@@ -92,6 +92,8 @@ test('on a phone the cabinet header is the logo and a burger that opens the menu
     const burger = within(header).getByRole('button', { name: 'Menu' })
     fireEvent.click(burger)
     const menu = await screen.findByRole('dialog')
+    // The sheet has a visible title, not an empty strip above the links.
+    expect(within(menu).getByRole('heading', { name: 'Menu' })).toBeTruthy()
     expect(within(menu).getByRole('link', { name: 'Calendar' })).toBeTruthy()
     expect(within(menu).getByRole('button', { name: 'Sign out' })).toBeTruthy()
     expect(within(menu).getByRole('button', { name: /Language/ })).toBeTruthy()

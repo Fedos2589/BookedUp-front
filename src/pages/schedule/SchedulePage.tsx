@@ -80,15 +80,19 @@ export function SchedulePage() {
       )}
       {current && (
         <>
-          {options.length > 1 && (
-            <StaffPicker
-              options={options}
-              value={current}
-              onChange={(s) => setPickedId(s.id)}
-            />
-          )}
+          <div className={styles.toolbar}>
+            {options.length > 1 && (
+              <div className={styles.master}>
+                <StaffPicker
+                  options={options}
+                  value={current}
+                  onChange={(s) => setPickedId(s.id)}
+                />
+              </div>
+            )}
+            <ModeSwitch key={current.id} staff={current} />
+          </div>
           <Fragment key={current.id}>
-            <ModeSwitch staff={current} />
             {current.scheduleMode === 'HOURS' && (
               <>
                 <WeeklyHours staffId={current.id} />

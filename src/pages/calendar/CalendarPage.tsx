@@ -79,6 +79,7 @@ export function CalendarPage() {
           today={today}
           masters={masters}
           master={master}
+          openNewBooking={search.newBooking}
         />
       )}
     </main>

@@ -2,6 +2,7 @@ import { useNavigate } from '@tanstack/react-router'
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from 'ted-ui/Button'
+import useBreakpoints from 'ted-ui/hooks/useBreakpoints'
 import { IconButton } from 'ted-ui/IconButton/IconButton'
 import { TabsRounded } from 'ted-ui/TabsRounded'
 import { Typography } from 'ted-ui/Typography'
@@ -37,6 +38,7 @@ export function CalendarHeader({
   action: ReactNode
 }) {
   const { t, i18n } = useTranslation()
+  const { isMobile } = useBreakpoints()
   const navigate = useNavigate({ from: '/calendar' })
   const week = weekDates(date)
   const go = (patch: {
@@ -48,27 +50,27 @@ export function CalendarHeader({
   return (
     <div className={styles.header}>
       <div className={styles.steps}>
-        <Typography variant="h4" component="p">
+        <Typography variant={isMobile ? 'h5' : 'h4'} component="p">
           {view === 'week'
             ? `${dayLabel(week[0], i18n.language)} – ${dayLabel(week[6], i18n.language)}`
             : dayLabel(date, i18n.language)}
         </Typography>
         <div className={styles.arrows}>
           <IconButton
-            size="small"
+            size="big"
             colorScheme="transparent"
             aria-label={t(`calendar.prev.${view}`)}
             onClick={() => go({ date: shiftDate(date, view, -1) })}
           >
-            <RiArrowLeftSLine />
+            <RiArrowLeftSLine size={24} aria-hidden />
           </IconButton>
           <IconButton
-            size="small"
+            size="big"
             colorScheme="transparent"
             aria-label={t(`calendar.next.${view}`)}
             onClick={() => go({ date: shiftDate(date, view, 1) })}
           >
-            <RiArrowRightSLine />
+            <RiArrowRightSLine size={24} aria-hidden />
           </IconButton>
         </div>
         <Button
@@ -82,11 +84,13 @@ export function CalendarHeader({
       </div>
       <div className={styles.options}>
         {oneMaster && master && masters.length > 1 && (
-          <StaffPicker
-            options={masters}
-            value={master}
-            onChange={(s) => go({ staffId: s.id })}
-          />
+          <div className={styles.master}>
+            <StaffPicker
+              options={masters}
+              value={master}
+              onChange={(s) => go({ staffId: s.id })}
+            />
+          </div>
         )}
         <TabsRounded
           aria-label={t('calendar.view.label')}
