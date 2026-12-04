@@ -36,6 +36,7 @@ const anna = {
   noShowCount: 2,
   dependents: [{ id: mashaId, name: 'Masha' }],
   visitCount: 5,
+  telegram: { username: 'anna_p' },
 }
 const masha = {
   id: mashaId,
@@ -47,6 +48,7 @@ const masha = {
   noShowCount: 0,
   dependents: [],
   visitCount: 0,
+  telegram: null,
 }
 const booking = (n: number, status = 'DONE') => ({
   id: `00000000-0000-4000-8000-0000000002${String(n).padStart(2, '0')}`,
@@ -93,6 +95,9 @@ test("a holder's card shows phone, counters, note, dependents and the history in
   expect(
     screen.getByRole('link', { name: '+7 999 000 11 22' }).getAttribute('href'),
   ).toBe('tel:+79990001122')
+  const telegram = screen.getByRole('link', { name: 'Write on Telegram' })
+  expect(telegram.getAttribute('href')).toBe('https://t.me/anna_p')
+  expect(telegram.getAttribute('target')).toBe('_blank')
   expect(screen.getByText('Visits').closest('li')?.textContent).toBe('5Visits')
   expect(screen.getByText('No-shows').closest('li')?.textContent).toBe(
     '2No-shows',
@@ -123,6 +128,7 @@ test("a dependent's card links to the guardian instead of a phone", async () => 
   const link = screen.getByRole('link', { name: 'Anna Petrova' })
   expect(link.getAttribute('href')).toBe(`/clients/${annaId}`)
   expect(link.parentElement?.textContent).toMatch(/via Anna Petrova/)
+  expect(screen.queryByRole('link', { name: 'Write on Telegram' })).toBeNull()
   expect(screen.getByText('Visits').closest('li')?.textContent).toBe('0Visits')
   expect(screen.queryByText(/No-shows/)).toBeTruthy() // the counter row stays, at 0
   expect(await screen.findByText('No bookings yet')).toBeTruthy()

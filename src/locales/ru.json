@@ -220,6 +220,7 @@
   },
   "clients": {
     "title": "Клиенты",
+    "writeTelegram": "Написать в Telegram",
     "add": "Добавить клиента",
     "search": "Поиск клиентов",
     "searchHint": "Имя или телефон",

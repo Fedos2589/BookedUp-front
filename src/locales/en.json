@@ -216,6 +216,7 @@
   },
   "clients": {
     "title": "Clients",
+    "writeTelegram": "Write on Telegram",
     "add": "Add client",
     "search": "Search clients",
     "searchHint": "Name or phone",

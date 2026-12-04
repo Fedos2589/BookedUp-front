@@ -1,4 +1,4 @@
-import { RiPhoneLine } from '@remixicon/react'
+import { RiPhoneLine, RiTelegramLine } from '@remixicon/react'
 import { getRouteApi, Link } from '@tanstack/react-router'
 import { useRef, useState } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
@@ -14,6 +14,7 @@ import { ClientDialog } from './ClientDialog'
 import { ClientHistory } from './ClientHistory'
 import { ClientStats } from './ClientStats'
 import styles from './Clients.module.scss'
+import { telegramLink } from './telegramLink'
 
 const route = getRouteApi('/cabinet/clients/$clientId')
 
@@ -58,6 +59,7 @@ export function ClientPage() {
   }
 
   const client = card.data
+  const telegram = telegramLink(client)
   return (
     <main className={styles.page}>
       <div className={styles.header}>
@@ -100,6 +102,18 @@ export function ClientPage() {
             {formatPhone(client.phone)}
           </Button>
         )
+      )}
+      {telegram && (
+        <Button
+          variant="ghost"
+          colorScheme="black"
+          href={telegram}
+          target="_blank"
+          rel="noopener"
+        >
+          <RiTelegramLine aria-hidden />
+          {t('clients.writeTelegram')}
+        </Button>
       )}
       {client.dependents.length > 0 && (
         <ul className={styles.list} aria-label={t('clients.dependents')}>

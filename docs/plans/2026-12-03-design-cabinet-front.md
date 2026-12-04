@@ -437,7 +437,7 @@ Commit `feat(notify): ChannelRow is a switch`.
 
 ## Branch `design/cabinet-5` — after the back's Telegram task
 
-### - [ ] C22: «Написать в Telegram» on the client card (item 9)
+### - [x] C22: «Написать в Telegram» on the client card (item 9)
 
 **Files:** `src/api/` (regenerate: `npm run api:generate` with the back running),
 `src/pages/clients/ClientPage.tsx`, create `telegramLink.ts` (+ test); locales
