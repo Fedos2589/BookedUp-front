@@ -413,7 +413,7 @@ Commit `feat(notify): ChannelRow is a switch`.
 - Flip on → the address form opens, `pending`; saved → on; form closed without saving → off.
   Commit `feat(notify): email switch on /book`.
 
-### - [ ] C21c: push (both places)
+### - [x] C21c: push (both places)
 
 **Files:** `src/pages/notifications/PushRow.tsx`, `src/pages/book/notify/PushRow.tsx`; their tests.
 

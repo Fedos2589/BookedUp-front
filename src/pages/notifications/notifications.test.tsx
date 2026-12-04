@@ -295,6 +295,49 @@ test('push: a blocked permission says so in the row', async () => {
   ).toBeTruthy()
 })
 
+const PUSH_SWITCH = { name: 'Notifications on this device' }
+
+test('push: the switch waits for the permission prompt, a refusal puts it back off', async () => {
+  let refuse: (error: Error) => void = () => {}
+  push.subscribe.mockReturnValue(
+    new Promise((_, reject) => {
+      refuse = reject
+    }),
+  )
+  page()
+  renderApp('/notifications')
+
+  fireEvent.click(
+    await screen.findByRole('switch', { ...PUSH_SWITCH, checked: false }),
+  )
+  await waitFor(() =>
+    expect(
+      screen.getByRole('switch', PUSH_SWITCH).getAttribute('aria-busy'),
+    ).toBe('true'),
+  )
+
+  refuse(new push.PushDeniedError())
+  await screen.findByText('Notifications are blocked in the browser settings')
+  const row = screen.getByRole('switch', { ...PUSH_SWITCH, checked: false })
+  expect(row.getAttribute('aria-busy')).toBeNull()
+})
+
+test('push: a failed save leaves the switch off and says so', async () => {
+  const api = page()
+  api.set('PUT /api/me/notifications/push', [500])
+  renderApp('/notifications')
+
+  fireEvent.click(
+    await screen.findByRole('switch', { ...PUSH_SWITCH, checked: false }),
+  )
+  expect(
+    await screen.findByText("Couldn't change this. Try again."),
+  ).toBeTruthy()
+  expect(
+    screen.getByRole('switch', { ...PUSH_SWITCH, checked: false }),
+  ).toBeTruthy()
+})
+
 test('Telegram: a failed link request says so', async () => {
   const api = page()
   api.set('POST /api/me/telegram-link', [500])

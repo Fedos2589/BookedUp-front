@@ -392,6 +392,32 @@ test('push: a denied permission says so and leaves no request', async () => {
   expect(api.calls.some((c) => c.route === `PUT ${PUSH}`)).toBe(false)
 })
 
+test('push: the switch waits for the permission prompt, a refusal puts it back off', async () => {
+  let refuse: (error: Error) => void = () => {}
+  push.subscribe.mockReturnValue(
+    new Promise((_, reject) => {
+      refuse = reject
+    }),
+  )
+  fakeApi({ [MANAGED]: [200, {}] })
+  showPush()
+  const name = 'Notifications on this device'
+  fireEvent.click(await screen.findByRole('switch', { name, checked: false }))
+  await waitFor(() =>
+    expect(screen.getByRole('switch', { name }).getAttribute('aria-busy')).toBe(
+      'true',
+    ),
+  )
+
+  refuse(new push.PushDeniedError())
+  await screen.findByText('Notifications are blocked in the browser settings')
+  expect(
+    screen
+      .getByRole('switch', { name, checked: false })
+      .getAttribute('aria-busy'),
+  ).toBeNull()
+})
+
 test('email: the button opens a field, saving sends the address', async () => {
   const api = fakeApi({ [`PUT ${EMAIL}`]: [204], [MANAGED]: [200, {}] })
   showPush()
