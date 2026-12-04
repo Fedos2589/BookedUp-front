@@ -6,9 +6,8 @@ import {
 } from '@/api/public-booking/public-booking'
 import { addDays, dateIn } from '@/dates'
 import { useNow } from '@/useNow'
-import { DAYS_AHEAD } from './slotsForPicker'
 
-// The business and the free times of all its masters for the next two weeks;
+// The business and the free times of all its masters for as many days as the back lets a visitor book;
 // steps 1 and 2 share the one slots request. "Today" is on the business's
 // clock; the slots wait for the business to say what it is, and are not asked at all
 // when nobody can book (no Telegram).
@@ -20,7 +19,7 @@ export function useBookingData(slug: string) {
     : ''
   const slots = usePublicBookingControllerSlots(
     slug,
-    { from: today, to: addDays(today, DAYS_AHEAD - 1) },
+    { from: today, to: addDays(today, business.data?.maxDaysAhead ?? 0) },
     {
       query: {
         enabled: Boolean(business.data?.clientSignIn),

@@ -37,3 +37,9 @@ test('a failed change says too many attempts for 429, else that it failed', () =
     'booking.changeFailed',
   )
 })
+
+test('a 409 tooFar says the time is too far ahead, for a booking and for a move', () => {
+  const tooFar = new ApiError(409, { statusCode: 409, code: 'tooFar' })
+  expect(refusalOf(tooFar)).toEqual({ kind: 'text', key: 'booking.tooFar' })
+  expect(changeFailureKey(tooFar)).toBe('booking.tooFar')
+})

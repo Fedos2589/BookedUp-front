@@ -84,6 +84,7 @@ async function openBusiness(page: Page) {
           email: false,
         },
         pushKey: null,
+        maxDaysAhead: 13,
         clientSignIn: true,
         masters: [
           { id: ANNA, name: 'Anna', scheduleMode: 'HOURS' },

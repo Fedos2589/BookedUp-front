@@ -5,9 +5,6 @@ import type {
 import { addDays, dateIn, isoWeekday, timeIn, weekdayLabel } from '@/dates'
 import { ANY_MASTER } from './bookingSearch'
 
-// How many days the booking page offers, today included.
-export const DAYS_AHEAD = 14
-
 // One button of the time list. `staffId` is empty for an "any master" time:
 // booking it sends no master. `free` is only for a meeting (a seat count).
 export type PickerSlot = {
@@ -33,6 +30,8 @@ type Input = {
   timeZone: string
   masters: Master[]
   today: string
+  // How many days after today the back lets a visitor book (`maxDaysAhead`).
+  daysAhead: number
   language: string
 }
 
@@ -102,6 +101,7 @@ export function slotsForPicker({
   timeZone,
   masters,
   today,
+  daysAhead,
   language,
 }: Input): PickerDay[] {
   const any = staff === ANY_MASTER
@@ -122,7 +122,7 @@ export function slotsForPicker({
     byDay.set(date, [...(byDay.get(date) ?? []), picked])
   }
 
-  return Array.from({ length: DAYS_AHEAD }, (_, index) => {
+  return Array.from({ length: daysAhead + 1 }, (_, index) => {
     const date = addDays(today, index)
     return {
       date,

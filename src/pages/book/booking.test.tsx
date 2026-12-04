@@ -45,6 +45,7 @@ const business = {
   timeZone: 'Europe/Berlin',
   channels: { telegram: false, whatsapp: true, push: false, email: false },
   pushKey: null,
+  maxDaysAhead: 13,
   clientSignIn: true,
   masters: [
     { id: HOURS_ANNA, name: 'Anna', scheduleMode: 'HOURS' },
@@ -521,7 +522,20 @@ test('tooManyBookings is said under the button; the form stays', async () => {
   await toContacts(HOURS_ANNA)
   await fillAndBook()
 
-  expect(await screen.findByText(/3 bookings to come/)).toBeTruthy()
+  expect(await screen.findByText(/a lot of bookings to come/)).toBeTruthy()
+  expect(screen.getByLabelText('Name')).toBeTruthy()
+})
+
+test('tooFar says the time is too far ahead; the form stays', async () => {
+  fakeApi({
+    [BUSINESS]: [200, business],
+    [SLOTS]: [200, [slot(HOURS_ANNA)]],
+    [BOOK]: [409, { statusCode: 409, error: 'Conflict', code: 'tooFar' }],
+  })
+  await toContacts(HOURS_ANNA)
+  await fillAndBook()
+
+  expect(await screen.findByText(/too far ahead/)).toBeTruthy()
   expect(screen.getByLabelText('Name')).toBeTruthy()
 })
 
