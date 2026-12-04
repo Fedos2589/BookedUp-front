@@ -98,6 +98,7 @@ test("a holder's card shows phone, counters, note, dependents and the history in
   const telegram = screen.getByRole('link', { name: 'Write on Telegram' })
   expect(telegram.getAttribute('href')).toBe('https://t.me/anna_p')
   expect(telegram.getAttribute('target')).toBe('_blank')
+  expect(telegram.getAttribute('rel')).toBe('noopener noreferrer')
   expect(screen.getByText('Visits').closest('li')?.textContent).toBe('5Visits')
   expect(screen.getByText('No-shows').closest('li')?.textContent).toBe(
     '2No-shows',

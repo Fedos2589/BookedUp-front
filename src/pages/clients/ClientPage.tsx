@@ -109,7 +109,7 @@ export function ClientPage() {
           colorScheme="black"
           href={telegram}
           target="_blank"
-          rel="noopener"
+          rel="noopener noreferrer"
         >
           <RiTelegramLine aria-hidden />
           {t('clients.writeTelegram')}
