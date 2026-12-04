@@ -347,7 +347,7 @@ both sides.
 
 ## Branch `design/cabinet-4` — after kit K5
 
-### - [ ] C18: bump the kit
+### - [x] C18: bump the kit
 
 **Files:** `package.json`, `package-lock.json`. Skill `front-vite-ted-ui`.
 
