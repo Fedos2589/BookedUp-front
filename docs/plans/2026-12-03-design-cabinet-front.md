@@ -376,7 +376,7 @@ test:e2e`. Commit `chore(deps): ted-ui v<tag>`.
 **Check:** `npm test -- AppHeader roles`; screenshots 390 (burger open) and 1440. Commit
 `style(nav): kit nav items, icons and groups`.
 
-### - [ ] C20: `Switch` for «Работаю» and «Обо всех онлайн-записях» (items 7, 12, 14)
+### - [x] C20: `Switch` for «Работаю» and «Обо всех онлайн-записях» (items 7, 12, 14)
 
 **Files:** `src/pages/schedule/hours/DayRow.tsx`, `src/pages/notifications/AllOnline.tsx`; tests.
 
