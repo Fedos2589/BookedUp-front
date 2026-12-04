@@ -4,12 +4,6 @@
   gap: var(--spacing-32);
 }
 
-.section {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-12);
-}
-
 .list {
   display: flex;
   flex-direction: column;
@@ -24,13 +18,13 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
   gap: var(--spacing-8) var(--spacing-16);
   padding: var(--spacing-12) 0;
   border-bottom: 1px solid var(--color-grey-100);
 }
 
 .who {
+  flex: 1 1 200px;
   display: flex;
   flex-direction: column;
   gap: var(--spacing-4);
@@ -52,7 +46,7 @@
   gap: var(--spacing-8);
 }
 
-.sectionHeader {
+.header {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -75,21 +69,15 @@
   border: 0;
 }
 
-// A name field and its button on one line, level with the field's box (the
-// label sits above it). Aligned from the top so an error under the field
-// does not lift the button.
-.addForm {
+.nameLine {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-start;
+  align-items: center;
   gap: var(--spacing-8);
 }
 
-// Label height (t3 line, 20px) + the gap under it (4px) in the kit's Input.
-.addButton {
-  margin-top: 24px;
-}
-
-.addName {
-  flex: 1 1 240px;
+.choices {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
 }

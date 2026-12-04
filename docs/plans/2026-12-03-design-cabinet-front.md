@@ -273,7 +273,7 @@ schedule tests.
 
 **Check:** `npm test -- clients`. Commit `style(clients): the client card`.
 
-### - [ ] C14: «Команда» — one list (item 10, the list)
+### - [x] C14: «Команда» — one list (item 10, the list)
 
 **Files:** `src/pages/team/Loaded.tsx`, `Members.tsx`, `Invitations.tsx`, `StaffWithoutAccount.tsx`
 → create `TeamList.tsx`, `TeamRow.tsx`, `teamRows.ts` (+ test); `Team.module.scss`; locales
@@ -291,7 +291,7 @@ schedule tests.
 
 **Check:** `npm test -- team roles`. Commit `feat(team): one list`.
 
-### - [ ] C15: «Добавить в команду» and «Я тоже мастер» (item 10, actions)
+### - [x] C15: «Добавить в команду» and «Я тоже мастер» (item 10, actions)
 
 **Files:** `src/pages/team/` — `TeamPage.tsx`/`Loaded.tsx`, `InviteDialog.tsx`, create
 `AddToTeamDialog.tsx`; the owner's «Добавить расписание» component; locales (`team.add` «Добавить в
