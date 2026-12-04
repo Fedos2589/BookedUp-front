@@ -1,4 +1,5 @@
 import {
+  type RemixiconComponentType,
   RiCalendarLine,
   RiHomeLine,
   RiNotification3Line,
@@ -11,7 +12,8 @@ import {
 import { type Ability, type Role, roleCan } from './roles'
 
 // The cabinet's navigation: where each link goes, its text, icon, group
-// (daily work, then setup) and what a role needs to see it. The one list the header and the burger menu both read.
+// (daily work, then setup) and what a role needs to see it. The one list
+// the header and the burger menu both read.
 const links = [
   { to: '/', label: 'cabinet.today', icon: RiHomeLine, group: 'daily' },
   {
@@ -55,7 +57,7 @@ const links = [
 ] as const satisfies readonly {
   to: string
   label: string
-  icon: typeof RiHomeLine
+  icon: RemixiconComponentType
   group: 'daily' | 'setup'
   needs?: Ability
 }[]
