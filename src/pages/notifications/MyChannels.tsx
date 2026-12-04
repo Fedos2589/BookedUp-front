@@ -13,10 +13,14 @@ import styles from './Notifications.module.scss'
 import { PushRow } from './PushRow'
 import { TelegramRow } from './TelegramRow'
 
-type Props = { mine: MyNotificationsControllerGet200 }
+type Props = {
+  mine: MyNotificationsControllerGet200
+  // The account's email, where the email channel goes.
+  address: string
+}
 
 // The member's own channels, only those the back has on.
-export function MyChannels({ mine }: Props) {
+export function MyChannels({ mine, address }: Props) {
   const { t } = useTranslation()
   const queryClient = useQueryClient()
   const reload = () =>
@@ -39,6 +43,7 @@ export function MyChannels({ mine }: Props) {
           <ChannelRow
             icon={<RiMailLine size={20} />}
             label={t('notify.email')}
+            address={address}
             on={email}
             loading={setEmail.isPending}
             onTurnOn={() => setEmail.mutate({ data: { email: true } })}

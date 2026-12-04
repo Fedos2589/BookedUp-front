@@ -308,7 +308,7 @@ schedule tests.
 
 **Check:** `npm test -- team`. Commit `feat(team): one «add» and «I'm a master too»`.
 
-### - [ ] C16: settings (item 11, without the kit)
+### - [x] C16: settings (item 11, without the kit)
 
 **Files:** `src/pages/settings/SettingsPage.tsx`, `ReminderTimes.tsx`, `SettingsPage.module.scss`;
 locales (`settings.reminders.hint` «Можно выбрать до трёх»); tests.
@@ -323,7 +323,7 @@ locales (`settings.reminders.hint` «Можно выбрать до трёх»);
 
 **Check:** `npm test -- settings`. Commit `style(settings): link card, zone in words, chips`.
 
-### - [ ] C17: notifications — the address instead of «Включено», «О чём сообщать» (item 12)
+### - [x] C17: notifications — the address instead of «Включено», «О чём сообщать» (item 12)
 
 **Files:** `src/notify/ChannelRow.tsx` (+ scss), `src/pages/notifications/MyChannels.tsx`,
 `TelegramRow.tsx`, `AllOnline.tsx`, `src/pages/book/notify/EmailRow.tsx` (and other `ChannelRow`

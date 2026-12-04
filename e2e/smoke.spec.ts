@@ -174,7 +174,7 @@ test('the business settings render for a signed-in owner', async ({ page }) => {
   expect(errors).toEqual([])
   const heading = page.getByRole('heading', { name: 'Business settings' })
   await expect(heading).toBeVisible()
-  await expect(page.getByText('Asia/Bangkok')).toBeVisible()
+  await expect(page.getByText('Indochina Time (UTC+7)')).toBeVisible()
   await expectClearOfTopEdge(heading)
   expect(await page.evaluate('document.documentElement.scrollWidth')).toBe(390)
 })

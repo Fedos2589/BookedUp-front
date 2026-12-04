@@ -73,7 +73,6 @@
     "whatsapp": "WhatsApp to {{phone}}",
     "whatsappPlain": "WhatsApp",
     "whatsappNote": "Covers all your bookings with this business.",
-    "on": "On",
     "turnOn": "Turn on",
     "turnOnChannel": "Turn on {{label}}",
     "turnOff": "Turn off",
@@ -181,21 +180,22 @@
     "title": "Notifications",
     "loadFailed": "Couldn't load your notification settings",
     "channels": "Where to reach me",
-    "allOnline": "All online bookings of this business",
+    "about": "What to tell me about",
+    "allOnline": "Every online booking of this business",
+    "allOnlineHint": "Otherwise only your own bookings",
     "otherDevices_one": "Also on {{count}} other device",
     "otherDevices_other": "Also on {{count}} other devices"
   },
   "settings": {
     "title": "Business settings",
     "name": "Name",
-    "bookingPage": "Booking page",
     "timeZone": "Time zone",
     "localTime": "It’s {{time}} there now",
     "reminders": {
       "title": "Reminders to clients",
       "before_one": "{{count}} hour before",
       "before_other": "{{count}} hours before",
-      "limit": "Up to {{max}}",
+      "hint": "Up to {{max}} times",
       "none": "Clients get no reminders",
       "saved": "Saved"
     }

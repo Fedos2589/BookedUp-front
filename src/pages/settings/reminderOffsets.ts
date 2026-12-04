@@ -20,10 +20,3 @@ export const MAX_OFFSETS = 3
 // back still accepts.
 export const knownOffsets = (saved: number[]) =>
   REMINDER_OFFSETS.filter((offset) => saved.includes(offset))
-
-// The choice with one offset on or off, kept in the order they are shown.
-export const withOffset = (
-  chosen: ReminderOffset[],
-  offset: ReminderOffset,
-  on: boolean,
-) => REMINDER_OFFSETS.filter((o) => (o === offset ? on : chosen.includes(o)))

@@ -1,4 +1,5 @@
 import { useQueryClient } from '@tanstack/react-query'
+import { useId } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Checkbox } from 'ted-ui/Checkbox'
 import { Typography } from 'ted-ui/Typography'
@@ -17,6 +18,7 @@ export function AllOnline() {
   const { t } = useTranslation()
   const business = useCurrentBusiness()
   const queryClient = useQueryClient()
+  const hintId = useId()
   const current = useMyBusinessNotificationsControllerGet(business.id)
   const save = useMyBusinessNotificationsControllerSet({
     mutation: {
@@ -42,13 +44,20 @@ export function AllOnline() {
 
   return (
     <section className={styles.section}>
+      <Typography variant="h5" component="h2">
+        {t('notifications.about')}
+      </Typography>
       <Checkbox
         label={t('notifications.allOnline')}
         checked={checked}
         onCheckedChange={(allOnline) =>
           save.mutate({ businessId: business.id, data: { allOnline } })
         }
+        aria-describedby={hintId}
       />
+      <Typography variant="t3" color="grey-500" id={hintId}>
+        {t('notifications.allOnlineHint')}
+      </Typography>
       {save.isError && (
         <Typography variant="t4" color="red-300" role="alert">
           {t('notify.failed')}

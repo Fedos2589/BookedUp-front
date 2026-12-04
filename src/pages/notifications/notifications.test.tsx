@@ -69,7 +69,9 @@ test('every role has the page, and WhatsApp is not on it', async () => {
   ).toBeTruthy()
   expect(screen.queryByText(/WhatsApp/)).toBeNull()
   // A master has no «all online» (the back answers null): not shown.
-  expect(screen.queryByRole('checkbox', { name: /All online/ })).toBeNull()
+  expect(
+    screen.queryByRole('checkbox', { name: /Every online booking/ }),
+  ).toBeNull()
 })
 
 test('a channel the back does not have on is not shown', async () => {
@@ -80,6 +82,28 @@ test('a channel the back does not have on is not shown', async () => {
   expect(screen.queryByRole('button', { name: 'Turn off Email' })).toBeNull()
   expect(screen.queryByRole('button', { name: 'Turn on Telegram' })).toBeNull()
   expect(screen.queryByText('Notifications on this device')).toBeNull()
+})
+
+test('an email that is on shows its address instead of «On»', async () => {
+  page()
+  renderApp('/notifications')
+
+  expect(await screen.findByText(account.user.email)).toBeTruthy()
+  expect(screen.getByRole('button', { name: 'Turn off Email' })).toBeTruthy()
+  expect(screen.queryByText('On')).toBeNull()
+})
+
+test('«What to tell me about» is its own block with the hint', async () => {
+  page()
+  renderApp('/notifications')
+
+  expect(
+    await screen.findByRole('heading', {
+      level: 2,
+      name: 'What to tell me about',
+    }),
+  ).toBeTruthy()
+  expect(screen.getByText('Otherwise only your own bookings')).toBeTruthy()
 })
 
 test('turning email off sends { email: false }', async () => {
@@ -150,7 +174,12 @@ test('push: this device is on', async () => {
   page({ push: [SUB.endpoint, 'https://push/other', 'https://push/third'] })
   renderApp('/notifications')
 
-  expect(await screen.findByText('On')).toBeTruthy()
+  expect(
+    await screen.findByRole('button', {
+      name: 'Turn off Notifications on this device',
+    }),
+  ).toBeTruthy()
+  expect(screen.queryByText('On')).toBeNull()
   expect(screen.getByText('Also on 2 other devices')).toBeTruthy()
 })
 
@@ -179,7 +208,9 @@ test('owner and admin: «All online bookings» saves at once', async () => {
   renderApp('/notifications')
 
   fireEvent.click(
-    await screen.findByRole('checkbox', { name: /All online bookings/ }),
+    await screen.findByRole('checkbox', {
+      name: /Every online booking of this business/,
+    }),
   )
 
   await waitFor(() =>
@@ -304,7 +335,9 @@ test('«All online bookings»: a failed save says so', async () => {
   renderApp('/notifications')
 
   fireEvent.click(
-    await screen.findByRole('checkbox', { name: /All online bookings/ }),
+    await screen.findByRole('checkbox', {
+      name: /Every online booking of this business/,
+    }),
   )
   expect(
     await screen.findByText("Couldn't change this. Try again."),

@@ -180,7 +180,7 @@ function WithBooking() {
   )
 }
 
-test('WhatsApp: the row shows «On» after turning on and the button again after turning off', async () => {
+test('WhatsApp: the row shows «Turn off» after turning on and the button again after turning off', async () => {
   let on = false
   fakeApi({
     [`PUT ${WHATSAPP}`]: () => {
@@ -209,13 +209,13 @@ test('WhatsApp: the row shows «On» after turning on and the button again after
   ).toBeTruthy()
 })
 
-test('on: shows «On» and turning off sends DELETE', async () => {
+test('on: no «On» text, «Turn off» says it, and turning off sends DELETE', async () => {
   const api = fakeApi({
     [`DELETE ${WHATSAPP}`]: [204],
     [MANAGED]: [200, {}],
   })
   show({ notifications: { ...OFF, whatsapp: true } })
-  expect(screen.getByText('On')).toBeTruthy()
+  expect(screen.queryByText('On')).toBeNull()
   fireEvent.click(screen.getByRole('button', { name: /^Turn off/ }))
   await waitFor(() =>
     expect(api.calls.some((c) => c.route === `DELETE ${WHATSAPP}`)).toBe(true),
@@ -341,7 +341,7 @@ test('push: turning on subscribes with the key and sends the subscription', asyn
   })
 })
 
-test("push: «On» when this device is among the booking endpoints; off deletes the booking's row and keeps the subscription", async () => {
+test("push: «Turn off» when this device is among the booking endpoints; off deletes the booking's row and keeps the subscription", async () => {
   push.currentEndpoint.mockResolvedValue(SUB.endpoint)
   const api = fakeApi({ [`DELETE ${PUSH}`]: [204], [MANAGED]: [200, {}] })
   showPush({ notifications: { ...OFF, push: [SUB.endpoint] } })
@@ -355,7 +355,7 @@ test("push: «On» when this device is among the booking endpoints; off deletes 
   expect(push.unsubscribe).not.toHaveBeenCalled()
 })
 
-test('push: another device on the booking does not make this one «On»', async () => {
+test('push: another device on the booking does not make this one «Turn off»', async () => {
   push.currentEndpoint.mockResolvedValue('https://push/other-browser')
   showPush({ notifications: { ...OFF, push: [SUB.endpoint] } })
   expect(
@@ -402,7 +402,8 @@ test('email: the button opens a field, saving sends the address', async () => {
 test('email: on shows the masked address and turning off sends DELETE', async () => {
   const api = fakeApi({ [`DELETE ${EMAIL}`]: [204], [MANAGED]: [200, {}] })
   showPush({ notifications: { ...OFF, email: 'a***@example.com' } })
-  expect(await screen.findByText(/a\*\*\*@example\.com/)).toBeTruthy()
+  expect(await screen.findByText('a***@example.com')).toBeTruthy()
+  expect(screen.getByRole('button', { name: 'Turn off Email' })).toBeTruthy()
   fireEvent.click(screen.getByRole('button', { name: /^Turn off/ }))
   await waitFor(() =>
     expect(api.calls.some((c) => c.route === `DELETE ${EMAIL}`)).toBe(true),

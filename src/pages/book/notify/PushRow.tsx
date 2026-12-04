@@ -21,7 +21,7 @@ type Props = {
   mutation: RowMutation
 }
 
-// Push on this device. «On» tells this browser's endpoint from the other
+// Push on this device. «On» is the endpoint of this browser among this browser's endpoint from the other
 // devices' ones the booking has.
 export function PushRow({
   token,

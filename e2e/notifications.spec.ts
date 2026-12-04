@@ -157,8 +157,12 @@ test('a client turns email reminders on at the done screen', async ({
   await page.getByRole('textbox', { name: 'Email' }).fill('ira@example.com')
   await page.getByRole('button', { name: 'Save' }).click()
 
-  await expect(page.getByText('Email i***@example.com')).toBeVisible()
-  await expect(page.getByText('On', { exact: true })).toBeVisible()
+  await expect(
+    page.getByText('i***@example.com', { exact: true }),
+  ).toBeVisible()
+  await expect(
+    page.getByRole('button', { name: 'Turn off Email' }),
+  ).toBeVisible()
   expect(requests).toEqual(['email on ira@example.com'])
 })
 
@@ -231,7 +235,7 @@ test('an owner sets the reminder times and turns their email off', async ({
   await expect(
     page.getByRole('heading', { name: 'Reminders to clients' }),
   ).toBeVisible()
-  await page.getByRole('checkbox', { name: '2 hours before' }).click()
+  await page.getByRole('button', { name: '2 hours before' }).click()
   await page.getByRole('button', { name: 'Save' }).click()
   await expect(page.getByText('Saved', { exact: true })).toBeVisible()
 
