@@ -1,9 +1,12 @@
 import { useTranslation } from 'react-i18next'
 import { Button } from 'ted-ui/Button'
+import { Tag } from 'ted-ui/Tag'
 import { Spinner } from 'ted-ui/Spinner/Spinner'
 import { Typography } from 'ted-ui/Typography'
 
 import { useStaffControllerList } from '@/api/staff/staff'
+import { BookingCard } from '@/booking/BookingCard'
+import { STATUS_TONE } from '@/booking/statusTone'
 import { useCurrentBusiness } from '@/business/currentBusiness'
 import { dateTimeIn } from '@/dates'
 import styles from './Clients.module.scss'
@@ -49,25 +52,25 @@ export function ClientHistory({ clientId }: { clientId: string }) {
 
   return (
     <>
-      <ul className={styles.list} aria-label={t('clients.history.title')}>
+      <ul className={styles.cards} aria-label={t('clients.history.title')}>
         {items.map((booking) => (
-          <li key={booking.id} className={styles.row}>
-            <Typography variant="t2">
-              {dateTimeIn(
-                new Date(booking.startsAt),
-                business.timeZone,
-                i18n.language,
-              ) ?? booking.startsAt}
-            </Typography>
-            <Typography variant="t4" color="grey-400">
-              {masterName(booking.staffId)}
-            </Typography>
-            <Typography
-              variant="t4"
-              color={booking.status === 'NO_SHOW' ? 'red-300' : 'grey-400'}
-            >
-              {t(`calendar.booking.status.${booking.status}`)}
-            </Typography>
+          <li key={booking.id}>
+            <BookingCard
+              title={
+                dateTimeIn(
+                  new Date(booking.startsAt),
+                  business.timeZone,
+                  i18n.language,
+                ) ?? booking.startsAt
+              }
+              subtitle={masterName(booking.staffId)}
+              status={
+                <Tag
+                  colorScheme={STATUS_TONE[booking.status]}
+                  label={t(`calendar.booking.status.${booking.status}`)}
+                />
+              }
+            />
           </li>
         ))}
       </ul>

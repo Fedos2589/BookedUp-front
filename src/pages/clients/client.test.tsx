@@ -90,9 +90,13 @@ test("a holder's card shows phone, counters, note, dependents and the history in
   renderApp(`/clients/${annaId}`)
 
   await screen.findByRole('heading', { name: 'Anna Petrova', level: 1 })
-  expect(screen.getByText('+79990001122')).toBeTruthy()
-  expect(screen.getByText('Visits: 5')).toBeTruthy()
-  expect(screen.getByText('No-shows: 2')).toBeTruthy()
+  expect(
+    screen.getByRole('link', { name: '+7 999 000 11 22' }).getAttribute('href'),
+  ).toBe('tel:+79990001122')
+  expect(screen.getByText('Visits').closest('li')?.textContent).toBe('5Visits')
+  expect(screen.getByText('No-shows').closest('li')?.textContent).toBe(
+    '2No-shows',
+  )
   expect(screen.getByText('Prefers mornings')).toBeTruthy()
   expect(screen.getByRole('link', { name: 'Masha' }).getAttribute('href')).toBe(
     `/clients/${mashaId}`,
@@ -102,6 +106,7 @@ test("a holder's card shows phone, counters, note, dependents and the history in
   const rows = history.querySelectorAll(':scope > li')
   expect(rows).toHaveLength(2)
   expect(rows[0].textContent).toMatch(/Nov 15.*10:30.*Olga.*Done/)
+  expect(within(rows[0] as HTMLElement).queryByRole('link')).toBeNull()
   expect(rows[1].textContent).toMatch(/Nov 14.*10:30.*Olga.*No-show/)
 })
 
@@ -118,6 +123,7 @@ test("a dependent's card links to the guardian instead of a phone", async () => 
   const link = screen.getByRole('link', { name: 'Anna Petrova' })
   expect(link.getAttribute('href')).toBe(`/clients/${annaId}`)
   expect(link.parentElement?.textContent).toMatch(/via Anna Petrova/)
+  expect(screen.getByText('Visits').closest('li')?.textContent).toBe('0Visits')
   expect(screen.queryByText(/No-shows/)).toBeTruthy() // the counter row stays, at 0
   expect(await screen.findByText('No bookings yet')).toBeTruthy()
 })

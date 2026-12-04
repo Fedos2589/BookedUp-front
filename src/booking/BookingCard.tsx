@@ -7,6 +7,8 @@ import styles from './BookingCard.module.scss'
 type Props = {
   title: string
   subtitle?: string
+  // Shown at the end of the card, before the chevron (a status `Tag`).
+  status?: ReactNode
   href?: string
   // A router link (`<Link to=… />`) to be the card: no page reload.
   render?: ReactElement<{ className?: string; children?: ReactNode }>
@@ -15,7 +17,7 @@ type Props = {
 // A booking at a glance: when in bold, who/what under it. With `href` the whole
 // card is the link to the booking's page and ends in a chevron; `render` does
 // the same through the router.
-export function BookingCard({ title, subtitle, href, render }: Props) {
+export function BookingCard({ title, subtitle, status, href, render }: Props) {
   const body = (
     <>
       <span className={styles.text}>
@@ -26,6 +28,7 @@ export function BookingCard({ title, subtitle, href, render }: Props) {
           </Typography>
         )}
       </span>
+      {status}
       {(href || render) && (
         <RiArrowRightSLine className={styles.chevron} aria-hidden />
       )}

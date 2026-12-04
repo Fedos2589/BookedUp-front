@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { Tag } from 'ted-ui/Tag'
 
+import { STATUS_TONE } from '@/booking/statusTone'
 import { timeIn, weekdayDateIn } from '@/dates'
 import { BookingCardLarge } from './BookingCardLarge'
 
@@ -14,14 +15,6 @@ type Props = {
   }
   timeZone: string
 }
-
-const TONE = {
-  BOOKED: 'emerald',
-  CONFIRMED: 'emerald',
-  DONE: 'grey',
-  NO_SHOW: 'orange',
-  CANCELLED: 'grey',
-} as const
 
 // The booking the manage link or «My bookings» leads to: day, time, who, and
 // its status as a tag, in the business's time zone.
@@ -38,7 +31,7 @@ export function ManagedBooking({ booking, timeZone }: Props) {
       who={booking.title ?? booking.staffName}
       status={
         <Tag
-          colorScheme={TONE[booking.status]}
+          colorScheme={STATUS_TONE[booking.status]}
           label={t(`booking.manageStatus.${booking.status}`)}
         />
       }

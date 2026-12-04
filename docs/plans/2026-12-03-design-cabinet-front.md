@@ -244,7 +244,7 @@ schedule tests.
 
 ## Branch `design/cabinet-3`
 
-### - [ ] C12: clients list (item 8)
+### - [x] C12: clients list (item 8)
 
 **Files:** `src/pages/clients/ClientsPage.tsx`, `ClientsList.tsx`, create `ClientCard.tsx` +
 `.module.scss`; `Clients.module.scss`; locales (`clients.searchHint` «Имя или телефон»); tests.
@@ -260,7 +260,7 @@ schedule tests.
 
 **Check:** `npm test -- clients`. Commit `style(clients): client cards and a search field`.
 
-### - [ ] C13: client card (item 9, without Telegram)
+### - [x] C13: client card (item 9, without Telegram)
 
 **Files:** `ClientPage.tsx`, `ClientHistory.tsx`, create `ClientStats.tsx`; scss; tests.
 

@@ -1,3 +1,4 @@
+import { RiSearchLine } from '@remixicon/react'
 import { getRouteApi, useNavigate } from '@tanstack/react-router'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -51,13 +52,16 @@ export function ClientsPage() {
           ref={addButton}
           variant="solid"
           colorScheme="blue"
+          size="medium"
           onClick={() => setCreating(true)}
         >
           {t('clients.add')}
         </Button>
       </div>
       <Input
-        label={t('clients.search')}
+        aria-label={t('clients.search')}
+        placeholder={t('clients.searchHint')}
+        startIcon={<RiSearchLine />}
         type="search"
         fullWidth
         maxLength={SEARCH_MAX_LENGTH}

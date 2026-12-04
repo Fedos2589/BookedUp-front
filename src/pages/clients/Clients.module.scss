@@ -20,6 +20,15 @@
   list-style: none;
 }
 
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
 .row {
   display: flex;
   flex-wrap: wrap;
@@ -39,12 +48,6 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--spacing-8);
-}
-
-.counters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--spacing-4) var(--spacing-16);
 }
 
 .form {
