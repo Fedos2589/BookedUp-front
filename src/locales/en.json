@@ -276,7 +276,6 @@
       "MASTER": "Master"
     },
     "members": {
-      "title": "Members",
       "makeRole": {
         "ADMIN": "Make admin",
         "MASTER": "Make master"
@@ -291,9 +290,7 @@
     "changedMeanwhile": "Someone changed the team meanwhile. Here it is as it is now.",
     "saveFailed": "Couldn't save. Check the connection and try again.",
     "invitations": {
-      "title": "Invitations",
       "invite": "Invite",
-      "none": "No pending invitations",
       "invitedBy": "Invited by {{name}}",
       "until": "Valid until {{date}}",
       "revoke": "Revoke"
@@ -311,9 +308,12 @@
     },
     "staff": {
       "title": "Masters without an account",
-      "text": "Clients can be booked to them, but they don’t sign in. Invite one to link the schedule to their account.",
       "name": "Name",
       "add": "Add"
+    },
+    "state": {
+      "invited": "Invitation sent, waiting for a reply",
+      "noAccount": "No sign-in to the app"
     }
   },
   "invite": {

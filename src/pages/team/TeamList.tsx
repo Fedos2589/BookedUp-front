@@ -2,31 +2,41 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from 'ted-ui/Button'
 import { Modal } from 'ted-ui/Modal'
+import { Spinner } from 'ted-ui/Spinner/Spinner'
 import { Typography } from 'ted-ui/Typography'
 
-import type { MembersControllerList200Item } from '@/api/generated.schemas'
 import { useMeControllerMeSuspense } from '@/api/account/account'
+import {
+  useInvitationsControllerList,
+  useInvitationsControllerRevoke,
+} from '@/api/invitations/invitations'
 import {
   useMembersControllerChangeRole,
   useMembersControllerList,
   useMembersControllerRemove,
 } from '@/api/members/members'
-import { useStaffControllerCreate } from '@/api/staff/staff'
+import {
+  useStaffControllerCreate,
+  useStaffControllerList,
+} from '@/api/staff/staff'
 import { useCurrentBusiness } from '@/business/currentBusiness'
 import { roleManages, rolesManagedBy } from '@/business/roles'
-import { Loaded } from './Loaded'
-import { changeErrorText, useReloadTeam } from './teamChanges'
 import styles from './Team.module.scss'
+import { changeErrorText, useReloadTeam } from './teamChanges'
+import { TeamRow } from './TeamRow'
+import { type Member, type Staff, teamRows } from './teamRows'
 
-type Member = MembersControllerList200Item
-
-// Who signs in to the business, oldest first, with their role; the members
-// this account manages (roles.ts) can be moved to another role or removed.
-export function Members() {
+// Everyone in one list: members (the ones this account manages can be moved
+// to another role or removed), invitations (revoked here: the link itself is
+// shown once, in InviteDialog) and schedules nobody signs in to (invited from
+// here). The lists load together; one that fails offers a retry for all.
+export function TeamList({ onInvite }: { onInvite: (staff: Staff) => void }) {
   const { t } = useTranslation()
   const business = useCurrentBusiness()
   const { data: account } = useMeControllerMeSuspense()
   const members = useMembersControllerList(business.id)
+  const invitations = useInvitationsControllerList(business.id)
+  const staff = useStaffControllerList(business.id)
   const [removing, setRemoving] = useState<Member>()
 
   const reload = useReloadTeam()
@@ -39,7 +49,11 @@ export function Members() {
   const addSchedule = useStaffControllerCreate({
     mutation: { onSettled: reload },
   })
-  const failed = changeRole.error ?? remove.error ?? addSchedule.error
+  const revoke = useInvitationsControllerRevoke({
+    mutation: { onSettled: reload },
+  })
+  const failed =
+    changeRole.error ?? remove.error ?? addSchedule.error ?? revoke.error
   // One change at a time: each mutation shows the spinner and the error of its
   // last call only, so a second click would hide the first (review of #7).
   const busy = changeRole.isPending || addSchedule.isPending
@@ -47,6 +61,7 @@ export function Members() {
     changeRole.reset()
     remove.reset()
     addSchedule.reset()
+    revoke.reset()
   }
   // The back's rule for a schedule (staff.service.ts): your own, or one of a
   // member you manage.
@@ -55,37 +70,77 @@ export function Members() {
     (member.userId === account.user.id ||
       roleManages(business.role, member.role))
 
+  if (members.isPending || invitations.isPending || staff.isPending)
+    return <Spinner size="medium" aria-label={t('common.loading')} />
+  if (members.isError || invitations.isError || staff.isError) {
+    const queries = [members, invitations, staff]
+    return (
+      <div className={styles.failed}>
+        <Typography variant="t4" color="red-300" role="alert">
+          {t('team.loadFailed')}
+        </Typography>
+        <Button
+          variant="ghost"
+          colorScheme="black"
+          loading={queries.some((query) => query.isFetching)}
+          onClick={() =>
+            queries.forEach((query) => query.isError && void query.refetch())
+          }
+        >
+          {t('common.tryAgain')}
+        </Button>
+      </div>
+    )
+  }
+
+  const rows = teamRows(members.data, invitations.data, staff.data, (role) =>
+    t(`team.role.${role}`),
+  )
+
   return (
-    <section className={styles.section} aria-labelledby="team-members">
-      <Typography variant="h5" component="h2" id="team-members">
-        {t('team.members.title')}
-      </Typography>
+    <>
       {failed && (
         <Typography variant="t4" color="red-300" role="alert">
           {changeErrorText(t, failed)}
         </Typography>
       )}
-      <Loaded query={members}>
-        {(list) => (
-          <ul className={styles.list} aria-labelledby="team-members">
-            {list.map((member) => (
-              <li key={member.userId} className={styles.row}>
-                <div className={styles.who}>
-                  <Typography variant="t3">{member.name}</Typography>
-                  <Typography variant="t4" color="grey-400">
-                    {member.email}
-                  </Typography>
-                  {member.staffId && (
-                    <Typography variant="t4" color="grey-400">
-                      {t('team.members.takesClients')}
-                    </Typography>
-                  )}
-                </div>
-                <div className={styles.actions}>
-                  <Typography variant="t4">
-                    {t(`team.role.${member.role}`)}
-                  </Typography>
-                  {mayAddSchedule(member) && (
+      <ul className={styles.list} aria-label={t('team.title')}>
+        {rows.map((row) => (
+          <TeamRow
+            key={row.id}
+            row={row}
+            actions={
+              row.state === 'invited' ? (
+                <Button
+                  variant="solid"
+                  colorScheme="outline"
+                  size="small"
+                  loading={
+                    revoke.isPending &&
+                    revoke.variables.invitationId === row.invitation.id
+                  }
+                  onClick={() => {
+                    resetErrors()
+                    revoke.mutate({
+                      businessId: business.id,
+                      invitationId: row.invitation.id,
+                    })
+                  }}
+                >
+                  {t('team.invitations.revoke')}
+                </Button>
+              ) : row.state === 'noAccount' ? (
+                <Button
+                  variant="solid"
+                  colorScheme="outline"
+                  size="small"
+                  onClick={() => onInvite(row.staff)}
+                >
+                  {t('team.invitations.invite')}
+                </Button>
+              ) : (
+                <>
+                  {mayAddSchedule(row.member) && (
                     <Button
                       variant="ghost"
                       colorScheme="grey"
@@ -93,23 +148,26 @@ export function Members() {
                       disabled={busy}
                       loading={
                         addSchedule.isPending &&
-                        addSchedule.variables.data.userId === member.userId
+                        addSchedule.variables.data.userId === row.member.userId
                       }
                       onClick={() => {
                         resetErrors()
                         addSchedule.mutate({
                           businessId: business.id,
-                          data: { name: member.name, userId: member.userId },
+                          data: {
+                            name: row.member.name,
+                            userId: row.member.userId,
+                          },
                         })
                       }}
                     >
                       {t('team.members.addSchedule')}
                     </Button>
                   )}
-                  {roleManages(business.role, member.role) && (
+                  {roleManages(business.role, row.member.role) && (
                     <>
                       {rolesManagedBy(business.role)
-                        .filter((role) => role !== member.role)
+                        .filter((role) => role !== row.member.role)
                         .map((role) => (
                           <Button
                             key={role}
@@ -119,13 +177,13 @@ export function Members() {
                             disabled={busy}
                             loading={
                               changeRole.isPending &&
-                              changeRole.variables.userId === member.userId
+                              changeRole.variables.userId === row.member.userId
                             }
                             onClick={() => {
                               resetErrors()
                               changeRole.mutate({
                                 businessId: business.id,
-                                userId: member.userId,
+                                userId: row.member.userId,
                                 data: { role },
                               })
                             }}
@@ -140,19 +198,19 @@ export function Members() {
                         disabled={busy}
                         onClick={() => {
                           resetErrors()
-                          setRemoving(member)
+                          setRemoving(row.member)
                         }}
                       >
                         {t('team.members.remove')}
                       </Button>
                     </>
                   )}
-                </div>
-              </li>
-            ))}
-          </ul>
-        )}
-      </Loaded>
+                </>
+              )
+            }
+          />
+        ))}
+      </ul>
       <Modal
         isVisible={!!removing}
         title={t('team.members.removeTitle', { name: removing?.name })}
@@ -184,6 +242,6 @@ export function Members() {
           {t('team.members.removeText', { business: business.name })}
         </Typography>
       </Modal>
-    </section>
+    </>
   )
 }

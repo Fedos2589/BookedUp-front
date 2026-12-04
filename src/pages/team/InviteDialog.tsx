@@ -16,7 +16,7 @@ import { dateTimeIn } from '@/dates'
 import { fieldErrorText } from '@/forms/fieldError'
 import { CopyLink } from '@/forms/CopyLink'
 import { useUnsavedInput } from '@/pwa/unsavedInput'
-import type { Staff } from './StaffWithoutAccount'
+import type { Staff } from './teamRows'
 import { changeErrorText, useReloadTeam } from './teamChanges'
 import styles from './Team.module.scss'
 

@@ -273,7 +273,7 @@ schedule tests.
 
 **Check:** `npm test -- clients`. Commit `style(clients): the client card`.
 
-### - [ ] C14: «Команда» — one list (item 10, the list)
+### - [x] C14: «Команда» — one list (item 10, the list)
 
 **Files:** `src/pages/team/Loaded.tsx`, `Members.tsx`, `Invitations.tsx`, `StaffWithoutAccount.tsx`
 → create `TeamList.tsx`, `TeamRow.tsx`, `teamRows.ts` (+ test); `Team.module.scss`; locales

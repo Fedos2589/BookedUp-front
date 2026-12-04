@@ -99,12 +99,13 @@ test('the owner opens the team from the navigation and sees its members', async 
   expect(await screen.findByRole('heading', { name: 'Team' })).toBeTruthy()
   expect(router.state.location.pathname).toBe('/team')
 
-  const members = await screen.findByRole('list', { name: 'Members' })
+  const members = await screen.findByRole('list', { name: 'Team' })
   const rows = members.querySelectorAll(':scope > li')
   expect([...rows].map((row) => row.textContent)).toEqual([
-    expect.stringMatching(/Anna.*anna@example\.com.*Owner/),
-    expect.stringMatching(/Boris.*boris@example\.com.*Admin/),
-    expect.stringMatching(/Vera.*vera@example\.com.*Master/),
+    expect.stringMatching(/Anna.*Owner.*anna@example\.com/),
+    expect.stringMatching(/Boris.*Admin.*boris@example\.com/),
+    expect.stringMatching(/Petr.*Master.*No sign-in to the app/),
+    expect.stringMatching(/Vera.*Master.*vera@example\.com/),
   ])
 })
 
@@ -112,7 +113,7 @@ test('an admin sees the team too', async () => {
   fakeApi(team(asAdmin()))
   renderApp('/team')
 
-  expect(await screen.findByRole('list', { name: 'Members' })).toBeTruthy()
+  expect(await screen.findByRole('list', { name: 'Team' })).toBeTruthy()
   expect(screen.getByRole('link', { name: 'Team' })).toBeTruthy()
 })
 
@@ -137,11 +138,11 @@ test('when the members fail to load, the team offers to try again', async () => 
   fake.set(`GET ${api('/members')}`, [200, [owner, admin, master]])
   fireEvent.click(retry)
 
-  expect(await screen.findByRole('list', { name: 'Members' })).toBeTruthy()
+  expect(await screen.findByRole('list', { name: 'Team' })).toBeTruthy()
 })
 
 const rowOf = (name: string) => {
-  const members = screen.getByRole('list', { name: 'Members' })
+  const members = screen.getByRole('list', { name: 'Team' })
   const row = [...members.querySelectorAll(':scope > li')].find((li) =>
     li.textContent?.includes(name),
   )
@@ -165,7 +166,7 @@ test('the owner moves a member to the other role', async () => {
     ],
   })
   renderApp('/team')
-  await screen.findByRole('list', { name: 'Members' })
+  await screen.findByRole('list', { name: 'Team' })
 
   // Nobody moves or removes the owner; her own schedule she may add.
   expect(buttonsIn(rowOf('Anna'))).toEqual(['Add a schedule'])
@@ -189,7 +190,7 @@ test('the owner moves a member to the other role', async () => {
 test('an admin can remove a master, and touch nobody else', async () => {
   fakeApi(team(asAdmin()))
   renderApp('/team')
-  await screen.findByRole('list', { name: 'Members' })
+  await screen.findByRole('list', { name: 'Team' })
 
   expect(buttonsIn(rowOf('Anna'))).toEqual([])
   // Their own schedule, yes; their own role, no.
@@ -201,7 +202,7 @@ test('an admin can remove a master, and touch nobody else', async () => {
 test('removing asks first; cancelling sends nothing', async () => {
   const fake = fakeApi(team())
   renderApp('/team')
-  await screen.findByRole('list', { name: 'Members' })
+  await screen.findByRole('list', { name: 'Team' })
 
   fireEvent.click(within(rowOf('Vera')).getByRole('button', { name: 'Remove' }))
   const dialog = await screen.findByRole('dialog', {
@@ -221,7 +222,7 @@ test('a removed member leaves the list', async () => {
     [`DELETE ${api(`/members/${master.userId}`)}`]: [204],
   })
   renderApp('/team')
-  await screen.findByRole('list', { name: 'Members' })
+  await screen.findByRole('list', { name: 'Team' })
 
   fireEvent.click(within(rowOf('Vera')).getByRole('button', { name: 'Remove' }))
   const dialog = await screen.findByRole('dialog')
@@ -240,7 +241,7 @@ test('a member changed meanwhile: the list reloads and says so', async () => {
     [`PATCH ${api(`/members/${admin.userId}`)}`]: [409],
   })
   renderApp('/team')
-  await screen.findByRole('list', { name: 'Members' })
+  await screen.findByRole('list', { name: 'Team' })
 
   fake.set(`GET ${api('/members')}`, [200, [owner, master]])
   fireEvent.click(
@@ -263,12 +264,15 @@ const invitation = {
   createdAt: '2026-11-11T20:30:00.000Z',
 }
 
-// «Invite» of the invitations section, not of a master without an account.
-const inviteButton = async () =>
-  within(await screen.findByRole('region', { name: 'Invitations' })).getByRole(
-    'button',
-    { name: 'Invite' },
-  )
+// «Invite» of the title row, not of a master without an account in the list.
+const inviteButton = async () => {
+  const list = await screen.findByRole('list', { name: 'Team' })
+  const button = screen
+    .getAllByRole('button', { name: 'Invite' })
+    .find((candidate) => !list.contains(candidate))
+  if (!button) throw new Error('no Invite button in the title row')
+  return button
+}
 
 const withInvitations = (me = account, invitations = [invitation]) => ({
   ...team(me),
@@ -279,18 +283,11 @@ test('pending invitations show their role, note, inviter and deadline', async ()
   fakeApi(withInvitations())
   renderApp('/team')
 
-  const list = await screen.findByRole('list', { name: 'Invitations' })
+  await screen.findByRole('list', { name: 'Team' })
   // The deadline in the business's zone (Asia/Bangkok), not the browser's.
-  expect(list.textContent).toMatch(
-    /Master.*Maria, Saturday groups.*Invited by Anna.*Valid until Nov 19, 03:30/,
+  expect(rowOf('Maria, Saturday groups').textContent).toMatch(
+    /Master.*Invitation sent.*Invited by Anna.*Valid until Nov 19, 03:30/,
   )
-})
-
-test('no pending invitations says so', async () => {
-  fakeApi(withInvitations(account, []))
-  renderApp('/team')
-
-  expect(await screen.findByText('No pending invitations')).toBeTruthy()
 })
 
 test('the owner invites an admin and copies the link', async () => {
@@ -333,8 +330,7 @@ test('the owner invites an admin and copies the link', async () => {
 
   fireEvent.click(within(dialog).getByRole('button', { name: 'Done' }))
   await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
-  const list = screen.getByRole('list', { name: 'Invitations' })
-  expect(list.textContent).toMatch(/Admin.*Gleb/)
+  expect(rowOf('Gleb').textContent).toMatch(/Gleb.*Admin/)
 
   // The next invitation starts from a clean form, not the last link.
   fireEvent.click(await inviteButton())
@@ -401,12 +397,18 @@ test('a revoked invitation leaves the list', async () => {
     [`DELETE ${api(`/invitations/${invitation.id}`)}`]: [204],
   })
   renderApp('/team')
-  const list = await screen.findByRole('list', { name: 'Invitations' })
+  await screen.findByRole('list', { name: 'Team' })
 
   fake.set(`GET ${api('/invitations')}`, [200, []])
-  fireEvent.click(within(list).getByRole('button', { name: 'Revoke' }))
+  fireEvent.click(
+    within(rowOf('Maria, Saturday groups')).getByRole('button', {
+      name: 'Revoke',
+    }),
+  )
 
-  expect(await screen.findByText('No pending invitations')).toBeTruthy()
+  await waitFor(() =>
+    expect(screen.queryByText('Maria, Saturday groups')).toBeNull(),
+  )
 })
 
 test('an invitation accepted meanwhile: both lists reload and say so', async () => {
@@ -415,12 +417,16 @@ test('an invitation accepted meanwhile: both lists reload and say so', async () 
     [`DELETE ${api(`/invitations/${invitation.id}`)}`]: [409],
   })
   renderApp('/team')
-  const list = await screen.findByRole('list', { name: 'Invitations' })
+  await screen.findByRole('list', { name: 'Team' })
 
   const maria = { ...master, userId: invitation.id, name: 'Maria' }
   fake.set(`GET ${api('/invitations')}`, [200, []])
   fake.set(`GET ${api('/members')}`, [200, [owner, admin, master, maria]])
-  fireEvent.click(within(list).getByRole('button', { name: 'Revoke' }))
+  fireEvent.click(
+    within(rowOf('Maria, Saturday groups')).getByRole('button', {
+      name: 'Revoke',
+    }),
+  )
 
   await alertSaying(
     'Someone changed the team meanwhile. Here it is as it is now.',
@@ -432,13 +438,12 @@ test('masters without an account: neither the linked nor the archived ones', asy
   fakeApi(team())
   renderApp('/team')
 
-  const list = await screen.findByRole('list', {
-    name: 'Masters without an account',
-  })
-  const rows = [...list.querySelectorAll(':scope > li')]
-  expect(rows.map((row) => row.textContent)).toEqual([
-    expect.stringMatching(/^Petr/),
-  ])
+  await screen.findByRole('list', { name: 'Team' })
+  expect(rowOf('Petr').textContent).toMatch(/No sign-in to the app/)
+  // Vera's schedule is linked to her account, Gone's is archived: neither
+  // is a row of its own.
+  expect(screen.getAllByText('Vera')).toHaveLength(1)
+  expect(screen.queryByText('Gone')).toBeNull()
   // The members list says who takes clients.
   expect(rowOf('Vera').textContent).toMatch(/Takes clients/)
   expect(rowOf('Boris').textContent).not.toMatch(/Takes clients/)
@@ -455,7 +460,7 @@ test('a master without an account is added by name', async () => {
     [`POST ${api('/staff')}`]: [201, ivan],
   })
   renderApp('/team')
-  await screen.findByRole('list', { name: 'Masters without an account' })
+  await screen.findByRole('list', { name: 'Team' })
 
   const name = screen.getByLabelText('Name')
   fireEvent.click(screen.getByRole('button', { name: 'Add' }))
@@ -484,11 +489,9 @@ test('inviting a master without an account links the invitation to their schedul
     ],
   })
   renderApp('/team')
-  const list = await screen.findByRole('list', {
-    name: 'Masters without an account',
-  })
+  await screen.findByRole('list', { name: 'Team' })
 
-  fireEvent.click(within(list).getByRole('button', { name: 'Invite' }))
+  fireEvent.click(within(rowOf('Petr')).getByRole('button', { name: 'Invite' }))
   const dialog = await screen.findByRole('dialog', {
     name: 'Invite to the team',
   })
@@ -524,7 +527,7 @@ test('a member without a schedule gets one under their name', async () => {
     ],
   })
   renderApp('/team')
-  await screen.findByRole('list', { name: 'Members' })
+  await screen.findByRole('list', { name: 'Team' })
 
   fake.set(`GET ${api('/members')}`, [
     200,
@@ -574,10 +577,7 @@ test('a link that arrives after the dialog closed is not shown next time', async
       fake.calls.filter((call) => call.route === `GET ${api('/invitations')}`),
     ).toHaveLength(2),
   )
-  const staffList = screen.getByRole('list', {
-    name: 'Masters without an account',
-  })
-  fireEvent.click(within(staffList).getByRole('button', { name: 'Invite' }))
+  fireEvent.click(within(rowOf('Petr')).getByRole('button', { name: 'Invite' }))
   const next = await screen.findByRole('dialog')
   expect(within(next).queryByLabelText('Invitation link')).toBeNull()
   expect(within(next).getByRole('button', { name: 'Create link' })).toBeTruthy()
@@ -590,7 +590,7 @@ test('a removal that fails closes the dialog and says why', async () => {
     [`DELETE ${api(`/members/${master.userId}`)}`]: [404],
   })
   renderApp('/team')
-  await screen.findByRole('list', { name: 'Members' })
+  await screen.findByRole('list', { name: 'Team' })
 
   fireEvent.click(within(rowOf('Vera')).getByRole('button', { name: 'Remove' }))
   const dialog = await screen.findByRole('dialog')
@@ -632,7 +632,7 @@ test('while a member is being changed, the other changes wait', async () => {
     [`PATCH ${api(`/members/${admin.userId}`)}`]: later.answer,
   })
   renderApp('/team')
-  await screen.findByRole('list', { name: 'Members' })
+  await screen.findByRole('list', { name: 'Team' })
 
   fireEvent.click(
     within(rowOf('Boris')).getByRole('button', { name: 'Make master' }),
@@ -667,6 +667,6 @@ test('an invitation to a schedule names it', async () => {
   })
   renderApp('/team')
 
-  const list = await screen.findByRole('list', { name: 'Invitations' })
+  const list = await screen.findByRole('list', { name: 'Team' })
   await waitFor(() => expect(list.textContent).toMatch(/For Petr’s schedule/))
 })

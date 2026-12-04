@@ -1,18 +1,19 @@
 import { Navigate } from '@tanstack/react-router'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { Button } from 'ted-ui/Button'
 import { Typography } from 'ted-ui/Typography'
 
 import { useCurrentBusiness } from '@/business/currentBusiness'
 import { roleCan } from '@/business/roles'
+import { AddMasterForm } from './AddMasterForm'
 import { InviteDialog } from './InviteDialog'
-import { Invitations } from './Invitations'
-import { Members } from './Members'
-import { type Staff, StaffWithoutAccount } from './StaffWithoutAccount'
 import styles from './Team.module.scss'
+import { TeamList } from './TeamList'
+import type { Staff } from './teamRows'
 
 // Who works in the business and who is invited to: the owner's and the
-// admins' page (roles.ts). Each section loads its own list.
+// admins' page (roles.ts): one list of everyone.
 export function TeamPage() {
   const { t } = useTranslation()
   const business = useCurrentBusiness()
@@ -25,12 +26,21 @@ export function TeamPage() {
 
   return (
     <main className={styles.page}>
-      <Typography variant="h3" component="h1">
-        {t('team.title')}
-      </Typography>
-      <Members />
-      <Invitations onInvite={() => setInviting({})} />
-      <StaffWithoutAccount onInvite={(staff) => setInviting({ staff })} />
+      <div className={styles.header}>
+        <Typography variant="h3" component="h1">
+          {t('team.title')}
+        </Typography>
+        <Button
+          variant="solid"
+          colorScheme="blue"
+          size="small"
+          onClick={() => setInviting({})}
+        >
+          {t('team.invitations.invite')}
+        </Button>
+      </div>
+      <TeamList onInvite={(staff) => setInviting({ staff })} />
+      <AddMasterForm />
       <InviteDialog
         open={!!inviting}
         staff={inviting?.staff}
