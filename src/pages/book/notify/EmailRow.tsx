@@ -16,7 +16,8 @@ type Props = {
   mutation: RowMutation
 }
 
-// Email: a button that opens the address field; once on, the masked address.
+// Email: turning it on opens the address field and the switch waits for it;
+// once saved it is on with the masked address, cancelled it is off again.
 export function EmailRow({ token, locale, email, mutation }: Props) {
   const { t } = useTranslation()
   const [open, setOpen] = useState(false)
@@ -28,7 +29,8 @@ export function EmailRow({ token, locale, email, mutation }: Props) {
       label={label}
       address={email ?? undefined}
       on={email !== null}
-      pending={emailOff.isPending}
+      // The open field is the follow-up the switch waits for.
+      pending={open || emailOff.isPending}
       onTurnOn={() => setOpen(true)}
       onTurnOff={() => emailOff.mutate({ token })}
     >
@@ -38,6 +40,7 @@ export function EmailRow({ token, locale, email, mutation }: Props) {
           locale={locale}
           mutation={mutation}
           onSaved={() => setOpen(false)}
+          onCancel={() => setOpen(false)}
         />
       )}
     </ChannelRow>

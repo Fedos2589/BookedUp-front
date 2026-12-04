@@ -411,6 +411,31 @@ test('email: the button opens a field, saving sends the address', async () => {
   })
 })
 
+test('email: the switch waits while the field is open, Cancel returns it to off', async () => {
+  fakeApi({ [MANAGED]: [200, {}] })
+  showPush()
+  const row = await screen.findByRole('switch', {
+    name: 'Email',
+    checked: false,
+  })
+  expect(row.getAttribute('aria-busy')).toBeNull()
+
+  fireEvent.click(row)
+  expect(
+    screen
+      .getByRole('switch', { name: 'Email', checked: false })
+      .getAttribute('aria-busy'),
+  ).toBe('true')
+
+  fireEvent.click(screen.getByRole('button', { name: 'Cancel' }))
+  expect(screen.queryByRole('textbox', { name: 'Email' })).toBeNull()
+  expect(
+    screen
+      .getByRole('switch', { name: 'Email', checked: false })
+      .getAttribute('aria-busy'),
+  ).toBeNull()
+})
+
 test('email: on shows the masked address and turning off sends DELETE', async () => {
   const api = fakeApi({ [`DELETE ${EMAIL}`]: [204], [MANAGED]: [200, {}] })
   showPush({ notifications: { ...OFF, email: 'a***@example.com' } })

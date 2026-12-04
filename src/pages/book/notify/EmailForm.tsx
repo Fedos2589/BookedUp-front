@@ -18,10 +18,17 @@ type Props = {
   locale: Language
   mutation: RowMutation
   onSaved: () => void
+  onCancel: () => void
 }
 
 // The address to send reminders to. A 400 is the back's own check of it.
-export function EmailForm({ token, locale, mutation, onSaved }: Props) {
+export function EmailForm({
+  token,
+  locale,
+  mutation,
+  onSaved,
+  onCancel,
+}: Props) {
   const { t } = useTranslation()
   const form = useForm<Values>({
     resolver: zodResolver(emailSchema),
@@ -63,14 +70,24 @@ export function EmailForm({ token, locale, mutation, onSaved }: Props) {
         errorText={fieldErrorText(t, errors.email)}
         {...form.register('email')}
       />
-      <Button
-        type="submit"
-        variant="solid"
-        colorScheme="blue"
-        loading={emailOn.isPending}
-      >
-        {t('notify.save')}
-      </Button>
+      <div className={styles.emailActions}>
+        <Button
+          type="submit"
+          variant="solid"
+          colorScheme="blue"
+          loading={emailOn.isPending}
+        >
+          {t('notify.save')}
+        </Button>
+        <Button
+          type="button"
+          variant="ghost"
+          colorScheme="blue"
+          onClick={onCancel}
+        >
+          {t('common.cancel')}
+        </Button>
+      </div>
     </form>
   )
 }

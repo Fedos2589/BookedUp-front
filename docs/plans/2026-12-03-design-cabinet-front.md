@@ -405,7 +405,7 @@ locales (drop `notify.turnOn/turnOff*` if unused); tests: `notifications.test.ts
 `notifyMe.test.tsx` (WhatsApp). Role `switch`, named by the channel.
 Commit `feat(notify): ChannelRow is a switch`.
 
-### - [ ] C21b: email on `/book`
+### - [x] C21b: email on `/book`
 
 **Files:** `src/pages/book/notify/EmailRow.tsx`, `EmailForm.tsx`; `notifyMe.test.tsx`,
 `manage.test.tsx`, `booking.test.tsx` as they query «Turn on email».
