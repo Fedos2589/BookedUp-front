@@ -24,6 +24,9 @@ export function TeamPage() {
     { kind: 'add' | 'master' } | { kind: 'invite'; staff?: Staff }
   >()
   const addButton = useRef<HTMLButtonElement>(null)
+  // Focus goes back to what opened the dialogs: the title row's button, or
+  // the «Invite» of a row.
+  const opener = useRef<HTMLElement | null>(null)
   const close = () => setDialog(undefined)
 
   // The navigation has no link here for this role; an address typed by hand
@@ -41,29 +44,37 @@ export function TeamPage() {
           variant="solid"
           colorScheme="blue"
           size="small"
-          onClick={() => setDialog({ kind: 'add' })}
+          onClick={() => {
+            opener.current = addButton.current
+            setDialog({ kind: 'add' })
+          }}
         >
           {t('team.add.title')}
         </Button>
       </div>
-      <TeamList onInvite={(staff) => setDialog({ kind: 'invite', staff })} />
+      <TeamList
+        onInvite={(staff, button) => {
+          opener.current = button
+          setDialog({ kind: 'invite', staff })
+        }}
+      />
       <AddToTeamDialog
         open={dialog?.kind === 'add'}
         onClose={close}
         onInvite={() => setDialog({ kind: 'invite' })}
         onAddMaster={() => setDialog({ kind: 'master' })}
-        finalFocus={addButton}
+        finalFocus={opener}
       />
       <AddMasterDialog
         open={dialog?.kind === 'master'}
         onClose={close}
-        finalFocus={addButton}
+        finalFocus={opener}
       />
       <InviteDialog
         open={dialog?.kind === 'invite'}
         staff={dialog?.kind === 'invite' ? dialog.staff : undefined}
         onClose={close}
-        finalFocus={addButton}
+        finalFocus={opener}
       />
     </main>
   )

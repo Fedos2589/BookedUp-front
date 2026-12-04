@@ -30,8 +30,12 @@ import { type Member, type Staff, teamRows } from './teamRows'
 // to another role or removed), invitations (revoked here: the link itself is
 // shown once, in InviteDialog) and schedules nobody signs in to (invited from
 // here). The lists load together; one that fails offers a retry for all.
-export function TeamList({ onInvite }: { onInvite: (staff: Staff) => void }) {
-  const { t } = useTranslation()
+export function TeamList({
+  onInvite,
+}: {
+  onInvite: (staff: Staff, opener: HTMLElement) => void
+}) {
+  const { t, i18n } = useTranslation()
   const business = useCurrentBusiness()
   const { data: account } = useMeControllerMeSuspense()
   const members = useMembersControllerList(business.id)
@@ -56,7 +60,7 @@ export function TeamList({ onInvite }: { onInvite: (staff: Staff) => void }) {
     changeRole.error ?? remove.error ?? addSchedule.error ?? revoke.error
   // One change at a time: each mutation shows the spinner and the error of its
   // last call only, so a second click would hide the first (review of #7).
-  const busy = changeRole.isPending || addSchedule.isPending
+  const busy = changeRole.isPending || addSchedule.isPending || revoke.isPending
   const resetErrors = () => {
     changeRole.reset()
     remove.reset()
@@ -70,35 +74,40 @@ export function TeamList({ onInvite }: { onInvite: (staff: Staff) => void }) {
     member.staffId === null &&
     (isMe(member) || roleManages(business.role, member.role))
 
-  if (members.isPending || invitations.isPending || staff.isPending)
-    return <Spinner size="medium" aria-label={t('common.loading')} />
-  if (members.isError || invitations.isError || staff.isError) {
-    const queries = [members, invitations, staff]
-    return (
-      <div className={styles.failed}>
-        <Typography variant="t4" color="red-300" role="alert">
-          {t('team.loadFailed')}
-        </Typography>
-        <Button
-          variant="ghost"
-          colorScheme="black"
-          loading={queries.some((query) => query.isFetching)}
-          onClick={() =>
-            queries.forEach((query) => query.isError && void query.refetch())
-          }
-        >
-          {t('common.tryAgain')}
-        </Button>
-      </div>
-    )
-  }
-
-  const rows = teamRows(members.data, invitations.data, staff.data, (role) =>
-    t(`team.role.${role}`),
+  const queries = [members, invitations, staff]
+  // A failed load: alone when there is nothing to show, above the list (and
+  // the dialogs) when only a refetch failed.
+  const loadFailed = queries.some((query) => query.isError) && (
+    <div className={styles.failed}>
+      <Typography variant="t4" color="red-300" role="alert">
+        {t('team.loadFailed')}
+      </Typography>
+      <Button
+        variant="ghost"
+        colorScheme="black"
+        loading={queries.some((query) => query.isFetching)}
+        onClick={() =>
+          queries.forEach((query) => query.isError && void query.refetch())
+        }
+      >
+        {t('common.tryAgain')}
+      </Button>
+    </div>
   )
+
+  if (!members.data || !invitations.data || !staff.data)
+    return (
+      loadFailed || <Spinner size="medium" aria-label={t('common.loading')} />
+    )
+
+  const rows = teamRows(members.data, invitations.data, staff.data, {
+    unnamed: t('team.invitations.unnamed'),
+    language: i18n.language,
+  })
 
   return (
     <>
+      {loadFailed}
       {failed && (
         <Typography variant="t4" color="red-300" role="alert">
           {changeErrorText(t, failed)}
@@ -141,7 +150,7 @@ export function TeamList({ onInvite }: { onInvite: (staff: Staff) => void }) {
                   variant="solid"
                   colorScheme="outline"
                   size="small"
-                  onClick={() => onInvite(row.staff)}
+                  onClick={(event) => onInvite(row.staff, event.currentTarget)}
                 >
                   {t('team.invitations.invite')}
                 </Button>

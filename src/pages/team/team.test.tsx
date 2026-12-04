@@ -269,7 +269,7 @@ const openInvite = async () => {
   await screen.findByRole('list', { name: 'Team' })
   fireEvent.click(screen.getByRole('button', { name: 'Add to the team' }))
   fireEvent.click(
-    await screen.findByRole('button', { name: /^Invite by email/ }),
+    await screen.findByRole('button', { name: /^Invite with a link/ }),
   )
   await screen.findByRole('dialog', { name: 'Invite to the team' })
 }
@@ -286,7 +286,7 @@ test('pending invitations show their role, note, inviter and deadline', async ()
   await screen.findByRole('list', { name: 'Team' })
   // The deadline in the business's zone (Asia/Bangkok), not the browser's.
   expect(rowOf('Maria, Saturday groups').textContent).toMatch(
-    /Master.*Invitation sent.*Invited by Anna.*Valid until Nov 19, 03:30/,
+    /Master.*Invitation created.*Invited by Anna.*Valid until Nov 19, 03:30/,
   )
 })
 
@@ -674,6 +674,58 @@ test('while a member is being changed, the other changes wait', async () => {
       expect(button.hasAttribute('disabled')).toBe(false),
     ),
   )
+})
+
+test('while an invitation is being revoked, the other changes wait', async () => {
+  const later = deferredAnswer()
+  fakeApi({
+    ...withInvitations(),
+    [`DELETE ${api(`/invitations/${invitation.id}`)}`]: later.answer,
+  })
+  renderApp('/team')
+  await screen.findByRole('list', { name: 'Team' })
+
+  fireEvent.click(
+    within(rowOf('Maria, Saturday groups')).getByRole('button', {
+      name: 'Revoke',
+    }),
+  )
+  const others = [
+    within(rowOf('Vera')).getByRole('button', { name: 'Remove' }),
+    within(rowOf('Boris')).getByRole('button', { name: 'Make master' }),
+  ]
+  await waitFor(() =>
+    others.forEach((button) =>
+      expect(button.hasAttribute('disabled')).toBe(true),
+    ),
+  )
+
+  later.send([204])
+  await waitFor(() =>
+    others.forEach((button) =>
+      expect(button.hasAttribute('disabled')).toBe(false),
+    ),
+  )
+})
+
+test('a reload that fails keeps the list and offers to try again', async () => {
+  const fake = fakeApi({
+    ...team(),
+    [`PATCH ${api(`/members/${admin.userId}`)}`]: [
+      200,
+      { ...admin, role: 'MASTER' },
+    ],
+  })
+  renderApp('/team')
+  await screen.findByRole('list', { name: 'Team' })
+
+  fake.set(`GET ${api('/invitations')}`, [502])
+  fireEvent.click(
+    within(rowOf('Boris')).getByRole('button', { name: 'Make master' }),
+  )
+
+  expect(await screen.findByRole('button', { name: 'Try again' })).toBeTruthy()
+  expect(rowOf('Vera')).toBeTruthy()
 })
 
 // Review of #7, finding 10: the schedule comes from the staff list on the page.

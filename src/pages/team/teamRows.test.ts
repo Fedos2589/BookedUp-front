@@ -27,7 +27,7 @@ const invitation = (extra: Partial<Invitation> = {}): Invitation => ({
   createdAt: '2026-12-03T00:00:00.000Z',
   ...extra,
 })
-const roleName = (role: string) => role.toLowerCase()
+const options = { unnamed: 'Unnamed', language: 'en' }
 
 test('everyone is in one list: the owner first, then by name', () => {
   const rows = teamRows(
@@ -38,7 +38,7 @@ test('everyone is in one list: the owner first, then by name', () => {
     ],
     [invitation({ note: 'Gleb' })],
     [staff('Petr')],
-    roleName,
+    options,
   )
 
   expect(rows.map((row) => [row.name, row.state])).toEqual([
@@ -55,13 +55,13 @@ test('schedules that are linked or archived are not people of their own', () => 
     [],
     [],
     [staff('Vera', { userId: 'u-Vera' }), staff('Gone', { archived: true })],
-    roleName,
+    options,
   )
 
   expect(rows).toEqual([])
 })
 
-test('an invitation is named by its note, else its schedule, else its role', () => {
+test('an invitation is named by its note, else its schedule, else «unnamed»', () => {
   const rows = teamRows(
     [],
     [
@@ -70,8 +70,21 @@ test('an invitation is named by its note, else its schedule, else its role', () 
       invitation({ id: 'c', role: 'ADMIN' }),
     ],
     [staff('Petr', { userId: 'u-Petr' })],
-    roleName,
+    options,
   )
 
-  expect(rows.map((row) => row.name)).toEqual(['admin', 'Maria', 'Petr'])
+  expect(rows.map((row) => row.name)).toEqual(['Maria', 'Petr', 'Unnamed'])
+})
+
+test('a schedule with a pending invitation is that invitation, not a second person', () => {
+  const rows = teamRows(
+    [],
+    [invitation({ staffId: 's-Petr' })],
+    [staff('Petr')],
+    options,
+  )
+
+  expect(rows.map((row) => [row.name, row.state])).toEqual([
+    ['Petr', 'invited'],
+  ])
 })

@@ -33,14 +33,18 @@ export type TeamRow =
 
 // The owner first, then everyone by name. An invitation has no name of its
 // own: it is the note the inviter wrote, else the schedule it is for, else
-// the role. Archived schedules and the ones linked to an account (they are
-// members already) are not people to show.
+// `unnamed`. Archived schedules, the ones linked to an account (they are
+// members already) and the ones with a pending invitation (that row is the
+// person) are not people of their own.
 export function teamRows(
   members: Member[],
   invitations: Invitation[],
   staff: Staff[],
-  roleName: (role: Role) => string,
+  { unnamed, language }: { unnamed: string; language: string },
 ): TeamRow[] {
+  const invitedSchedules = new Set(
+    invitations.map((invitation) => invitation.staffId),
+  )
   const scheduleName = (staffId: string | null) =>
     staff.find((schedule) => schedule.id === staffId)?.name
   const rows: TeamRow[] = [
@@ -55,7 +59,7 @@ export function teamRows(
       const schedule = scheduleName(invitation.staffId)
       return {
         id: `invitation-${invitation.id}`,
-        name: invitation.note || schedule || roleName(invitation.role),
+        name: invitation.note || schedule || unnamed,
         role: invitation.role,
         state: 'invited',
         invitation,
@@ -63,7 +67,12 @@ export function teamRows(
       }
     }),
     ...staff
-      .filter((schedule) => schedule.userId === null && !schedule.archived)
+      .filter(
+        (schedule) =>
+          schedule.userId === null &&
+          !schedule.archived &&
+          !invitedSchedules.has(schedule.id),
+      )
       .map((schedule): TeamRow => ({
         id: `staff-${schedule.id}`,
         name: schedule.name,
@@ -75,6 +84,6 @@ export function teamRows(
   return rows.sort(
     (a, b) =>
       Number(b.role === 'OWNER') - Number(a.role === 'OWNER') ||
-      a.name.localeCompare(b.name),
+      a.name.localeCompare(b.name, language),
   )
 }

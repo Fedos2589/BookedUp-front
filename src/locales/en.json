@@ -293,7 +293,8 @@
       "invite": "Invite",
       "invitedBy": "Invited by {{name}}",
       "until": "Valid until {{date}}",
-      "revoke": "Revoke"
+      "revoke": "Revoke",
+      "unnamed": "No name"
     },
     "invite": {
       "title": "Invite to the team",
@@ -311,12 +312,12 @@
       "add": "Add"
     },
     "state": {
-      "invited": "Invitation sent, waiting for a reply",
+      "invited": "Invitation created, waiting for a reply",
       "noAccount": "No sign-in to the app"
     },
     "add": {
       "title": "Add to the team",
-      "invite": "Invite by email — they will sign in themselves",
+      "invite": "Invite with a link — they will sign in themselves",
       "noAccount": "Add a master without sign-in — book clients to them",
       "masterTitle": "Master without sign-in"
     },
