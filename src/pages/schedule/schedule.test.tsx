@@ -785,7 +785,7 @@ test('weekly hours: removing the only interval of a day makes it a day off', asy
   expect(screen.queryByLabelText('Monday: from')).toBeNull()
   expect(
     (
-      screen.getAllByRole('checkbox', {
+      screen.getAllByRole('switch', {
         name: 'Working',
       })[0] as HTMLInputElement
     ).getAttribute('aria-checked'),

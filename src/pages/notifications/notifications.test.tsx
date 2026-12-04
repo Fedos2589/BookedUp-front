@@ -70,7 +70,7 @@ test('every role has the page, and WhatsApp is not on it', async () => {
   expect(screen.queryByText(/WhatsApp/)).toBeNull()
   // A master has no «all online» (the back answers null): not shown.
   expect(
-    screen.queryByRole('checkbox', { name: /Every online booking/ }),
+    screen.queryByRole('switch', { name: /Every online booking/ }),
   ).toBeNull()
 })
 
@@ -79,8 +79,12 @@ test('a channel the back does not have on is not shown', async () => {
   renderApp('/notifications')
   await screen.findByRole('heading', { name: 'Notifications' })
 
-  expect(screen.queryByRole('button', { name: 'Turn off Email' })).toBeNull()
-  expect(screen.queryByRole('button', { name: 'Turn on Telegram' })).toBeNull()
+  expect(
+    screen.queryByRole('switch', { name: 'Email', checked: true }),
+  ).toBeNull()
+  expect(
+    screen.queryByRole('switch', { name: 'Telegram', checked: false }),
+  ).toBeNull()
   expect(screen.queryByText('Notifications on this device')).toBeNull()
 })
 
@@ -89,7 +93,9 @@ test('an email that is on shows its address instead of «On»', async () => {
   renderApp('/notifications')
 
   expect(await screen.findByText(account.user.email)).toBeTruthy()
-  expect(screen.getByRole('button', { name: 'Turn off Email' })).toBeTruthy()
+  expect(
+    screen.getByRole('switch', { name: 'Email', checked: true }),
+  ).toBeTruthy()
   expect(screen.queryByText('On')).toBeNull()
 })
 
@@ -111,7 +117,9 @@ test('turning email off sends { email: false }', async () => {
   api.set('PUT /api/me/notifications', [200, { ...mine, email: false }])
   renderApp('/notifications')
 
-  fireEvent.click(await screen.findByRole('button', { name: 'Turn off Email' }))
+  fireEvent.click(
+    await screen.findByRole('switch', { name: 'Email', checked: true }),
+  )
 
   await waitFor(() =>
     expect(
@@ -129,12 +137,57 @@ test('Telegram: connect gives the link to tap', async () => {
   renderApp('/notifications')
 
   fireEvent.click(
-    await screen.findByRole('button', { name: 'Turn on Telegram' }),
+    await screen.findByRole('switch', { name: 'Telegram', checked: false }),
   )
 
   const link = await screen.findByRole('link', { name: 'Open Telegram' })
   expect(link.getAttribute('href')).toBe('https://t.me/bot?start=abc')
   expect(link.getAttribute('target')).toBe('_blank')
+})
+
+test('Telegram: the switch waits for the bot, Cancel puts it back off', async () => {
+  const api = page()
+  api.set('POST /api/me/telegram-link', [
+    201,
+    { url: 'https://t.me/bot?start=abc' },
+  ])
+  renderApp('/notifications')
+
+  fireEvent.click(
+    await screen.findByRole('switch', { name: 'Telegram', checked: false }),
+  )
+  await screen.findByRole('link', { name: 'Open Telegram' })
+  expect(
+    screen.getByRole('switch', { name: 'Telegram' }).getAttribute('aria-busy'),
+  ).toBe('true')
+
+  fireEvent.click(screen.getByRole('button', { name: 'Cancel' }))
+  await waitFor(() =>
+    expect(screen.queryByRole('link', { name: 'Open Telegram' })).toBeNull(),
+  )
+  expect(
+    screen
+      .getByRole('switch', { name: 'Telegram', checked: false })
+      .getAttribute('aria-busy'),
+  ).toBeNull()
+})
+
+test('Telegram: Cancel gives the focus back to the switch', async () => {
+  const api = page()
+  api.set('POST /api/me/telegram-link', [
+    201,
+    { url: 'https://t.me/bot?start=abc' },
+  ])
+  renderApp('/notifications')
+
+  fireEvent.click(
+    await screen.findByRole('switch', { name: 'Telegram', checked: false }),
+  )
+  await screen.findByRole('link', { name: 'Open Telegram' })
+  fireEvent.click(screen.getByRole('button', { name: 'Cancel' }))
+  expect(document.activeElement).toBe(
+    screen.getByRole('switch', { name: 'Telegram' }),
+  )
 })
 
 test('Telegram connected can be disconnected', async () => {
@@ -143,7 +196,7 @@ test('Telegram connected can be disconnected', async () => {
   renderApp('/notifications')
 
   fireEvent.click(
-    await screen.findByRole('button', { name: 'Turn off Telegram' }),
+    await screen.findByRole('switch', { name: 'Telegram', checked: true }),
   )
 
   await waitFor(() =>
@@ -162,8 +215,9 @@ test('push: this device vs another one', async () => {
 
   // Another device has it, this one does not: the button, and a note.
   expect(
-    await screen.findByRole('button', {
-      name: 'Turn on Notifications on this device',
+    await screen.findByRole('switch', {
+      name: 'Notifications on this device',
+      checked: false,
     }),
   ).toBeTruthy()
   expect(screen.getByText('Also on 1 other device')).toBeTruthy()
@@ -175,8 +229,9 @@ test('push: this device is on', async () => {
   renderApp('/notifications')
 
   expect(
-    await screen.findByRole('button', {
-      name: 'Turn off Notifications on this device',
+    await screen.findByRole('switch', {
+      name: 'Notifications on this device',
+      checked: true,
     }),
   ).toBeTruthy()
   expect(screen.queryByText('On')).toBeNull()
@@ -189,8 +244,9 @@ test('push: turning on subscribes with the cabinet key and sends it', async () =
   renderApp('/notifications')
 
   fireEvent.click(
-    await screen.findByRole('button', {
-      name: 'Turn on Notifications on this device',
+    await screen.findByRole('switch', {
+      name: 'Notifications on this device',
+      checked: false,
     }),
   )
 
@@ -208,7 +264,7 @@ test('owner and admin: «All online bookings» saves at once', async () => {
   renderApp('/notifications')
 
   fireEvent.click(
-    await screen.findByRole('checkbox', {
+    await screen.findByRole('switch', {
       name: /Every online booking of this business/,
     }),
   )
@@ -227,8 +283,9 @@ test('push: a failed turn-off says so, and the next try clears it', async () => 
   renderApp('/notifications')
 
   fireEvent.click(
-    await screen.findByRole('button', {
-      name: 'Turn off Notifications on this device',
+    await screen.findByRole('switch', {
+      name: 'Notifications on this device',
+      checked: true,
     }),
   )
   expect(
@@ -237,8 +294,9 @@ test('push: a failed turn-off says so, and the next try clears it', async () => 
 
   api.set('DELETE /api/me/notifications/push', [204])
   fireEvent.click(
-    screen.getByRole('button', {
-      name: 'Turn off Notifications on this device',
+    screen.getByRole('switch', {
+      name: 'Notifications on this device',
+      checked: true,
     }),
   )
   await waitFor(() =>
@@ -257,8 +315,9 @@ test('push: on iOS outside the installed app, the note replaces the button', asy
     ),
   ).toBeTruthy()
   expect(
-    screen.queryByRole('button', {
-      name: 'Turn on Notifications on this device',
+    screen.queryByRole('switch', {
+      name: 'Notifications on this device',
+      checked: false,
     }),
   ).toBeNull()
 })
@@ -269,8 +328,9 @@ test('push: a blocked permission says so in the row', async () => {
   renderApp('/notifications')
 
   fireEvent.click(
-    await screen.findByRole('button', {
-      name: 'Turn on Notifications on this device',
+    await screen.findByRole('switch', {
+      name: 'Notifications on this device',
+      checked: false,
     }),
   )
   expect(
@@ -280,13 +340,56 @@ test('push: a blocked permission says so in the row', async () => {
   ).toBeTruthy()
 })
 
+const PUSH_SWITCH = { name: 'Notifications on this device' }
+
+test('push: the switch waits for the permission prompt, a refusal puts it back off', async () => {
+  let refuse: (error: Error) => void = () => {}
+  push.subscribe.mockReturnValue(
+    new Promise((_, reject) => {
+      refuse = reject
+    }),
+  )
+  page()
+  renderApp('/notifications')
+
+  fireEvent.click(
+    await screen.findByRole('switch', { ...PUSH_SWITCH, checked: false }),
+  )
+  await waitFor(() =>
+    expect(
+      screen.getByRole('switch', PUSH_SWITCH).getAttribute('aria-busy'),
+    ).toBe('true'),
+  )
+
+  refuse(new push.PushDeniedError())
+  await screen.findByText('Notifications are blocked in the browser settings')
+  const row = screen.getByRole('switch', { ...PUSH_SWITCH, checked: false })
+  expect(row.getAttribute('aria-busy')).toBeNull()
+})
+
+test('push: a failed save leaves the switch off and says so', async () => {
+  const api = page()
+  api.set('PUT /api/me/notifications/push', [500])
+  renderApp('/notifications')
+
+  fireEvent.click(
+    await screen.findByRole('switch', { ...PUSH_SWITCH, checked: false }),
+  )
+  expect(
+    await screen.findByText("Couldn't change this. Try again."),
+  ).toBeTruthy()
+  expect(
+    screen.getByRole('switch', { ...PUSH_SWITCH, checked: false }),
+  ).toBeTruthy()
+})
+
 test('Telegram: a failed link request says so', async () => {
   const api = page()
   api.set('POST /api/me/telegram-link', [500])
   renderApp('/notifications')
 
   fireEvent.click(
-    await screen.findByRole('button', { name: 'Turn on Telegram' }),
+    await screen.findByRole('switch', { name: 'Telegram', checked: false }),
   )
   expect(
     await screen.findByText("Couldn't change this. Try again."),
@@ -302,7 +405,7 @@ test('Telegram: disconnecting does not bring the old link back', async () => {
   api.set('DELETE /api/me/notifications/telegram', [204])
   renderApp('/notifications')
   fireEvent.click(
-    await screen.findByRole('button', { name: 'Turn on Telegram' }),
+    await screen.findByRole('switch', { name: 'Telegram', checked: false }),
   )
   await screen.findByRole('link', { name: 'Open Telegram' })
 
@@ -310,11 +413,11 @@ test('Telegram: disconnecting does not bring the old link back', async () => {
   api.set(ME, [200, { ...mine, telegram: true }])
   window.dispatchEvent(new Event('visibilitychange'))
   fireEvent.click(
-    await screen.findByRole('button', { name: 'Turn off Telegram' }),
+    await screen.findByRole('switch', { name: 'Telegram', checked: true }),
   )
   api.set(ME, [200, mine])
 
-  await screen.findByRole('button', { name: 'Turn on Telegram' })
+  await screen.findByRole('switch', { name: 'Telegram', checked: false })
   expect(screen.queryByRole('link', { name: 'Open Telegram' })).toBeNull()
 })
 
@@ -335,7 +438,7 @@ test('«All online bookings»: a failed save says so', async () => {
   renderApp('/notifications')
 
   fireEvent.click(
-    await screen.findByRole('checkbox', {
+    await screen.findByRole('switch', {
       name: /Every online booking of this business/,
     }),
   )

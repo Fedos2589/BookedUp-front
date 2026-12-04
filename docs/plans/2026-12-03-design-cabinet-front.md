@@ -376,7 +376,7 @@ test:e2e`. Commit `chore(deps): ted-ui v<tag>`.
 **Check:** `npm test -- AppHeader roles`; screenshots 390 (burger open) and 1440. Commit
 `style(nav): kit nav items, icons and groups`.
 
-### - [ ] C20: `Switch` for «Работаю» and «Обо всех онлайн-записях» (items 7, 12, 14)
+### - [x] C20: `Switch` for «Работаю» and «Обо всех онлайн-записях» (items 7, 12, 14)
 
 **Files:** `src/pages/schedule/hours/DayRow.tsx`, `src/pages/notifications/AllOnline.tsx`; tests.
 
@@ -386,23 +386,50 @@ test:e2e`. Commit `chore(deps): ted-ui v<tag>`.
 **Check:** `npm test -- schedule notifications`. Commit `feat: switches for working days and
 all-online`.
 
-### - [ ] C21: channels are switches (item 14)
+### C21 — split in four (it touched 8 `ChannelRow` users, 5 test files and e2e: too big for one session)
 
-**Files:** `src/notify/ChannelRow.tsx` (+ scss) and every user (`src/pages/notifications/*Row.tsx`,
-`src/pages/book/notify/*`); `.claude/skills/front-design/SKILL.md`; tests on both sides,
-`e2e/notifications.spec.ts`, `e2e/book.spec.ts` (turn-on buttons were found by «Turn on …»).
+Common rule for all four: `ChannelRow` shows a `Switch` named by the channel. `checked` = the channel
+is really on; `pending` while its follow-up runs; giving up → back to off. Flipping on **starts the
+follow-up** (what «Включить» did); flipping off = today's «Выключить». Children (links, forms, hints)
+show while the row is off or pending. Check for each: `npm test -- <its files>`; commit as named.
 
-- `ChannelRow`: on the right a `Switch` named by the channel. `checked` = the channel is on;
-  `pending` while its follow-up runs (Telegram waiting for the bot, push permission prompt, email
-  form open). Flipping on **starts the follow-up** (what «Включить» did); giving up (dialog closed,
-  permission denied, the Telegram wait expired/cancelled) → back to off. Flipping off = today's
-  «Выключить».
-- `front-design` rule «Включение с продолжением — строка с кнопкой, не чекбокс» rewritten: «…—
-  строка со `Switch`: включение запускает продолжение, `Switch` показывает „вкл" только когда канал
-  действительно включён, пока ждём — `pending`, отказ — снова „выкл"».
-- Tests: per channel — on → follow-up shown, pending; confirmed → on; given up → off.
+### - [x] C21a: `ChannelRow` is a switch; the one-step channels
 
-**Check:** `npm test`; `npm run test:e2e`. Commit `feat(notify): channels are switches`.
+**Files:** `src/notify/ChannelRow.tsx` (+ scss) — prop `loading` → `pending`, `Switch` instead of the
+two buttons; the users that just call the back: `src/pages/notifications/MyChannels.tsx` (email),
+`src/pages/book/notify/NotifyMe.tsx` (WhatsApp row; the other rows keep compiling, behaviour moves in
+b–d); `.claude/skills/front-design/SKILL.md` — rule «Включение с продолжением — строка с кнопкой,
+не чекбокс» rewritten: «… — строка со `Switch`: включение запускает продолжение, `Switch` показывает
+„вкл" только когда канал действительно включён, пока ждём — `pending`, отказ — снова „выкл"»;
+locales (drop `notify.turnOn/turnOff*` if unused); tests: `notifications.test.tsx` (email),
+`notifyMe.test.tsx` (WhatsApp). Role `switch`, named by the channel.
+Commit `feat(notify): ChannelRow is a switch`.
+
+### - [x] C21b: email on `/book`
+
+**Files:** `src/pages/book/notify/EmailRow.tsx`, `EmailForm.tsx`; `notifyMe.test.tsx`,
+`manage.test.tsx`, `booking.test.tsx` as they query «Turn on email».
+
+- Flip on → the address form opens, `pending`; saved → on; form closed without saving → off.
+  Commit `feat(notify): email switch on /book`.
+
+### - [x] C21c: push (both places)
+
+**Files:** `src/pages/notifications/PushRow.tsx`, `src/pages/book/notify/PushRow.tsx`; their tests.
+
+- Flip on → permission prompt, `pending` (`asking`); granted + saved → on; denied or failed → off
+  with `notify.pushDenied` / `notify.failed` under the row.
+  Commit `feat(notify): push switch`.
+
+### - [x] C21d: Telegram (both places) and e2e
+
+**Files:** `src/pages/notifications/TelegramRow.tsx`, `NotifyMe.tsx` (Telegram row);
+`e2e/notifications.spec.ts`; tests.
+
+- Flip on → ask for the link, `pending` while the link is offered and the bot has not confirmed;
+  confirmed (`connected`) → on. **Decided:** a «Cancel» button beside the link cancels the wait (the kit Switch ignores clicks while pending)
+  (`link.reset()`, the link is hidden, the switch is off); no timeout.
+  Commit `feat(notify): Telegram switch`; then `npm run test:e2e`.
 
 **After C21:** push `design/cabinet-4`, open the PR.
 

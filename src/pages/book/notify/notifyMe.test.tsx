@@ -55,7 +55,9 @@ function show(over: Partial<React.ComponentProps<typeof NotifyMe>> = {}) {
 
 test('shows a row only for the channels the business has on', () => {
   show({ channels: { ...ALL, whatsapp: false } })
-  expect(screen.getByRole('button', { name: 'Turn on Telegram' })).toBeTruthy()
+  expect(
+    screen.getByRole('switch', { name: 'Telegram', checked: false }),
+  ).toBeTruthy()
   expect(screen.queryByText(/WhatsApp/)).toBeNull()
 })
 
@@ -65,7 +67,9 @@ test('Telegram: asks for the link and offers it as a link to tap', async () => {
     [MANAGED]: [200, {}],
   })
   show()
-  fireEvent.click(screen.getByRole('button', { name: 'Turn on Telegram' }))
+  fireEvent.click(
+    screen.getByRole('switch', { name: 'Telegram', checked: false }),
+  )
   const link = await screen.findByRole('link', { name: 'Open Telegram' })
   expect(link.getAttribute('href')).toBe('https://t.me/bot?start=abc')
   expect(link.getAttribute('target')).toBe('_blank')
@@ -81,7 +85,7 @@ test('a turn-on asks for the booking again, so the row can switch', async () => 
     getPublicBookingControllerManagedQueryOptions('tok'),
   )
   api.calls.length = 0
-  fireEvent.click(screen.getByRole('button', { name: /WhatsApp to/ }))
+  fireEvent.click(screen.getByRole('switch', { name: /WhatsApp to/ }))
   await waitFor(() =>
     expect(api.calls.some((c) => c.route === MANAGED)).toBe(true),
   )
@@ -90,7 +94,7 @@ test('a turn-on asks for the booking again, so the row can switch', async () => 
 test('a failure other than 409 and channelOff is said under the block', async () => {
   fakeApi({ [`PUT ${WHATSAPP}`]: [500], [MANAGED]: [200, {}] })
   show()
-  fireEvent.click(screen.getByRole('button', { name: /WhatsApp to/ }))
+  fireEvent.click(screen.getByRole('switch', { name: /WhatsApp to/ }))
   expect(
     await screen.findByText("Couldn't change this. Try again."),
   ).toBeTruthy()
@@ -102,7 +106,7 @@ test('a 404 that is not channelOff is a failure, not a vanished channel', async 
     [MANAGED]: [200, {}],
   })
   show()
-  fireEvent.click(screen.getByRole('button', { name: /WhatsApp to/ }))
+  fireEvent.click(screen.getByRole('switch', { name: /WhatsApp to/ }))
   expect(
     await screen.findByText("Couldn't change this. Try again."),
   ).toBeTruthy()
@@ -114,13 +118,38 @@ test('a 404 that is not channelOff is a failure, not a vanished channel', async 
 test('WhatsApp: turning on sends PUT with the locale', async () => {
   const api = fakeApi({ [`PUT ${WHATSAPP}`]: [204], [MANAGED]: [200, {}] })
   show()
-  fireEvent.click(screen.getByRole('button', { name: /WhatsApp to \+7/ }))
+  fireEvent.click(screen.getByRole('switch', { name: /WhatsApp to \+7/ }))
   await waitFor(() =>
     expect(api.calls.some((c) => c.route === `PUT ${WHATSAPP}`)).toBe(true),
   )
   expect(api.calls.find((c) => c.route === `PUT ${WHATSAPP}`)?.body).toEqual({
     locale: 'en',
   })
+})
+
+test('Telegram: the switch waits for the bot, Cancel puts it back off', async () => {
+  fakeApi({
+    [TELEGRAM]: [201, { url: 'https://t.me/bot?start=abc' }],
+    [MANAGED]: [200, {}],
+  })
+  show()
+  fireEvent.click(
+    screen.getByRole('switch', { name: 'Telegram', checked: false }),
+  )
+  await screen.findByRole('link', { name: 'Open Telegram' })
+  expect(
+    screen.getByRole('switch', { name: 'Telegram' }).getAttribute('aria-busy'),
+  ).toBe('true')
+
+  fireEvent.click(screen.getByRole('button', { name: 'Cancel' }))
+  await waitFor(() =>
+    expect(screen.queryByRole('link', { name: 'Open Telegram' })).toBeNull(),
+  )
+  expect(
+    screen
+      .getByRole('switch', { name: 'Telegram', checked: false })
+      .getAttribute('aria-busy'),
+  ).toBeNull()
 })
 
 test('Telegram: turning off sends DELETE, the row shows off without the spent link', async () => {
@@ -141,7 +170,9 @@ test('Telegram: turning off sends DELETE, the row shows off without the spent li
       <WithBooking />
     </QueryClientProvider>,
   )
-  fireEvent.click(screen.getByRole('button', { name: 'Turn on Telegram' }))
+  fireEvent.click(
+    screen.getByRole('switch', { name: 'Telegram', checked: false }),
+  )
   await screen.findByRole('link', { name: 'Open Telegram' })
   // The bot connected; coming back to the tab asks for the booking.
   on = true
@@ -150,9 +181,9 @@ test('Telegram: turning off sends DELETE, the row shows off without the spent li
     staleTime: 0,
   })
 
-  fireEvent.click(await screen.findByRole('button', { name: /^Turn off/ }))
+  fireEvent.click(await screen.findByRole('switch', { checked: true }))
   expect(
-    await screen.findByRole('button', { name: 'Turn on Telegram' }),
+    await screen.findByRole('switch', { name: 'Telegram', checked: false }),
   ).toBeTruthy()
   expect(api.calls.some((c) => c.route === `DELETE ${TELEGRAM_OFF}`)).toBe(true)
   // Its start token is spent: the old link is never offered again.
@@ -160,7 +191,7 @@ test('Telegram: turning off sends DELETE, the row shows off without the spent li
 })
 
 // The booking is read like the parent does: the row follows its answers.
-function WithBooking() {
+function WithBooking({ channels = ALL }: { channels?: typeof ALL }) {
   const booking = useQuery({
     ...getPublicBookingControllerManagedQueryOptions('tok'),
     enabled: false,
@@ -172,7 +203,7 @@ function WithBooking() {
     <NotifyMe
       slug="judo"
       token="tok"
-      channels={ALL}
+      channels={channels}
       notifications={notifications}
       pushKey={null}
       phone="+7 *** ***-12-34"
@@ -180,7 +211,7 @@ function WithBooking() {
   )
 }
 
-test('WhatsApp: the row shows «Turn off» after turning on and the button again after turning off', async () => {
+test('WhatsApp: the row shows on after turning on and off again after turning off', async () => {
   let on = false
   fakeApi({
     [`PUT ${WHATSAPP}`]: () => {
@@ -202,21 +233,21 @@ test('WhatsApp: the row shows «Turn off» after turning on and the button again
       <WithBooking />
     </QueryClientProvider>,
   )
-  fireEvent.click(screen.getByRole('button', { name: /WhatsApp to/ }))
-  fireEvent.click(await screen.findByRole('button', { name: /^Turn off/ }))
+  fireEvent.click(screen.getByRole('switch', { name: /WhatsApp to/ }))
+  fireEvent.click(await screen.findByRole('switch', { checked: true }))
   expect(
-    await screen.findByRole('button', { name: /WhatsApp to/ }),
+    await screen.findByRole('switch', { name: /WhatsApp to/, checked: false }),
   ).toBeTruthy()
 })
 
-test('on: no «On» text, «Turn off» says it, and turning off sends DELETE', async () => {
+test('on: no «On» text, the switch says it, and turning off sends DELETE', async () => {
   const api = fakeApi({
     [`DELETE ${WHATSAPP}`]: [204],
     [MANAGED]: [200, {}],
   })
   show({ notifications: { ...OFF, whatsapp: true } })
   expect(screen.queryByText('On')).toBeNull()
-  fireEvent.click(screen.getByRole('button', { name: /^Turn off/ }))
+  fireEvent.click(screen.getByRole('switch', { checked: true }))
   await waitFor(() =>
     expect(api.calls.some((c) => c.route === `DELETE ${WHATSAPP}`)).toBe(true),
   )
@@ -228,11 +259,11 @@ test('409 says the booking can not change any more', async () => {
     [MANAGED]: [200, {}],
   })
   show()
-  fireEvent.click(screen.getByRole('button', { name: /WhatsApp to/ }))
+  fireEvent.click(screen.getByRole('switch', { name: /WhatsApp to/ }))
   expect(
     await screen.findByText("This booking can't change any more."),
   ).toBeTruthy()
-  expect(screen.queryByRole('button', { name: /WhatsApp to/ })).toBeNull()
+  expect(screen.queryByRole('switch', { name: /WhatsApp to/ })).toBeNull()
 })
 
 test('404 channelOff asks for the business again, so its channels are fresh', async () => {
@@ -246,7 +277,7 @@ test('404 channelOff asks for the business again, so its channels are fresh', as
     getPublicBookingControllerBusinessQueryOptions('judo'),
   )
   api.calls.length = 0
-  fireEvent.click(screen.getByRole('button', { name: /WhatsApp to/ }))
+  fireEvent.click(screen.getByRole('switch', { name: /WhatsApp to/ }))
   await waitFor(() =>
     expect(
       api.calls.some((c) => c.route === 'GET /api/public/businesses/judo'),
@@ -288,8 +319,9 @@ beforeEach(() => {
 test('push: a browser that can shows the button', async () => {
   showPush()
   expect(
-    await screen.findByRole('button', {
-      name: 'Turn on Notifications on this device',
+    await screen.findByRole('switch', {
+      name: 'Notifications on this device',
+      checked: false,
     }),
   ).toBeTruthy()
 })
@@ -297,7 +329,7 @@ test('push: a browser that can shows the button', async () => {
 test('push: no PushManager shows nothing, an iOS tab says to install first', async () => {
   push.pushSupport.mockReturnValue('no')
   showPush()
-  await screen.findByRole('button', { name: 'Turn on Email' })
+  await screen.findByRole('switch', { name: 'Email', checked: false })
   expect(screen.queryByText(/this device/)).toBeNull()
   cleanup()
   push.pushSupport.mockReturnValue('installFirst')
@@ -327,8 +359,9 @@ test('push: turning on subscribes with the key and sends the subscription', asyn
   const api = fakeApi({ [`PUT ${PUSH}`]: [204], [MANAGED]: [200, {}] })
   showPush()
   fireEvent.click(
-    await screen.findByRole('button', {
-      name: 'Turn on Notifications on this device',
+    await screen.findByRole('switch', {
+      name: 'Notifications on this device',
+      checked: false,
     }),
   )
   await waitFor(() =>
@@ -341,11 +374,11 @@ test('push: turning on subscribes with the key and sends the subscription', asyn
   })
 })
 
-test("push: «Turn off» when this device is among the booking endpoints; off deletes the booking's row and keeps the subscription", async () => {
+test("push: on when this device is among the booking endpoints; off deletes the booking's row and keeps the subscription", async () => {
   push.currentEndpoint.mockResolvedValue(SUB.endpoint)
   const api = fakeApi({ [`DELETE ${PUSH}`]: [204], [MANAGED]: [200, {}] })
   showPush({ notifications: { ...OFF, push: [SUB.endpoint] } })
-  fireEvent.click(await screen.findByRole('button', { name: /^Turn off/ }))
+  fireEvent.click(await screen.findByRole('switch', { checked: true }))
   await waitFor(() =>
     expect(api.calls.some((c) => c.route === `DELETE ${PUSH}`)).toBe(true),
   )
@@ -355,12 +388,13 @@ test("push: «Turn off» when this device is among the booking endpoints; off de
   expect(push.unsubscribe).not.toHaveBeenCalled()
 })
 
-test('push: another device on the booking does not make this one «Turn off»', async () => {
+test('push: another device on the booking does not make this one on', async () => {
   push.currentEndpoint.mockResolvedValue('https://push/other-browser')
   showPush({ notifications: { ...OFF, push: [SUB.endpoint] } })
   expect(
-    await screen.findByRole('button', {
-      name: 'Turn on Notifications on this device',
+    await screen.findByRole('switch', {
+      name: 'Notifications on this device',
+      checked: false,
     }),
   ).toBeTruthy()
 })
@@ -370,8 +404,9 @@ test('push: a denied permission says so and leaves no request', async () => {
   const api = fakeApi({ [`PUT ${PUSH}`]: [204], [MANAGED]: [200, {}] })
   showPush()
   fireEvent.click(
-    await screen.findByRole('button', {
-      name: 'Turn on Notifications on this device',
+    await screen.findByRole('switch', {
+      name: 'Notifications on this device',
+      checked: false,
     }),
   )
   expect(
@@ -382,11 +417,39 @@ test('push: a denied permission says so and leaves no request', async () => {
   expect(api.calls.some((c) => c.route === `PUT ${PUSH}`)).toBe(false)
 })
 
+test('push: the switch waits for the permission prompt, a refusal puts it back off', async () => {
+  let refuse: (error: Error) => void = () => {}
+  push.subscribe.mockReturnValue(
+    new Promise((_, reject) => {
+      refuse = reject
+    }),
+  )
+  fakeApi({ [MANAGED]: [200, {}] })
+  showPush()
+  const name = 'Notifications on this device'
+  fireEvent.click(await screen.findByRole('switch', { name, checked: false }))
+  await waitFor(() =>
+    expect(screen.getByRole('switch', { name }).getAttribute('aria-busy')).toBe(
+      'true',
+    ),
+  )
+
+  refuse(new push.PushDeniedError())
+  await screen.findByText('Notifications are blocked in the browser settings')
+  expect(
+    screen
+      .getByRole('switch', { name, checked: false })
+      .getAttribute('aria-busy'),
+  ).toBeNull()
+})
+
 test('email: the button opens a field, saving sends the address', async () => {
   const api = fakeApi({ [`PUT ${EMAIL}`]: [204], [MANAGED]: [200, {}] })
   showPush()
-  fireEvent.click(await screen.findByRole('button', { name: 'Turn on Email' }))
-  fireEvent.change(screen.getByLabelText('Email'), {
+  fireEvent.click(
+    await screen.findByRole('switch', { name: 'Email', checked: false }),
+  )
+  fireEvent.change(screen.getByRole('textbox', { name: 'Email' }), {
     target: { value: 'ann@example.com' },
   })
   fireEvent.click(screen.getByRole('button', { name: 'Save' }))
@@ -399,12 +462,171 @@ test('email: the button opens a field, saving sends the address', async () => {
   })
 })
 
+test('email: the switch waits while the field is open, Cancel returns it to off', async () => {
+  fakeApi({ [MANAGED]: [200, {}] })
+  showPush()
+  const row = await screen.findByRole('switch', {
+    name: 'Email',
+    checked: false,
+  })
+  expect(row.getAttribute('aria-busy')).toBeNull()
+
+  fireEvent.click(row)
+  expect(
+    screen
+      .getByRole('switch', { name: 'Email', checked: false })
+      .getAttribute('aria-busy'),
+  ).toBe('true')
+
+  fireEvent.click(screen.getByRole('button', { name: 'Cancel' }))
+  expect(screen.queryByRole('textbox', { name: 'Email' })).toBeNull()
+  expect(
+    screen
+      .getByRole('switch', { name: 'Email', checked: false })
+      .getAttribute('aria-busy'),
+  ).toBeNull()
+})
+
+const WITH_EMAIL = { ...ALL, email: true }
+
+test('email: Save keeps the switch waiting until the booking says it is on', async () => {
+  let release: () => void = () => {}
+  let saved = false
+  fakeApi({
+    [`PUT ${EMAIL}`]: () => {
+      saved = true
+      return [204]
+    },
+    [MANAGED]: () =>
+      new Promise((resolve) => {
+        release = () =>
+          resolve([
+            200,
+            {
+              notifications: {
+                ...OFF,
+                email: saved ? 'a***@example.com' : null,
+              },
+            },
+          ])
+      }),
+  })
+  render(
+    <QueryClientProvider
+      client={
+        new QueryClient({ defaultOptions: { queries: { retry: false } } })
+      }
+    >
+      <WithBooking channels={WITH_EMAIL} />
+    </QueryClientProvider>,
+  )
+  fireEvent.click(screen.getByRole('switch', { name: 'Email' }))
+  fireEvent.change(screen.getByRole('textbox', { name: 'Email' }), {
+    target: { value: 'ann@example.com' },
+  })
+  fireEvent.click(screen.getByRole('button', { name: 'Save' }))
+
+  // Saved, the booking is being read again: still waiting, never «off».
+  await waitFor(() => expect(saved).toBe(true))
+  await waitFor(() => expect(release).not.toBe(undefined))
+  expect(
+    screen.getByRole('switch', { name: 'Email' }).getAttribute('aria-busy'),
+  ).toBe('true')
+
+  release()
+  expect(
+    await screen.findByRole('switch', { name: 'Email', checked: true }),
+  ).toBeTruthy()
+})
+
+test('email: the booking turning out to have an address ends the wait, the field open or not', async () => {
+  let saved = false
+  fakeApi({
+    [MANAGED]: () => [
+      200,
+      { notifications: { ...OFF, email: saved ? 'a***@example.com' : null } },
+    ],
+  })
+  const queryClient = new QueryClient({
+    defaultOptions: { queries: { retry: false } },
+  })
+  render(
+    <QueryClientProvider client={queryClient}>
+      <WithBooking channels={WITH_EMAIL} />
+    </QueryClientProvider>,
+  )
+  fireEvent.click(screen.getByRole('switch', { name: 'Email' }))
+  expect(screen.getByRole('textbox', { name: 'Email' })).toBeTruthy()
+
+  // Saved in another tab; this one reads the booking again.
+  saved = true
+  await queryClient.fetchQuery({
+    ...getPublicBookingControllerManagedQueryOptions('tok'),
+    staleTime: 0,
+  })
+  const row = await screen.findByRole('switch', {
+    name: 'Email',
+    checked: true,
+  })
+  expect(row.getAttribute('aria-busy')).toBeNull()
+})
+
+test('email: Cancel gives the focus back to the switch', async () => {
+  fakeApi({ [MANAGED]: [200, {}] })
+  showPush()
+  fireEvent.click(await screen.findByRole('switch', { name: 'Email' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Cancel' }))
+  expect(document.activeElement).toBe(
+    screen.getByRole('switch', { name: 'Email' }),
+  )
+})
+
+test('Telegram: Cancel gives the focus back to the switch, and the bot connecting later is still noticed', async () => {
+  let on = false
+  fakeApi({
+    [TELEGRAM]: [201, { url: 'https://t.me/bot?start=abc' }],
+    [MANAGED]: () => [200, { notifications: { ...OFF, telegram: on } }],
+  })
+  render(
+    <QueryClientProvider
+      client={
+        new QueryClient({ defaultOptions: { queries: { retry: false } } })
+      }
+    >
+      <WithBooking />
+    </QueryClientProvider>,
+  )
+  fireEvent.click(screen.getByRole('switch', { name: 'Telegram' }))
+  await screen.findByRole('link', { name: 'Open Telegram' })
+  fireEvent.click(screen.getByRole('button', { name: 'Cancel' }))
+  await waitFor(() =>
+    expect(screen.queryByRole('link', { name: 'Open Telegram' })).toBeNull(),
+  )
+  expect(document.activeElement).toBe(
+    screen.getByRole('switch', { name: 'Telegram' }),
+  )
+
+  // The bot was started from the tab that was already open; coming back
+  // to this one reads the booking again.
+  on = true
+  Object.defineProperty(document, 'visibilityState', {
+    value: 'visible',
+    configurable: true,
+  })
+  document.dispatchEvent(new Event('visibilitychange'))
+  expect(
+    await screen.findByRole('switch', { name: 'Telegram', checked: true }),
+  ).toBeTruthy()
+})
+
 test('email: on shows the masked address and turning off sends DELETE', async () => {
   const api = fakeApi({ [`DELETE ${EMAIL}`]: [204], [MANAGED]: [200, {}] })
   showPush({ notifications: { ...OFF, email: 'a***@example.com' } })
   expect(await screen.findByText('a***@example.com')).toBeTruthy()
-  expect(screen.getByRole('button', { name: 'Turn off Email' })).toBeTruthy()
-  fireEvent.click(screen.getByRole('button', { name: /^Turn off/ }))
+  expect(
+    screen.getByRole('switch', { name: 'Email', checked: true }),
+  ).toBeTruthy()
+  fireEvent.click(screen.getByRole('switch', { checked: true }))
   await waitFor(() =>
     expect(api.calls.some((c) => c.route === `DELETE ${EMAIL}`)).toBe(true),
   )
@@ -416,14 +638,16 @@ test('email: a bad address is refused on the page, a 400 shows the field error',
     [MANAGED]: [200, {}],
   })
   showPush()
-  fireEvent.click(await screen.findByRole('button', { name: 'Turn on Email' }))
-  fireEvent.change(screen.getByLabelText('Email'), {
+  fireEvent.click(
+    await screen.findByRole('switch', { name: 'Email', checked: false }),
+  )
+  fireEvent.change(screen.getByRole('textbox', { name: 'Email' }), {
     target: { value: 'nope' },
   })
   fireEvent.click(screen.getByRole('button', { name: 'Save' }))
   expect(await screen.findByText('Enter a valid email')).toBeTruthy()
   expect(api.calls.some((c) => c.route === `PUT ${EMAIL}`)).toBe(false)
-  fireEvent.change(screen.getByLabelText('Email'), {
+  fireEvent.change(screen.getByRole('textbox', { name: 'Email' }), {
     target: { value: 'ann@example.com' },
   })
   fireEvent.click(screen.getByRole('button', { name: 'Save' }))

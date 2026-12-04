@@ -5,7 +5,7 @@ import {
   useWatch,
 } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
-import { Checkbox } from 'ted-ui/Checkbox'
+import { Switch } from 'ted-ui/Switch'
 import { Typography } from 'ted-ui/Typography'
 
 import { fieldErrorText } from '@/forms/fieldError'
@@ -48,7 +48,7 @@ export function DayRow({
           control={control}
           name={`days.${index}.working`}
           render={({ field }) => (
-            <Checkbox
+            <Switch
               label={t('schedule.hours.working')}
               checked={field.value}
               onCheckedChange={(on) => {

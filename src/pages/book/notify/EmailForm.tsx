@@ -18,10 +18,17 @@ type Props = {
   locale: Language
   mutation: RowMutation
   onSaved: () => void
+  onCancel: () => void
 }
 
 // The address to send reminders to. A 400 is the back's own check of it.
-export function EmailForm({ token, locale, mutation, onSaved }: Props) {
+export function EmailForm({
+  token,
+  locale,
+  mutation,
+  onSaved,
+  onCancel,
+}: Props) {
   const { t } = useTranslation()
   const form = useForm<Values>({
     resolver: zodResolver(emailSchema),
@@ -33,7 +40,6 @@ export function EmailForm({ token, locale, mutation, onSaved }: Props) {
   const emailOn = usePublicBookingControllerEmailOn({
     mutation: {
       ...mutation,
-      onSuccess: onSaved,
       onError: (error) => {
         if (error instanceof ApiError && error.status === 400)
           form.setError(
@@ -51,7 +57,12 @@ export function EmailForm({ token, locale, mutation, onSaved }: Props) {
       className={styles.emailForm}
       noValidate
       onSubmit={form.handleSubmit((data) =>
-        emailOn.mutate({ token, data: { ...data, locale } }),
+        emailOn.mutate(
+          { token, data: { ...data, locale } },
+          // After the hook's onSettled has refetched the booking: until then the
+          // switch keeps waiting instead of showing «off».
+          { onSuccess: onSaved },
+        ),
       )}
     >
       <Input
@@ -63,14 +74,24 @@ export function EmailForm({ token, locale, mutation, onSaved }: Props) {
         errorText={fieldErrorText(t, errors.email)}
         {...form.register('email')}
       />
-      <Button
-        type="submit"
-        variant="solid"
-        colorScheme="blue"
-        loading={emailOn.isPending}
-      >
-        {t('notify.save')}
-      </Button>
+      <div className={styles.emailActions}>
+        <Button
+          type="submit"
+          variant="solid"
+          colorScheme="blue"
+          loading={emailOn.isPending}
+        >
+          {t('notify.save')}
+        </Button>
+        <Button
+          type="button"
+          variant="ghost"
+          colorScheme="grey"
+          onClick={onCancel}
+        >
+          {t('common.cancel')}
+        </Button>
+      </div>
     </form>
   )
 }

@@ -1,3 +1,9 @@
+.wait {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-12);
+}
+
 .page {
   display: flex;
   flex-direction: column;
@@ -22,8 +28,4 @@
 .error {
   padding-bottom: var(--spacing-12);
   list-style: none;
-}
-
-.link {
-  color: var(--color-blue-300);
 }
