@@ -2632,6 +2632,18 @@ export type ClientsControllerCard200DependentsItem = {
   name: string;
 };
 
+/**
+ * Set when the client has Telegram reminders on in this business; null otherwise
+ * @nullable
+ */
+export type ClientsControllerCard200Telegram = {
+  /**
+     * Telegram @username without the @; none if the person has no one
+     * @nullable
+     */
+  username: string | null;
+} | null;
+
 export type ClientsControllerCard200 = {
   /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
   id: string;
@@ -2664,6 +2676,11 @@ export type ClientsControllerCard200 = {
      * @maximum 9007199254740991
      */
   visitCount: number;
+  /**
+     * Set when the client has Telegram reminders on in this business; null otherwise
+     * @nullable
+     */
+  telegram: ClientsControllerCard200Telegram;
 };
 
 export type ClientsControllerUpdateBody = {
@@ -2781,11 +2798,6 @@ export type ClientsControllerAppointmentsParams = {
    * @maximum 100
    */
   limit?: number;
-  /**
-   * @minimum 0
-   * @maximum 9007199254740991
-   */
-  offset?: number;
   /**
    * `nextCursor` of the previous page
    * @maxLength 200
@@ -3236,6 +3248,12 @@ export type PublicBookingControllerBusiness200 = {
      */
   pushKey: string | null;
   masters: PublicBookingControllerBusiness200MastersItem[];
+  /**
+     * How many days after today (business clock) a visitor may book or move to
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  maxDaysAhead: number;
   /** Telegram is on, so a client can confirm a phone and book; false: call the business */
   clientSignIn: boolean;
 };
@@ -3508,7 +3526,7 @@ export const PublicBookingControllerBook409Error = {
 } as const;
 
 /**
- * notFree: no such slot or taken; full: every seat of the meeting is taken; tooManyBookings: this phone already has 3 bookings to come; inProgress: the first request with this Idempotency-Key is still running, retry after `Retry-After` seconds
+ * notFree: no such slot or taken; full: every seat of the meeting is taken; tooManyBookings: this phone already has 15 bookings to come; tooFar: the time is more than 31 days ahead; inProgress: the first request with this Idempotency-Key is still running, retry after `Retry-After` seconds
  */
 export type PublicBookingControllerBook409Code = typeof PublicBookingControllerBook409Code[keyof typeof PublicBookingControllerBook409Code];
 
@@ -3517,6 +3535,7 @@ export const PublicBookingControllerBook409Code = {
   notFree: 'notFree',
   full: 'full',
   tooManyBookings: 'tooManyBookings',
+  tooFar: 'tooFar',
   inProgress: 'inProgress',
 } as const;
 
@@ -3529,7 +3548,7 @@ export type PublicBookingControllerBook409 = {
      * @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
      */
   clientId?: string;
-  /** notFree: no such slot or taken; full: every seat of the meeting is taken; tooManyBookings: this phone already has 3 bookings to come; inProgress: the first request with this Idempotency-Key is still running, retry after `Retry-After` seconds */
+  /** notFree: no such slot or taken; full: every seat of the meeting is taken; tooManyBookings: this phone already has 15 bookings to come; tooFar: the time is more than 31 days ahead; inProgress: the first request with this Idempotency-Key is still running, retry after `Retry-After` seconds */
   code: PublicBookingControllerBook409Code;
 };
 
@@ -3921,6 +3940,7 @@ export const PublicBookingControllerMoveMine409Code = {
   notFree: 'notFree',
   full: 'full',
   badTransition: 'badTransition',
+  tooFar: 'tooFar',
 } as const;
 
 export type PublicBookingControllerMoveMine409 = {
@@ -4148,6 +4168,7 @@ export const PublicBookingControllerMove409Code = {
   notFree: 'notFree',
   full: 'full',
   badTransition: 'badTransition',
+  tooFar: 'tooFar',
 } as const;
 
 export type PublicBookingControllerMove409 = {
