@@ -65,10 +65,10 @@ export function TeamList({ onInvite }: { onInvite: (staff: Staff) => void }) {
   }
   // The back's rule for a schedule (staff.service.ts): your own, or one of a
   // member you manage.
+  const isMe = (member: Member) => member.userId === account.user.id
   const mayAddSchedule = (member: Member) =>
     member.staffId === null &&
-    (member.userId === account.user.id ||
-      roleManages(business.role, member.role))
+    (isMe(member) || roleManages(business.role, member.role))
 
   if (members.isPending || invitations.isPending || staff.isPending)
     return <Spinner size="medium" aria-label={t('common.loading')} />
@@ -109,6 +109,13 @@ export function TeamList({ onInvite }: { onInvite: (staff: Staff) => void }) {
           <TeamRow
             key={row.id}
             row={row}
+            hint={
+              row.state === 'member' &&
+              isMe(row.member) &&
+              mayAddSchedule(row.member)
+                ? t('team.selfMasterHint')
+                : undefined
+            }
             actions={
               row.state === 'invited' ? (
                 <Button
@@ -142,8 +149,8 @@ export function TeamList({ onInvite }: { onInvite: (staff: Staff) => void }) {
                 <>
                   {mayAddSchedule(row.member) && (
                     <Button
-                      variant="ghost"
-                      colorScheme="grey"
+                      variant={isMe(row.member) ? 'solid' : 'ghost'}
+                      colorScheme={isMe(row.member) ? 'outline' : 'grey'}
                       size="small"
                       disabled={busy}
                       loading={
@@ -161,7 +168,9 @@ export function TeamList({ onInvite }: { onInvite: (staff: Staff) => void }) {
                         })
                       }}
                     >
-                      {t('team.members.addSchedule')}
+                      {isMe(row.member)
+                        ? t('team.selfMaster')
+                        : t('team.members.addSchedule')}
                     </Button>
                   )}
                   {roleManages(business.role, row.member.role) && (

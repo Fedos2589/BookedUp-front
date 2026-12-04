@@ -1,12 +1,13 @@
 import { Navigate } from '@tanstack/react-router'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from 'ted-ui/Button'
 import { Typography } from 'ted-ui/Typography'
 
 import { useCurrentBusiness } from '@/business/currentBusiness'
 import { roleCan } from '@/business/roles'
-import { AddMasterForm } from './AddMasterForm'
+import { AddMasterDialog } from './AddMasterDialog'
+import { AddToTeamDialog } from './AddToTeamDialog'
 import { InviteDialog } from './InviteDialog'
 import styles from './Team.module.scss'
 import { TeamList } from './TeamList'
@@ -17,8 +18,13 @@ import type { Staff } from './teamRows'
 export function TeamPage() {
   const { t } = useTranslation()
   const business = useCurrentBusiness()
-  // Open with no schedule, or for one without an account.
-  const [inviting, setInviting] = useState<{ staff?: Staff }>()
+  // The dialog that is open: the choice, an invitation (with no schedule, or
+  // for one without an account) or a master by name.
+  const [dialog, setDialog] = useState<
+    { kind: 'add' | 'master' } | { kind: 'invite'; staff?: Staff }
+  >()
+  const addButton = useRef<HTMLButtonElement>(null)
+  const close = () => setDialog(undefined)
 
   // The navigation has no link here for this role; an address typed by hand
   // lands on the dashboard, without asking the back for what it would refuse.
@@ -31,20 +37,33 @@ export function TeamPage() {
           {t('team.title')}
         </Typography>
         <Button
+          ref={addButton}
           variant="solid"
           colorScheme="blue"
           size="small"
-          onClick={() => setInviting({})}
+          onClick={() => setDialog({ kind: 'add' })}
         >
-          {t('team.invitations.invite')}
+          {t('team.add.title')}
         </Button>
       </div>
-      <TeamList onInvite={(staff) => setInviting({ staff })} />
-      <AddMasterForm />
+      <TeamList onInvite={(staff) => setDialog({ kind: 'invite', staff })} />
+      <AddToTeamDialog
+        open={dialog?.kind === 'add'}
+        onClose={close}
+        onInvite={() => setDialog({ kind: 'invite' })}
+        onAddMaster={() => setDialog({ kind: 'master' })}
+        finalFocus={addButton}
+      />
+      <AddMasterDialog
+        open={dialog?.kind === 'master'}
+        onClose={close}
+        finalFocus={addButton}
+      />
       <InviteDialog
-        open={!!inviting}
-        staff={inviting?.staff}
-        onClose={() => setInviting(undefined)}
+        open={dialog?.kind === 'invite'}
+        staff={dialog?.kind === 'invite' ? dialog.staff : undefined}
+        onClose={close}
+        finalFocus={addButton}
       />
     </main>
   )

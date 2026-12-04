@@ -169,7 +169,7 @@ test('the owner moves a member to the other role', async () => {
   await screen.findByRole('list', { name: 'Team' })
 
   // Nobody moves or removes the owner; her own schedule she may add.
-  expect(buttonsIn(rowOf('Anna'))).toEqual(['Add a schedule'])
+  expect(buttonsIn(rowOf('Anna'))).toEqual(['I’m a master too'])
   expect(buttonsIn(rowOf('Vera'))).toEqual(['Make admin', 'Remove'])
 
   fake.set(`GET ${api('/members')}`, [
@@ -194,7 +194,7 @@ test('an admin can remove a master, and touch nobody else', async () => {
 
   expect(buttonsIn(rowOf('Anna'))).toEqual([])
   // Their own schedule, yes; their own role, no.
-  expect(buttonsIn(rowOf('Boris'))).toEqual(['Add a schedule'])
+  expect(buttonsIn(rowOf('Boris'))).toEqual(['I’m a master too'])
   // Admin → master only: there is no other role to move a master to.
   expect(buttonsIn(rowOf('Vera'))).toEqual(['Remove'])
 })
@@ -264,14 +264,14 @@ const invitation = {
   createdAt: '2026-11-11T20:30:00.000Z',
 }
 
-// «Invite» of the title row, not of a master without an account in the list.
-const inviteButton = async () => {
-  const list = await screen.findByRole('list', { name: 'Team' })
-  const button = screen
-    .getAllByRole('button', { name: 'Invite' })
-    .find((candidate) => !list.contains(candidate))
-  if (!button) throw new Error('no Invite button in the title row')
-  return button
+// «Add to the team» of the title row, then the choice «Invite».
+const openInvite = async () => {
+  await screen.findByRole('list', { name: 'Team' })
+  fireEvent.click(screen.getByRole('button', { name: 'Add to the team' }))
+  fireEvent.click(
+    await screen.findByRole('button', { name: /^Invite by email/ }),
+  )
+  await screen.findByRole('dialog', { name: 'Invite to the team' })
 }
 
 const withInvitations = (me = account, invitations = [invitation]) => ({
@@ -301,7 +301,7 @@ test('the owner invites an admin and copies the link', async () => {
   vi.stubGlobal('navigator', { ...navigator, clipboard: { writeText } })
   renderApp('/team')
 
-  fireEvent.click(await inviteButton())
+  await openInvite()
   const dialog = await screen.findByRole('dialog', {
     name: 'Invite to the team',
   })
@@ -333,7 +333,7 @@ test('the owner invites an admin and copies the link', async () => {
   expect(rowOf('Gleb').textContent).toMatch(/Gleb.*Admin/)
 
   // The next invitation starts from a clean form, not the last link.
-  fireEvent.click(await inviteButton())
+  await openInvite()
   const next = await screen.findByRole('dialog')
   expect(within(next).queryByLabelText('Invitation link')).toBeNull()
   expect(
@@ -355,7 +355,7 @@ test('without a clipboard, the link is there to copy by hand', async () => {
   vi.stubGlobal('navigator', { ...navigator, clipboard: undefined })
   renderApp('/team')
 
-  fireEvent.click(await inviteButton())
+  await openInvite()
   const dialog = await screen.findByRole('dialog')
   fireEvent.click(within(dialog).getByRole('button', { name: 'Create link' }))
   fireEvent.click(
@@ -379,7 +379,7 @@ test('an admin invites masters only: no role to choose', async () => {
   })
   renderApp('/team')
 
-  fireEvent.click(await inviteButton())
+  await openInvite()
   const dialog = await screen.findByRole('dialog')
   expect(within(dialog).queryByRole('radio')).toBeNull()
   fireEvent.click(within(dialog).getByRole('button', { name: 'Create link' }))
@@ -462,16 +462,25 @@ test('a master without an account is added by name', async () => {
   renderApp('/team')
   await screen.findByRole('list', { name: 'Team' })
 
-  const name = screen.getByLabelText('Name')
-  fireEvent.click(screen.getByRole('button', { name: 'Add' }))
-  expect(await screen.findByText('Required')).toBeTruthy()
+  fireEvent.click(screen.getByRole('button', { name: 'Add to the team' }))
+  fireEvent.click(
+    await screen.findByRole('button', {
+      name: /^Add a master without sign-in/,
+    }),
+  )
+  const dialog = await screen.findByRole('dialog', {
+    name: 'Master without sign-in',
+  })
+  const name = within(dialog).getByLabelText('Name')
+  fireEvent.click(within(dialog).getByRole('button', { name: 'Add' }))
+  expect(await within(dialog).findByText('Required')).toBeTruthy()
 
   fireEvent.change(name, { target: { value: ' Ivan ' } })
   fake.set(`GET ${api('/staff')}`, [200, [staffOfVera, petr, gone, ivan]])
-  fireEvent.click(screen.getByRole('button', { name: 'Add' }))
+  fireEvent.click(within(dialog).getByRole('button', { name: 'Add' }))
 
   expect(await screen.findByText('Ivan')).toBeTruthy()
-  expect((name as HTMLInputElement).value).toBe('')
+  await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
   expect(fake.calls.filter((call) => call.route.startsWith('POST'))).toEqual([
     { route: `POST ${api('/staff')}`, body: { name: 'Ivan' } },
   ])
@@ -507,10 +516,21 @@ test('inviting a master without an account links the invitation to their schedul
   // The plain «Invite» afterwards is for no schedule.
   fireEvent.click(within(dialog).getByRole('button', { name: 'Done' }))
   await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
-  fireEvent.click(await inviteButton())
+  await openInvite()
   expect(
     within(await screen.findByRole('dialog')).queryByText(/schedule/),
   ).toBeNull()
+})
+
+test('the owner without a schedule is offered to be a master too, with what it means', async () => {
+  fakeApi(team())
+  renderApp('/team')
+  await screen.findByRole('list', { name: 'Team' })
+
+  expect(rowOf('Anna').textContent).toMatch(
+    /Clients will be able to book with you/,
+  )
+  expect(rowOf('Boris').textContent).not.toMatch(/book with you/)
 })
 
 test('a member without a schedule gets one under their name', async () => {
@@ -559,7 +579,7 @@ test('a link that arrives after the dialog closed is not shown next time', async
   })
   renderApp('/team')
 
-  fireEvent.click(await inviteButton())
+  await openInvite()
   const dialog = await screen.findByRole('dialog')
   fireEvent.click(within(dialog).getByRole('button', { name: 'Create link' }))
   await waitFor(() =>
@@ -614,7 +634,7 @@ test('a link on screen holds back an app update, like typed input', async () => 
   })
   renderApp('/team')
 
-  fireEvent.click(await inviteButton())
+  await openInvite()
   const dialog = await screen.findByRole('dialog')
   fireEvent.click(within(dialog).getByRole('button', { name: 'Create link' }))
   await within(dialog).findByLabelText('Invitation link')
@@ -640,7 +660,7 @@ test('while a member is being changed, the other changes wait', async () => {
   const others = [
     within(rowOf('Vera')).getByRole('button', { name: 'Make admin' }),
     within(rowOf('Vera')).getByRole('button', { name: 'Remove' }),
-    within(rowOf('Anna')).getByRole('button', { name: 'Add a schedule' }),
+    within(rowOf('Anna')).getByRole('button', { name: 'I’m a master too' }),
   ]
   await waitFor(() =>
     others.forEach((button) =>

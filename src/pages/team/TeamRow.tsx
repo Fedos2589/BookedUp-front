@@ -11,7 +11,15 @@ import type { TeamRow as Row } from './teamRows'
 
 // One person of the team: who they are, their role, how far they got (an
 // email, «invited», «no sign-in»), and what can be done with them (`actions`).
-export function TeamRow({ row, actions }: { row: Row; actions: ReactNode }) {
+export function TeamRow({
+  row,
+  hint,
+  actions,
+}: {
+  row: Row
+  hint?: string
+  actions: ReactNode
+}) {
   const { t, i18n } = useTranslation()
   const business = useCurrentBusiness()
 
@@ -19,6 +27,7 @@ export function TeamRow({ row, actions }: { row: Row; actions: ReactNode }) {
   if (row.state === 'member') {
     lines.push(
       row.member.email,
+      hint,
       row.member.staffId && t('team.members.takesClients'),
     )
   } else if (row.state === 'invited') {

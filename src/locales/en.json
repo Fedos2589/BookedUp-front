@@ -307,14 +307,21 @@
       "forSchedule": "For {{name}}’s schedule"
     },
     "staff": {
-      "title": "Masters without an account",
       "name": "Name",
       "add": "Add"
     },
     "state": {
       "invited": "Invitation sent, waiting for a reply",
       "noAccount": "No sign-in to the app"
-    }
+    },
+    "add": {
+      "title": "Add to the team",
+      "invite": "Invite by email — they will sign in themselves",
+      "noAccount": "Add a master without sign-in — book clients to them",
+      "masterTitle": "Master without sign-in"
+    },
+    "selfMaster": "I’m a master too",
+    "selfMasterHint": "Clients will be able to book with you"
   },
   "invite": {
     "title": "Join {{business}}",

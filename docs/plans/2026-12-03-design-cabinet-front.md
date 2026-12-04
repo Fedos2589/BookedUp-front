@@ -291,7 +291,7 @@ schedule tests.
 
 **Check:** `npm test -- team roles`. Commit `feat(team): one list`.
 
-### - [ ] C15: «Добавить в команду» and «Я тоже мастер» (item 10, actions)
+### - [x] C15: «Добавить в команду» and «Я тоже мастер» (item 10, actions)
 
 **Files:** `src/pages/team/` — `TeamPage.tsx`/`Loaded.tsx`, `InviteDialog.tsx`, create
 `AddToTeamDialog.tsx`; the owner's «Добавить расписание» component; locales (`team.add` «Добавить в

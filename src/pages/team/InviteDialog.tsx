@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useId, useState } from 'react'
+import { type ComponentProps, useId, useState } from 'react'
 import { Controller, useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { Input } from 'ted-ui/Input'
@@ -35,10 +35,12 @@ export function InviteDialog({
   open,
   staff,
   onClose,
+  finalFocus,
 }: {
   open: boolean
   staff?: Staff
   onClose: () => void
+  finalFocus?: ComponentProps<typeof Modal>['finalFocus']
 }) {
   const { t, i18n } = useTranslation()
   const business = useCurrentBusiness()
@@ -76,6 +78,7 @@ export function InviteDialog({
       title={t('team.invite.title')}
       subtitle={staff && t('team.invite.forSchedule', { name: staff.name })}
       onClose={close}
+      finalFocus={finalFocus}
       buttons={
         link
           ? [
