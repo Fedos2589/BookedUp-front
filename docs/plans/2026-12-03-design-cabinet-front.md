@@ -427,9 +427,8 @@ Commit `feat(notify): ChannelRow is a switch`.
 `e2e/notifications.spec.ts`; tests.
 
 - Flip on → ask for the link, `pending` while the link is offered and the bot has not confirmed;
-  confirmed (`connected`) → on. **Open question for the planner (Opus):** how the wait ends without
-  a confirmation — today nothing ends it. Decide before starting (e.g. flipping the pending switch
-  again cancels and hides the link; a timeout is not needed).
+  confirmed (`connected`) → on. **Decided:** flipping the pending switch again cancels the wait
+  (`link.reset()`, the link is hidden, the switch is off); no timeout.
   Commit `feat(notify): Telegram switch`; then `npm run test:e2e`.
 
 **After C21:** push `design/cabinet-4`, open the PR.
