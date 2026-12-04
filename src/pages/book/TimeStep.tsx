@@ -66,6 +66,7 @@ export function TimeStep({
     timeZone: business.timeZone,
     masters: business.masters,
     today,
+    daysAhead: business.maxDaysAhead,
     language: i18n.language,
   })
   const current =

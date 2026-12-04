@@ -102,6 +102,7 @@ export function BookingPage() {
           timeZone: business.data.timeZone,
           masters: business.data.masters,
           today,
+          daysAhead: business.data.maxDaysAhead,
           language: i18n.language,
         })
       : undefined

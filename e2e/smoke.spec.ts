@@ -35,6 +35,7 @@ test('/book/judo-kids renders without page errors', async ({ page }) => {
         name: 'Judo Kids',
         slug: 'judo-kids',
         timeZone: 'Asia/Bangkok',
+        maxDaysAhead: 13,
         clientSignIn: true,
         masters: [
           {

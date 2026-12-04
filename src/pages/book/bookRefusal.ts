@@ -8,7 +8,11 @@ export type Refusal =
   | { kind: 'signIn' }
   | {
       kind: 'text'
-      key: 'booking.tooMany' | 'booking.tooManyAttempts' | 'booking.failed'
+      key:
+        | 'booking.tooMany'
+        | 'booking.tooFar'
+        | 'booking.tooManyAttempts'
+        | 'booking.failed'
     }
   | { kind: 'fields'; fields: ('name' | 'note')[] }
 
@@ -26,6 +30,7 @@ export function refusalOf(error: unknown): Refusal {
     if (code === 'notFree' || code === 'full') return { kind: 'taken' }
     if (code === 'tooManyBookings')
       return { kind: 'text', key: 'booking.tooMany' }
+    if (code === 'tooFar') return { kind: 'text', key: 'booking.tooFar' }
   }
   if (error.status === 429)
     return { kind: 'text', key: 'booking.tooManyAttempts' }
@@ -40,7 +45,11 @@ export function refusalOf(error: unknown): Refusal {
 }
 
 // The text under a cancel or a move that did not go through.
-export const changeFailureKey = (error: unknown) =>
-  error instanceof ApiError && error.status === 429
-    ? ('booking.tooManyAttempts' as const)
-    : ('booking.changeFailed' as const)
+export function changeFailureKey(error: unknown) {
+  if (error instanceof ApiError) {
+    if (error.status === 429) return 'booking.tooManyAttempts' as const
+    if (error.status === 409 && bodyOf(error).code === 'tooFar')
+      return 'booking.tooFar' as const
+  }
+  return 'booking.changeFailed' as const
+}

@@ -31,6 +31,7 @@ const business = {
   timeZone: 'Europe/Berlin',
   channels: { telegram: true, whatsapp: false, push: false, email: false },
   pushKey: null,
+  maxDaysAhead: 13,
   clientSignIn: true,
   masters: [{ id: ANNA, name: 'Anna', scheduleMode: 'HOURS' }],
 }

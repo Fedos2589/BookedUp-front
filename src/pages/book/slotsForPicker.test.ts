@@ -33,6 +33,7 @@ const view = (
   staff: string,
   timeZone = 'Europe/Berlin',
   today = '2026-11-23',
+  daysAhead = 13,
 ) =>
   slotsForPicker({
     slots,
@@ -40,13 +41,14 @@ const view = (
     timeZone,
     masters: [...masters],
     today,
+    daysAhead,
     language: 'en',
   })
 
 const day = (days: ReturnType<typeof view>, date: string) =>
   days.find((d) => d.date === date)!
 
-test('covers the 14 days from today, each with weekday and number', () => {
+test('covers today and the days the back allows, each with weekday and number', () => {
   const days = view([], ANNA)
   expect(days).toHaveLength(14)
   expect(days[0]).toMatchObject({
@@ -56,6 +58,12 @@ test('covers the 14 days from today, each with weekday and number', () => {
     slots: [],
   })
   expect(days[13].date).toBe('2026-12-06')
+})
+
+test("the window is the back's maxDaysAhead after today", () => {
+  const days = view([], ANNA, 'Europe/Berlin', '2026-11-23', 31)
+  expect(days).toHaveLength(32)
+  expect(days[31].date).toBe('2026-12-24')
 })
 
 test('two masters free at 10:00 are one button for "any"', () => {
@@ -130,6 +138,7 @@ test("days and times are the business's, also across a DST change (Berlin, 25 Oc
     timeZone: 'Europe/Berlin',
     masters: [...masters],
     today: '2026-10-24',
+    daysAhead: 13,
     language: 'en',
   })
   expect(

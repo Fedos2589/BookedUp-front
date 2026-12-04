@@ -25,7 +25,8 @@
     "note": "Note (optional)",
     "book": "Book",
     "taken": "That time was just taken. Choose another.",
-    "tooMany": "You already have 3 bookings to come. Cancel one to book another.",
+    "tooMany": "You already have a lot of bookings to come. Cancel one to book another.",
+    "tooFar": "That time is too far ahead. Pick an earlier day.",
     "tooManyAttempts": "Too many attempts, try later",
     "failed": "Couldn't book. Try again.",
     "doneTitle": "You are booked",
@@ -216,6 +217,7 @@
   },
   "clients": {
     "title": "Clients",
+    "writeTelegram": "Write on Telegram",
     "add": "Add client",
     "search": "Search clients",
     "searchHint": "Name or phone",
