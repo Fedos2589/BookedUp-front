@@ -6,12 +6,12 @@ import { Typography } from 'ted-ui/Typography'
 import { RiUserLine } from '@remixicon/react'
 
 import { useCurrentBusiness } from '@/business/currentBusiness'
-import { ClientRow } from './ClientRow'
+import { ClientCard } from './ClientCard'
 import styles from './Clients.module.scss'
 import { rowsOf } from './paging'
 import { useClientsList } from './useClientsList'
 
-// The clients matching `q` as rows, «Show more» while there are more; the
+// The clients matching `q` as cards, «Show more» while there are more; the
 // states around it: loading, failed (retry), nobody yet, nobody found.
 export function ClientsList({ q }: { q: string | undefined }) {
   const { t } = useTranslation()
@@ -50,9 +50,11 @@ export function ClientsList({ q }: { q: string | undefined }) {
 
   return (
     <>
-      <ul className={styles.list} aria-label={t('clients.listLabel')}>
+      <ul className={styles.cards} aria-label={t('clients.listLabel')}>
         {items.map((client) => (
-          <ClientRow key={client.id} client={client} />
+          <li key={client.id}>
+            <ClientCard client={client} />
+          </li>
         ))}
       </ul>
       {clients.hasNextPage && (

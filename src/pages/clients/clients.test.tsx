@@ -61,7 +61,7 @@ test('the list shows a phone, or «via» the guardian, and no-shows only when th
   const list = await screen.findByRole('list', { name: 'Clients' })
   const rows = list.querySelectorAll(':scope > li')
   expect(rows[0].textContent).toMatch(
-    /Anna Petrova.*\+79990001122.*No-shows: 2/,
+    /Anna Petrova.*\+7 999 000 11 22.*No-shows: 2/,
   )
   expect(rows[1].textContent).toMatch(/Masha.*via Anna Petrova/)
   expect(rows[1].textContent).not.toMatch(/No-shows/)
@@ -213,4 +213,15 @@ test('the «Clients» link in the navigation clears the search', async () => {
   await new Promise((resolve) => setTimeout(resolve, 600))
   expect(router.state.location.search).toEqual({})
   expect((screen.getByRole('searchbox') as HTMLInputElement).value).toBe('')
+})
+
+test('the search field hints what it looks for', async () => {
+  fakeApi({
+    'GET /api/me': me(),
+    [clientsUrl('limit=20&offset=0')]: [200, { items: [anna], total: 1 }],
+  })
+  renderApp('/clients')
+
+  const field = await screen.findByRole('searchbox', { name: 'Search clients' })
+  expect(field.getAttribute('placeholder')).toBe('Name or phone')
 })

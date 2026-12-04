@@ -222,6 +222,7 @@
     "title": "Clients",
     "add": "Add client",
     "search": "Search clients",
+    "searchHint": "Name or phone",
     "listLabel": "Clients",
     "via": "via {{name}}",
     "noShows_one": "No-shows: {{count}}",

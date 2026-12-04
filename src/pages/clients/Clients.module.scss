@@ -20,6 +20,15 @@
   list-style: none;
 }
 
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
 .row {
   display: flex;
   flex-wrap: wrap;
