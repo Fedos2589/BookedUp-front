@@ -1,7 +1,7 @@
 import { useQueryClient } from '@tanstack/react-query'
 import { useId } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Checkbox } from 'ted-ui/Checkbox'
+import { Switch } from 'ted-ui/Switch'
 import { Typography } from 'ted-ui/Typography'
 
 import {
@@ -47,7 +47,7 @@ export function AllOnline() {
       <Typography variant="h5" component="h2">
         {t('notifications.about')}
       </Typography>
-      <Checkbox
+      <Switch
         label={t('notifications.allOnline')}
         checked={checked}
         onCheckedChange={(allOnline) =>

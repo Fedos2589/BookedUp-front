@@ -70,7 +70,7 @@ test('every role has the page, and WhatsApp is not on it', async () => {
   expect(screen.queryByText(/WhatsApp/)).toBeNull()
   // A master has no «all online» (the back answers null): not shown.
   expect(
-    screen.queryByRole('checkbox', { name: /Every online booking/ }),
+    screen.queryByRole('switch', { name: /Every online booking/ }),
   ).toBeNull()
 })
 
@@ -208,7 +208,7 @@ test('owner and admin: «All online bookings» saves at once', async () => {
   renderApp('/notifications')
 
   fireEvent.click(
-    await screen.findByRole('checkbox', {
+    await screen.findByRole('switch', {
       name: /Every online booking of this business/,
     }),
   )
@@ -335,7 +335,7 @@ test('«All online bookings»: a failed save says so', async () => {
   renderApp('/notifications')
 
   fireEvent.click(
-    await screen.findByRole('checkbox', {
+    await screen.findByRole('switch', {
       name: /Every online booking of this business/,
     }),
   )
