@@ -421,13 +421,13 @@ Commit `feat(notify): ChannelRow is a switch`.
   with `notify.pushDenied` / `notify.failed` under the row.
   Commit `feat(notify): push switch`.
 
-### - [ ] C21d: Telegram (both places) and e2e
+### - [x] C21d: Telegram (both places) and e2e
 
 **Files:** `src/pages/notifications/TelegramRow.tsx`, `NotifyMe.tsx` (Telegram row);
 `e2e/notifications.spec.ts`; tests.
 
 - Flip on → ask for the link, `pending` while the link is offered and the bot has not confirmed;
-  confirmed (`connected`) → on. **Decided:** flipping the pending switch again cancels the wait
+  confirmed (`connected`) → on. **Decided:** a «Cancel» button beside the link cancels the wait (the kit Switch ignores clicks while pending)
   (`link.reset()`, the link is hidden, the switch is off); no timeout.
   Commit `feat(notify): Telegram switch`; then `npm run test:e2e`.
 

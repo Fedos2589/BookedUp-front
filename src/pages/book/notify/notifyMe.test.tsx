@@ -127,6 +127,31 @@ test('WhatsApp: turning on sends PUT with the locale', async () => {
   })
 })
 
+test('Telegram: the switch waits for the bot, Cancel puts it back off', async () => {
+  fakeApi({
+    [TELEGRAM]: [201, { url: 'https://t.me/bot?start=abc' }],
+    [MANAGED]: [200, {}],
+  })
+  show()
+  fireEvent.click(
+    screen.getByRole('switch', { name: 'Telegram', checked: false }),
+  )
+  await screen.findByRole('link', { name: 'Open Telegram' })
+  expect(
+    screen.getByRole('switch', { name: 'Telegram' }).getAttribute('aria-busy'),
+  ).toBe('true')
+
+  fireEvent.click(screen.getByRole('button', { name: 'Cancel' }))
+  await waitFor(() =>
+    expect(screen.queryByRole('link', { name: 'Open Telegram' })).toBeNull(),
+  )
+  expect(
+    screen
+      .getByRole('switch', { name: 'Telegram', checked: false })
+      .getAttribute('aria-busy'),
+  ).toBeNull()
+})
+
 test('Telegram: turning off sends DELETE, the row shows off without the spent link', async () => {
   let on = false
   const api = fakeApi({

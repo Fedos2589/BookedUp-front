@@ -117,7 +117,12 @@ export function NotifyMe({
               icon={<RiTelegramLine size={20} />}
               label={t('notify.telegram')}
               on={notifications.telegram}
-              pending={telegram.isPending || telegramOff.isPending}
+              // The link is offered and the bot has not confirmed yet: waiting.
+              pending={
+                telegram.isPending ||
+                telegramOff.isPending ||
+                (!notifications.telegram && !!telegram.data)
+              }
               onTurnOn={() => {
                 telegramOff.reset()
                 telegram.mutate({ token, data: { locale } })
@@ -131,16 +136,26 @@ export function NotifyMe({
               {/* A link the client taps: window.open after the answer is blocked
                 by iOS Safari, which only allows it inside the tap itself. */}
               {telegram.data && (
-                <Button
-                  href={telegram.data.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  variant="solid"
-                  colorScheme="blue"
-                  fullWidth
-                >
-                  {t('notify.openTelegram')}
-                </Button>
+                <div className={styles.telegramWait}>
+                  <Button
+                    href={telegram.data.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    variant="solid"
+                    colorScheme="blue"
+                    fullWidth
+                  >
+                    {t('notify.openTelegram')}
+                  </Button>
+                  <Button
+                    variant="ghost"
+                    colorScheme="blue"
+                    fullWidth
+                    onClick={() => telegram.reset()}
+                  >
+                    {t('common.cancel')}
+                  </Button>
+                </div>
               )}
             </ChannelRow>
           )}

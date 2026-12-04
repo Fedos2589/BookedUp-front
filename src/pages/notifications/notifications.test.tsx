@@ -145,6 +145,33 @@ test('Telegram: connect gives the link to tap', async () => {
   expect(link.getAttribute('target')).toBe('_blank')
 })
 
+test('Telegram: the switch waits for the bot, Cancel puts it back off', async () => {
+  const api = page()
+  api.set('POST /api/me/telegram-link', [
+    201,
+    { url: 'https://t.me/bot?start=abc' },
+  ])
+  renderApp('/notifications')
+
+  fireEvent.click(
+    await screen.findByRole('switch', { name: 'Telegram', checked: false }),
+  )
+  await screen.findByRole('link', { name: 'Open Telegram' })
+  expect(
+    screen.getByRole('switch', { name: 'Telegram' }).getAttribute('aria-busy'),
+  ).toBe('true')
+
+  fireEvent.click(screen.getByRole('button', { name: 'Cancel' }))
+  await waitFor(() =>
+    expect(screen.queryByRole('link', { name: 'Open Telegram' })).toBeNull(),
+  )
+  expect(
+    screen
+      .getByRole('switch', { name: 'Telegram', checked: false })
+      .getAttribute('aria-busy'),
+  ).toBeNull()
+})
+
 test('Telegram connected can be disconnected', async () => {
   const api = page({ telegram: true })
   api.set('DELETE /api/me/notifications/telegram', [204])
