@@ -260,7 +260,7 @@ schedule tests.
 
 **Check:** `npm test -- clients`. Commit `style(clients): client cards and a search field`.
 
-### - [ ] C13: client card (item 9, without Telegram)
+### - [x] C13: client card (item 9, without Telegram)
 
 **Files:** `ClientPage.tsx`, `ClientHistory.tsx`, create `ClientStats.tsx`; scss; tests.
 

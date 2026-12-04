@@ -1,3 +1,4 @@
+import { RiPhoneLine } from '@remixicon/react'
 import { getRouteApi, Link } from '@tanstack/react-router'
 import { useRef, useState } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
@@ -7,9 +8,11 @@ import { Typography } from 'ted-ui/Typography'
 
 import { useClientsControllerCard } from '@/api/clients/clients'
 import { useCurrentBusiness } from '@/business/currentBusiness'
+import { formatPhone } from '@/phone/formatPhone'
 import { ApiError } from '@/apiFetch'
 import { ClientDialog } from './ClientDialog'
 import { ClientHistory } from './ClientHistory'
+import { ClientStats } from './ClientStats'
 import styles from './Clients.module.scss'
 
 const route = getRouteApi('/cabinet/clients/$clientId')
@@ -63,8 +66,8 @@ export function ClientPage() {
         </Typography>
         <Button
           ref={editButton}
-          variant="solid"
-          colorScheme="blue"
+          variant="ghost"
+          colorScheme="black"
           onClick={() => setEditing(true)}
         >
           {t('clients.edit')}
@@ -86,7 +89,16 @@ export function ClientPage() {
             }}
           />
         ) : (
-          client.phone
+          client.phone && (
+            <Button
+              variant="ghost"
+              colorScheme="black"
+              href={`tel:${client.phone}`}
+            >
+              <RiPhoneLine aria-hidden />
+              {formatPhone(client.phone)}
+            </Button>
+          )
         )}
       </Typography>
       {client.dependents.length > 0 && (
@@ -106,17 +118,7 @@ export function ClientPage() {
           ))}
         </ul>
       )}
-      <div className={styles.counters}>
-        <Typography variant="t2">
-          {t('clients.visits', { count: client.visitCount })}
-        </Typography>
-        <Typography
-          variant="t2"
-          color={client.noShowCount > 0 ? 'red-300' : undefined}
-        >
-          {t('clients.noShows', { count: client.noShowCount })}
-        </Typography>
-      </div>
+      <ClientStats visits={client.visitCount} noShows={client.noShowCount} />
       {client.note && <Typography variant="t3">{client.note}</Typography>}
       <Typography variant="h5" component="h2">
         {t('clients.history.title')}
