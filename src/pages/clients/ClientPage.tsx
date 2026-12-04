@@ -73,8 +73,8 @@ export function ClientPage() {
           {t('clients.edit')}
         </Button>
       </div>
-      <Typography variant="t2">
-        {client.guardian ? (
+      {client.guardian ? (
+        <Typography variant="t2">
           <Trans
             i18nKey="clients.viaLink"
             values={{ name: client.guardian.name }}
@@ -88,19 +88,19 @@ export function ClientPage() {
               ),
             }}
           />
-        ) : (
-          client.phone && (
-            <Button
-              variant="ghost"
-              colorScheme="black"
-              href={`tel:${client.phone}`}
-            >
-              <RiPhoneLine aria-hidden />
-              {formatPhone(client.phone)}
-            </Button>
-          )
-        )}
-      </Typography>
+        </Typography>
+      ) : (
+        client.phone && (
+          <Button
+            variant="ghost"
+            colorScheme="black"
+            href={`tel:${client.phone}`}
+          >
+            <RiPhoneLine aria-hidden />
+            {formatPhone(client.phone)}
+          </Button>
+        )
+      )}
       {client.dependents.length > 0 && (
         <ul className={styles.list} aria-label={t('clients.dependents')}>
           {client.dependents.map((dependent) => (

@@ -123,6 +123,7 @@ test("a dependent's card links to the guardian instead of a phone", async () => 
   const link = screen.getByRole('link', { name: 'Anna Petrova' })
   expect(link.getAttribute('href')).toBe(`/clients/${annaId}`)
   expect(link.parentElement?.textContent).toMatch(/via Anna Petrova/)
+  expect(screen.getByText('Visits').closest('li')?.textContent).toBe('0Visits')
   expect(screen.queryByText(/No-shows/)).toBeTruthy() // the counter row stays, at 0
   expect(await screen.findByText('No bookings yet')).toBeTruthy()
 })

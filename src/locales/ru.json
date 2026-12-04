@@ -244,8 +244,9 @@
     "viaLink": "через <guardian>{{name}}</guardian>",
     "edit": "Изменить",
     "stats": {
-      "visits": "Визитов",
-      "noShows": "Неявок"
+      "title": "Сводка",
+      "visits": "Визиты",
+      "noShows": "Неявки"
     },
     "dependents": "Приходят с этим клиентом",
     "notFound": "Такого клиента нет",

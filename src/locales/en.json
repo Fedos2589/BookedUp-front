@@ -238,6 +238,7 @@
     "viaLink": "via <guardian>{{name}}</guardian>",
     "edit": "Edit",
     "stats": {
+      "title": "Summary",
       "visits": "Visits",
       "noShows": "No-shows"
     },

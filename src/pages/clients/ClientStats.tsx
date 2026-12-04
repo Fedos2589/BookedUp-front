@@ -13,15 +13,21 @@ export function ClientStats({
 }) {
   const { t } = useTranslation()
   const tiles = [
-    { label: t('clients.stats.visits'), value: visits },
-    { label: t('clients.stats.noShows'), value: noShows },
+    { label: t('clients.stats.visits'), value: visits, color: undefined },
+    {
+      label: t('clients.stats.noShows'),
+      value: noShows,
+      color: noShows > 0 ? ('red-300' as const) : undefined,
+    },
   ]
 
   return (
-    <ul className={styles.tiles}>
-      {tiles.map(({ label, value }) => (
+    <ul className={styles.tiles} aria-label={t('clients.stats.title')}>
+      {tiles.map(({ label, value, color }) => (
         <li key={label} className={styles.tile}>
-          <Typography variant="h3">{value}</Typography>
+          <Typography variant="h3" color={color}>
+            {value}
+          </Typography>
           <Typography variant="t3" color="grey-500">
             {label}
           </Typography>
