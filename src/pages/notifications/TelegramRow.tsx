@@ -14,7 +14,7 @@ type Props = { connected: boolean; onChanged: () => void }
 // Telegram: «Connect» asks for the deep link and offers it as a link to tap
 // (window.open after the answer is blocked on iOS Safari). Back from the bot,
 // the query's own refetch on window focus brings the new state. Connected:
-// «On» and «Turn off».
+// «Turn off».
 export function TelegramRow({ connected, onChanged }: Props) {
   const { t } = useTranslation()
   const link = useTelegramLinkControllerLink()

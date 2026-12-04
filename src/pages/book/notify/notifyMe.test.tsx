@@ -180,7 +180,7 @@ function WithBooking() {
   )
 }
 
-test('WhatsApp: the row shows «On» after turning on and the button again after turning off', async () => {
+test('WhatsApp: the row shows «Turn off» after turning on and the button again after turning off', async () => {
   let on = false
   fakeApi({
     [`PUT ${WHATSAPP}`]: () => {
@@ -341,7 +341,7 @@ test('push: turning on subscribes with the key and sends the subscription', asyn
   })
 })
 
-test("push: «On» when this device is among the booking endpoints; off deletes the booking's row and keeps the subscription", async () => {
+test("push: «Turn off» when this device is among the booking endpoints; off deletes the booking's row and keeps the subscription", async () => {
   push.currentEndpoint.mockResolvedValue(SUB.endpoint)
   const api = fakeApi({ [`DELETE ${PUSH}`]: [204], [MANAGED]: [200, {}] })
   showPush({ notifications: { ...OFF, push: [SUB.endpoint] } })
@@ -355,7 +355,7 @@ test("push: «On» when this device is among the booking endpoints; off deletes 
   expect(push.unsubscribe).not.toHaveBeenCalled()
 })
 
-test('push: another device on the booking does not make this one «On»', async () => {
+test('push: another device on the booking does not make this one «Turn off»', async () => {
   push.currentEndpoint.mockResolvedValue('https://push/other-browser')
   showPush({ notifications: { ...OFF, push: [SUB.endpoint] } })
   expect(

@@ -91,3 +91,20 @@ test('a time zone this browser does not know still shows, without a time', async
   expect(screen.getByText('Judo Kids')).toBeTruthy()
   expect(screen.queryByText(/there now$/)).toBeNull()
 })
+
+test('the time zone is named in the account language', async () => {
+  fakeApi({
+    'GET /api/me': [
+      200,
+      {
+        ...account,
+        user: { ...account.user, locale: 'ru' },
+        businesses: [{ ...account.businesses[0], timeZone: 'Europe/Moscow' }],
+      },
+    ],
+  })
+  renderApp('/settings')
+
+  expect(await screen.findByText(/^Москва/)).toBeTruthy()
+  expect(screen.queryByText('Europe/Moscow')).toBeNull()
+})

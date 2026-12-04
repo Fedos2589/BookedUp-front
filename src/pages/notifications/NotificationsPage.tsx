@@ -4,6 +4,7 @@ import { Typography } from 'ted-ui/Typography'
 
 import { useMeControllerMe } from '@/api/account/account'
 import { useMyNotificationsControllerGet } from '@/api/notifications/notifications'
+import { sessionCheckOptions } from '@/auth/session'
 import { AllOnline } from './AllOnline'
 import { MyChannels } from './MyChannels'
 import styles from './Notifications.module.scss'
@@ -14,7 +15,9 @@ import styles from './Notifications.module.scss'
 export function NotificationsPage() {
   const { t } = useTranslation()
   const mine = useMyNotificationsControllerGet()
-  const { data: account } = useMeControllerMe()
+  const { data: account } = useMeControllerMe({
+    query: sessionCheckOptions(),
+  })
 
   return (
     <main className={styles.page}>

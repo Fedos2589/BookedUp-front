@@ -21,7 +21,9 @@ export function ReminderTimes() {
   const business = useCurrentBusiness()
   const queryClient = useQueryClient()
   const saved = knownOffsets(business.reminderOffsets)
+  const titleId = useId()
   const hintId = useId()
+  const noneId = useId()
   const [chosen, setChosen] = useState(saved)
   // The saved times can change under an open form (another window, a
   // refetch): an untouched form follows them, a touched one keeps its input.
@@ -56,7 +58,7 @@ export function ReminderTimes() {
         save.mutate({ businessId: business.id, data: { offsets: chosen } })
       }}
     >
-      <Typography variant="h5" component="h2">
+      <Typography variant="h5" component="h2" id={titleId}>
         {t('settings.reminders.title')}
       </Typography>
       <Typography variant="t3" color="grey-500" id={hintId}>
@@ -64,7 +66,7 @@ export function ReminderTimes() {
       </Typography>
       <TagSelect
         align="start"
-        aria-labelledby={hintId}
+        aria-labelledby={`${titleId} ${hintId}${chosen.length ? '' : ` ${noneId}`}`}
         options={REMINDER_OFFSETS.map((offset) => ({
           value: offset,
           label: t('settings.reminders.before', { count: offset / 60 }),
@@ -77,7 +79,7 @@ export function ReminderTimes() {
         }}
       />
       {!chosen.length && (
-        <Typography variant="t4" color="grey-400">
+        <Typography variant="t4" color="grey-400" id={noneId}>
           {t('settings.reminders.none')}
         </Typography>
       )}

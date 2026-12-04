@@ -15,8 +15,7 @@ type Props = {
   on: boolean
   loading: boolean
   onTurnOn: () => void
-  // Absent where the back has no way to turn the channel off.
-  onTurnOff?: () => void
+  onTurnOff: () => void
   // Shown under the row while the channel is off (e.g. a link to follow).
   children?: ReactNode
 }
@@ -52,18 +51,16 @@ export function ChannelRow({
           )}
         </div>
         {on ? (
-          onTurnOff && (
-            <Button
-              size="small"
-              variant="ghost"
-              colorScheme="blue"
-              loading={loading}
-              aria-label={t('notify.turnOffChannel', { label })}
-              onClick={onTurnOff}
-            >
-              {t('notify.turnOff')}
-            </Button>
-          )
+          <Button
+            size="small"
+            variant="ghost"
+            colorScheme="blue"
+            loading={loading}
+            aria-label={t('notify.turnOffChannel', { label })}
+            onClick={onTurnOff}
+          >
+            {t('notify.turnOff')}
+          </Button>
         ) : (
           <Button
             size="small"
