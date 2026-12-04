@@ -358,7 +358,7 @@ both sides.
 **Check:** `npm run typecheck && npm test && npm run build && npm run check:chunks && npm run
 test:e2e`. Commit `chore(deps): ted-ui v<tag>`.
 
-### - [ ] C19: navigation and the burger (items 4, 13)
+### - [x] C19: navigation and the burger (items 4, 13)
 
 **Files:** `src/app/CabinetNav.tsx` (+ scss), `BurgerMenu.tsx` (+ scss), `SignOut.tsx`,
 `src/business/cabinetLinks.ts`; `AppHeader.test.tsx`, `roles.test.tsx`.

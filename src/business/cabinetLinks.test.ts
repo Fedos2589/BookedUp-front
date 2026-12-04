@@ -11,9 +11,9 @@ test('the owner sees every link, in the navigation order', () => {
     '/calendar',
     '/clients',
     '/schedule',
+    '/team',
     '/notifications',
     '/settings',
-    '/team',
   ])
 })
 
@@ -23,9 +23,9 @@ test('an admin sees settings and the team', () => {
     '/calendar',
     '/clients',
     '/schedule',
+    '/team',
     '/notifications',
     '/settings',
-    '/team',
   ])
 })
 
@@ -37,4 +37,19 @@ test('a master sees their notifications, but neither settings nor the team', () 
     '/schedule',
     '/notifications',
   ])
+})
+
+test('the daily links come before the setup ones, and each link has an icon', () => {
+  const links = cabinetLinksFor('OWNER')
+
+  expect(links.map((link) => link.group)).toEqual([
+    'daily',
+    'daily',
+    'daily',
+    'setup',
+    'setup',
+    'setup',
+    'setup',
+  ])
+  expect(links.every((link) => link.icon)).toBe(true)
 })

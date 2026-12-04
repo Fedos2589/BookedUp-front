@@ -35,6 +35,23 @@ test('on a wide screen the one header holds the navigation, the language and sig
   expect(screen.getAllByRole('button', { name: 'Sign out' })).toHaveLength(1)
 })
 
+test('the header marks the current page: Today on «/», not on every page', async () => {
+  fakeApi({ 'GET /api/me': [200, account] })
+  const { router } = renderApp('/')
+  const header = await screen.findByRole('banner')
+  const current = () =>
+    within(within(header).getByRole('navigation'))
+      .getAllByRole('link')
+      .filter((link) => link.getAttribute('aria-current') === 'page')
+      .map((link) => link.textContent)
+
+  expect(current()).toEqual(['Today'])
+
+  await act(() => router.navigate({ to: '/calendar' }))
+
+  await waitFor(() => expect(current()).toEqual(['Calendar']))
+})
+
 test('on a tablet the cabinet header is a burger too: the navigation does not fit', async () => {
   setViewport({ width: 1024, height: 768 })
   try {
@@ -78,6 +95,18 @@ test('on a phone the cabinet header is the logo and a burger that opens the menu
     expect(within(menu).getByRole('link', { name: 'Calendar' })).toBeTruthy()
     expect(within(menu).getByRole('button', { name: 'Sign out' })).toBeTruthy()
     expect(within(menu).getByRole('button', { name: /Language/ })).toBeTruthy()
+    // The page you are on is marked, and the two groups are told apart.
+    expect(
+      within(menu)
+        .getByRole('link', { name: 'Today' })
+        .getAttribute('aria-current'),
+    ).toBe('page')
+    expect(
+      within(menu)
+        .getByRole('link', { name: 'Calendar' })
+        .getAttribute('aria-current'),
+    ).toBeNull()
+    expect(within(menu).getAllByRole('separator')).toHaveLength(1)
 
     fireEvent.click(within(menu).getByRole('link', { name: 'Calendar' }))
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())

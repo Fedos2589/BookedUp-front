@@ -49,7 +49,7 @@ export function BurgerMenu({
       >
         <CabinetNav
           links={links}
-          variant="t1"
+          sheet
           className={styles.menu}
           onNavigate={close}
         />

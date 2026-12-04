@@ -40,9 +40,7 @@ export function AppHeader({ linkedLogo }: { linkedLogo: boolean }) {
         <div className={styles.logo}>{logo}</div>
       )}
       {burger && <BurgerMenu links={links} className={styles.end} />}
-      {!burger && links && (
-        <CabinetNav links={links} variant="t3" className={styles.nav} />
-      )}
+      {!burger && links && <CabinetNav links={links} className={styles.nav} />}
       {!burger && (
         <div className={styles.actions}>
           <LanguageSelect />
