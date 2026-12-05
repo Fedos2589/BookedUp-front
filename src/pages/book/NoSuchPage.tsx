@@ -8,7 +8,7 @@ import styles from './BookingPage.module.scss'
 export function NoSuchPage() {
   const { t } = useTranslation()
   return (
-    <main className={styles.page}>
+    <main className={`${styles.page} ${styles.message}`}>
       <Typography variant="h3" component="h1">
         {t('booking.noSuchPage')}
       </Typography>
