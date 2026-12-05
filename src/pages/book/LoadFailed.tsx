@@ -9,16 +9,11 @@ import styles from './BookingPage.module.scss'
 export function LoadFailed({ onRetry }: { onRetry: () => void }) {
   const { t } = useTranslation()
   return (
-    <main className={styles.page}>
+    <main className={`${styles.page} ${styles.message}`}>
       <Typography variant="h3" component="h1">
         {t('booking.loadFailed')}
       </Typography>
-      <Button
-        variant="solid"
-        colorScheme="blue"
-        className={styles.retry}
-        onClick={onRetry}
-      >
+      <Button variant="solid" colorScheme="blue" onClick={onRetry}>
         {t('common.tryAgain')}
       </Button>
     </main>

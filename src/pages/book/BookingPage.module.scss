@@ -22,8 +22,11 @@
   align-self: flex-start;
 }
 
-.retry {
-  align-self: flex-start;
+// A page that only says one thing (not found, failed to load): the text and
+// its button centred in the middle of the screen.
+.message {
+  align-items: center;
+  text-align: center;
 }
 
 .form {
