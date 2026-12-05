@@ -301,10 +301,29 @@ test('an address with newBooking opens the New booking dialog (from the cabinet 
     [listUrl]: [200, []],
     [slotsUrl]: [200, [free]],
   })
-  renderApp(`/calendar?date=${day}&newBooking=true`)
+  const { router } = renderApp(`/calendar?date=${day}&newBooking=true`)
 
   const dialog = await screen.findByRole('dialog')
   expect(within(dialog).getByRole('button', { name: 'Book' })).toBeTruthy()
+  // The flag opens it once: not left in the address for a reload to repeat.
+  await waitFor(() =>
+    expect(router.state.location.search).not.toHaveProperty('newBooking'),
+  )
+})
+
+test('with no free window the flag opens no dialog', async () => {
+  beforeFree()
+  fakeApi({
+    'GET /api/me': [200, account],
+    ...clientRoutes,
+    [`GET /api/businesses/${businessId}/staff`]: [200, staff],
+    [listUrl]: [200, []],
+    [slotsUrl]: [200, []],
+  })
+  renderApp(`/calendar?date=${day}&newBooking=true`)
+
+  await newBookingButton()
+  expect(screen.queryByRole('dialog')).toBeNull()
 })
 
 test('a free hour is booked from the New booking button and shows on the grid', async () => {

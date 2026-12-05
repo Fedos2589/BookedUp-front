@@ -1,5 +1,5 @@
 import { RiMoreLine } from '@remixicon/react'
-import { useState } from 'react'
+import { type RefObject, useState } from 'react'
 import { Button } from 'ted-ui/Button'
 import { IconButton } from 'ted-ui/IconButton/IconButton'
 import { Popover } from 'ted-ui/Popover/Popover'
@@ -21,11 +21,15 @@ export function RowMenu({
   items,
   disabled,
   loading,
+  returnFocus,
 }: {
   label: string
   items: RowMenuItem[]
   disabled?: boolean
   loading?: boolean
+  // Set to this menu's button when an item is chosen, for a dialog that the
+  // item opens to give focus back to.
+  returnFocus?: RefObject<HTMLElement | null>
 }) {
   const [anchor, setAnchor] = useState<HTMLElement | null>(null)
   const [open, setOpen] = useState(false)
@@ -61,6 +65,7 @@ export function RowMenu({
             fullWidth
             onClick={() => {
               setOpen(false)
+              if (returnFocus) returnFocus.current = anchor
               onSelect()
             }}
           >

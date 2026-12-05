@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from 'ted-ui/Button'
 import { Modal } from 'ted-ui/Modal'
@@ -43,6 +43,8 @@ export function TeamList({
   const invitations = useInvitationsControllerList(business.id)
   const staff = useStaffControllerList(business.id)
   const [removing, setRemoving] = useState<Member>()
+  // The «⋯» that opened the removal dialog, where focus goes back to.
+  const menuButton = useRef<HTMLElement | null>(null)
 
   const reload = useReloadTeam()
   const changeRole = useMembersControllerChangeRole({
@@ -185,6 +187,7 @@ export function TeamList({
                   )}
                   {roleManages(business.role, row.member.role) && (
                     <RowMenu
+                      returnFocus={menuButton}
                       label={t('team.members.actions', {
                         name: row.member.name,
                       })}
@@ -228,6 +231,7 @@ export function TeamList({
       </ul>
       <Modal
         isVisible={!!removing}
+        finalFocus={menuButton}
         title={t('team.members.removeTitle', { name: removing?.name })}
         onClose={() => setRemoving(undefined)}
         buttons={[

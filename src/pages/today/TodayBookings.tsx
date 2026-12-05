@@ -112,7 +112,8 @@ export function TodayBookings({
       {bookings.map((a, i) => (
         <li key={a.id}>
           <BookingCard
-            title={`${timeOf(a.startsAt)}–${timeOf(a.endsAt)}`}
+            // Word joiners around the dash: the range does not break there.
+            title={`${timeOf(a.startsAt)}\u2060–\u2060${timeOf(a.endsAt)}`}
             subtitle={
               <>
                 <Typography variant="t3" component="span" color="bw-black">
@@ -120,6 +121,7 @@ export function TodayBookings({
                 </Typography>
                 {[
                   namesMaster &&
+                    masterName(a.staffId) &&
                     t('today.master', { name: masterName(a.staffId) }),
                   markOf(a, where[i]),
                 ]

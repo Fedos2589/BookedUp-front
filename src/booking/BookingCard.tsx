@@ -21,9 +21,7 @@ export function BookingCard({ title, subtitle, status, href, render }: Props) {
   const body = (
     <>
       <span className={styles.text}>
-        <Typography variant="h5" className={styles.title}>
-          {title}
-        </Typography>
+        <Typography variant="h5">{title}</Typography>
         {subtitle && (
           <Typography variant="t3" color="grey-500">
             {subtitle}

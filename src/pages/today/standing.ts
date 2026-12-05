@@ -7,7 +7,12 @@ export type Standing = 'ended' | 'now' | 'next' | 'later'
 export function standings(bookings: Appointment[], now: Date): Standing[] {
   let nextTaken = false
   return bookings.map((a) => {
-    if (new Date(a.endsAt) <= now) return 'ended'
+    if (
+      a.status === 'DONE' ||
+      a.status === 'NO_SHOW' ||
+      new Date(a.endsAt) <= now
+    )
+      return 'ended'
     if (new Date(a.startsAt) <= now) return 'now'
     if (nextTaken) return 'later'
     nextTaken = true

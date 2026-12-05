@@ -27,8 +27,3 @@ a.card:focus-visible {
   flex-shrink: 0;
   color: var(--color-grey-500);
 }
-
-// «15:00–15:30» must not break at the dash on a phone.
-.title {
-  white-space: nowrap;
-}
