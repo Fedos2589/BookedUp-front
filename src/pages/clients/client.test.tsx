@@ -111,9 +111,9 @@ test("a holder's card shows phone, counters, note, dependents and the history in
   const history = await screen.findByRole('list', { name: 'History' })
   const rows = history.querySelectorAll(':scope > li')
   expect(rows).toHaveLength(2)
-  expect(rows[0].textContent).toMatch(/Nov 15.*10:30.*Olga.*Done/)
+  expect(rows[0].textContent).toMatch(/Nov 15.*10:30.*Master: Olga.*Done/)
   expect(within(rows[0] as HTMLElement).queryByRole('link')).toBeNull()
-  expect(rows[1].textContent).toMatch(/Nov 14.*10:30.*Olga.*No-show/)
+  expect(rows[1].textContent).toMatch(/Nov 14.*10:30.*Master: Olga.*No-show/)
 })
 
 test("a dependent's card links to the guardian instead of a phone", async () => {

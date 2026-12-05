@@ -9,6 +9,8 @@ export type CalendarSearch = {
   view?: CalendarView
   date?: string
   staffId?: string
+  // The cabinet home's «New booking»: the calendar opens with its dialog.
+  newBooking?: true
 }
 
 const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i
@@ -32,6 +34,7 @@ export const calendarSearchOf = (
     typeof search.staffId === 'string' && UUID.test(search.staffId)
       ? search.staffId
       : undefined,
+  newBooking: search.newBooking === true ? true : undefined,
 })
 
 // One step of prev / next: a day in the day view, a week in the week view.

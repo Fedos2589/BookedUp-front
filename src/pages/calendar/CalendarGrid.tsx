@@ -1,9 +1,16 @@
-import { type ReactNode, useRef, useState } from 'react'
+import {
+  type ReactNode,
+  useEffect,
+  useEffectEvent,
+  useRef,
+  useState,
+} from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from 'ted-ui/Button'
 import useBreakpoints from 'ted-ui/hooks/useBreakpoints'
 import { ScheduleGrid, visibleRange } from 'ted-ui/ScheduleGrid'
 import { Spinner } from 'ted-ui/Spinner/Spinner'
+import { useNavigate } from '@tanstack/react-router'
 import { Typography } from 'ted-ui/Typography'
 
 import type {
@@ -39,6 +46,7 @@ export function CalendarGrid({
   today,
   masters,
   master,
+  openNewBooking,
 }: {
   businessId: string
   timeZone: string
@@ -47,6 +55,7 @@ export function CalendarGrid({
   today: string
   masters: StaffControllerList200Item[]
   master: StaffControllerList200Item
+  openNewBooking?: boolean
 }) {
   const { t, i18n } = useTranslation()
   const now = useNow()
@@ -56,8 +65,22 @@ export function CalendarGrid({
   const gridBox = useRef<HTMLDivElement>(null)
   // The new-booking dialog, for the slot that was clicked, if any.
   const [booking, setBooking] = useState<{ slot?: Slot }>()
+  // Opened by the address's flag: waits for the grid to load, and only opens
+  // if there is a free window (an empty dialog could not be saved).
+  const [autoOpen, setAutoOpen] = useState(!!openNewBooking)
   // The grid item whose dialog is open: a meeting's seats, or one booking.
   const [openItem, setOpenItem] = useState<string>()
+  // The flag only opens the dialog once: out of the address, so that a reload,
+  // «Back» or a shared link do not open it again.
+  const navigate = useNavigate({ from: '/calendar' })
+  const dropFlag = useEffectEvent(() => {
+    if (openNewBooking)
+      void navigate({
+        search: ({ view, date, staffId }) => ({ view, date, staffId }),
+        replace: true,
+      })
+  })
+  useEffect(() => dropFlag(), [])
   // One master at a time where the screen is narrow (a column per master does
   // not fit a phone) and always in the week view.
   const oneMaster = view === 'week' || isMobile
@@ -145,6 +168,8 @@ export function CalendarGrid({
 
   // What can be booked: ahead of now, and of a master with a column on screen.
   const free = freeSlotsOf(data.slots, oneMaster ? [master] : masters, now)
+  const dialog: { slot?: Slot } | undefined =
+    booking ?? (autoOpen && free.length > 0 ? {} : undefined)
   // A column is a master (day view) or a date (week view).
   const bookAt = (columnId: string, minute: number) => {
     const slot = slotAt(
@@ -211,16 +236,19 @@ export function CalendarGrid({
           onClose={() => setOpenItem(undefined)}
         />
       )}
-      {booking && (
+      {dialog && (
         <NewBookingModal
           businessId={businessId}
           timeZone={timeZone}
           slots={free}
           masters={masters}
-          initial={booking.slot}
+          initial={dialog.slot}
           finalFocus={newButton}
           onChanged={data.refetch}
-          onClose={() => setBooking(undefined)}
+          onClose={() => {
+            setBooking(undefined)
+            setAutoOpen(false)
+          }}
         />
       )}
     </>

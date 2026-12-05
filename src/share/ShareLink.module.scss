@@ -9,3 +9,9 @@
     flex-direction: row;
   }
 }
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-8);
+}

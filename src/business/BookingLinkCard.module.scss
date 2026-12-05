@@ -11,3 +11,11 @@
 .address {
   overflow-wrap: anywhere;
 }
+
+// No fill: a grey block among the grey booking cards would pass for one.
+.compact {
+  composes: card;
+  padding: 0;
+  background: none;
+  margin-top: var(--spacing-16);
+}

@@ -77,8 +77,8 @@ test("the owner sees the booking-link card and today's bookings with their time,
   ).toBeTruthy()
   const links = await screen.findAllByRole('link', { name: /Olga|Ivan/ })
   expect(links.map((l) => l.textContent)).toEqual([
-    '10:00–11:00Olga · Vera',
-    '12:00–13:00Ivan · Petr',
+    '10:00\u2060–\u206011:00Olga · Master: Vera · Ended',
+    '12:00\u2060–\u206013:00Ivan · Master: Petr · Ended',
   ])
   expect(links[0].getAttribute('href')).toBe(`/calendar?view=day&date=${day}`)
 })
@@ -147,4 +147,109 @@ test('a failed list of masters says so and can be asked again', async () => {
   api.set(staffUrl, [200, [vera]])
   fireEvent.click(screen.getByRole('button', { name: 'Try again' }))
   await waitFor(() => expect(screen.getByText(/Olga/)).toBeTruthy())
+})
+
+test('the booking-link card comes after the bookings, and «New booking» leads to the calendar', async () => {
+  fakeApi({
+    'GET /api/me': [200, account],
+    [staffUrl]: [200, [vera]],
+    [listUrl]: [200, [veras]],
+  })
+  open()
+
+  const card = await screen.findByRole('heading', { name: 'Your booking page' })
+  const olga = await screen.findByRole('link', { name: /Olga/ })
+  expect(
+    olga.compareDocumentPosition(card) & Node.DOCUMENT_POSITION_FOLLOWING,
+  ).toBeTruthy()
+  expect(
+    screen.getByRole('link', { name: 'New booking' }).getAttribute('href'),
+  ).toBe(`/calendar?view=day&date=${day}&newBooking=true`)
+})
+
+test('each booking says where it stands: ended, now, next, or what the master set', async () => {
+  const at = (hour: number) =>
+    `2026-11-17T${String(hour).padStart(2, '0')}:00:00Z`
+  // «Now» is 12:00Z. 03Z ended; 11:30Z–12:30Z is on; 13Z is next; 15Z later.
+  const ended = booking('e', vera.id, at(3), 'Ended Client')
+  const done = {
+    ...booking('d', vera.id, at(5), 'Done Client'),
+    status: 'DONE',
+  }
+  const now = {
+    ...booking('n', vera.id, '2026-11-17T11:30:00Z', 'Now Client'),
+    endsAt: '2026-11-17T12:30:00Z',
+  }
+  const next = {
+    ...booking('x', vera.id, at(13), 'Next Client'),
+    status: 'CONFIRMED',
+  }
+  const later = booking('l', vera.id, at(15), 'Later Client')
+  fakeApi({
+    'GET /api/me': [200, account],
+    [staffUrl]: [200, [vera]],
+    [listUrl]: [200, [ended, done, now, next, later]],
+  })
+  open()
+
+  const textOf = async (name: RegExp) =>
+    (await screen.findByRole('link', { name })).textContent
+  expect(await textOf(/Ended Client/)).toContain('Ended')
+  expect(await textOf(/Done Client/)).toContain('Done')
+  expect(await textOf(/Now Client/)).toContain('Now')
+  expect(await textOf(/Next Client/)).toMatch(/Next.*Confirmed|Confirmed.*Next/)
+  expect(await textOf(/Later Client/)).not.toMatch(/Ended|Now|Next|Booked/)
+})
+
+test('the master is named as the master; not where it would say nothing new', async () => {
+  const routes = (me: typeof account, masters: object[]) => ({
+    'GET /api/me': [200, me] as [number, unknown],
+    [staffUrl]: [200, masters] as [number, unknown],
+    [listUrl]: [200, [veras]] as [number, unknown],
+  })
+  // A master sees only their own bookings: no «Master: …» on each.
+  fakeApi(routes(asMaster, [vera, petr]))
+  open()
+  const own = await screen.findByRole('link', { name: /Olga/ })
+  expect(own.textContent).not.toContain('Master:')
+
+  // One master in the business: the same.
+  cleanup()
+  fakeApi(routes(account, [vera]))
+  open()
+  expect(
+    (await screen.findByRole('link', { name: /Olga/ })).textContent,
+  ).not.toContain('Master:')
+})
+
+test('a booking the master marked as missed or done is not «Now» or «Next»', async () => {
+  const missed = {
+    ...booking('m', vera.id, '2026-11-17T11:30:00Z', 'Missed Client'),
+    endsAt: '2026-11-17T12:30:00Z',
+    status: 'NO_SHOW',
+  }
+  const ahead = booking('a', vera.id, '2026-11-17T13:00:00Z', 'Ahead Client')
+  fakeApi({
+    'GET /api/me': [200, account],
+    [staffUrl]: [200, [vera]],
+    [listUrl]: [200, [missed, ahead]],
+  })
+  open()
+
+  const text = async (name: RegExp) =>
+    (await screen.findByRole('link', { name })).textContent
+  expect(await text(/Missed Client/)).not.toMatch(/Now/)
+  expect(await text(/Ahead Client/)).toContain('Next')
+})
+
+test('«New booking» is not offered where there is no master to book with', async () => {
+  fakeApi({
+    'GET /api/me': [200, account],
+    [staffUrl]: [200, []],
+    [listUrl]: [200, []],
+  })
+  open()
+
+  await screen.findByText(/No bookings/)
+  expect(screen.queryByRole('link', { name: 'New booking' })).toBeNull()
 })

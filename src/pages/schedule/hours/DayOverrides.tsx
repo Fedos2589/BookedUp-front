@@ -14,6 +14,7 @@ import {
 } from '@/api/schedule/schedule'
 import { useCurrentBusiness } from '@/business/currentBusiness'
 import { dayLabel } from '@/dates'
+import { AddButton } from '@/pages/schedule/AddButton'
 import styles from '@/pages/schedule/Schedule.module.scss'
 import { DayOverrideDialog } from './DayOverrideDialog'
 import { intervalsText } from './overrideModel'
@@ -109,16 +110,9 @@ export function DayOverrides({ staffId }: { staffId: string }) {
           {t('schedule.overrides.deleteFailed')}
         </Typography>
       )}
-      <Button
-        type="button"
-        variant="ghost"
-        colorScheme="black"
-        size="small"
-        className={styles.add}
-        onClick={() => setDialog('new')}
-      >
+      <AddButton onClick={() => setDialog('new')}>
         {t('schedule.overrides.add')}
-      </Button>
+      </AddButton>
       {removing && (
         <ConfirmDialog
           isVisible

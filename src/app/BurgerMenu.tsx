@@ -43,7 +43,7 @@ export function BurgerMenu({
       </IconButton>
       <Modal
         isVisible={open}
-        aria-label={t('header.menu')}
+        title={t('header.menu')}
         onClose={close}
         finalFocus={button}
       >

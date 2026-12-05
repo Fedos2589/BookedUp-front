@@ -10,6 +10,7 @@ import { useCurrentBusiness } from '@/business/currentBusiness'
 import { roleCan } from '@/business/roles'
 import { dateIn } from '@/dates'
 import { useNow } from '@/useNow'
+import { mastersOf } from './calendarMasters'
 import { defaultMaster } from './calendarSearch'
 import { CalendarGrid } from './CalendarGrid'
 import styles from './Calendar.module.scss'
@@ -29,12 +30,7 @@ export function CalendarPage() {
   const now = useNow()
   const today = dateIn(now, business.timeZone) ?? dateIn(now, 'UTC')!
   const date = search.date ?? today
-  const masters = (staff.data ?? []).filter(
-    (s) =>
-      !s.archived &&
-      (roleCan(business.role, 'viewAllCalendars') ||
-        s.userId === account.user.id),
-  )
+  const masters = mastersOf(staff.data ?? [], business.role, account.user.id)
   const master =
     masters.find((s) => s.id === search.staffId) ??
     defaultMaster(masters, account.user.id)
@@ -79,6 +75,7 @@ export function CalendarPage() {
           today={today}
           masters={masters}
           master={master}
+          openNewBooking={search.newBooking}
         />
       )}
     </main>

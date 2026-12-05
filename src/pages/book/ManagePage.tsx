@@ -100,6 +100,7 @@ export function ManagePage() {
                 variant="solid"
                 colorScheme="blue"
                 fullWidth
+                className={styles.half}
                 onClick={() => setMoving(true)}
               >
                 {t('booking.changeTime')}

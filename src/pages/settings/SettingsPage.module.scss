@@ -28,6 +28,13 @@
 .reminders {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: var(--spacing-12);
+  align-items: stretch;
+  gap: var(--spacing-16);
+}
+
+// The title and what it asks for are one thing: close together.
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
 }

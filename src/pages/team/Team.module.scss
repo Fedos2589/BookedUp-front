@@ -1,3 +1,5 @@
+@use 'ted-ui/styles/breakpoints' as *;
+
 .page {
   display: flex;
   flex-direction: column;
@@ -44,6 +46,13 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--spacing-8);
+
+  // On a phone the actions are a line of their own under the text, in its
+  // column (the avatar's width and the gap after it), the same on every row.
+  @include mobile {
+    flex: 0 0 100%;
+    padding-left: calc(40px + var(--spacing-16));
+  }
 }
 
 .header {

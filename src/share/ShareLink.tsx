@@ -1,4 +1,4 @@
-import { RiCheckLine } from '@remixicon/react'
+import { RiCheckLine, RiFileCopyLine, RiShareLine } from '@remixicon/react'
 import { type Ref, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from 'ted-ui/Button'
@@ -16,11 +16,14 @@ export function ShareLink({
   url,
   label,
   copyRef,
+  compact,
 }: {
   url: string
   label: string
   // The «Copy link» button, for a page that sends the eye to it.
   copyRef?: Ref<HTMLButtonElement>
+  // Quiet text buttons in a row, for a page where the link is not the point.
+  compact?: boolean
 }) {
   const { t } = useTranslation()
   const [copied, setCopied] = useState<boolean>()
@@ -47,13 +50,13 @@ export function ShareLink({
 
   return (
     <>
-      <div className={styles.pair}>
+      <div className={compact ? styles.row : styles.pair}>
         <Button
           ref={copyRef}
           type="button"
-          variant="solid"
-          colorScheme="outline"
-          fullWidth
+          variant={compact ? 'ghost' : 'solid'}
+          colorScheme={compact ? 'blue' : 'outline'}
+          fullWidth={!compact}
           onClick={() => void copy()}
         >
           {copied ? (
@@ -62,17 +65,21 @@ export function ShareLink({
               {t('common.copied')}
             </>
           ) : (
-            t('booking.copyLink')
+            <>
+              <RiFileCopyLine size={16} aria-hidden />
+              {t('booking.copyLink')}
+            </>
           )}
         </Button>
         {typeof navigator.share === 'function' && (
           <Button
             type="button"
-            variant="solid"
-            colorScheme="outline"
-            fullWidth
+            variant={compact ? 'ghost' : 'solid'}
+            colorScheme={compact ? 'blue' : 'outline'}
+            fullWidth={!compact}
             onClick={share}
           >
+            <RiShareLine size={16} aria-hidden />
             {t('booking.share')}
           </Button>
         )}

@@ -34,10 +34,38 @@
   flex-wrap: wrap;
 }
 
+// On a desktop the whole toolbar is one row: the master's field is as wide as
+// a name needs, not as wide as the space that is left (that wrapped the row).
+@include desktop {
+  // The date, the arrows and «Today» stand on the same bottom line as the
+  // field, the tabs and the button, not centred against the tall field.
+  .header {
+    align-items: flex-end;
+  }
+
+  .options {
+    flex-wrap: nowrap;
+    align-items: flex-end;
+  }
+
+  .master {
+    width: 240px;
+  }
+}
+
 @include mobile {
-  // «New booking» sits under the toolbar, the whole width.
-  .action {
+  // The date, the arrows and «Today» are one line on a phone.
+  .steps {
+    gap: var(--spacing-4);
+  }
+
+  .master {
     flex-basis: 100%;
+  }
+
+  // «New booking» takes what is left of the row beside the Day / Week switch.
+  .action {
+    flex: 1;
   }
 }
 

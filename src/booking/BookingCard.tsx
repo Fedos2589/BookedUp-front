@@ -6,7 +6,7 @@ import styles from './BookingCard.module.scss'
 
 type Props = {
   title: string
-  subtitle?: string
+  subtitle?: ReactNode
   // Shown at the end of the card, before the chevron (a status `Tag`).
   status?: ReactNode
   href?: string

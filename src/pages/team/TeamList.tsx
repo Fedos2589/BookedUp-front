@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from 'ted-ui/Button'
 import { Modal } from 'ted-ui/Modal'
@@ -21,6 +21,7 @@ import {
 } from '@/api/staff/staff'
 import { useCurrentBusiness } from '@/business/currentBusiness'
 import { roleManages, rolesManagedBy } from '@/business/roles'
+import { RowMenu } from './RowMenu'
 import styles from './Team.module.scss'
 import { changeErrorText, useReloadTeam } from './teamChanges'
 import { TeamRow } from './TeamRow'
@@ -42,6 +43,8 @@ export function TeamList({
   const invitations = useInvitationsControllerList(business.id)
   const staff = useStaffControllerList(business.id)
   const [removing, setRemoving] = useState<Member>()
+  // The «⋯» that opened the removal dialog, where focus goes back to.
+  const menuButton = useRef<HTMLElement | null>(null)
 
   const reload = useReloadTeam()
   const changeRole = useMembersControllerChangeRole({
@@ -158,8 +161,8 @@ export function TeamList({
                 <>
                   {mayAddSchedule(row.member) && (
                     <Button
-                      variant={isMe(row.member) ? 'solid' : 'ghost'}
-                      colorScheme={isMe(row.member) ? 'outline' : 'grey'}
+                      variant="solid"
+                      colorScheme="outline"
                       size="small"
                       disabled={busy}
                       loading={
@@ -183,45 +186,42 @@ export function TeamList({
                     </Button>
                   )}
                   {roleManages(business.role, row.member.role) && (
-                    <>
-                      {rolesManagedBy(business.role)
-                        .filter((role) => role !== row.member.role)
-                        .map((role) => (
-                          <Button
-                            key={role}
-                            variant="ghost"
-                            colorScheme="grey"
-                            size="small"
-                            disabled={busy}
-                            loading={
-                              changeRole.isPending &&
-                              changeRole.variables.userId === row.member.userId
-                            }
-                            onClick={() => {
+                    <RowMenu
+                      returnFocus={menuButton}
+                      label={t('team.members.actions', {
+                        name: row.member.name,
+                      })}
+                      disabled={busy}
+                      loading={
+                        changeRole.isPending &&
+                        changeRole.variables.userId === row.member.userId
+                      }
+                      items={[
+                        ...rolesManagedBy(business.role)
+                          .filter((role) => role !== row.member.role)
+                          .map((role) => ({
+                            key: role,
+                            label: t(`team.members.makeRole.${role}`),
+                            onSelect: () => {
                               resetErrors()
                               changeRole.mutate({
                                 businessId: business.id,
                                 userId: row.member.userId,
                                 data: { role },
                               })
-                            }}
-                          >
-                            {t(`team.members.makeRole.${role}`)}
-                          </Button>
-                        ))}
-                      <Button
-                        variant="ghost"
-                        colorScheme="red"
-                        size="small"
-                        disabled={busy}
-                        onClick={() => {
-                          resetErrors()
-                          setRemoving(row.member)
-                        }}
-                      >
-                        {t('team.members.remove')}
-                      </Button>
-                    </>
+                            },
+                          })),
+                        {
+                          key: 'remove',
+                          label: t('team.members.remove'),
+                          danger: true,
+                          onSelect: () => {
+                            resetErrors()
+                            setRemoving(row.member)
+                          },
+                        },
+                      ]}
+                    />
                   )}
                 </>
               )
@@ -231,6 +231,7 @@ export function TeamList({
       </ul>
       <Modal
         isVisible={!!removing}
+        finalFocus={menuButton}
         title={t('team.members.removeTitle', { name: removing?.name })}
         onClose={() => setRemoving(undefined)}
         buttons={[

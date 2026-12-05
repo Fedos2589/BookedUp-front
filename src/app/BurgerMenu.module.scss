@@ -9,5 +9,10 @@
   align-items: flex-start;
   justify-content: space-between;
   gap: var(--spacing-16);
-  margin-top: var(--spacing-16);
+  margin-top: var(--spacing-8);
+  padding-top: var(--spacing-16);
+  border-top: 1px solid var(--color-grey-200);
+  // The nav rows are 24px deep (kit's large button), the ghost buttons here
+  // have no padding: same 24px, so the icons and the words share one edge.
+  padding-inline: var(--spacing-24);
 }

@@ -104,7 +104,7 @@ test('the owner opens the team from the navigation and sees its members', async 
   expect([...rows].map((row) => row.textContent)).toEqual([
     expect.stringMatching(/Anna.*Owner.*anna@example\.com/),
     expect.stringMatching(/Boris.*Admin.*boris@example\.com/),
-    expect.stringMatching(/Petr.*Master.*No sign-in to the app/),
+    expect.stringMatching(/Petr.*Master.*No sign-in/),
     expect.stringMatching(/Vera.*Master.*vera@example\.com/),
   ])
 })
@@ -154,6 +154,14 @@ const rowOf = (name: string) => {
 const alertSaying = async (text: string) =>
   expect((await screen.findByText(text)).getAttribute('role')).toBe('alert')
 
+// The «⋯» of a person's row, and a button of the menu it opens.
+const menuOf = (person: string) =>
+  within(rowOf(person)).getByRole('button', { name: `Actions for ${person}` })
+const menuItem = async (person: string, name: string) => {
+  fireEvent.click(menuOf(person))
+  return screen.findByRole('button', { name })
+}
+
 const buttonsIn = (row: HTMLElement) =>
   [...row.querySelectorAll('button')].map((button) => button.textContent)
 
@@ -170,15 +178,16 @@ test('the owner moves a member to the other role', async () => {
 
   // Nobody moves or removes the owner; her own schedule she may add.
   expect(buttonsIn(rowOf('Anna'))).toEqual(['I’m a master too'])
-  expect(buttonsIn(rowOf('Vera'))).toEqual(['Make admin', 'Remove'])
+  expect(buttonsIn(rowOf('Vera'))).toHaveLength(1)
+  await menuItem('Vera', 'Make admin')
+  expect(screen.getByRole('button', { name: 'Remove' })).toBeTruthy()
+  fireEvent.keyDown(document.body, { key: 'Escape' })
 
   fake.set(`GET ${api('/members')}`, [
     200,
     [owner, { ...admin, role: 'MASTER' }, master],
   ])
-  fireEvent.click(
-    within(rowOf('Boris')).getByRole('button', { name: 'Make master' }),
-  )
+  fireEvent.click(await menuItem('Boris', 'Make master'))
 
   await waitFor(() => expect(rowOf('Boris').textContent).toMatch(/Master/))
   expect(fake.calls).toContainEqual({
@@ -196,7 +205,8 @@ test('an admin can remove a master, and touch nobody else', async () => {
   // Their own schedule, yes; their own role, no.
   expect(buttonsIn(rowOf('Boris'))).toEqual(['I’m a master too'])
   // Admin → master only: there is no other role to move a master to.
-  expect(buttonsIn(rowOf('Vera'))).toEqual(['Remove'])
+  await menuItem('Vera', 'Remove')
+  expect(screen.queryByRole('button', { name: 'Make admin' })).toBeNull()
 })
 
 test('removing asks first; cancelling sends nothing', async () => {
@@ -204,7 +214,7 @@ test('removing asks first; cancelling sends nothing', async () => {
   renderApp('/team')
   await screen.findByRole('list', { name: 'Team' })
 
-  fireEvent.click(within(rowOf('Vera')).getByRole('button', { name: 'Remove' }))
+  fireEvent.click(await menuItem('Vera', 'Remove'))
   const dialog = await screen.findByRole('dialog', {
     name: 'Remove Vera from the team?',
   })
@@ -224,7 +234,7 @@ test('a removed member leaves the list', async () => {
   renderApp('/team')
   await screen.findByRole('list', { name: 'Team' })
 
-  fireEvent.click(within(rowOf('Vera')).getByRole('button', { name: 'Remove' }))
+  fireEvent.click(await menuItem('Vera', 'Remove'))
   const dialog = await screen.findByRole('dialog')
   fake.set(`GET ${api('/members')}`, [200, [owner, admin]])
   fireEvent.click(within(dialog).getByRole('button', { name: 'Remove' }))
@@ -244,9 +254,7 @@ test('a member changed meanwhile: the list reloads and says so', async () => {
   await screen.findByRole('list', { name: 'Team' })
 
   fake.set(`GET ${api('/members')}`, [200, [owner, master]])
-  fireEvent.click(
-    within(rowOf('Boris')).getByRole('button', { name: 'Make master' }),
-  )
+  fireEvent.click(await menuItem('Boris', 'Make master'))
 
   await alertSaying(
     'Someone changed the team meanwhile. Here it is as it is now.',
@@ -286,7 +294,7 @@ test('pending invitations show their role, note, inviter and deadline', async ()
   await screen.findByRole('list', { name: 'Team' })
   // The deadline in the business's zone (Asia/Bangkok), not the browser's.
   expect(rowOf('Maria, Saturday groups').textContent).toMatch(
-    /Master.*Invitation created.*Invited by Anna.*Valid until Nov 19, 03:30/,
+    /Master.*Invited.*Invited by Anna · Valid until Nov 19, 03:30/,
   )
 })
 
@@ -439,7 +447,7 @@ test('masters without an account: neither the linked nor the archived ones', asy
   renderApp('/team')
 
   await screen.findByRole('list', { name: 'Team' })
-  expect(rowOf('Petr').textContent).toMatch(/No sign-in to the app/)
+  expect(rowOf('Petr').textContent).toMatch(/No sign-in/)
   // Vera's schedule is linked to her account, Gone's is archived: neither
   // is a row of its own.
   expect(screen.getAllByText('Vera')).toHaveLength(1)
@@ -612,7 +620,7 @@ test('a removal that fails closes the dialog and says why', async () => {
   renderApp('/team')
   await screen.findByRole('list', { name: 'Team' })
 
-  fireEvent.click(within(rowOf('Vera')).getByRole('button', { name: 'Remove' }))
+  fireEvent.click(await menuItem('Vera', 'Remove'))
   const dialog = await screen.findByRole('dialog')
   fake.set(`GET ${api('/members')}`, [200, [owner, admin]])
   fireEvent.click(within(dialog).getByRole('button', { name: 'Remove' }))
@@ -654,12 +662,9 @@ test('while a member is being changed, the other changes wait', async () => {
   renderApp('/team')
   await screen.findByRole('list', { name: 'Team' })
 
-  fireEvent.click(
-    within(rowOf('Boris')).getByRole('button', { name: 'Make master' }),
-  )
+  fireEvent.click(await menuItem('Boris', 'Make master'))
   const others = [
-    within(rowOf('Vera')).getByRole('button', { name: 'Make admin' }),
-    within(rowOf('Vera')).getByRole('button', { name: 'Remove' }),
+    menuOf('Vera'),
     within(rowOf('Anna')).getByRole('button', { name: 'I’m a master too' }),
   ]
   await waitFor(() =>
@@ -690,10 +695,7 @@ test('while an invitation is being revoked, the other changes wait', async () =>
       name: 'Revoke',
     }),
   )
-  const others = [
-    within(rowOf('Vera')).getByRole('button', { name: 'Remove' }),
-    within(rowOf('Boris')).getByRole('button', { name: 'Make master' }),
-  ]
+  const others = [menuOf('Vera'), menuOf('Boris')]
   await waitFor(() =>
     others.forEach((button) =>
       expect(button.hasAttribute('disabled')).toBe(true),
@@ -720,9 +722,7 @@ test('a reload that fails keeps the list and offers to try again', async () => {
   await screen.findByRole('list', { name: 'Team' })
 
   fake.set(`GET ${api('/invitations')}`, [502])
-  fireEvent.click(
-    within(rowOf('Boris')).getByRole('button', { name: 'Make master' }),
-  )
+  fireEvent.click(await menuItem('Boris', 'Make master'))
 
   expect(await screen.findByRole('button', { name: 'Try again' })).toBeTruthy()
   expect(rowOf('Vera')).toBeTruthy()

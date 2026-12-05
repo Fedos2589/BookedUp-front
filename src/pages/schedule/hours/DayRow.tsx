@@ -49,7 +49,15 @@ export function DayRow({
           name={`days.${index}.working`}
           render={({ field }) => (
             <Switch
-              label={t('schedule.hours.working')}
+              size="small"
+              // Before its (hidden) label, so nothing pushes it from the name.
+              labelPlacement="end"
+              // The switch says it; the words stay for the screen reader.
+              label={
+                <span className={styles.hidden}>
+                  {t('schedule.hours.working')}
+                </span>
+              }
               checked={field.value}
               onCheckedChange={(on) => {
                 field.onChange(on)

@@ -14,6 +14,7 @@ import {
 import { useCurrentBusiness } from '@/business/currentBusiness'
 import { BookingsInTheWay } from '@/pages/schedule/BookingsInTheWay'
 import { bookingsInTheWay } from '@/pages/schedule/hasBookings'
+import { AddButton } from '@/pages/schedule/AddButton'
 import styles from '@/pages/schedule/Schedule.module.scss'
 import { GroupCard } from './GroupCard'
 import { GroupDates } from './GroupDates'
@@ -87,19 +88,14 @@ export function Groups({ staffId }: { staffId: string }) {
           />
         ))}
       </ul>
-      <Button
-        type="button"
-        variant="ghost"
-        colorScheme="black"
-        size="small"
-        className={styles.add}
+      <AddButton
         onClick={() => {
           remove.reset()
           setEditing(true)
         }}
       >
         {t('schedule.groups.add')}
-      </Button>
+      </AddButton>
       {remove.isError &&
         (inTheWay !== undefined ? (
           <BookingsInTheWay count={inTheWay} staffId={staffId} />

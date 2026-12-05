@@ -58,12 +58,14 @@ export function ReminderTimes() {
         save.mutate({ businessId: business.id, data: { offsets: chosen } })
       }}
     >
-      <Typography variant="h5" component="h2" id={titleId}>
-        {t('settings.reminders.title')}
-      </Typography>
-      <Typography variant="t3" color="grey-500" id={hintId}>
-        {t('settings.reminders.hint', { max: MAX_OFFSETS })}
-      </Typography>
+      <div className={styles.head}>
+        <Typography variant="h5" component="h2" id={titleId}>
+          {t('settings.reminders.title')}
+        </Typography>
+        <Typography variant="t3" color="grey-500" id={hintId}>
+          {t('settings.reminders.hint', { max: MAX_OFFSETS })}
+        </Typography>
+      </div>
       <TagSelect
         align="start"
         aria-labelledby={`${titleId} ${hintId}${chosen.length ? '' : ` ${noneId}`}`}
@@ -98,6 +100,7 @@ export function ReminderTimes() {
           type="submit"
           variant="solid"
           colorScheme="blue"
+          fullWidth
           loading={save.isPending}
           disabled={!changed}
         >

@@ -159,6 +159,7 @@ export function MyBookingPage() {
                 variant="solid"
                 colorScheme="blue"
                 fullWidth
+                className={styles.half}
                 onClick={() => setMoving(true)}
               >
                 {t('booking.changeTime')}

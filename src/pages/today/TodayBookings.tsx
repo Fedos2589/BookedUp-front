@@ -13,8 +13,11 @@ import { BookingCard } from '@/booking/BookingCard'
 import { useCurrentBusiness } from '@/business/currentBusiness'
 import { roleCan } from '@/business/roles'
 import { timeIn } from '@/dates'
+import { useNow } from '@/useNow'
+import { BookingMarks } from './BookingMarks'
 import { bookingsOfToday } from './bookingsOfToday'
 import { ownBookings } from './ownBookings'
+import { type Standing, standings } from './standing'
 import styles from './Today.module.scss'
 
 // Today's bookings as cards linking to the calendar's day. A master sees only
@@ -28,6 +31,7 @@ export function TodayBookings({
   onShare?: () => void
 }) {
   const { t } = useTranslation()
+  const now = useNow()
   const business = useCurrentBusiness()
   const { data: account } = useMeControllerMeSuspense()
   const staff = useStaffControllerList(business.id)
@@ -90,15 +94,42 @@ export function TodayBookings({
   const timeOf = (iso: string) =>
     timeIn(new Date(iso), business.timeZone) ?? '—'
   const masterName = (id: string) => staff.data.find((s) => s.id === id)?.name
+  const where = standings(bookings, now)
+  // Whose booking it is matters where there are several masters to tell apart;
+  // a master sees only their own, and a lone master is obvious.
+  const namesMaster =
+    roleCan(business.role, 'viewAllCalendars') &&
+    staff.data.filter((s) => !s.archived).length > 1
+  // What the master set, or else that the time is over: said in words.
+  const markOf = (a: (typeof bookings)[number], standing: Standing) =>
+    a.status === 'CONFIRMED' || a.status === 'DONE' || a.status === 'NO_SHOW'
+      ? t(`today.status.${a.status}`)
+      : standing === 'ended'
+        ? t('today.ended')
+        : undefined
   return (
     <ul className={styles.list}>
-      {bookings.map((a) => (
+      {bookings.map((a, i) => (
         <li key={a.id}>
           <BookingCard
-            title={`${timeOf(a.startsAt)}–${timeOf(a.endsAt)}`}
-            subtitle={[a.clientName, masterName(a.staffId)]
-              .filter(Boolean)
-              .join(' · ')}
+            // Word joiners around the dash: the range does not break there.
+            title={`${timeOf(a.startsAt)}\u2060–\u2060${timeOf(a.endsAt)}`}
+            subtitle={
+              <>
+                <Typography variant="t3" component="span" color="bw-black">
+                  {a.clientName}
+                </Typography>
+                {[
+                  namesMaster &&
+                    masterName(a.staffId) &&
+                    t('today.master', { name: masterName(a.staffId) }),
+                  markOf(a, where[i]),
+                ]
+                  .filter(Boolean)
+                  .map((part) => ` · ${part}`)}
+              </>
+            }
+            status={<BookingMarks standing={where[i]} />}
             render={
               <Link to="/calendar" search={{ view: 'day', date: today }} />
             }

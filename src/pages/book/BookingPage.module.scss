@@ -1,3 +1,5 @@
+@use 'ted-ui/styles/breakpoints' as *;
+
 // A client's page, not the cabinet's, so it has no frame and centres itself
 // the same way: equal space at the sides. Under the app's header (AppHeader), which
 // clears the installed iOS app's 8px top strip (AGENTS.md). Takes the screen below
@@ -49,6 +51,14 @@
   display: flex;
   align-items: center;
   gap: var(--spacing-12);
+}
+
+// The bar's main button: half the row, as much as «Cancel booking» next to it.
+.half {
+  @include desktop {
+    flex: 1 1 0;
+    min-width: 0;
+  }
 }
 
 // «Cancel booking» and its error: one item in the action bar's row.

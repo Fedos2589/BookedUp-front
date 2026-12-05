@@ -15,6 +15,7 @@ import { useCurrentBusiness } from '@/business/currentBusiness'
 import { dateIn } from '@/dates'
 import { BookingsInTheWay } from '@/pages/schedule/BookingsInTheWay'
 import { bookingsInTheWay } from '@/pages/schedule/hasBookings'
+import { AddButton } from '@/pages/schedule/AddButton'
 import styles from '@/pages/schedule/Schedule.module.scss'
 import { useNow } from '@/useNow'
 import { sessionWhenText } from './groupText'
@@ -98,16 +99,9 @@ export function OneOffSessions({ staffId }: { staffId: string }) {
           </li>
         ))}
       </ul>
-      <Button
-        type="button"
-        variant="ghost"
-        colorScheme="black"
-        size="small"
-        className={styles.add}
-        onClick={() => setAdding(true)}
-      >
+      <AddButton onClick={() => setAdding(true)}>
         {t('schedule.sessions.add')}
-      </Button>
+      </AddButton>
       {remove.isError &&
         (inTheWay !== undefined ? (
           <BookingsInTheWay count={inTheWay} date={removedDay} />

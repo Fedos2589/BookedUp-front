@@ -10,6 +10,7 @@ import type {
 import { useStaffScheduleControllerSetMode } from '@/api/schedule/schedule'
 import { getStaffControllerListQueryKey } from '@/api/staff/staff'
 import { useCurrentBusiness } from '@/business/currentBusiness'
+import styles from './Schedule.module.scss'
 
 // One-to-one hours or groups: what the master's schedule is made of. The list
 // answer is the truth, so the tab follows it and not the click.
@@ -38,7 +39,7 @@ export function ModeSwitch({ staff }: { staff: StaffControllerList200Item }) {
   const modes: StaffScheduleControllerSetModeBodyMode[] = ['HOURS', 'GROUPS']
 
   return (
-    <>
+    <div className={styles.mode}>
       <TabsRounded
         aria-label={t('schedule.mode.label')}
         data={modes.map((mode) => ({
@@ -57,6 +58,6 @@ export function ModeSwitch({ staff }: { staff: StaffControllerList200Item }) {
           {t('schedule.mode.failed')}
         </Typography>
       )}
-    </>
+    </div>
   )
 }
