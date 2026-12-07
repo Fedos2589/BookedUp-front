@@ -379,8 +379,8 @@
       "saveFailed": "Couldn't save the booking. Try again."
     },
     "session": {
-      "free": "Free {{free}} of {{capacity}}",
-      "none": "Nobody has booked yet",
+      "seats": "Free {{free}} of {{capacity}}",
+      "seatsNone": "Free {{free}} of {{capacity}} · nobody has booked yet",
       "list": "Booked",
       "add": "Add",
       "close": "Close",

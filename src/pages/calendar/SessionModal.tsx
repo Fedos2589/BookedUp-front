@@ -11,6 +11,8 @@ import type {
   AppointmentsControllerList200Item as Appointment,
   SlotsControllerSlots200Item as Slot,
 } from '@/api/generated.schemas'
+import { ClientLinkCard } from '@/booking/ClientLinkCard'
+import { formatPhone } from '@/phone/formatPhone'
 import { BookingClientFields } from './BookingClientFields'
 import type { joinMode } from './meetingOf'
 import { clientRefusalKey, conflictCode, slotRange } from './newBooking'
@@ -60,6 +62,16 @@ export function SessionModal({
           ? t('calendar.session.changed')
           : t('calendar.new.saveFailed')
   const over = Math.max(slot.booked - slot.capacity, 0)
+  const free = { free: slot.capacity - slot.booked, capacity: slot.capacity }
+  const seatsLine =
+    over > 0
+      ? t('calendar.session.over', { capacity: slot.capacity, over })
+      : t(
+          bookings.length === 0
+            ? 'calendar.session.seatsNone'
+            : 'calendar.session.seats',
+          free,
+        )
 
   return (
     <Modal
@@ -95,26 +107,16 @@ export function SessionModal({
       ]}
     >
       <div className={styles.stack}>
-        <Typography variant="t2">
-          {over > 0
-            ? t('calendar.session.over', { capacity: slot.capacity, over })
-            : t('calendar.session.free', {
-                free: slot.capacity - slot.booked,
-                capacity: slot.capacity,
-              })}
-        </Typography>
-        {bookings.length === 0 ? (
-          <Typography variant="t4" color="grey-500">
-            {t('calendar.session.none')}
-          </Typography>
-        ) : (
+        <Typography variant="t2">{seatsLine}</Typography>
+        {bookings.length > 0 && (
           <ul className={styles.seats} aria-label={t('calendar.session.list')}>
             {bookings.map((b) => (
               <li key={b.id}>
-                <Typography variant="t2">{b.clientName}</Typography>{' '}
-                <Typography variant="t4" color="grey-500">
-                  {b.clientPhone}
-                </Typography>
+                <ClientLinkCard
+                  clientId={b.clientId}
+                  name={b.clientName}
+                  subtitle={formatPhone(b.clientPhone)}
+                />
               </li>
             ))}
           </ul>

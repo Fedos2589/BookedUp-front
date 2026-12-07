@@ -89,7 +89,7 @@ users in `src/pages/book/` (`DoneStep.tsx`, `ManagedBooking.tsx`, others — gre
 **Check:** `npm test -- calendar ClientPicker`; screenshots of «Новая запись». Commit
 `style(calendar): new client under the field`.
 
-### - [ ] R4: the group session (item 3)
+### - [x] R4: the group session (item 3)
 
 **Files:** `src/pages/calendar/SessionModal.tsx`, `Calendar.module.scss`, locales, `calendar.test.tsx`.
 
