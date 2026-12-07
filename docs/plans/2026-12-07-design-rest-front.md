@@ -47,7 +47,7 @@ check:chunks` passes.
 
 ## Branch `design/rest-1`
 
-### - [ ] R1: `BookingCardLarge` to a shared place (prep for item 1)
+### - [x] R1: `BookingCardLarge` to a shared place (prep for item 1)
 
 **Files:** move `src/pages/book/BookingCardLarge.tsx` + `.module.scss` → `src/booking/`; update its
 users in `src/pages/book/` (`DoneStep.tsx`, `ManagedBooking.tsx`, others — grep).
