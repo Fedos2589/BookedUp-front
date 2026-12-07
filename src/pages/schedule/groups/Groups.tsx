@@ -1,5 +1,5 @@
 import { useQueryClient } from '@tanstack/react-query'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from 'ted-ui/Button'
 import { ConfirmDialog } from 'ted-ui/ConfirmDialog'
@@ -31,6 +31,8 @@ export function Groups({ staffId }: { staffId: string }) {
   const [editing, setEditing] = useState<GroupsControllerList200Item | true>()
   // The group whose cancelled days are open; read from the list, so it stays current.
   const [datesOf, setDatesOf] = useState<string>()
+  // The «⋯» that opened a dialog, for the dialog to give focus back to.
+  const menuButton = useRef<HTMLElement | null>(null)
   const dating = list.data?.find((g) => g.id === datesOf)
   const [removing, setRemoving] = useState<{ id: string; title: string }>()
   const remove = useGroupsControllerRemove({
@@ -76,6 +78,7 @@ export function Groups({ staffId }: { staffId: string }) {
           <GroupCard
             key={group.id}
             group={group}
+            menuButton={menuButton}
             onEdit={() => {
               remove.reset()
               setEditing(group)
@@ -90,6 +93,7 @@ export function Groups({ staffId }: { staffId: string }) {
       </ul>
       <AddButton
         onClick={() => {
+          menuButton.current = null
           remove.reset()
           setEditing(true)
         }}
@@ -108,6 +112,7 @@ export function Groups({ staffId }: { staffId: string }) {
         <GroupDialog
           staffId={staffId}
           group={editing === true ? undefined : editing}
+          finalFocus={menuButton}
           onClose={() => setEditing(undefined)}
         />
       )}
@@ -115,6 +120,7 @@ export function Groups({ staffId }: { staffId: string }) {
         <GroupDates
           staffId={staffId}
           group={dating}
+          finalFocus={menuButton}
           onClose={() => setDatesOf(undefined)}
         />
       )}
@@ -125,6 +131,7 @@ export function Groups({ staffId }: { staffId: string }) {
           confirmLabel={t('common.delete')}
           title={t('schedule.groups.confirmDelete')}
           loading={remove.isPending}
+          finalFocus={menuButton}
           onClose={() => setRemoving(undefined)}
           onConfirm={() =>
             remove.mutate(

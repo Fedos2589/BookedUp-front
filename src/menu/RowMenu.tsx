@@ -13,8 +13,8 @@ export type RowMenuItem = {
   onSelect: () => void
 }
 
-// The «⋯» of a team row: the actions that are not what you come here for
-// (change the role, remove), out of sight until asked for. A short list of
+// The «⋯» of a list row (a team member, a group): the actions that are not what you come here for
+// (change, remove), out of sight until asked for. A short list of
 // buttons in a popover, like the language's.
 export function RowMenu({
   label,

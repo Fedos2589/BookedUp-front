@@ -1,9 +1,10 @@
-import { useLayoutEffect, useRef, useState } from 'react'
+import { type RefObject, useLayoutEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from 'ted-ui/Button'
 import { Typography } from 'ted-ui/Typography'
 
 import type { GroupsControllerList200Item } from '@/api/generated.schemas'
+import { RowMenu } from '@/menu/RowMenu'
 import styles from '@/pages/schedule/Schedule.module.scss'
 import { whenText } from './groupText'
 
@@ -12,11 +13,14 @@ export function GroupCard({
   onEdit,
   onDates,
   onDelete,
+  menuButton,
 }: {
   group: GroupsControllerList200Item
   onEdit: () => void
   onDates: () => void
   onDelete: () => void
+  // Set to this card's «⋯» when an item is chosen: where a dialog gives focus back.
+  menuButton: RefObject<HTMLElement | null>
 }) {
   const { t, i18n } = useTranslation()
   const [open, setOpen] = useState(false)
@@ -37,69 +41,61 @@ export function GroupCard({
 
   return (
     <li className={styles.groupCard}>
-      <Typography variant="t3" component="span">
-        {group.title}
-      </Typography>
-      <Typography variant="t4" component="span">
-        {whenText(group, i18n.language)} ·{' '}
-        {t('schedule.groups.seats', { count: group.capacity })}
-      </Typography>
-      {group.description && (
-        <>
-          <Typography
-            ref={text}
-            variant="t4"
-            component="p"
-            className={open ? styles.pre : `${styles.pre} ${styles.clamped}`}
-          >
-            {group.description}
-          </Typography>
-          {(cut || open) && (
-            <Button
-              type="button"
-              variant="ghost"
-              colorScheme="black"
-              size="small"
-              aria-expanded={open}
-              onClick={() => setOpen(!open)}
+      <div className={styles.groupBody}>
+        <Typography variant="h5" component="span">
+          {group.title}
+        </Typography>
+        <Typography variant="t3" color="grey-500" component="span">
+          {whenText(group, i18n.language)} ·{' '}
+          {t('schedule.groups.seats', { count: group.capacity })}
+        </Typography>
+        {group.description && (
+          <>
+            <Typography
+              ref={text}
+              variant="t4"
+              component="p"
+              className={open ? styles.pre : `${styles.pre} ${styles.clamped}`}
             >
-              {t(open ? 'schedule.groups.less' : 'schedule.groups.more')}
-            </Button>
-          )}
-        </>
-      )}
-      <div className={styles.groupActions}>
-        <Button
-          type="button"
-          variant="ghost"
-          colorScheme="blue"
-          size="small"
-          aria-label={t('schedule.groups.edit', { title: group.title })}
-          onClick={onEdit}
-        >
-          {t('schedule.groups.editShort')}
-        </Button>
-        <Button
-          type="button"
-          variant="ghost"
-          colorScheme="black"
-          size="small"
-          aria-label={t('schedule.groups.dates', { title: group.title })}
-          onClick={onDates}
-        >
-          {t('schedule.groups.datesShort')}
-        </Button>
-        <Button
-          type="button"
-          variant="ghost"
-          colorScheme="red"
-          size="small"
-          aria-label={t('schedule.groups.delete', { title: group.title })}
-          onClick={onDelete}
-        >
-          {t('schedule.groups.deleteShort')}
-        </Button>
+              {group.description}
+            </Typography>
+            {(cut || open) && (
+              <Button
+                type="button"
+                variant="ghost"
+                colorScheme="black"
+                size="small"
+                aria-expanded={open}
+                onClick={() => setOpen(!open)}
+              >
+                {t(open ? 'schedule.groups.less' : 'schedule.groups.more')}
+              </Button>
+            )}
+          </>
+        )}
       </div>
+      <RowMenu
+        returnFocus={menuButton}
+        label={t('schedule.groups.actions', { title: group.title })}
+        items={[
+          {
+            key: 'edit',
+            label: t('schedule.groups.editShort'),
+            onSelect: onEdit,
+          },
+          {
+            key: 'dates',
+            label: t('schedule.groups.datesShort'),
+            onSelect: onDates,
+          },
+          {
+            key: 'delete',
+            label: t('schedule.groups.deleteShort'),
+            danger: true,
+            onSelect: onDelete,
+          },
+        ]}
+      />
     </li>
   )
 }

@@ -21,7 +21,7 @@ import {
 } from '@/api/staff/staff'
 import { useCurrentBusiness } from '@/business/currentBusiness'
 import { roleManages, rolesManagedBy } from '@/business/roles'
-import { RowMenu } from './RowMenu'
+import { RowMenu } from '@/menu/RowMenu'
 import styles from './Team.module.scss'
 import { changeErrorText, useReloadTeam } from './teamChanges'
 import { TeamRow } from './TeamRow'

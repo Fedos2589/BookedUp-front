@@ -491,6 +491,68 @@ test('a seat is added to a group meeting and the count grows', async () => {
   })
 })
 
+test('a group meeting is one seats line, and a booked client is a link to their page', async () => {
+  vi.useFakeTimers({ toFake: ['Date'] })
+  vi.setSystemTime(new Date('2026-11-17T01:00:00Z'))
+  fakeApi({
+    'GET /api/me': [200, account],
+    ...clientRoutes,
+    [`GET /api/businesses/${businessId}/staff`]: [200, staff],
+    [meetingUrls.list]: [200, [seatOf('a1', 'Anna')]],
+    [meetingUrls.slots]: [200, [judo]],
+  })
+  renderApp(`/calendar?date=${day}`)
+  const grid = await screen.findByRole('group', { name: 'Bookings' })
+  fireEvent.click(await within(grid).findByText(/Judo: 2 of 3 free/))
+
+  const dialog = await screen.findByRole('dialog')
+  expect(within(dialog).getByText('Free 2 of 3')).toBeTruthy()
+  expect(within(dialog).queryByText(/Nobody has booked yet/)).toBeNull()
+  const list = within(dialog).getByRole('list', { name: 'Booked' })
+  expect(
+    within(list).getByRole('link', { name: /Anna/ }).getAttribute('href'),
+  ).toBe(`/clients/${booking.clientId}`)
+})
+
+test('a group meeting nobody booked says so in the same line', async () => {
+  vi.useFakeTimers({ toFake: ['Date'] })
+  vi.setSystemTime(new Date('2026-11-17T01:00:00Z'))
+  fakeApi({
+    'GET /api/me': [200, account],
+    ...clientRoutes,
+    [`GET /api/businesses/${businessId}/staff`]: [200, staff],
+    [meetingUrls.list]: [200, []],
+    [meetingUrls.slots]: [200, [{ ...judo, booked: 0 }]],
+  })
+  renderApp(`/calendar?date=${day}`)
+  const grid = await screen.findByRole('group', { name: 'Bookings' })
+  fireEvent.click(await within(grid).findByText(/Judo: 3 of 3 free/))
+
+  const dialog = await screen.findByRole('dialog')
+  expect(
+    within(dialog).getByText('Free 3 of 3 · nobody has booked yet'),
+  ).toBeTruthy()
+  expect(within(dialog).queryByRole('list', { name: 'Booked' })).toBeNull()
+})
+
+test("a meeting's seats line follows the slot's count, not the list of bookings", async () => {
+  vi.useFakeTimers({ toFake: ['Date'] })
+  vi.setSystemTime(new Date('2026-11-17T01:00:00Z'))
+  fakeApi({
+    'GET /api/me': [200, account],
+    ...clientRoutes,
+    [`GET /api/businesses/${businessId}/staff`]: [200, staff],
+    [meetingUrls.list]: [200, []],
+    [meetingUrls.slots]: [200, [judo]],
+  })
+  renderApp(`/calendar?date=${day}`)
+  const grid = await screen.findByRole('group', { name: 'Bookings' })
+  fireEvent.click(await within(grid).findByText(/Judo: 2 of 3 free/))
+
+  const dialog = await screen.findByRole('dialog')
+  expect(within(dialog).getByText('Free 2 of 3')).toBeTruthy()
+})
+
 test('a full meeting, and one that is over, show their seats and cannot take another', async () => {
   vi.useFakeTimers({ toFake: ['Date'] })
   vi.setSystemTime(new Date('2026-11-17T01:00:00Z'))

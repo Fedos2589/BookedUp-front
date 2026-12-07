@@ -1,5 +1,5 @@
 import { useQueryClient } from '@tanstack/react-query'
-import { useState } from 'react'
+import { type ComponentProps, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from 'ted-ui/Button'
 import { Modal } from 'ted-ui/Modal'
@@ -22,10 +22,12 @@ import { conflictTitle } from './conflictTitle'
 export function GroupDates({
   staffId,
   group,
+  finalFocus,
   onClose,
 }: {
   staffId: string
   group: GroupsControllerList200Item
+  finalFocus?: ComponentProps<typeof Modal>['finalFocus']
   onClose: () => void
 }) {
   const { t, i18n } = useTranslation()
@@ -50,6 +52,7 @@ export function GroupDates({
     <Modal
       isVisible
       title={t('schedule.groups.datesTitle', { title: group.title })}
+      finalFocus={finalFocus}
       onClose={onClose}
       buttons={[
         {
