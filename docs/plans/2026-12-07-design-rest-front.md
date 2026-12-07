@@ -153,7 +153,7 @@ users in `src/pages/book/` (`DoneStep.tsx`, `ManagedBooking.tsx`, others — gre
 
 ## Branch `design/rest-2` — after kit K3
 
-### - [ ] R9: bump the kit
+### - [x] R9: bump the kit
 
 **Files:** `package.json`, `package-lock.json`. Skill `front-vite-ted-ui`.
 
