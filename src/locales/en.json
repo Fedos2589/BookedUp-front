@@ -416,6 +416,7 @@
         "CANCELLED": "Cancel booking"
       },
       "close": "Close",
+      "call": "Call",
       "moveAction": "Move",
       "cancelTitle": "Cancel this booking?",
       "cancelConfirm": "Cancel booking",

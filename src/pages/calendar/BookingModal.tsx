@@ -1,8 +1,9 @@
-import { Link } from '@tanstack/react-router'
+import { RiPhoneLine } from '@remixicon/react'
 import { type RefObject, useId, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from 'ted-ui/Button'
 import { Modal } from 'ted-ui/Modal'
+import { Tag } from 'ted-ui/Tag'
 import { Typography } from 'ted-ui/Typography'
 
 import { useAppointmentsControllerChangeStatus } from '@/api/appointments/appointments'
@@ -12,8 +13,11 @@ import type {
   StaffControllerList200Item,
 } from '@/api/generated.schemas'
 import { ApiError } from '@/apiFetch'
+import { BookingCardLarge } from '@/booking/BookingCardLarge'
+import { STATUS_TONE } from '@/booking/statusTone'
+import { timeIn, weekdayDateIn } from '@/dates'
 import styles from './Calendar.module.scss'
-import { slotRange } from './newBooking'
+import { ClientLinkCard } from './ClientLinkCard'
 import { MoveFields } from './MoveFields'
 import { canMove, statusMoves } from './statusMoves'
 import { useMoveBooking } from './useMoveBooking'
@@ -168,12 +172,12 @@ export function BookingModal({
       ? 'CONFIRMED'
       : undefined
   const others = moves.filter((status) => status !== main)
+  const starts = new Date(booking.startsAt)
 
   return (
     <Modal
       isVisible
       title={t('calendar.booking.title')}
-      subtitle={slotRange(booking, timeZone, i18n.language)}
       onClose={onClose}
       finalFocus={finalFocus}
       buttons={[
@@ -187,26 +191,42 @@ export function BookingModal({
       ]}
     >
       <div className={styles.stack}>
-        <Typography variant="t1">
-          <Link
-            to="/clients/$clientId"
-            params={{ clientId: booking.clientId }}
-            className={styles.clientLink}
-          >
-            {booking.clientName}
-          </Link>
-        </Typography>
-        <Typography variant="t2">
-          <a href={`tel:${booking.clientPhone}`}>{booking.clientPhone}</a>
-        </Typography>
+        <BookingCardLarge
+          day={weekdayDateIn(starts, timeZone, i18n.language, 'long') ?? ''}
+          time={[
+            timeIn(starts, timeZone),
+            timeIn(new Date(booking.endsAt), timeZone),
+          ].join('–')}
+          who={masters.find((master) => master.id === booking.staffId)?.name}
+          status={
+            <span role="status">
+              <Tag
+                variant="tinted"
+                colorScheme={STATUS_TONE[booking.status]}
+                label={t(`calendar.booking.status.${booking.status}`)}
+              />
+            </span>
+          }
+        />
+        <ClientLinkCard
+          clientId={booking.clientId}
+          name={booking.clientName}
+          phone={booking.clientPhone}
+        />
+        <Button
+          variant="ghost"
+          colorScheme="black"
+          size="small"
+          href={`tel:${booking.clientPhone}`}
+        >
+          <RiPhoneLine size={16} aria-hidden />
+          {t('calendar.booking.call')}
+        </Button>
         {booking.note && (
           <Typography variant="t3" color="grey-500">
             {t('calendar.booking.note')}: {booking.note}
           </Typography>
         )}
-        <Typography variant="t2" role="status">
-          {t(`calendar.booking.status.${booking.status}`)}
-        </Typography>
         <div className={styles.actions}>
           {canMove(booking.status) && (
             <Button

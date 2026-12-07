@@ -57,7 +57,7 @@ users in `src/pages/book/` (`DoneStep.tsx`, `ManagedBooking.tsx`, others — gre
 **Check:** `npm test -- book`; `npm run build && npm run check:chunks`. Commit
 `refactor(booking): BookingCardLarge is shared`.
 
-### - [ ] R2: the booking in the calendar (item 1)
+### - [x] R2: the booking in the calendar (item 1)
 
 **Files:** `src/pages/calendar/BookingModal.tsx`, `Calendar.module.scss`, a new
 `src/pages/calendar/ClientLinkCard.tsx` (+ styles), locales, `calendar.test.tsx`.
