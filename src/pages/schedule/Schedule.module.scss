@@ -197,15 +197,21 @@
 
 .groupCard {
   display: flex;
-  flex-direction: column;
   align-items: flex-start;
   gap: var(--spacing-8);
+  padding: var(--spacing-12) var(--spacing-12) var(--spacing-12)
+    var(--spacing-16);
+  background: var(--color-grey-100);
+  border-radius: var(--radius-md);
 }
 
-.groupActions {
+.groupBody {
+  flex: 1;
+  min-width: 0;
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--spacing-8);
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-4);
 }
 
 .pre {

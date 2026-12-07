@@ -62,6 +62,14 @@ function clampCutsText(cut: boolean) {
   vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockReturnValue(40)
 }
 
+// A group's actions sit behind its «⋯»: open the menu, then pick the item.
+const chooseFromMenu = async (item: string, title = 'Football, kids 7–10') => {
+  fireEvent.click(
+    await screen.findByRole('button', { name: `Actions of ${title}` }),
+  )
+  fireEvent.click(await screen.findByRole('button', { name: item }))
+}
+
 test('groups: a card shows title, days, time and seats', async () => {
   clampCutsText(false)
   withGroups()
@@ -93,9 +101,7 @@ test('groups: delete asks first, then removes the group and the list reloads', a
   })
   renderApp('/schedule')
 
-  fireEvent.click(
-    await screen.findByRole('button', { name: 'Delete Football, kids 7–10' }),
-  )
+  await chooseFromMenu('Delete')
   expect(calls.some((c) => c.route.startsWith('DELETE'))).toBe(false)
   set(`GET ${api(groupsRoute)}`, [200, []])
   fireEvent.click(await screen.findByRole('button', { name: 'Delete' }))
@@ -110,9 +116,7 @@ test('groups: a refused delete says so and keeps the group', async () => {
   })
   renderApp('/schedule')
 
-  fireEvent.click(
-    await screen.findByRole('button', { name: 'Delete Football, kids 7–10' }),
-  )
+  await chooseFromMenu('Delete')
   fireEvent.click(await screen.findByRole('button', { name: 'Delete' }))
 
   expect(await screen.findByText(/Couldn't delete the group/)).toBeTruthy()
@@ -186,9 +190,7 @@ test('groups: a changed group is put with its id', async () => {
   })
   renderApp('/schedule')
 
-  fireEvent.click(
-    await screen.findByRole('button', { name: 'Change Football, kids 7–10' }),
-  )
+  await chooseFromMenu('Change')
   const name = await screen.findByLabelText('Name')
   expect((name as HTMLInputElement).value).toBe('Football, kids 7–10')
   fireEvent.change(name, { target: { value: 'Football' } })
@@ -246,9 +248,7 @@ test('groups: a group over midnight is edited with its end on the clock', async 
   })
   renderApp('/schedule')
 
-  fireEvent.click(
-    await screen.findByRole('button', { name: 'Change Football, kids 7–10' }),
-  )
+  await chooseFromMenu('Change')
   expect(
     ((await screen.findByLabelText('Ends at')) as HTMLInputElement).value,
   ).toBe('00:30')
@@ -287,15 +287,11 @@ test('groups: a refused delete is forgotten when another group is opened for cha
   })
   renderApp('/schedule')
 
-  fireEvent.click(
-    await screen.findByRole('button', { name: 'Delete Football, kids 7–10' }),
-  )
+  await chooseFromMenu('Delete')
   fireEvent.click(await screen.findByRole('button', { name: 'Delete' }))
   expect(await screen.findByText(/Couldn't delete the group/)).toBeTruthy()
 
-  fireEvent.click(
-    screen.getByRole('button', { name: 'Change Football, kids 7–10' }),
-  )
+  await chooseFromMenu('Change')
   await screen.findByLabelText('Name')
   expect(screen.queryByText(/Couldn't delete the group/)).toBeNull()
 })
@@ -318,12 +314,7 @@ function today() {
 }
 const cancellationRoute = (date: string) =>
   api(`${groupsRoute}/${football.id}/cancellations/${date}`)
-const openDates = async () =>
-  fireEvent.click(
-    await screen.findByRole('button', {
-      name: 'Dates of Football, kids 7–10',
-    }),
-  )
+const openDates = () => chooseFromMenu('Dates')
 
 const cancelDay = async (date: string) => {
   fireEvent.click(await screen.findByRole('button', { name: 'Cancel a day' }))
@@ -387,9 +378,7 @@ test('groups: deleting a group over live bookings says how many', async () => {
   })
   renderApp('/schedule')
 
-  fireEvent.click(
-    await screen.findByRole('button', { name: 'Delete Football, kids 7–10' }),
-  )
+  await chooseFromMenu('Delete')
   fireEvent.click(await screen.findByRole('button', { name: 'Delete' }))
 
   expect(await screen.findByText(/3 bookings in the way/)).toBeTruthy()
@@ -413,9 +402,7 @@ test('groups: changing a group over live bookings says how many', async () => {
   })
   renderApp('/schedule')
 
-  fireEvent.click(
-    await screen.findByRole('button', { name: 'Change Football, kids 7–10' }),
-  )
+  await chooseFromMenu('Change')
   fireEvent.change(await screen.findByLabelText('Name'), {
     target: { value: 'Football' },
   })

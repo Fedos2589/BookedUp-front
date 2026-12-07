@@ -109,7 +109,7 @@ users in `src/pages/book/` (`DoneStep.tsx`, `ManagedBooking.tsx`, others — gre
 
 **Check:** `npm test -- team`. Commit `refactor: RowMenu is shared`.
 
-### - [ ] R6: groups as cards with a menu (item 5)
+### - [x] R6: groups as cards with a menu (item 5)
 
 **Files:** `src/pages/schedule/groups/GroupCard.tsx`, `Groups.tsx`, `Schedule.module.scss`,
 `groups.test.tsx`.
