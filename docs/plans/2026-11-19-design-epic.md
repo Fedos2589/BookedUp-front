@@ -19,3 +19,6 @@ reference product; which product goes first; what the kit has to gain.
 
 **Already in this direction:** the header with the logo and the language dropdown, and the
 centring rule for full-screen pages (PR #38).
+
+**Parts:** 1 — [`/book`](2026-12-01-design-book.md) (done); 2 — [the cabinet](2026-12-03-design-cabinet.md)
+(done); 3 — [the rest](2026-12-07-design-rest.md) (planned 2026-12-07).
