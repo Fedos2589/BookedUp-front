@@ -557,6 +557,12 @@ test('one-off sessions: delete asks first, then removes it', async () => {
 
   await waitFor(() => expect(screen.queryByText('Open day')).toBeNull())
   expect(calls.some((c) => c.route.startsWith('DELETE'))).toBe(true)
+  // The row's «⋯» is gone: focus lands on «Add», not on the page.
+  await waitFor(() =>
+    expect(document.activeElement).toBe(
+      screen.getByRole('button', { name: 'Add a one-off session' }),
+    ),
+  )
 })
 
 test('one-off sessions: deleting one over live bookings says how many', async () => {

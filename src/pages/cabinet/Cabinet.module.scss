@@ -4,6 +4,9 @@
 .shell {
   display: flex;
   flex-direction: column;
+  // Takes what is left under the header, so a whole-screen state (.centered)
+  // can sit in the middle of it; pages stay at the top.
+  flex: 1;
   gap: var(--spacing-24);
   padding: var(--spacing-16) var(--spacing-16) var(--spacing-24);
 }

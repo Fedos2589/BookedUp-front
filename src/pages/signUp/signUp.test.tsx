@@ -49,7 +49,7 @@ test('an owner signs up in two steps and lands in the cabinet', async () => {
   await passAccountStep()
   fill('Business name', 'Judo Kids')
   expect(field('Booking page address').value).toBe('judo-kids')
-  expect(field('Time zone').value).toBe(
+  expect(field('Time zone').value).toContain(
     zoneNameIn(browserTimeZone(), 'en', new Date()),
   )
   api.set('GET /api/me', [200, account])
@@ -282,9 +282,8 @@ test('time zones read in words, and a city finds its zone; the id is what is sen
   fireEvent.keyDown(field('Time zone'), { key: 'ArrowDown' })
   fireEvent.change(field('Time zone'), { target: { value: 'Moscow' } })
   const option = await screen.findByRole('option', {
-    name: /^Moscow Standard Time \(UTC\+3\)\s*Moscow$/,
+    name: /^Moscow.*\(UTC\+3\) · Moscow$/,
   })
-  expect(option.textContent).toMatch(/\(UTC\+3\)/)
   expect(option.textContent).not.toContain('Europe/')
   fireEvent.click(option)
   api.set('GET /api/me', [200, account])

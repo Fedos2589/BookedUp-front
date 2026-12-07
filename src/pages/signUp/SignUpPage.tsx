@@ -37,8 +37,8 @@ import {
   browserTimeZone,
   supportedTimeZones,
   timeZoneOptions,
-  zoneCity,
   zoneMatches,
+  zoneText,
 } from './timeZones'
 
 type Step = 'account' | 'business'
@@ -54,13 +54,24 @@ export function SignUpPage() {
   const [step, setStep] = useState<Step>('account')
   // The address follows the business name until the owner types one.
   const [slugEdited, setSlugEdited] = useState(false)
-  const zones = useMemo(
-    () => timeZoneOptions(supportedTimeZones(), browserTimeZone()),
-    [],
-  )
-  // A zone reads in words («Moscow Time (UTC+3)»); its id is still the value.
-  const zoneLabel = (zone: string) =>
-    zoneNameIn(zone, i18n.language, new Date()) ?? zone
+  // A zone reads in words («Moscow Standard Time (UTC+3) · Kirov»); its id is
+  // still the value. Built once per language: the list holds ~400 zones and the
+  // field asks for every one on each key.
+  const [today] = useState(() => new Date())
+  const { zones, zoneLabel } = useMemo(() => {
+    const texts = new Map(
+      timeZoneOptions(supportedTimeZones(), browserTimeZone()).map((zone) => [
+        zone,
+        zoneText(zone, zoneNameIn(zone, i18n.language, today) ?? zone),
+      ]),
+    )
+    return {
+      zones: [...texts.keys()].sort((a, b) =>
+        texts.get(a)!.localeCompare(texts.get(b)!, i18n.language),
+      ),
+      zoneLabel: (zone: string) => texts.get(zone) ?? zone,
+    }
+  }, [i18n.language, today])
   const form = useForm<SignUpFormInput, unknown, SignUpFormValues>({
     resolver: zodResolver(signUpSchema),
     defaultValues: {
@@ -256,14 +267,6 @@ export function SignUpPage() {
                   filter={(zone, query) =>
                     zoneMatches(zone, query, zoneLabel(zone))
                   }
-                  renderItem={(zone) => (
-                    <>
-                      {zoneLabel(zone)}
-                      <Typography variant="t4" color="grey-500">
-                        {zoneCity(zone)}
-                      </Typography>
-                    </>
-                  )}
                   value={field.value || null}
                   onValueChange={(zone) => field.onChange(zone ?? '')}
                   error={!!fieldState.error}

@@ -4,3 +4,8 @@
   align-items: flex-end;
   gap: var(--spacing-4);
 }
+
+.centered {
+  composes: signOut;
+  align-items: center;
+}

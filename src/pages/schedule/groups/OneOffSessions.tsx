@@ -32,6 +32,8 @@ export function OneOffSessions({ staffId }: { staffId: string }) {
   const [adding, setAdding] = useState(false)
   // The «⋯» that opened the confirmation, for it to give focus back to.
   const menuButton = useRef<HTMLElement | null>(null)
+  // Where focus goes once the row is gone: its «⋯» is detached by then.
+  const addButton = useRef<HTMLButtonElement>(null)
   const [removing, setRemoving] = useState<{ id: string; title: string }>()
   const remove = useGroupsControllerRemoveSession({
     mutation: {
@@ -104,7 +106,7 @@ export function OneOffSessions({ staffId }: { staffId: string }) {
           </li>
         ))}
       </ul>
-      <AddButton onClick={() => setAdding(true)}>
+      <AddButton ref={addButton} onClick={() => setAdding(true)}>
         {t('schedule.sessions.add')}
       </AddButton>
       {remove.isError &&
@@ -133,7 +135,12 @@ export function OneOffSessions({ staffId }: { staffId: string }) {
           onConfirm={() =>
             remove.mutate(
               { businessId, staffId, id: removing.id },
-              { onSettled: () => setRemoving(undefined) },
+              {
+                onSuccess: () => {
+                  menuButton.current = addButton.current
+                },
+                onSettled: () => setRemoving(undefined),
+              },
             )
           }
         >

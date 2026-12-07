@@ -22,15 +22,21 @@ export function zoneCity(zone: string): string {
   return (zone.split('/').pop() ?? zone).replaceAll('_', ' ')
 }
 
-// A zone matches by the name it is shown under or by its city.
+// What a zone is shown as and searched by: its name, and its city when that
+// tells it apart («Moscow Standard Time (UTC+3) · Kirov»).
+export function zoneText(zone: string, name: string): string {
+  const city = zoneCity(zone)
+  return city === name ? name : `${name} · ${city}`
+}
+
+// A zone matches by the text it is shown as or by its id («Europe/Moscow»).
 export function zoneMatches(
   zone: string,
   query: string,
-  label: string,
+  text: string,
 ): boolean {
   const wanted = query.trim().toLowerCase()
   return (
-    label.toLowerCase().includes(wanted) ||
-    zoneCity(zone).toLowerCase().includes(wanted)
+    text.toLowerCase().includes(wanted) || zone.toLowerCase().includes(wanted)
   )
 }

@@ -13,12 +13,12 @@ export function NoBusiness() {
   return (
     <main className={styles.centered}>
       <EmptyState
-        icon={<RiBuilding2Line size={32} />}
+        icon={<RiBuilding2Line />}
         headingLevel={1}
         title={t('cabinet.noBusiness.title')}
         text={t('cabinet.noBusiness.text')}
       >
-        <SignOut />
+        <SignOut centered />
       </EmptyState>
     </main>
   )
