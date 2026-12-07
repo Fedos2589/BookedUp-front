@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from 'react'
+import { type RefObject, useLayoutEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from 'ted-ui/Button'
 import { Typography } from 'ted-ui/Typography'
@@ -13,11 +13,14 @@ export function GroupCard({
   onEdit,
   onDates,
   onDelete,
+  menuButton,
 }: {
   group: GroupsControllerList200Item
   onEdit: () => void
   onDates: () => void
   onDelete: () => void
+  // Set to this card's «⋯» when an item is chosen: where a dialog gives focus back.
+  menuButton: RefObject<HTMLElement | null>
 }) {
   const { t, i18n } = useTranslation()
   const [open, setOpen] = useState(false)
@@ -72,6 +75,7 @@ export function GroupCard({
         )}
       </div>
       <RowMenu
+        returnFocus={menuButton}
         label={t('schedule.groups.actions', { title: group.title })}
         items={[
           {

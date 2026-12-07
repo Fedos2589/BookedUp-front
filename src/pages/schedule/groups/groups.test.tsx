@@ -210,6 +210,20 @@ test('groups: a changed group is put with its id', async () => {
   )
 })
 
+test("groups: closing a group's dialog gives focus back to its «⋯»", async () => {
+  withGroups()
+  renderApp('/schedule')
+
+  await chooseFromMenu('Change')
+  await screen.findByLabelText('Name')
+  fireEvent.click(screen.getByRole('button', { name: 'Close' }))
+
+  const menu = await screen.findByRole('button', {
+    name: 'Actions of Football, kids 7–10',
+  })
+  await waitFor(() => expect(document.activeElement).toBe(menu))
+})
+
 test('groups: a clash with another session names it and keeps the dialog', async () => {
   withGroups({
     [`POST ${api(groupsRoute)}`]: [

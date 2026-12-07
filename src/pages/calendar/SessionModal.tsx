@@ -67,7 +67,7 @@ export function SessionModal({
     over > 0
       ? t('calendar.session.over', { capacity: slot.capacity, over })
       : t(
-          bookings.length === 0
+          slot.booked === 0
             ? 'calendar.session.seatsNone'
             : 'calendar.session.seats',
           free,

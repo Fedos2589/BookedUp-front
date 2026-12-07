@@ -1,6 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useQueryClient } from '@tanstack/react-query'
-import { useId, useRef } from 'react'
+import { type ComponentProps, useId, useRef } from 'react'
 import { Controller, useForm, type SubmitErrorHandler } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { Input, Textarea } from 'ted-ui/Input'
@@ -40,10 +40,12 @@ const WEEKDAYS = [1, 2, 3, 4, 5, 6, 7]
 export function GroupDialog({
   staffId,
   group,
+  finalFocus,
   onClose,
 }: {
   staffId: string
   group?: GroupsControllerList200Item
+  finalFocus?: ComponentProps<typeof Modal>['finalFocus']
   onClose: () => void
 }) {
   const { t, i18n } = useTranslation()
@@ -98,6 +100,7 @@ export function GroupDialog({
       title={t(
         group ? 'schedule.groups.editTitle' : 'schedule.groups.addTitle',
       )}
+      finalFocus={finalFocus}
       onClose={onClose}
       buttons={[
         {
