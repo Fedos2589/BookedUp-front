@@ -100,7 +100,7 @@ users in `src/pages/book/` (`DoneStep.tsx`, `ManagedBooking.tsx`, others — gre
 **Check:** `npm test -- calendar`; screenshot of a Пилатес session with one client booked. Commit
 `feat(calendar): session seats as cards`.
 
-### - [ ] R5: `RowMenu` shared (prep for item 5)
+### - [x] R5: `RowMenu` shared (prep for item 5)
 
 **Files:** move `src/pages/team/RowMenu.tsx` + `RowMenu.module.scss` to a shared folder (e.g.
 `src/menu/`); update `src/pages/team/TeamList.tsx` / `TeamRow.tsx`.
