@@ -122,7 +122,7 @@ users in `src/pages/book/` (`DoneStep.tsx`, `ManagedBooking.tsx`, others — gre
 **Check:** `npm test -- groups`; screenshots of «Группы» (owner2, Олег Тренер). Commit
 `feat(schedule): groups as cards`.
 
-### - [ ] R7: one-off sessions and group dates the same way (item 5)
+### - [x] R7: one-off sessions and group dates the same way (item 5)
 
 **Files:** `src/pages/schedule/groups/OneOffSessions.tsx`, `GroupDates.tsx`, `groups.test.tsx`.
 
@@ -133,7 +133,7 @@ users in `src/pages/book/` (`DoneStep.tsx`, `ManagedBooking.tsx`, others — gre
 **Check:** `npm test -- groups`; screenshot with a one-off session added. Commit
 `feat(schedule): one-off sessions as cards`.
 
-### - [ ] R8: no business, and sign-up time zones (items 6, 7)
+### - [x] R8: no business, and sign-up time zones (items 6, 7)
 
 **Files:** `src/pages/cabinet/NoBusiness.tsx` (+ styles), `src/app/SignOut.tsx` (reuse, don't copy);
 `src/pages/signUp/SignUpPage.tsx`, `timeZones.ts`, `timeZones.test.ts`, `signUp.test.tsx`.

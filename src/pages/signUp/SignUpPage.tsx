@@ -17,6 +17,7 @@ import { Input } from 'ted-ui/Input'
 import { Typography } from 'ted-ui/Typography'
 
 import { useSignUpControllerSignUp } from '@/api/auth/auth'
+import { zoneNameIn } from '@/dates'
 import { fieldErrorText } from '@/forms/fieldError'
 import { PasswordInput } from '@/forms/PasswordInput'
 import { authErrorText } from '@/pages/auth/authErrorText'
@@ -36,6 +37,8 @@ import {
   browserTimeZone,
   supportedTimeZones,
   timeZoneOptions,
+  zoneMatches,
+  zoneText,
 } from './timeZones'
 
 type Step = 'account' | 'business'
@@ -46,15 +49,29 @@ const isAccountField = (field: SignUpField) =>
 // Two steps, one request: POST /auth/sign-up takes the owner and the business
 // together, so nothing is created until the second step is submitted.
 export function SignUpPage() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const navigate = useNavigate()
   const [step, setStep] = useState<Step>('account')
   // The address follows the business name until the owner types one.
   const [slugEdited, setSlugEdited] = useState(false)
-  const zones = useMemo(
-    () => timeZoneOptions(supportedTimeZones(), browserTimeZone()),
-    [],
-  )
+  // A zone reads in words («Moscow Standard Time (UTC+3) · Kirov»); its id is
+  // still the value. Built once per language: the list holds ~400 zones and the
+  // field asks for every one on each key.
+  const [today] = useState(() => new Date())
+  const { zones, zoneLabel } = useMemo(() => {
+    const texts = new Map(
+      timeZoneOptions(supportedTimeZones(), browserTimeZone()).map((zone) => [
+        zone,
+        zoneText(zone, zoneNameIn(zone, i18n.language, today) ?? zone),
+      ]),
+    )
+    return {
+      zones: [...texts.keys()].sort((a, b) =>
+        texts.get(a)!.localeCompare(texts.get(b)!, i18n.language),
+      ),
+      zoneLabel: (zone: string) => texts.get(zone) ?? zone,
+    }
+  }, [i18n.language, today])
   const form = useForm<SignUpFormInput, unknown, SignUpFormValues>({
     resolver: zodResolver(signUpSchema),
     defaultValues: {
@@ -246,6 +263,10 @@ export function SignUpPage() {
                 <Combobox
                   label={t('auth.signUp.timeZone')}
                   options={zones}
+                  itemToStringLabel={zoneLabel}
+                  filter={(zone, query) =>
+                    zoneMatches(zone, query, zoneLabel(zone))
+                  }
                   value={field.value || null}
                   onValueChange={(zone) => field.onChange(zone ?? '')}
                   error={!!fieldState.error}

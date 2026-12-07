@@ -7,8 +7,10 @@ import { Typography } from 'ted-ui/Typography'
 import { useSignOut } from '@/auth/useSignOut'
 import styles from './SignOut.module.scss'
 
-// The header's «Sign out» (the cabinet only): ends the session and goes to sign in.
-export function SignOut() {
+// «Sign out» (the header's, and the no-business screen's): ends the session and
+// goes to sign in. `centered` puts a failure message under the button, not at
+// the header's right edge.
+export function SignOut({ centered }: { centered?: boolean }) {
   const { t } = useTranslation()
   const navigate = useNavigate()
   const queryClient = useQueryClient()
@@ -21,7 +23,7 @@ export function SignOut() {
   })
 
   return (
-    <div className={styles.signOut}>
+    <div className={centered ? styles.centered : styles.signOut}>
       <Button
         variant="ghost"
         colorScheme="grey"

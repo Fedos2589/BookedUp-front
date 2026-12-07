@@ -1,5 +1,5 @@
 import { RiAddLine } from '@remixicon/react'
-import type { ReactNode } from 'react'
+import type { ReactNode, Ref } from 'react'
 import { Button } from 'ted-ui/Button'
 
 import styles from './Schedule.module.scss'
@@ -9,12 +9,15 @@ import styles from './Schedule.module.scss'
 export function AddButton({
   onClick,
   children,
+  ref,
 }: {
   onClick: () => void
   children: ReactNode
+  ref?: Ref<HTMLButtonElement>
 }) {
   return (
     <Button
+      ref={ref}
       type="button"
       variant="solid"
       colorScheme="outline"

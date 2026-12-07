@@ -15,3 +15,28 @@ export function timeZoneOptions(
 ): string[] {
   return [...new Set([...zones, browserZone])].sort()
 }
+
+// «America/Argentina/Buenos_Aires» → «Buenos Aires»: what tells apart the
+// zones that share one name («Moscow Standard Time» is Moscow, Kirov…).
+export function zoneCity(zone: string): string {
+  return (zone.split('/').pop() ?? zone).replaceAll('_', ' ')
+}
+
+// What a zone is shown as and searched by: its name, and its city when that
+// tells it apart («Moscow Standard Time (UTC+3) · Kirov»).
+export function zoneText(zone: string, name: string): string {
+  const city = zoneCity(zone)
+  return city === name ? name : `${name} · ${city}`
+}
+
+// A zone matches by the text it is shown as or by its id («Europe/Moscow»).
+export function zoneMatches(
+  zone: string,
+  query: string,
+  text: string,
+): boolean {
+  const wanted = query.trim().toLowerCase()
+  return (
+    text.toLowerCase().includes(wanted) || zone.toLowerCase().includes(wanted)
+  )
+}

@@ -560,7 +560,6 @@
       "add": "Add a one-off session",
       "addTitle": "New one-off session",
       "date": "Date",
-      "delete": "Delete {{title}}",
       "confirmDelete": "Delete this one-off session?",
       "deleteFailed": "Couldn't delete the session. Try again.",
       "saveFailed": "Couldn't save the session. Try again.",
