@@ -1,5 +1,5 @@
 import { useQueryClient } from '@tanstack/react-query'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from 'ted-ui/Button'
 import { ConfirmDialog } from 'ted-ui/ConfirmDialog'
@@ -13,6 +13,7 @@ import {
 } from '@/api/schedule/schedule'
 import { useCurrentBusiness } from '@/business/currentBusiness'
 import { dateIn } from '@/dates'
+import { RowMenu } from '@/menu/RowMenu'
 import { BookingsInTheWay } from '@/pages/schedule/BookingsInTheWay'
 import { bookingsInTheWay } from '@/pages/schedule/hasBookings'
 import { AddButton } from '@/pages/schedule/AddButton'
@@ -29,6 +30,8 @@ export function OneOffSessions({ staffId }: { staffId: string }) {
   const now = useNow()
   const list = useGroupsControllerSessions(businessId, staffId)
   const [adding, setAdding] = useState(false)
+  // The «⋯» that opened the confirmation, for it to give focus back to.
+  const menuButton = useRef<HTMLElement | null>(null)
   const [removing, setRemoving] = useState<{ id: string; title: string }>()
   const remove = useGroupsControllerRemoveSession({
     mutation: {
@@ -74,28 +77,30 @@ export function OneOffSessions({ staffId }: { staffId: string }) {
       <ul className={styles.overrides}>
         {coming?.map((session) => (
           <li key={session.id} className={styles.groupCard}>
-            <Typography variant="t3" component="span">
-              {session.title}
-            </Typography>
-            <Typography variant="t4" component="span">
-              {sessionWhenText(session, timeZone, i18n.language)} ·{' '}
-              {t('schedule.groups.seats', { count: session.capacity })}
-            </Typography>
-            <Button
-              type="button"
-              variant="ghost"
-              colorScheme="black"
-              size="small"
-              aria-label={t('schedule.sessions.delete', {
-                title: session.title,
-              })}
-              onClick={() => {
-                remove.reset()
-                setRemoving({ id: session.id, title: session.title })
-              }}
-            >
-              {t('schedule.groups.deleteShort')}
-            </Button>
+            <div className={styles.groupBody}>
+              <Typography variant="t1" component="span">
+                {session.title}
+              </Typography>
+              <Typography variant="t3" color="grey-500" component="span">
+                {sessionWhenText(session, timeZone, i18n.language)} ·{' '}
+                {t('schedule.groups.seats', { count: session.capacity })}
+              </Typography>
+            </div>
+            <RowMenu
+              returnFocus={menuButton}
+              label={t('schedule.groups.actions', { title: session.title })}
+              items={[
+                {
+                  key: 'delete',
+                  label: t('schedule.groups.deleteShort'),
+                  danger: true,
+                  onSelect: () => {
+                    remove.reset()
+                    setRemoving({ id: session.id, title: session.title })
+                  },
+                },
+              ]}
+            />
           </li>
         ))}
       </ul>
@@ -123,6 +128,7 @@ export function OneOffSessions({ staffId }: { staffId: string }) {
           confirmLabel={t('common.delete')}
           title={t('schedule.sessions.confirmDelete')}
           loading={remove.isPending}
+          finalFocus={menuButton}
           onClose={() => setRemoving(undefined)}
           onConfirm={() =>
             remove.mutate(

@@ -548,8 +548,9 @@ test('one-off sessions: delete asks first, then removes it', async () => {
   renderApp('/schedule')
 
   fireEvent.click(
-    await screen.findByRole('button', { name: 'Delete Open day' }),
+    await screen.findByRole('button', { name: 'Actions of Open day' }),
   )
+  fireEvent.click(await screen.findByRole('button', { name: 'Delete' }))
   expect(calls.some((c) => c.route.startsWith('DELETE'))).toBe(false)
   set(`GET ${api(sessionsRoute)}`, [200, []])
   fireEvent.click(await screen.findByRole('button', { name: 'Delete' }))
@@ -570,8 +571,9 @@ test('one-off sessions: deleting one over live bookings says how many', async ()
   renderApp('/schedule')
 
   fireEvent.click(
-    await screen.findByRole('button', { name: 'Delete Open day' }),
+    await screen.findByRole('button', { name: 'Actions of Open day' }),
   )
+  fireEvent.click(await screen.findByRole('button', { name: 'Delete' }))
   fireEvent.click(await screen.findByRole('button', { name: 'Delete' }))
 
   expect(await screen.findByText(/2 bookings in the way/)).toBeTruthy()

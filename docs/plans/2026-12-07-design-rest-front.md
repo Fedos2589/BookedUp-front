@@ -122,7 +122,7 @@ users in `src/pages/book/` (`DoneStep.tsx`, `ManagedBooking.tsx`, others — gre
 **Check:** `npm test -- groups`; screenshots of «Группы» (owner2, Олег Тренер). Commit
 `feat(schedule): groups as cards`.
 
-### - [ ] R7: one-off sessions and group dates the same way (item 5)
+### - [x] R7: one-off sessions and group dates the same way (item 5)
 
 **Files:** `src/pages/schedule/groups/OneOffSessions.tsx`, `GroupDates.tsx`, `groups.test.tsx`.
 
