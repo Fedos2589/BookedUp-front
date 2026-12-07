@@ -60,7 +60,7 @@ users in `src/pages/book/` (`DoneStep.tsx`, `ManagedBooking.tsx`, others — gre
 ### - [x] R2: the booking in the calendar (item 1)
 
 **Files:** `src/pages/calendar/BookingModal.tsx`, `Calendar.module.scss`, a new
-`src/pages/calendar/ClientLinkCard.tsx` (+ styles), locales, `calendar.test.tsx`.
+`src/booking/ClientLinkCard.tsx` (shared with the clients list), locales, `calendar.test.tsx`.
 
 **Produces:** `ClientLinkCard({ clientId, name, phone })` — the whole-card link to the client (R4 uses it).
 

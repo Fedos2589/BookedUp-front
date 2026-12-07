@@ -14,10 +14,11 @@ import type {
 } from '@/api/generated.schemas'
 import { ApiError } from '@/apiFetch'
 import { BookingCardLarge } from '@/booking/BookingCardLarge'
+import { ClientLinkCard } from '@/booking/ClientLinkCard'
 import { STATUS_TONE } from '@/booking/statusTone'
 import { timeIn, weekdayDateIn } from '@/dates'
+import { formatPhone } from '@/phone/formatPhone'
 import styles from './Calendar.module.scss'
-import { ClientLinkCard } from './ClientLinkCard'
 import { MoveFields } from './MoveFields'
 import { canMove, statusMoves } from './statusMoves'
 import { useMoveBooking } from './useMoveBooking'
@@ -211,7 +212,7 @@ export function BookingModal({
         <ClientLinkCard
           clientId={booking.clientId}
           name={booking.clientName}
-          phone={booking.clientPhone}
+          subtitle={formatPhone(booking.clientPhone)}
         />
         <Button
           variant="ghost"
