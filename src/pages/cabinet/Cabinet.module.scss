@@ -52,3 +52,13 @@
   padding: var(--spacing-32) var(--spacing-16);
   text-align: center;
 }
+
+// A whole-screen state (no business): in the middle of what is left under the
+// header, both ways. The shell's `> main` rule centres it sideways; this
+// takes the height.
+.centered {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

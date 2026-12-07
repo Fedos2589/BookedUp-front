@@ -1,5 +1,11 @@
 // @vitest-environment happy-dom
-import { cleanup, fireEvent, screen, waitFor } from '@testing-library/react'
+import {
+  cleanup,
+  fireEvent,
+  screen,
+  waitFor,
+  within,
+} from '@testing-library/react'
 import { afterEach, expect, test, vi } from 'vitest'
 
 import { account, fakeApi } from '@/test/fakeApi'
@@ -30,9 +36,13 @@ test('an account in no business sees why, and can sign out', async () => {
     await screen.findByRole('heading', { name: 'You’re not in a business' }),
   ).toBeTruthy()
   expect(screen.queryByRole('navigation')).toBeNull()
+  expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1)
 
   api.set('GET /api/me', [401])
-  fireEvent.click(screen.getByRole('button', { name: 'Sign out' }))
+  // The screen's own button, besides the header's.
+  fireEvent.click(
+    within(screen.getByRole('main')).getByRole('button', { name: 'Sign out' }),
+  )
   await screen.findByRole('heading', { name: 'Sign in' })
   expect(router.state.location.pathname).toBe('/sign-in')
 })

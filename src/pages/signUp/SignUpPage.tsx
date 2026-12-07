@@ -17,6 +17,7 @@ import { Input } from 'ted-ui/Input'
 import { Typography } from 'ted-ui/Typography'
 
 import { useSignUpControllerSignUp } from '@/api/auth/auth'
+import { zoneNameIn } from '@/dates'
 import { fieldErrorText } from '@/forms/fieldError'
 import { PasswordInput } from '@/forms/PasswordInput'
 import { authErrorText } from '@/pages/auth/authErrorText'
@@ -36,6 +37,8 @@ import {
   browserTimeZone,
   supportedTimeZones,
   timeZoneOptions,
+  zoneCity,
+  zoneMatches,
 } from './timeZones'
 
 type Step = 'account' | 'business'
@@ -46,7 +49,7 @@ const isAccountField = (field: SignUpField) =>
 // Two steps, one request: POST /auth/sign-up takes the owner and the business
 // together, so nothing is created until the second step is submitted.
 export function SignUpPage() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const navigate = useNavigate()
   const [step, setStep] = useState<Step>('account')
   // The address follows the business name until the owner types one.
@@ -55,6 +58,9 @@ export function SignUpPage() {
     () => timeZoneOptions(supportedTimeZones(), browserTimeZone()),
     [],
   )
+  // A zone reads in words («Moscow Time (UTC+3)»); its id is still the value.
+  const zoneLabel = (zone: string) =>
+    zoneNameIn(zone, i18n.language, new Date()) ?? zone
   const form = useForm<SignUpFormInput, unknown, SignUpFormValues>({
     resolver: zodResolver(signUpSchema),
     defaultValues: {
@@ -246,6 +252,18 @@ export function SignUpPage() {
                 <Combobox
                   label={t('auth.signUp.timeZone')}
                   options={zones}
+                  itemToStringLabel={zoneLabel}
+                  filter={(zone, query) =>
+                    zoneMatches(zone, query, zoneLabel(zone))
+                  }
+                  renderItem={(zone) => (
+                    <>
+                      {zoneLabel(zone)}
+                      <Typography variant="t4" color="grey-500">
+                        {zoneCity(zone)}
+                      </Typography>
+                    </>
+                  )}
                   value={field.value || null}
                   onValueChange={(zone) => field.onChange(zone ?? '')}
                   error={!!fieldState.error}

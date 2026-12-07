@@ -133,7 +133,7 @@ users in `src/pages/book/` (`DoneStep.tsx`, `ManagedBooking.tsx`, others — gre
 **Check:** `npm test -- groups`; screenshot with a one-off session added. Commit
 `feat(schedule): one-off sessions as cards`.
 
-### - [ ] R8: no business, and sign-up time zones (items 6, 7)
+### - [x] R8: no business, and sign-up time zones (items 6, 7)
 
 **Files:** `src/pages/cabinet/NoBusiness.tsx` (+ styles), `src/app/SignOut.tsx` (reuse, don't copy);
 `src/pages/signUp/SignUpPage.tsx`, `timeZones.ts`, `timeZones.test.ts`, `signUp.test.tsx`.

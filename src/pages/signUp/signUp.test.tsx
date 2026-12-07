@@ -4,6 +4,7 @@ import { afterEach, expect, test, vi } from 'vitest'
 
 import { account, fakeApi } from '@/test/fakeApi'
 import { renderApp } from '@/test/renderApp'
+import { zoneNameIn } from '@/dates'
 import { browserTimeZone } from './timeZones'
 
 afterEach(() => {
@@ -48,7 +49,9 @@ test('an owner signs up in two steps and lands in the cabinet', async () => {
   await passAccountStep()
   fill('Business name', 'Judo Kids')
   expect(field('Booking page address').value).toBe('judo-kids')
-  expect(field('Time zone').value).toBe(browserTimeZone())
+  expect(field('Time zone').value).toBe(
+    zoneNameIn(browserTimeZone(), 'en', new Date()),
+  )
   api.set('GET /api/me', [200, account])
   click('Create account')
 
@@ -267,4 +270,34 @@ test('the new password can be shown', async () => {
   const password = await screen.findByLabelText('Password')
   fireEvent.click(screen.getByRole('button', { name: 'Show password' }))
   expect(password.getAttribute('type')).toBe('text')
+})
+
+test('time zones read in words, and a city finds its zone; the id is what is sent', async () => {
+  const api = fakeApi({ 'GET /api/me': [401] })
+  api.set('POST /api/auth/sign-up', [201, signUpAnswer])
+  renderApp('/sign-up')
+  await passAccountStep()
+  fill('Business name', 'Judo Kids')
+
+  fireEvent.keyDown(field('Time zone'), { key: 'ArrowDown' })
+  fireEvent.change(field('Time zone'), { target: { value: 'Moscow' } })
+  const option = await screen.findByRole('option', {
+    name: /^Moscow Standard Time \(UTC\+3\)\s*Moscow$/,
+  })
+  expect(option.textContent).toMatch(/\(UTC\+3\)/)
+  expect(option.textContent).not.toContain('Europe/')
+  fireEvent.click(option)
+  api.set('GET /api/me', [200, account])
+  click('Create account')
+
+  await waitFor(() =>
+    expect(api.calls).toContainEqual(
+      expect.objectContaining({
+        route: 'POST /api/auth/sign-up',
+        body: expect.objectContaining({
+          business: expect.objectContaining({ timeZone: 'Europe/Moscow' }),
+        }),
+      }),
+    ),
+  )
 })
