@@ -47,7 +47,7 @@ check:chunks` passes.
 
 ## Branch `design/rest-1`
 
-### - [ ] R1: `BookingCardLarge` to a shared place (prep for item 1)
+### - [x] R1: `BookingCardLarge` to a shared place (prep for item 1)
 
 **Files:** move `src/pages/book/BookingCardLarge.tsx` + `.module.scss` → `src/booking/`; update its
 users in `src/pages/book/` (`DoneStep.tsx`, `ManagedBooking.tsx`, others — grep).
@@ -57,10 +57,10 @@ users in `src/pages/book/` (`DoneStep.tsx`, `ManagedBooking.tsx`, others — gre
 **Check:** `npm test -- book`; `npm run build && npm run check:chunks`. Commit
 `refactor(booking): BookingCardLarge is shared`.
 
-### - [ ] R2: the booking in the calendar (item 1)
+### - [x] R2: the booking in the calendar (item 1)
 
 **Files:** `src/pages/calendar/BookingModal.tsx`, `Calendar.module.scss`, a new
-`src/pages/calendar/ClientLinkCard.tsx` (+ styles), locales, `calendar.test.tsx`.
+`src/booking/ClientLinkCard.tsx` (shared with the clients list), locales, `calendar.test.tsx`.
 
 **Produces:** `ClientLinkCard({ clientId, name, phone })` — the whole-card link to the client (R4 uses it).
 
@@ -78,7 +78,7 @@ users in `src/pages/book/` (`DoneStep.tsx`, `ManagedBooking.tsx`, others — gre
 **Check:** `npm test -- calendar`; screenshots of a booking. Commit
 `feat(calendar): the booking as cards`.
 
-### - [ ] R3: «+ Новый клиент» under the field (item 2)
+### - [x] R3: «+ Новый клиент» under the field (item 2)
 
 **Files:** the component that renders `calendar.picker.new` (grep; likely
 `src/pages/calendar/BookingClientFields.tsx` or `ClientPicker.tsx`) and its styles.

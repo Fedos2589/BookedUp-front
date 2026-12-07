@@ -12,7 +12,7 @@ import type {
 import { getPublicBookingControllerManagedQueryOptions } from '@/api/public-booking/public-booking'
 import { timeIn, weekdayDateIn } from '@/dates'
 import styles from './BookingPage.module.scss'
-import { BookingCardLarge } from './BookingCardLarge'
+import { BookingCardLarge } from '@/booking/BookingCardLarge'
 import { ShareLink } from '@/share/ShareLink'
 import { NotifyMe } from '@/pages/book/notify/NotifyMe'
 import { formatPhone } from '@/phone/formatPhone'

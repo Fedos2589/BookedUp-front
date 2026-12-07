@@ -3,7 +3,7 @@ import { Tag } from 'ted-ui/Tag'
 
 import { STATUS_TONE } from '@/booking/statusTone'
 import { timeIn, weekdayDateIn } from '@/dates'
-import { BookingCardLarge } from './BookingCardLarge'
+import { BookingCardLarge } from '@/booking/BookingCardLarge'
 
 type Props = {
   booking: {

@@ -1,3 +1,4 @@
+import { RiAddLine } from '@remixicon/react'
 import type { CountryCode } from 'libphonenumber-js'
 import { useEffect, useEffectEvent, useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -95,11 +96,13 @@ export function ClientPicker({
         </Typography>
       )}
       <Button
-        variant="solid"
-        colorScheme="outline"
+        variant="ghost"
+        colorScheme="black"
+        size="small"
         className={styles.pickerSwitch}
         onClick={() => setMode(mode === 'search' ? 'new' : 'search')}
       >
+        {mode === 'search' && <RiAddLine size={16} aria-hidden />}
         {t(mode === 'search' ? 'calendar.picker.new' : 'calendar.picker.find')}
       </Button>
     </>

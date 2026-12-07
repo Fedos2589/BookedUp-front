@@ -785,8 +785,14 @@ test("a booking's dialog links the client's name to their card", async () => {
   const dialog = await screen.findByRole('dialog')
 
   expect(
-    within(dialog).getByRole('link', { name: 'Olga' }).getAttribute('href'),
+    within(dialog)
+      .getByRole('link', { name: /^Olga\b/ })
+      .getAttribute('href'),
   ).toBe(`/clients/${booking.clientId}`)
+  expect(
+    within(dialog).getByRole('link', { name: 'Call' }).getAttribute('href'),
+  ).toBe('tel:+66000000')
+  expect(within(dialog).getByRole('status').textContent).toBe('Booked')
 })
 
 test('after «number taken» the phone is looked up again and shows whose it is', async () => {

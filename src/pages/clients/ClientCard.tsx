@@ -1,9 +1,8 @@
-import { Link } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
 import { Typography } from 'ted-ui/Typography'
 
 import type { ClientsControllerList200ItemsItem } from '@/api/generated.schemas'
-import { BookingCard } from '@/booking/BookingCard'
+import { ClientLinkCard } from '@/booking/ClientLinkCard'
 import { formatPhone } from '@/phone/formatPhone'
 
 // One client as a card that is the link to their page: the name, under it the
@@ -22,8 +21,9 @@ export function ClientCard({
       : undefined
 
   return (
-    <BookingCard
-      title={client.name}
+    <ClientLinkCard
+      clientId={client.id}
+      name={client.name}
       subtitle={subtitle}
       status={
         client.noShowCount > 0 && (
@@ -32,7 +32,6 @@ export function ClientCard({
           </Typography>
         )
       }
-      render={<Link to="/clients/$clientId" params={{ clientId: client.id }} />}
     />
   )
 }
