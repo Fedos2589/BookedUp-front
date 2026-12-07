@@ -162,7 +162,7 @@ users in `src/pages/book/` (`DoneStep.tsx`, `ManagedBooking.tsx`, others — gre
 **Check:** `npm run build && npm run test:e2e`; screenshot of the client dialog — unchecked radio
 has a border. Commit `chore: ted-ui 0.14.0`.
 
-### - [ ] R10: the client dialog (item 4)
+### - [x] R10: the client dialog (item 4)
 
 **Files:** `src/pages/clients/ClientDialog.tsx`, `src/pages/calendar/NewClientFields.tsx`, their
 styles.
