@@ -143,7 +143,7 @@ export function ClientDialog({
         />
         {!client && (
           <fieldset className={styles.fieldset}>
-            <Typography variant="t4" component="legend" id={kindLabelId}>
+            <Typography variant="t3" component="legend" id={kindLabelId}>
               {t('clients.form.kind')}
             </Typography>
             <Controller
@@ -165,6 +165,7 @@ export function ClientDialog({
         {kind === 'own' && (
           <PhoneNumberField
             label={t('clients.form.phone')}
+            colorScheme="white"
             country={country}
             nationalNumber={phone}
             onCountryChange={(c) =>

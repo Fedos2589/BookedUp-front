@@ -56,6 +56,7 @@ export function NewClientFields({
       <div onBlur={() => setLeft(true)}>
         <PhoneNumberField
           label={t('calendar.new.phone')}
+          colorScheme="white"
           country={country}
           nationalNumber={phone}
           onCountryChange={onCountry}
@@ -81,7 +82,7 @@ export function NewClientFields({
       )}
       {known && (
         <fieldset className={styles.pickerGroup}>
-          <Typography variant="t4" component="legend" id={legendId}>
+          <Typography variant="t3" component="legend" id={legendId}>
             {t('calendar.picker.account')}
           </Typography>
           <RadioGroup
