@@ -78,7 +78,7 @@ users in `src/pages/book/` (`DoneStep.tsx`, `ManagedBooking.tsx`, others — gre
 **Check:** `npm test -- calendar`; screenshots of a booking. Commit
 `feat(calendar): the booking as cards`.
 
-### - [ ] R3: «+ Новый клиент» under the field (item 2)
+### - [x] R3: «+ Новый клиент» under the field (item 2)
 
 **Files:** the component that renders `calendar.picker.new` (grep; likely
 `src/pages/calendar/BookingClientFields.tsx` or `ClientPicker.tsx`) and its styles.
