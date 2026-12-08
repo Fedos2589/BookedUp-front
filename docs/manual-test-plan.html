@@ -3125,8 +3125,9 @@
       <dl class="pre">
         <dt>Старт</dt>
         <dd>
-          Окно О в кабинете; остановите бэк (Ctrl+C в его терминале) в нужный
-          момент
+          Окно О в кабинете, <code class="in">owner.qa@example.com</code> /
+          <code class="in">qa-pass-1234</code>; остановите бэк (Ctrl+C в его
+          терминале) в нужный момент
         </dd>
       </dl>
       <ol class="steps">
@@ -3136,46 +3137,75 @@
           </div>
           <div class="exp">
             Экран ошибки кабинета
-            <span class="ui">«Couldn't load your account»</span> с
-            <span class="ui">«Try again»</span> (не перенаправление на вход).
+            <span class="ui">«Не удалось загрузить аккаунт»</span> с
+            <span class="ui">«Попробовать снова»</span> (не перенаправление на
+            вход).
           </div>
         </li>
         <li>
           <div class="act">
-            Запустите бэк, нажмите <span class="ui">«Try again»</span>.
+            Запустите бэк, нажмите <span class="ui">«Попробовать снова»</span>.
           </div>
           <div class="exp">Страница загрузилась.</div>
         </li>
         <li>
           <div class="act">
-            На загруженной <code>/team</code> остановите бэк и нажмите
-            <span class="ui">«Add a schedule»</span> /
-            <span class="ui">«Invite» → «Create link»</span>.
+            При работающем бэке: DevTools → Network → Request blocking, добавьте
+            шаблон <code class="in">*appointments*</code>, откройте
+            <code>/</code>.
+          </div>
+          <div class="exp">
+            Под заголовком
+            <span class="ui">«Не удалось загрузить записи на сегодня.»</span> и
+            кнопка <span class="ui">«Попробовать снова»</span>; остальная
+            страница на месте. Снимите блокировку, нажмите кнопку — карточки
+            загрузились.
+          </div>
+        </li>
+        <li>
+          <div class="act">
+            На загруженной <code>/team</code> остановите бэк, нажмите
+            <span class="ui">«Добавить в команду»</span> →
+            <span class="ui"
+              >«Пригласить по ссылке — человек будет сам входить»</span
+            >
+            → <span class="ui">«Создать ссылку»</span>.
           </div>
           <div class="exp">
             <span class="ui"
-              >«Couldn't save. Check the connection and try again.»</span
+              >«Не удалось сохранить. Проверьте соединение и попробуйте ещё
+              раз.»</span
             >
           </div>
         </li>
         <li>
           <div class="act">
             На загруженной <code>/schedule</code> (бэк выключен) поменяйте часы
-            и Save; добавьте отгул; удалите дату.
+            и нажмите <span class="ui">«Сохранить»</span>; добавьте отпуск через
+            <span class="ui">«Добавить отпуск»</span>; удалите отдельную дату
+            (<span class="ui">«Удалить»</span> → подтверждение).
           </div>
           <div class="exp">
             Соответственно
-            <span class="ui">«Couldn't save the hours. Try again.»</span>,
-            <span class="ui">«Couldn't save the time off. Try again.»</span>,
-            <span class="ui">«Couldn't delete the date. Try again.»</span>;
-            введённые данные не пропали.
+            <span class="ui"
+              >«Не удалось сохранить часы. Попробуйте ещё раз.»</span
+            >,
+            <span class="ui"
+              >«Не удалось сохранить отпуск. Попробуйте ещё раз.»</span
+            >,
+            <span class="ui"
+              >«Не удалось удалить дату. Попробуйте ещё раз.»</span
+            >; введённые данные не пропали.
           </div>
         </li>
         <li>
-          <div class="act">Переключите вкладку режима (бэк выключен).</div>
+          <div class="act">
+            Переключите вкладку <span class="ui">«Тип графика»</span> (бэк
+            выключен).
+          </div>
           <div class="exp">
-            <span class="ui">«Couldn't change the type. Try again.»</span>,
-            вкладка осталась на прежнем режиме.
+            <span class="ui">«Не удалось сменить тип. Попробуйте ещё раз.»</span
+            >, вкладка осталась на прежнем режиме.
           </div>
         </li>
         <li>
@@ -3184,7 +3214,7 @@
             выключенном бэке.
           </div>
           <div class="exp">
-            <span class="ui">«Something went wrong. Try again.»</span>
+            <span class="ui">«Что-то пошло не так. Попробуйте ещё раз.»</span>
           </div>
         </li>
         <li>
@@ -3192,8 +3222,8 @@
             Откройте ссылку-приглашение при выключенном бэке.
           </div>
           <div class="exp">
-            <span class="ui">«Couldn't load the invitation»</span> и
-            <span class="ui">«Try again»</span>.
+            <span class="ui">«Не удалось загрузить приглашение»</span> и
+            <span class="ui">«Попробовать снова»</span>.
           </div>
         </li>
       </ol>
@@ -3207,26 +3237,32 @@
       <dl class="pre">
         <dt>Старт</dt>
         <dd>
-          Окно О, две вкладки: 1 — <code>/schedule</code>, 2 —
-          <code>/team</code>
+          Окно О, <code class="in">owner.qa@example.com</code> /
+          <code class="in">qa-pass-1234</code>, две вкладки: 1 —
+          <code>/schedule</code>, 2 — <code>/team</code>
         </dd>
       </dl>
       <ol class="steps">
         <li>
           <div class="act">
-            Во вкладке 2 нажмите <span class="ui">«Sign out»</span>.
+            Во вкладке 2 нажмите <span class="ui">«Выйти»</span>.
           </div>
           <div class="exp">Вкладка 2 — <code>/sign-in</code>.</div>
         </li>
         <li>
-          <div class="act">Во вкладке 1 поменяйте часы и нажмите Save.</div>
+          <div class="act">
+            Во вкладке 1 поменяйте часы и нажмите
+            <span class="ui">«Сохранить»</span>.
+          </div>
           <div class="exp">
-            Переход на <code>/sign-in</code> (или ошибка сохранения — записать).
+            Переход на <code>/sign-in</code> (любой запрос с 401 при известном
+            аккаунте очищает кэш и ведёт на вход); если вместо этого ошибка
+            сохранения — записать.
           </div>
         </li>
         <li>
           <div class="act">
-            Войдите заново во вкладке 2, во вкладке 1 перейдите по навигации.
+            Войдите заново во вкладке 2, во вкладке 1 перейдите по меню.
           </div>
           <div class="exp">Кабинет снова работает в обеих вкладках.</div>
         </li>
@@ -3240,17 +3276,26 @@
       </div>
       <dl class="pre">
         <dt>Старт</dt>
-        <dd>Окно О, владелец</dd>
+        <dd>
+          Окно О, <code class="in">owner.qa@example.com</code> /
+          <code class="in">qa-pass-1234</code>
+        </dd>
       </dl>
       <ol class="steps">
         <li>
           <div class="act">
-            Пройдите Dashboard → Schedule → Team → Settings, затем трижды
-            «Назад».
+            Пройдите <span class="ui">Сегодня</span> →
+            <span class="ui">Календарь</span> →
+            <span class="ui">Клиенты</span> → <span class="ui">График</span> →
+            <span class="ui">Команда</span> → <span class="ui">Настройки</span>,
+            затем пять раз «Назад».
           </div>
           <div class="exp">
-            Settings → Team → Schedule → Dashboard по порядку, без мигания
-            экрана входа.
+            <span class="ui">Команда</span> → <span class="ui">График</span> →
+            <span class="ui">Клиенты</span> →
+            <span class="ui">Календарь</span> →
+            <span class="ui">Сегодня</span> по порядку, без мигания экрана
+            входа.
           </div>
         </li>
         <li>
@@ -3258,7 +3303,9 @@
           <div class="exp">Остаётесь на той же странице с теми же данными.</div>
         </li>
         <li>
-          <div class="act">На шаге 2 регистрации нажмите F5.</div>
+          <div class="act">
+            На шаге 2 регистрации (окно Б, без входа) нажмите F5.
+          </div>
           <div class="exp">
             Записать: снова шаг 1 с пустыми полями (данные не хранятся) —
             ожидаемо.
@@ -3266,12 +3313,16 @@
         </li>
         <li>
           <div class="act">
-            Откройте модалку приглашения и создайте ссылку, нажмите «Назад»
-            браузера.
+            На <code>/team</code> нажмите
+            <span class="ui">«Добавить в команду»</span> →
+            <span class="ui"
+              >«Пригласить по ссылке — человек будет сам входить»</span
+            >, создайте ссылку, нажмите «Назад» браузера.
           </div>
           <div class="exp">
             Записать: закрылась ли модалка, ушла ли страница; ссылка больше не
-            показывается — приглашение висит в списке, его можно отозвать.
+            показывается — приглашение висит в списке со строкой «Приглашён»,
+            его можно отозвать.
           </div>
         </li>
       </ol>
@@ -3287,31 +3338,45 @@
         <dd>
           Chrome DevTools → device toolbar, iPhone 12/13 (390×844); затем
           реальный телефон в той же Wi-Fi (фронт:
-          <code>npm run dev -- --host</code>, бэк с
-          <code>SESSION_COOKIE_SECURE=false</code> в .env)
+          <code class="in">npm run dev -- --host</code>, бэк с
+          <code>SESSION_COOKIE_SECURE=false</code> в .env).
+          <code class="in">owner.qa@example.com</code> /
+          <code class="in">qa-pass-1234</code>
         </dd>
       </dl>
       <ol class="steps">
         <li>
           <div class="act">
-            Пройдите <code>/sign-in</code>, <code>/sign-up</code>, кабинет,
-            Team, Schedule.
+            Пройдите <code>/sign-in</code>, <code>/sign-up</code>, кабинет:
+            «Сегодня», «Календарь», «Клиенты», «График», «Команда».
           </div>
           <div class="exp">
-            Нет горизонтальной прокрутки; навигация помещается; кнопки форм
-            (<span class="ui">Continue</span>,
-            <span class="ui">Create account</span>,
-            <span class="ui">Save</span>/<span class="ui">Cancel</span>
+            Нет горизонтальной прокрутки; кнопки форм (<span class="ui"
+              >Продолжить</span
+            >, <span class="ui">Создать аккаунт</span>,
+            <span class="ui">Сохранить</span>/<span class="ui">Отменить</span>
             недельных часов) прижаты к низу экрана.
           </div>
         </li>
         <li>
+          <div class="act">Нажмите <span class="ui">«Меню»</span>.</div>
+          <div class="exp">
+            Меню в окне: пункты строками с иконками в двух группах (Сегодня ·
+            Календарь · Клиенты, затем График · Команда · Уведомления ·
+            Настройки), внизу <span class="ui">«Язык»</span> и
+            <span class="ui">«Выйти»</span>; пункт закрывает окно; фокус
+            возвращается на кнопку меню.
+          </div>
+        </li>
+        <li>
           <div class="act">
-            Откройте модалки (Invite, Add a date, New group).
+            Откройте модалки: <span class="ui">«Добавить в команду»</span>,
+            <span class="ui">«Добавить дату»</span>,
+            <span class="ui">«Новая группа»</span>.
           </div>
           <div class="exp">
             Модалка выезжает снизу; календарь — нижний лист с
-            <span class="ui">«Apply»</span>; длинная форма прокручивается
+            <span class="ui">«Применить»</span>; длинная форма прокручивается
             внутри.
           </div>
         </li>
@@ -3325,7 +3390,10 @@
           </div>
         </li>
         <li>
-          <div class="act">Выбор Time zone и Master на телефоне.</div>
+          <div class="act">
+            Выбор <span class="ui">Часовой пояс</span> и
+            <span class="ui">Мастер</span> на телефоне.
+          </div>
           <div class="exp">Открывается лист с поиском.</div>
         </li>
       </ol>
@@ -3339,49 +3407,64 @@
       <dl class="pre">
         <dt>Старт</dt>
         <dd>
-          Окно Б: зарегистрируйте бизнес с поясом
-          <code>Pacific/Kiritimati</code> (UTC+14), график себе через Team →
-          «Add a schedule»
+          Окно Б: зарегистрируйте бизнес с поясом Киритимати (в
+          <span class="ui">Часовой пояс</span> наберите
+          <code class="in">Kiritimati</code>, UTC+14), на странице
+          <span class="ui">Команда</span> включите у владельца
+          <span class="ui">«Я тоже мастер»</span>, чтобы появился график
         </dd>
       </dl>
       <ol class="steps">
         <li>
-          <div class="act">Откройте Settings.</div>
+          <div class="act">Откройте <span class="ui">Настройки</span>.</div>
           <div class="exp">
-            <span class="ui">«It’s HH:MM there now»</span> — время Киритимати,
-            не локальное.
+            <span class="ui">Часовой пояс</span> словами (название и UTC+14, не
+            <code>Pacific/Kiritimati</code>); под ним
+            <span class="ui">«Там сейчас ЧЧ:ММ»</span> — время Киритимати, не
+            локальное.
           </div>
         </li>
         <li>
-          <div class="act">В Schedule откройте «+ Date» и «+ Time off».</div>
+          <div class="act">
+            В <span class="ui">График</span> откройте
+            <span class="ui">«Добавить дату»</span> и
+            <span class="ui">«Добавить отпуск»</span>.
+          </div>
           <div class="exp">
             Минимальная дата — «сегодня» по Киритимати (может быть уже завтра по
             вашему времени).
           </div>
         </li>
         <li>
-          <div class="act">Добавьте отгул на один день, посмотрите список.</div>
+          <div class="act">
+            Добавьте отпуск на один день, посмотрите список.
+          </div>
           <div class="exp">
             Показан ровно выбранный день, без сдвига на соседний.
           </div>
         </li>
         <li>
-          <div class="act">Создайте приглашение.</div>
-          <div class="exp">«Valid until» — во времени бизнеса.</div>
+          <div class="act">
+            На <span class="ui">Команда</span> создайте приглашение.
+          </div>
+          <div class="exp">
+            <span class="ui">«…сработает один раз, до &lt;дата&gt;…»</span> и в
+            списке <span class="ui">«Действует до &lt;дата&gt;»</span> — во
+            времени бизнеса (Киритимати), а не в вашем.
+          </div>
         </li>
         <li>
           <div class="act">
-            Откройте <code>localhost:5173/book/solo-qa</code> (сид: пояс
-            Pacific/Kiritimati) и <code>localhost:5173/book/yoga-plus-qa</code>.
+            Откройте <code class="in">localhost:5173/book/solo-qa</code> (сид:
+            пояс Pacific/Kiritimati) и
+            <code class="in">localhost:5173/book/yoga-plus-qa</code>.
           </div>
           <div class="exp">
-            Под временами серая строка с поясом словами и смещением:
-            <span class="ui">«Times are in Line Islands Time (UTC+14)»</span> у
-            solo-qa,
-            <span class="ui">«Times are in Moscow Standard Time (UTC+3)»</span>
-            у yoga-plus-qa; по-русски — «Время указано по поясу: Москва,
-            стандартное время (UTC+3)». Если пояс браузера совпадает с поясом
-            бизнеса, строки нет.
+            Под временами серая строка
+            <span class="ui"
+              >«Время указано по поясу: &lt;пояс словами и смещение&gt;»</span
+            >: у solo-qa UTC+14, у yoga-plus-qa UTC+3. Записать точный текст
+            обоих. Если пояс браузера совпадает с поясом бизнеса, строки нет.
           </div>
         </li>
       </ol>
