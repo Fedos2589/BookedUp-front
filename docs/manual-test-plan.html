@@ -814,7 +814,7 @@
         <span class="chip c-corner">корнер-кейс</span>
       </li>
       <li>
-        <a href="#t52">Не больше трёх предстоящих записей</a>
+        <a href="#t52">Не больше 15 предстоящих записей и не дальше 31 дня</a>
         <span class="chip c-corner">корнер-кейс</span>
       </li>
       <li>
@@ -5197,7 +5197,10 @@
             <span class="ui"
               >«Это время слишком далеко. Выберите более раннюю дату.»</span
             >
-            (<code>tooFar</code>) руками не получить.
+            (<code>tooFar</code>) руками не получить (покрыто
+            <code>booking-horizon.spec.ts</code>,
+            <code>public-booking.int-spec.ts</code> бэка и
+            <code>bookRefusal.test.ts</code> фронта).
           </div>
         </li>
       </ol>
