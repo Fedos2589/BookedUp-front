@@ -2213,57 +2213,66 @@
       <dl class="pre">
         <dt>Старт</dt>
         <dd>
-          Окно О, владелец, <code>/schedule</code>, в поле
-          <span class="ui">Master</span> выбран Пётр Тренер
+          Окно О, <code class="in">owner.qa@example.com</code> /
+          <code class="in">qa-pass-1234</code>, <code>/schedule</code>, в поле
+          <span class="ui">Мастер</span> выбран Пётр Тренер
         </dd>
       </dl>
       <ol class="steps">
         <li>
-          <div class="act">Нажмите вкладку <span class="ui">Groups</span>.</div>
+          <div class="act">
+            Нажмите вкладку <span class="ui">Группы</span> («Тип графика»).
+          </div>
           <div class="exp">
-            Вкладка выбрана; вместо Weekly hours и Separate dates — разделы
-            <span class="ui">Groups</span> (<span class="ui"
-              >«No groups yet.»</span
-            >, <span class="ui">«+ Group»</span>) и
-            <span class="ui">One-off sessions</span> (<span class="ui"
-              >«No coming one-off sessions.»</span
-            >, <span class="ui">«+ One-off session»</span>), ниже Time off.
+            Вкладка выбрана; вместо недельных часов и отдельных дат — разделы
+            <span class="ui">«Группы»</span> (<span class="ui"
+              >«Групп пока нет.»</span
+            >, <span class="ui">«Добавить группу»</span>) и
+            <span class="ui">«Разовые занятия»</span> (<span class="ui"
+              >«Ближайших разовых занятий нет.»</span
+            >, <span class="ui">«Добавить разовое занятие»</span>), ниже
+            <span class="ui">«Отпуск и выходные»</span>.
           </div>
         </li>
         <li>
           <div class="act">Обновите страницу.</div>
-          <div class="exp">Режим Groups сохранился.</div>
+          <div class="exp">Режим «Группы» сохранился.</div>
         </li>
         <li>
-          <div class="act">Нажмите <span class="ui">«+ Group»</span>.</div>
+          <div class="act">
+            Нажмите <span class="ui">«Добавить группу»</span>.
+          </div>
           <div class="exp">
-            Модалка <span class="ui">«New group»</span>:
-            <span class="ui">Name</span>,
-            <span class="ui">«What to bring (optional)»</span> с плейсхолдером
-            <span class="ui">«Boots, water, a towel…»</span>,
-            <span class="ui">Days</span> (теги дней недели),
-            <span class="ui">Starts at</span>, <span class="ui">Ends at</span>,
-            <span class="ui">Seats</span>.
+            Модалка <span class="ui">«Новая группа»</span>:
+            <span class="ui">Название</span>,
+            <span class="ui">«Что взять с собой (необязательно)»</span> с
+            подсказкой <span class="ui">«Бутсы, вода, полотенце…»</span>,
+            <span class="ui">Дни</span> (теги дней недели),
+            <span class="ui">Начало</span>, <span class="ui">Конец</span>,
+            <span class="ui">Мест</span>, кнопки
+            <span class="ui">«Отменить»</span> и
+            <span class="ui">«Сохранить»</span>.
           </div>
         </li>
         <li>
           <div class="act">
-            Name <code>Футбол дети</code>; описание — длинный текст на 6–8
-            строк; Days: Monday и Wednesday; 17:00–18:30; Seats <code>12</code>.
-            <span class="ui">«Save»</span>.
+            <span class="ui">Название</span>
+            <code class="in">Футбол дети</code>; описание — длинный текст на 6–8
+            строк; <span class="ui">Дни</span>: Пн и Ср; 17:00–18:30;
+            <span class="ui">Мест</span> <code class="in">12</code>.
+            <span class="ui">«Сохранить»</span>.
           </div>
           <div class="exp">
-            Карточка: <span class="ui">Футбол дети</span>, дни и время,
-            <span class="ui">«up to 12 people»</span>, описание обрезано до 3
-            строк и кнопка <span class="ui">«more»</span>; кнопки
-            <span class="ui">Change</span>, <span class="ui">Dates</span>,
-            <span class="ui">Delete</span>.
+            Карточка: <span class="ui">Футбол дети</span>, «Пн, Ср · 17:00–18:30
+            · до 12 человек», описание обрезано до 3 строк и кнопка
+            <span class="ui">«ещё»</span>; справа меню
+            <span class="ui">«Действия: Футбол дети»</span>.
           </div>
         </li>
         <li>
           <div class="act">
-            Нажмите <span class="ui">«more»</span>, затем
-            <span class="ui">«less»</span>.
+            Нажмите <span class="ui">«ещё»</span>, затем
+            <span class="ui">«свернуть»</span>.
           </div>
           <div class="exp">
             Описание раскрывается целиком и сворачивается обратно.
@@ -2271,36 +2280,38 @@
         </li>
         <li>
           <div class="act">
-            Создайте вторую группу <code>Йога</code>, Friday, 20:00–21:00, Seats
-            <code>1</code>, без описания.
+            Создайте вторую группу <code class="in">Йога</code>, Пт,
+            20:00–21:00, <span class="ui">Мест</span> <code class="in">1</code>,
+            без описания.
           </div>
           <div class="exp">
-            Карточка с <span class="ui">«up to 1 person»</span> (единственное
-            число), без кнопки more.
+            Карточка «… · до 1 человека» (единственное число), без кнопки «ещё».
           </div>
         </li>
         <li>
           <div class="act">
-            У «Йога» нажмите <span class="ui">«Change»</span>, поменяйте конец
-            на <code>21:30</code>, Save.
+            У «Йога»: меню <span class="ui">«Действия: Йога»</span> →
+            <span class="ui">«Изменить»</span>, поменяйте конец на 21:30,
+            <span class="ui">«Сохранить»</span>.
           </div>
           <div class="exp">
-            Модалка <span class="ui">«Change the group»</span> с текущими
-            значениями; после Save в карточке новое время.
+            Модалка <span class="ui">«Изменить группу»</span> с текущими
+            значениями; после сохранения в карточке новое время.
           </div>
         </li>
         <li>
           <div class="act">
-            Удалите «Йога»: <span class="ui">«Delete»</span> →
-            <span class="ui">«Delete this group?»</span> →
-            <span class="ui">«Delete»</span>.
+            Удалите «Йога»: меню <span class="ui">«Действия: Йога»</span> →
+            <span class="ui">«Удалить»</span> →
+            <span class="ui">«Удалить эту группу?»</span> →
+            <span class="ui">«Удалить»</span>.
           </div>
           <div class="exp">Карточка пропала.</div>
         </li>
         <li>
           <div class="act">
-            Переключитесь на <span class="ui">One-to-one</span> и обратно на
-            <span class="ui">Groups</span>.
+            Переключитесь на <span class="ui">Индивидуальные клиенты</span> и
+            обратно на <span class="ui">Группы</span>.
           </div>
           <div class="exp">
             Записать: сохраняются ли данные обоих режимов (группа «Футбол дети»
@@ -2318,52 +2329,56 @@
       <dl class="pre">
         <dt>Старт</dt>
         <dd>
-          Окно О, <code>/schedule</code>, Пётр, Groups, группа «Футбол дети»
-          (Mon, Wed 17:00–18:30)
+          Окно О, <code>/schedule</code>, Пётр, <span class="ui">Группы</span>,
+          группа «Футбол дети» (Пн, Ср 17:00–18:30)
         </dd>
       </dl>
       <ol class="steps">
         <li>
           <div class="act">
-            У группы нажмите <span class="ui">«Dates»</span>.
+            У группы: меню <span class="ui">«Действия: Футбол дети»</span> →
+            <span class="ui">«Даты»</span>.
           </div>
           <div class="exp">
-            Модалка <span class="ui">«Футбол дети: cancelled days»</span>, текст
-            <span class="ui">«No cancelled days.»</span>, кнопки
-            <span class="ui">«Cancel a day»</span> и
-            <span class="ui">«Close»</span>.
+            Модалка <span class="ui">«Футбол дети: отменённые дни»</span>, текст
+            <span class="ui">«Отменённых дней нет.»</span>, кнопки
+            <span class="ui">«Отменить день»</span> и
+            <span class="ui">«Закрыть»</span>.
           </div>
         </li>
         <li>
-          <div class="act">Нажмите <span class="ui">«Cancel a day»</span>.</div>
+          <div class="act">
+            Нажмите <span class="ui">«Отменить день»</span>.
+          </div>
           <div class="exp">
-            Модалка <span class="ui">«Cancel a session»</span>, поле
-            <span class="ui">«Day to cancel»</span>, кнопки
-            <span class="ui">«Cancel»</span> и
-            <span class="ui">«Cancel the session»</span>.
+            Модалка <span class="ui">«Отмена занятия»</span>, поле
+            <span class="ui">«Какой день отменить»</span>, кнопки
+            <span class="ui">«Отменить»</span> и
+            <span class="ui">«Отменить занятие»</span>.
           </div>
         </li>
         <li>
           <div class="act">
             Выберите ближайший понедельник (после сегодня) и нажмите
-            <span class="ui">«Cancel the session»</span>.
+            <span class="ui">«Отменить занятие»</span>.
           </div>
           <div class="exp">
             Возврат к списку: строка с датой этого понедельника и кнопкой
-            <span class="ui">«Restore»</span>.
+            <span class="ui">«Вернуть»</span>.
           </div>
         </li>
         <li>
-          <div class="act">Нажмите <span class="ui">«Restore»</span>.</div>
+          <div class="act">Нажмите <span class="ui">«Вернуть»</span>.</div>
           <div class="exp">
-            Строка пропала, снова <span class="ui">«No cancelled days.»</span>.
+            Строка пропала, снова
+            <span class="ui">«Отменённых дней нет.»</span>.
           </div>
         </li>
         <li>
           <div class="act">
             Снова отмените ближайший понедельник и закройте модалку (<span
               class="ui"
-              >«Close»</span
+              >«Закрыть»</span
             >).
           </div>
           <div class="exp">Понадобится в сценарии 16.</div>
@@ -2379,70 +2394,83 @@
       <dl class="pre">
         <dt>Старт</dt>
         <dd>
-          Окно О, <code>/schedule</code>, Пётр, Groups; ближайший понедельник у
-          «Футбол дети» отменён (сценарий 15)
+          Окно О, <code>/schedule</code>, Пётр, <span class="ui">Группы</span>;
+          ближайший понедельник у «Футбол дети» отменён (сценарий 15). Сид уже
+          даёт Петру группы «Йога» и «Футбол дети»: если проще, опирайтесь на
+          них, но порядок 14 → 15 → 16 не ломайте
         </dd>
       </dl>
       <ol class="steps">
         <li>
           <div class="act">
-            Нажмите <span class="ui">«+ One-off session»</span>.
+            Нажмите <span class="ui">«Добавить разовое занятие»</span>.
           </div>
           <div class="exp">
-            Модалка <span class="ui">«New one-off session»</span>: Name, What to
-            bring, <span class="ui">Date</span>, Starts at, Ends at, Seats.
+            Модалка <span class="ui">«Новое разовое занятие»</span>:
+            <span class="ui">Название</span>,
+            <span class="ui">«Что взять с собой (необязательно)»</span>,
+            <span class="ui">Дата</span>, <span class="ui">Начало</span>,
+            <span class="ui">Конец</span>, <span class="ui">Мест</span>.
           </div>
         </li>
         <li>
           <div class="act">
-            Name <code>Мастер-класс</code>, Date — ближайшая среда, 17:30–18:00,
-            Seats 5, Save.
+            <span class="ui">Название</span>
+            <code class="in">Мастер-класс</code>, <span class="ui">Дата</span> —
+            ближайшая среда, 17:30–18:00, <span class="ui">Мест</span>
+            <code class="in">5</code>, <span class="ui">«Сохранить»</span>.
           </div>
           <div class="exp">
             Под формой
-            <span class="ui">«Overlaps another session: Футбол дети»</span>;
-            модалка открыта.
+            <span class="ui">«Пересекается с другим занятием: Футбол дети»</span
+            >; модалка открыта.
           </div>
         </li>
         <li>
           <div class="act">
-            Поменяйте дату на ближайший понедельник (отменённый), Save.
+            Поменяйте дату на ближайший понедельник (отменённый),
+            <span class="ui">«Сохранить»</span>.
           </div>
           <div class="exp">
-            Сохранено; в списке One-off sessions дата и время,
-            <span class="ui">«up to 5 people»</span>, кнопка
-            <span class="ui">Delete</span>.
+            Сохранено; в списке разовых занятий дата и время, «до 5 человек»,
+            меню <span class="ui">«Действия: Мастер-класс»</span>.
           </div>
         </li>
         <li>
           <div class="act">
-            Откройте <span class="ui">Dates</span> у «Футбол дети» и нажмите
-            <span class="ui">«Restore»</span> у этого понедельника.
+            <span class="ui">Даты</span> у «Футбол дети» (меню
+            <span class="ui">«Действия: Футбол дети»</span> →
+            <span class="ui">«Даты»</span>) и
+            <span class="ui">«Вернуть»</span> у этого понедельника.
           </div>
           <div class="exp">
             Текст
             <span class="ui"
-              >«Can't restore: One-off session «Мастер-класс» is at that time.
-              Delete it first.»</span
+              >«Не вернуть: в это время стоит разовое занятие «Мастер-класс».
+              Сначала удалите его.»</span
             >; дата осталась отменённой.
           </div>
         </li>
         <li>
           <div class="act">
-            Закройте, удалите «Мастер-класс» (<span class="ui"
-              >«Delete this one-off session?»</span
-            >
-            → Delete), снова Restore.
+            Закройте, удалите «Мастер-класс» (меню
+            <span class="ui">«Действия: Мастер-класс»</span> →
+            <span class="ui">«Удалить»</span> →
+            <span class="ui">«Удалить разовое занятие?»</span> →
+            <span class="ui">«Удалить»</span>), снова
+            <span class="ui">«Вернуть»</span>.
           </div>
           <div class="exp">Восстановилось.</div>
         </li>
         <li>
           <div class="act">
-            Создайте группу <code>Бег</code>, Monday, 18:00–19:00.
+            Создайте группу <code class="in">Бег</code>, Пн, 18:00–19:00.
           </div>
           <div class="exp">
-            <span class="ui">«Overlaps another session: Футбол дети»</span> —
-            группы мастера не пересекаются.
+            <span class="ui"
+              >«Пересекается с другим занятием: Футбол дети»</span
+            >
+            — группы мастера друг с другом тоже не пересекаются.
           </div>
         </li>
         <li>
@@ -2451,8 +2479,12 @@
             (например, 00:10–00:20).
           </div>
           <div class="exp">
-            У поля Ends at
-            <span class="ui">«This time has already passed»</span>.
+            Записать, что показано (по коду своей проверки «время уже прошло» у
+            формы нет — ожидается
+            <span class="ui"
+              >«Не удалось сохранить занятие. Попробуйте ещё раз.»</span
+            >
+            от бэка).
           </div>
         </li>
         <li>
@@ -2461,8 +2493,8 @@
             минуты, подождите 3 минуты.
           </div>
           <div class="exp">
-            Записать: исчезает ли оно из списка само (список прячет
-            закончившиеся) или после перезагрузки.
+            Занятие исчезает из списка само, без перезагрузки: список прячет
+            закончившиеся по часам страницы. Записать, если иначе.
           </div>
         </li>
       </ol>
@@ -2482,33 +2514,44 @@
       <ol class="steps">
         <li>
           <div class="act">
-            Окно О, <code>/schedule</code>, кликните в поле
-            <span class="ui">Master</span>.
+            Окно О (<code class="in">owner.qa@example.com</code> /
+            <code class="in">qa-pass-1234</code>), <code>/schedule</code>,
+            кликните в поле <span class="ui">Мастер</span>.
           </div>
           <div class="exp">
-            Список: Олег Владелец, Маша Мастер, Пётр (и график Бориса, если он
-            остался без аккаунта после сценария 8 — записать). Выбор меняет весь
+            Список: Олег Владелец, Маша Мастер, Пётр Тренер. Выбор меняет весь
             график ниже.
           </div>
         </li>
         <li>
           <div class="act">
-            В окне О у Маши поменяйте шаг записи и сохраните; в окне М обновите
-            Schedule.
+            В окне О у Маши поменяйте шаг записи и сохраните; в окне М (<code
+              class="in"
+              >master.qa@example.com</code
+            >
+            / <code class="in">qa-pass-1234</code>) обновите
+            <span class="ui">График</span>.
           </div>
           <div class="exp">Маша видит изменение владельца.</div>
         </li>
         <li>
           <div class="act">
-            Окно А (Аня — администратор, своего графика нет).
+            Окно А (Аня — администратор,
+            <code class="in">admin.qa@example.com</code> /
+            <code class="in">qa-pass-1234</code>, своего графика нет),
+            <code>/schedule</code>.
           </div>
           <div class="exp">
-            В списке Master только мастера (Маша, Пётр…), графика владельца нет.
+            В списке <span class="ui">Мастер</span> только мастера (Маша,
+            Пётр…), графика владельца нет.
           </div>
         </li>
         <li>
           <div class="act">Окно М (Маша).</div>
-          <div class="exp">Поля Master нет — только её собственный график.</div>
+          <div class="exp">
+            Поля <span class="ui">Мастер</span> нет — только её собственный
+            график.
+          </div>
         </li>
       </ol>
     </article>
@@ -3276,54 +3319,72 @@
       </div>
       <dl class="pre">
         <dt>Старт</dt>
-        <dd>Окно О, <code>/schedule</code>, Пётр, Groups</dd>
+        <dd>
+          Окно О, <code>/schedule</code>, Пётр, <span class="ui">Группы</span>
+        </dd>
       </dl>
       <ol class="steps">
         <li>
-          <div class="act"><span class="ui">«+ Group»</span>, сразу Save.</div>
-          <div class="exp">
-            Name <span class="ui">«Required»</span>, Days
-            <span class="ui">«Pick at least one day»</span>, время
-            <span class="ui">«Required»</span>, Seats
-            <span class="ui">«A whole number from 1 to 1000»</span>; фокус на
-            первом ошибочном (если первыми ошибочны дни — на тегах дней).
+          <div class="act">
+            <span class="ui">«Добавить группу»</span>, сразу
+            <span class="ui">«Сохранить»</span>.
           </div>
-        </li>
-        <li>
-          <div class="act">Starts at и Ends at одинаковые: 10:00–10:00.</div>
           <div class="exp">
-            <span class="ui">«The end can't be the same as the start»</span>.
+            У <span class="ui">Название</span>
+            <span class="ui">«Обязательное поле»</span>, у
+            <span class="ui">Дни</span>
+            <span class="ui">«Выберите хотя бы один день»</span>, у времени
+            <span class="ui">«Обязательное поле»</span>, у
+            <span class="ui">Мест</span>
+            <span class="ui">«Целое число от 1 до 1000»</span>; фокус на первом
+            ошибочном (если первыми ошибочны дни — на тегах дней).
           </div>
         </li>
         <li>
           <div class="act">
-            Starts 23:00, Ends 01:00, Seats <code>0</code>, затем
-            <code>1001</code>, затем <code>2.5</code>.
+            <span class="ui">Начало</span> и
+            <span class="ui">Конец</span> одинаковые: 10:00–10:00.
+          </div>
+          <div class="exp">
+            <span class="ui">«Конец не может совпадать с началом»</span>.
+          </div>
+        </li>
+        <li>
+          <div class="act">
+            <span class="ui">Начало</span> 23:00,
+            <span class="ui">Конец</span> 01:00, <span class="ui">Мест</span>
+            <code class="in">0</code>, затем <code class="in">1001</code>, затем
+            <code class="in">2.5</code>.
           </div>
           <div class="exp">
             Время через полночь принято (конец — следующий день); все три
-            значения мест — ошибка про 1–1000.
+            значения мест — <span class="ui">«Целое число от 1 до 1000»</span>.
           </div>
         </li>
         <li>
           <div class="act">
-            Откройте <span class="ui">Dates</span> →
-            <span class="ui">«Cancel a day»</span>, выберите вторник (группа
-            Mon/Wed), <span class="ui">«Cancel the session»</span>.
+            Откройте <span class="ui">«Даты»</span> →
+            <span class="ui">«Отменить день»</span>, выберите вторник (группа
+            Пн/Ср), <span class="ui">«Отменить занятие»</span>.
           </div>
           <div class="exp">
-            <span class="ui">«The group doesn't meet on this day»</span>.
+            <span class="ui">«В этот день группа не занимается»</span>.
           </div>
         </li>
         <li>
           <div class="act">Выберите уже отменённый понедельник.</div>
           <div class="exp">
-            <span class="ui">«This day is already cancelled»</span>.
+            <span class="ui">«Этот день уже отменён»</span>.
           </div>
         </li>
         <li>
-          <div class="act">Разовое занятие без даты, Save.</div>
-          <div class="exp">У даты <span class="ui">«Required»</span>.</div>
+          <div class="act">
+            Разовое занятие без даты, <span class="ui">«Сохранить»</span>.
+          </div>
+          <div class="exp">
+            У <span class="ui">Дата</span>
+            <span class="ui">«Обязательное поле»</span>.
+          </div>
         </li>
       </ol>
     </article>
