@@ -788,7 +788,7 @@
         <span class="chip c-corner">корнер-кейс</span>
       </li>
       <li>
-        <a href="#t45">Календарь на телефоне 390px и на русском</a>
+        <a href="#t45">Календарь на телефоне 390px и на английском</a>
         <span class="chip c-corner">корнер-кейс</span>
       </li>
       <li>
@@ -4625,31 +4625,35 @@
       <dl class="pre">
         <dt>Старт</dt>
         <dd>
-          Окно О, у Петра в «Футбол дети» есть запись на завтра; у Маши есть
-          запись на послезавтра
+          Окно О, <code class="in">owner.qa@example.com</code> /
+          <code class="in">qa-pass-1234</code>; у Петра в «Футбол дети» есть
+          запись на завтра; у Маши есть запись на послезавтра
         </dd>
       </dl>
       <ol class="steps">
         <li>
           <div class="act">
-            <code>/schedule</code>, Петр, Groups, «Футбол дети» →
-            <span class="ui">Dates</span> → отмените завтрашнее занятие.
+            <code>/schedule</code>, Пётр, <span class="ui">Группы</span>,
+            «Футбол дети» → «Действия: Футбол дети» →
+            <span class="ui">«Даты»</span> →
+            <span class="ui">«Отменить день»</span> → завтрашний день →
+            <span class="ui">«Отменить занятие»</span>.
           </div>
           <div class="exp">
             Отказ:
             <span class="ui"
-              >«1 booking in the way — cancel or move it first»</span
+              >«Мешает 1 запись — сначала отмените или перенесите её»</span
             >
-            и ссылка <span class="ui">«Open the calendar»</span>.
+            и ссылка <span class="ui">«Открыть календарь»</span>.
           </div>
         </li>
         <li>
           <div class="act">
-            Нажмите <span class="ui">«Open the calendar»</span>.
+            Нажмите <span class="ui">«Открыть календарь»</span>.
           </div>
           <div class="exp">
-            Календарь на Week у Петра с нужной датой; запись видна, её можно
-            отменить или перенести.
+            Календарь на <span class="ui">Неделя</span> у Петра (с нужной
+            датой); запись видна, её можно отменить или перенести.
           </div>
         </li>
         <li>
@@ -4660,15 +4664,17 @@
         </li>
         <li>
           <div class="act">
-            У Маши: <span class="ui">Time off</span> на послезавтра → добавить.
+            У Маши: <span class="ui">«Добавить отпуск»</span> на послезавтра →
+            <span class="ui">«Сохранить»</span>.
           </div>
           <div class="exp">
             Отказ:
             <span class="ui"
-              >«1 booking in the way — cancel or move it first»</span
+              >«Мешает 1 запись — сначала отмените или перенесите её»</span
             >
-            (при 2 и более — <span class="ui">«N bookings in the way…»</span>),
-            ссылка ведёт на её неделю.
+            (при 2–4 — <span class="ui">«Мешают 2 записи — …»</span>, при 5 и
+            более — <span class="ui">«Мешают 5 записей — …»</span>); ссылка
+            <span class="ui">«Открыть календарь»</span> ведёт на её неделю.
           </div>
         </li>
       </ol>
@@ -4676,59 +4682,71 @@
 
     <article class="tc" id="t45">
       <div class="hd">
-        <h3>45. Календарь на телефоне 390px и на русском</h3>
+        <h3>45. Календарь на телефоне 390px и на английском</h3>
         <span class="chip c-corner">корнер-кейс</span>
       </div>
       <dl class="pre">
         <dt>Старт</dt>
         <dd>
-          Окно О, режим телефона 390×844 (touch), <code>/calendar</code>; у Маши
-          запись, начавшаяся 30 минут назад
+          Окно О, <code class="in">owner.qa@example.com</code> /
+          <code class="in">qa-pass-1234</code>, режим телефона 390×844 (touch),
+          <code>/calendar</code>; у Маши запись, которая уже началась (как в
+          сценарии 41)
         </dd>
       </dl>
       <ol class="steps">
         <li>
           <div class="act">Откройте календарь.</div>
           <div class="exp">
-            Нет горизонтальной прокрутки страницы; шапка (стрелки, Today,
-            вкладки) умещается; сетка прокручивается внутри своей области.
+            Нет горизонтальной прокрутки страницы; панель (дата, стрелки,
+            <span class="ui">«Сегодня»</span>, <span class="ui">Вид</span>)
+            умещается; в «День» один столбец — один мастер, выбор
+            <span class="ui">Мастер</span> в панели;
+            <span class="ui">«Новая запись»</span> на всю ширину; сетка
+            прокручивается внутри своей области.
           </div>
         </li>
         <li>
-          <div class="act">Откройте запись, начавшуюся 30 минут назад.</div>
+          <div class="act">Откройте запись, которая уже началась.</div>
           <div class="exp">
-            В нижней панели диалога только <span class="ui">«Close»</span> и
-            одно главное действие (<span class="ui">«Mark as done»</span>).
-            Остальные (<span class="ui">«Mark as no-show»</span>,
-            <span class="ui">«Move»</span>,
-            <span class="ui">«Cancel booking»</span>) — рядом в теле окна; всё
+            В нижней панели диалога только <span class="ui">«Закрыть»</span> и
+            одно главное действие (<span class="ui">«Отметить: был»</span>).
+            Остальные (<span class="ui">«Подтвердить»</span>,
+            <span class="ui">«Отметить: не пришёл»</span>,
+            <span class="ui">«Перенести»</span>,
+            <span class="ui">«Отменить запись»</span>) — рядом в теле окна; всё
             помещается на экран без прокрутки страницы.
           </div>
         </li>
         <li>
           <div class="act">
-            Откройте «New booking», выберите поле Name — появится экранная
-            клавиатура.
+            Откройте <span class="ui">«Новая запись»</span>, выберите поле
+            <span class="ui">Клиент</span> (затем
+            <span class="ui">«+ Новый клиент»</span> и
+            <span class="ui">Имя</span>) — появится экранная клавиатура.
           </div>
           <div class="exp">
-            Кнопка <span class="ui">«Book»</span> поднимается над клавиатурой,
-            остаётся видна.
+            Кнопка <span class="ui">«Записать»</span> поднимается над
+            клавиатурой, остаётся видна.
           </div>
         </li>
         <li>
           <div class="act">
-            Переключите язык браузера на русский (сценарий 18), обновите.
+            Переключите язык на English (<span class="ui">«Меню»</span> →
+            <span class="ui">«Язык»</span>), обновите.
           </div>
           <div class="exp">
-            <span class="ui">«Календарь»</span>,
-            <span class="ui">«Сегодня»</span>,
-            <span class="ui">«День»</span>/<span class="ui">«Неделя»</span>,
-            <span class="ui">«Новая запись»</span>,
-            <span class="ui">«Записать»</span>, статусы
-            <span class="ui">«Записан»</span>,
-            <span class="ui">«Подтверждён»</span>,
-            <span class="ui">«Был»</span>, <span class="ui">«Не пришёл»</span>,
-            <span class="ui">«Отменена»</span>; у группы «свободно 11 из 12».
+            <span class="ui">«Calendar»</span>, <span class="ui">«Today»</span>,
+            <span class="ui">Day / Week</span>,
+            <span class="ui">«New booking»</span>,
+            <span class="ui">«Book»</span>, статусы
+            <span class="ui">«Booked»</span>,
+            <span class="ui">«Confirmed»</span>, <span class="ui">«Done»</span>,
+            <span class="ui">«No-show»</span>,
+            <span class="ui">«Cancelled»</span>; у группы
+            <span class="ui">«…: 11 of 12 free»</span>, в модалке
+            <span class="ui">«Free 11 of 12»</span>; сырых ключей вида
+            <code>calendar.…</code> нет. Верните русский.
           </div>
         </li>
       </ol>
@@ -4741,7 +4759,10 @@
       </div>
       <dl class="pre">
         <dt>Старт</dt>
-        <dd>Окно О, <code>/calendar</code> открыт</dd>
+        <dd>
+          Окно О, <code class="in">owner.qa@example.com</code> /
+          <code class="in">qa-pass-1234</code>, <code>/calendar</code> открыт
+        </dd>
       </dl>
       <ol class="steps">
         <li>
@@ -4749,22 +4770,26 @@
             Остановите бэк и нажмите стрелку на следующий день.
           </div>
           <div class="exp">
-            Вместо сетки <span class="ui">«Couldn’t load the calendar»</span> и
-            кнопка <span class="ui">«Try again»</span>.
+            Вместо сетки
+            <span class="ui">«Не удалось загрузить календарь»</span> и кнопка
+            <span class="ui">«Попробовать снова»</span>.
           </div>
         </li>
         <li>
-          <div class="act">Запустите бэк, нажмите «Try again».</div>
+          <div class="act">
+            Запустите бэк, нажмите <span class="ui">«Попробовать снова»</span>.
+          </div>
           <div class="exp">Сетка загрузилась.</div>
         </li>
         <li>
           <div class="act">
-            Остановите бэк, откройте <span class="ui">«New booking»</span>,
-            заполните, <span class="ui">«Book»</span>.
+            Остановите бэк, откройте <span class="ui">«Новая запись»</span>,
+            заполните, <span class="ui">«Записать»</span>.
           </div>
           <div class="exp">
-            <span class="ui">«Couldn’t save the booking. Try again.»</span>;
-            введённое осталось.
+            <span class="ui"
+              >«Не удалось сохранить запись. Попробуйте ещё раз.»</span
+            >; введённое осталось.
           </div>
         </li>
       </ol>
