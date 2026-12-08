@@ -1767,71 +1767,104 @@
       </div>
       <dl class="pre">
         <dt>Старт</dt>
-        <dd>Окно О, владелец, <code>/team</code></dd>
+        <dd>
+          Окно О, <code class="in">owner.qa@example.com</code> /
+          <code class="in">qa-pass-1234</code>, <code>/team</code>
+        </dd>
       </dl>
       <ol class="steps">
         <li>
           <div class="act">
-            В <span class="ui">Masters without an account</span> в поле
-            <span class="ui">Name</span> введите <code>Пётр Тренер</code>,
-            нажмите <span class="ui">«Add»</span>.
+            Нажмите <span class="ui">«Добавить в команду»</span> →
+            <span class="ui"
+              >«Добавить мастера без входа — записывать к нему клиентов»</span
+            >.
           </div>
           <div class="exp">
-            Поле очистилось; в списке строка
-            <span class="ui">Пётр Тренер</span> с кнопкой
-            <span class="ui">«Invite»</span>.
+            Модалка <span class="ui">«Мастер без входа»</span>: поле
+            <span class="ui">Имя</span>, кнопки
+            <span class="ui">«Отмена»</span> и
+            <span class="ui">«Добавить»</span>.
           </div>
         </li>
         <li>
           <div class="act">
-            Нажмите <span class="ui">«Add»</span> с пустым полем.
+            Нажмите <span class="ui">«Добавить»</span> с пустым полем.
           </div>
-          <div class="exp">Под полем <span class="ui">«Required»</span>.</div>
-        </li>
-        <li>
-          <div class="act">Перейдите в <span class="ui">Schedule</span>.</div>
           <div class="exp">
-            Теперь есть график: поле <span class="ui">Master</span> не показано
-            (выбор один) — сразу переключатель
-            <span class="ui">One-to-one / Groups</span> и разделы графика Петра.
+            Под полем <span class="ui">«Обязательное поле»</span>, модалка
+            открыта.
           </div>
         </li>
         <li>
           <div class="act">
-            Вернитесь в Team, у Петра нажмите <span class="ui">«Invite»</span>.
+            <span class="ui">Имя</span>: <code class="in">Пётр Тренер</code>,
+            нажмите <span class="ui">«Добавить»</span>.
           </div>
           <div class="exp">
-            Модалка <span class="ui">«Invite to the team»</span> с подзаголовком
-            <span class="ui">«For Пётр Тренер’s schedule»</span>.
+            Модалка закрылась; в списке строка
+            <span class="ui">Пётр Тренер</span> с тегами
+            <span class="ui">«Мастер»</span> и
+            <span class="ui">«Без входа»</span> и кнопкой
+            <span class="ui">«Пригласить»</span>.
+          </div>
+        </li>
+        <li>
+          <div class="act">Перейдите в <span class="ui">График</span>.</div>
+          <div class="exp">
+            Есть график Петра (владелец может править график мастера без входа):
+            выбора мастера нет, пока он один; сразу переключатель
+            <span class="ui">«Тип графика»</span> (<span class="ui"
+              >Индивидуальные клиенты</span
+            >
+            / <span class="ui">Группы</span>) и разделы графика. Если есть поле
+            <span class="ui">Мастер</span> — записать, кто в нём.
           </div>
         </li>
         <li>
           <div class="act">
-            Роль Master, <span class="ui">«Create link»</span>, скопируйте
-            (<b>ССЫЛКА-П</b>), <span class="ui">«Done»</span>.
+            Вернитесь в <span class="ui">Команда</span>, у Петра нажмите
+            <span class="ui">«Пригласить»</span>.
           </div>
           <div class="exp">
-            В Invitations строка <span class="ui">«Master»</span> и под ней
-            <span class="ui">«For Пётр Тренер’s schedule»</span>.
+            Модалка <span class="ui">«Пригласить в команду»</span> с
+            подзаголовком <span class="ui">«Для расписания: Пётр Тренер»</span>.
+          </div>
+        </li>
+        <li>
+          <div class="act">
+            Роль <span class="ui">Мастер</span>,
+            <span class="ui">«Создать ссылку»</span>, скопируйте
+            (<b>ССЫЛКА-П</b>), <span class="ui">«Готово»</span>.
+          </div>
+          <div class="exp">
+            В списке строка <span class="ui">Пётр Тренер</span> с тегами
+            <span class="ui">«Мастер»</span> и
+            <span class="ui">«Приглашён»</span>, под ней
+            <span class="ui">«Для расписания: Пётр Тренер»</span>.
           </div>
         </li>
         <li>
           <div class="act">
             В окне П (Chrome, профиль «Petr», не вошедший; окно М не трогайте —
             Маша должна остаться в системе) откройте ССЫЛКУ-П,
-            зарегистрируйтесь: <code>Пётр</code>,
-            <code>petr.qa@example.com</code>, <code>qa-pass-1234</code>.
+            зарегистрируйтесь: <code class="in">Пётр</code>,
+            <code class="in">petr.qa@example.com</code>,
+            <code class="in">qa-pass-1234</code>.
           </div>
           <div class="exp">
-            Кабинет; в <span class="ui">Schedule</span> у Петра его график (то,
-            что настроено на шаге 3 / в сценариях 11–13).
+            Кабинет; в <span class="ui">График</span> у Петра его график (то,
+            что настроено на шаге 4 / в сценариях 11–13).
           </div>
         </li>
         <li>
-          <div class="act">В окне О обновите Team.</div>
+          <div class="act">
+            В окне О обновите <span class="ui">Команда</span>.
+          </div>
           <div class="exp">
-            Пётр в Members с пометкой <span class="ui">«Takes clients»</span>;
-            из Masters without an account он исчез.
+            Пётр — участник с тегом <span class="ui">«Мастер»</span> и пометкой
+            <span class="ui">«Принимает клиентов»</span>; строки «Без входа» и
+            «Приглашён» для него исчезли.
           </div>
         </li>
       </ol>
@@ -1839,46 +1872,58 @@
 
     <article class="tc" id="t10">
       <div class="hd">
-        <h3>10. «Add a schedule» для участника и отзыв приглашения</h3>
+        <h3>10. «Добавить расписание» для участника и отзыв приглашения</h3>
         <span class="chip c-happy">основной</span>
       </div>
       <dl class="pre">
         <dt>Старт</dt>
-        <dd>Окно О, владелец, <code>/team</code></dd>
+        <dd>
+          Окно О, <code class="in">owner.qa@example.com</code> /
+          <code class="in">qa-pass-1234</code>, <code>/team</code>
+        </dd>
       </dl>
       <ol class="steps">
         <li>
           <div class="act">Посмотрите на свою строку и строку Маши.</div>
           <div class="exp">
-            У обоих кнопка <span class="ui">«Add a schedule»</span> (графика ещё
-            нет), пометки «Takes clients» нет.
+            У обоих кнопка: у вас <span class="ui">«Я тоже мастер»</span> (с
+            подсказкой
+            <span class="ui">«Клиенты смогут записываться к вам»</span>), у Маши
+            <span class="ui">«Добавить расписание»</span>; пометки
+            <span class="ui">«Принимает клиентов»</span> нет.
           </div>
         </li>
         <li>
           <div class="act">
-            Нажмите <span class="ui">«Add a schedule»</span> у себя.
+            Нажмите <span class="ui">«Я тоже мастер»</span> у себя.
           </div>
           <div class="exp">
             Кнопка исчезла, появилась пометка
-            <span class="ui">«Takes clients»</span>.
-          </div>
-        </li>
-        <li>
-          <div class="act">То же у Маши.</div>
-          <div class="exp">
-            У Маши <span class="ui">«Takes clients»</span>. В окне М после
-            перезагрузки Schedule показывает её график.
+            <span class="ui">«Принимает клиентов»</span>.
           </div>
         </li>
         <li>
           <div class="act">
-            Создайте приглашение Master без заметки и, не открывая ссылку,
-            нажмите <span class="ui">«Revoke»</span> у него в списке.
-            Скопированную ссылку сохраните (<b>ССЫЛКА-R</b>).
+            Нажмите <span class="ui">«Добавить расписание»</span> у Маши.
           </div>
           <div class="exp">
-            Строка пропала, <span class="ui">«No pending invitations»</span>.
-            ССЫЛКА-R понадобится в сценарии 23.
+            У Маши <span class="ui">«Принимает клиентов»</span>. В окне М после
+            перезагрузки <span class="ui">График</span> показывает её график.
+          </div>
+        </li>
+        <li>
+          <div class="act">
+            Создайте приглашение с ролью <span class="ui">Мастер</span> без
+            заметки (<span class="ui">«Добавить в команду»</span> →
+            <span class="ui"
+              >«Пригласить по ссылке — человек будет сам входить»</span
+            >), скопируйте ссылку (<b>ССЫЛКА-R</b>),
+            <span class="ui">«Готово»</span>; не открывая ссылку, нажмите
+            <span class="ui">«Отозвать»</span> у строки
+            <span class="ui">«Без имени»</span>.
+          </div>
+          <div class="exp">
+            Строка пропала. ССЫЛКА-R понадобится в сценарии 23.
           </div>
         </li>
       </ol>
@@ -2842,8 +2887,11 @@
         <li>
           <div class="act">Откройте ССЫЛКУ-R (отозванную в сценарии 10).</div>
           <div class="exp">
-            <span class="ui">«This invitation no longer works»</span> и
-            <span class="ui">«It was used, cancelled or has expired…»</span>.
+            <span class="ui">«Приглашение больше не действует»</span> и
+            <span class="ui"
+              >«Им уже воспользовались, его отменили или истёк срок. Попросите у
+              пригласившего новую ссылку.»</span
+            >
           </div>
         </li>
         <li>
@@ -2856,7 +2904,7 @@
         </li>
         <li>
           <div class="act">
-            Откройте <code>localhost:5173/invite/abc</code>.
+            Откройте <code class="in">localhost:5173/invite/abc</code>.
           </div>
           <div class="exp">Тот же экран.</div>
         </li>
@@ -2864,14 +2912,14 @@
           <div class="act">
             Создайте новое приглашение (окно О), откройте его в окне Б,
             заполните форму, но перед отправкой в окне О нажмите
-            <span class="ui">«Revoke»</span>. Затем в окне Б
-            <span class="ui">«Create account and join»</span>.
+            <span class="ui">«Отозвать»</span>. Затем в окне Б
+            <span class="ui">«Создать аккаунт и вступить»</span>.
           </div>
           <div class="exp">
             Под формой
             <span class="ui"
-              >«This invitation no longer works. Ask for a new one.»</span
-            >.
+              >«Это приглашение больше не действует. Попросите новое.»</span
+            >
           </div>
         </li>
       </ol>
@@ -2885,42 +2933,51 @@
       <dl class="pre">
         <dt>Старт</dt>
         <dd>
-          Окно О создаёт приглашение Master; окно М (Маша уже в команде, вошла)
+          Окно О создаёт приглашение с ролью Мастер; окно М (Маша уже в команде,
+          вошла, <code class="in">master.qa@example.com</code> /
+          <code class="in">qa-pass-1234</code>)
         </dd>
       </dl>
       <ol class="steps">
         <li>
           <div class="act">В окне М откройте новую ссылку.</div>
           <div class="exp">
-            <span class="ui">«Signed in as master.qa@example.com»</span>, кнопки
-            Join и Sign out.
+            <span class="ui">«Вы вошли как master.qa@example.com»</span>, кнопки
+            <span class="ui">«Вступить»</span> и
+            <span class="ui">«Выйти»</span>.
           </div>
         </li>
         <li>
-          <div class="act">Нажмите <span class="ui">«Join»</span>.</div>
+          <div class="act">Нажмите <span class="ui">«Вступить»</span>.</div>
           <div class="exp">
             <span class="ui"
-              >«Couldn't join: you may already be in this team, or the schedule
-              offered to you is taken. Ask for a new invitation.»</span
+              >«Не получилось вступить: возможно, вы уже в этой команде или
+              предложенное вам расписание уже занято. Попросите новое
+              приглашение.»</span
             >
           </div>
         </li>
         <li>
-          <div class="act">В окне О обновите Team.</div>
+          <div class="act">
+            В окне О обновите <span class="ui">Команда</span>.
+          </div>
           <div class="exp">
             Записать: приглашение осталось в списке или исчезло.
           </div>
         </li>
         <li>
           <div class="act">
-            Создайте приглашение на график Петра без аккаунта… (если такого нет
-            — добавьте мастера <code>Ира</code> и пригласите на её график).
-            Откройте ссылку в окне Б, зарегистрируйтесь. Затем ту же «Ира»:
-            создайте второе приглашение и примите его в другом окне.
+            Создайте приглашение на график мастера без входа через
+            <span class="ui">«Пригласить»</span> в его строке (если такого нет —
+            добавьте мастера <code class="in">Ира</code> через «Добавить в
+            команду» и пригласите на её график). Откройте ссылку в окне Б,
+            зарегистрируйтесь. Затем для той же Иры создайте второе приглашение
+            и примите его в другом окне.
           </div>
           <div class="exp">
-            Второе — <span class="ui">«Couldn't join…»</span> (график уже
-            занят), либо «Invite» у Иры уже не показывается — записать.
+            Второе — <span class="ui">«Не получилось вступить…»</span> (график
+            уже занят), либо <span class="ui">«Пригласить»</span> у Иры уже не
+            показывается — записать.
           </div>
         </li>
       </ol>
@@ -2928,7 +2985,7 @@
 
     <article class="tc" id="t25">
       <div class="hd">
-        <h3>25. Удалённый участник: «You’re not in a business»</h3>
+        <h3>25. Удалённый участник: «Вы не состоите в бизнесе»</h3>
         <span class="chip c-corner">корнер-кейс</span>
       </div>
       <dl class="pre">
@@ -2940,38 +2997,48 @@
       </dl>
       <ol class="steps">
         <li>
-          <div class="act">В окне О удалите Машу из команды.</div>
+          <div class="act">
+            В окне О удалите Машу из команды («Действия: Маша Мастер» →
+            «Удалить» → «Удалить»).
+          </div>
           <div class="exp">
-            Маши нет в Members; её график появился в
-            <span class="ui">Masters without an account</span>.
+            Маша исчезла как участник; её график появился строкой
+            <span class="ui">Маша Мастер</span> с тегами
+            <span class="ui">«Мастер»</span> и
+            <span class="ui">«Без входа»</span> и кнопкой
+            <span class="ui">«Пригласить»</span>.
           </div>
         </li>
         <li>
           <div class="act">В окне М обновите страницу.</div>
           <div class="exp">
-            Заголовок <span class="ui">«You’re not in a business»</span> и текст
+            Экран по центру:
+            <span class="ui">«Вы не состоите в бизнесе»</span> и текст
             <span class="ui"
-              >«This account is no longer a member of any business. To join one,
-              open the invitation link someone on its team sends you.»</span
-            >; навигации нет, есть <span class="ui">«Sign out»</span>.
+              >«Этот аккаунт больше не участник ни одного бизнеса. Чтобы
+              присоединиться, откройте ссылку-приглашение от кого-то из
+              команды.»</span
+            >; меню нет, есть <span class="ui">«Выйти»</span>.
           </div>
         </li>
         <li>
           <div class="act">
             В окне М, не перезагружая, попробуйте сохранить что-нибудь в графике
-            до шага 2 (повторите сценарий, сначала изменив поле, потом удалив
-            Машу, потом нажав Save).
+            до шага 2 (повторите сценарий: сначала измените часы, потом в окне О
+            удалите Машу, потом нажмите <span class="ui">«Сохранить»</span>).
           </div>
           <div class="exp">
-            <span class="ui">«Couldn't save the hours. Try again.»</span> или
-            переход на «You’re not in a business» — записать.
+            <span class="ui"
+              >«Не удалось сохранить часы. Попробуйте ещё раз.»</span
+            >
+            или переход на «Вы не состоите в бизнесе» — записать.
           </div>
         </li>
         <li>
           <div class="act">
             В окне О пригласите Машу на её бывший график (кнопка
-            <span class="ui">«Invite»</span> у её графика), в окне М откройте
-            ссылку и нажмите Join.
+            <span class="ui">«Пригласить»</span> в её строке), в окне М откройте
+            ссылку и нажмите <span class="ui">«Вступить»</span>.
           </div>
           <div class="exp">
             Маша снова в кабинете, график с прежними часами.
@@ -2988,25 +3055,30 @@
       <dl class="pre">
         <dt>Старт</dt>
         <dd>
-          Окна О и А, оба на <code>/team</code>, страницы загружены до шага 1
+          Окна О и А (<code class="in">admin.qa@example.com</code> /
+          <code class="in">qa-pass-1234</code>), оба на <code>/team</code>,
+          страницы загружены до шага 1
         </dd>
       </dl>
       <ol class="steps">
         <li>
-          <div class="act">В окне О удалите Петра.</div>
-          <div class="exp">В О Петра нет.</div>
+          <div class="act">
+            В окне О удалите Петра («Действия: Пётр» → «Удалить» → «Удалить»).
+          </div>
+          <div class="exp">В О Петра нет среди участников.</div>
         </li>
         <li>
           <div class="act">
-            В окне А (не обновляя) нажмите у Петра
-            <span class="ui">«Remove»</span> → <span class="ui">«Remove»</span>.
+            В окне А (не обновляя) у Петра: меню
+            <span class="ui">«Действия: Пётр»</span> →
+            <span class="ui">«Удалить»</span> →
+            <span class="ui">«Удалить»</span>.
           </div>
           <div class="exp">
             Над списком
             <span class="ui"
-              >«Someone changed the team meanwhile. Here it is as it is
-              now.»</span
-            >; список обновился, Петра нет.
+              >«Кто-то уже изменил команду. Вот как она выглядит сейчас.»</span
+            >; список обновился, Петра нет среди участников.
           </div>
         </li>
         <li>
@@ -3738,39 +3810,45 @@
       <dl class="pre">
         <dt>Старт</dt>
         <dd>
-          Окно О создаёт приглашение Master; окно Б, вошёл
-          <code>owner2.qa@example.com</code> (Борис удалён в сценарии 8)
+          Окно О создаёт приглашение с ролью Мастер; окно Б, вошёл
+          <code class="in">owner2.qa@example.com</code> /
+          <code class="in">qa-pass-1234</code> (Борис удалён в сценарии 8)
         </dd>
       </dl>
       <ol class="steps">
         <li>
           <div class="act">В окне Б откройте ссылку.</div>
           <div class="exp">
-            <span class="ui">«Signed in as owner2.qa@example.com»</span>.
+            <span class="ui">«Вы вошли как owner2.qa@example.com»</span>.
           </div>
         </li>
         <li>
           <div class="act">
-            Нажмите <span class="ui">«Sign out»</span> на этой странице.
+            Нажмите <span class="ui">«Выйти»</span> на этой странице.
           </div>
           <div class="exp">
-            Остаётесь на той же странице приглашения; вместо Join — форма
-            регистрации (имя, email, пароль). Приглашение не потеряно.
+            Остаётесь на той же странице приглашения; вместо «Вступить» — форма
+            регистрации (<span class="ui">Ваше имя</span>,
+            <span class="ui">Email</span>, <span class="ui">Пароль</span>).
+            Приглашение не потеряно.
           </div>
         </li>
         <li>
           <div class="act">
-            Нажмите <span class="ui">«Sign in»</span>, войдите как
-            <code>owner2.qa@example.com</code>, нажмите
-            <span class="ui">«Join»</span>.
+            Нажмите <span class="ui">«Войти»</span> (под формой), войдите как
+            <code class="in">owner2.qa@example.com</code>, нажмите
+            <span class="ui">«Вступить»</span>.
           </div>
-          <div class="exp">Кабинет; в Team окна О Борис снова Master.</div>
+          <div class="exp">
+            Кабинет; в «Команда» окна О Борис снова
+            <span class="ui">«Мастер»</span>.
+          </div>
         </li>
         <li>
           <div class="act">
             Создайте ещё одно приглашение; в окне Б откройте его, в соседней
             вкладке Б выйдите, вернитесь и нажмите
-            <span class="ui">«Join»</span>.
+            <span class="ui">«Вступить»</span>.
           </div>
           <div class="exp">
             Страница переключается на форму гостя (без перехода на /sign-in),
@@ -3779,11 +3857,13 @@
         </li>
         <li>
           <div class="act">
-            В форме гостя введите <code>owner.qa@example.com</code> (занятый) и
-            <span class="ui">«Create account and join»</span>.
+            В форме гостя введите
+            <code class="in">owner.qa@example.com</code> (занятый) и
+            <span class="ui">«Создать аккаунт и вступить»</span>.
           </div>
           <div class="exp">
-            У Email <span class="ui">«This email is already registered»</span>.
+            У <span class="ui">Email</span>
+            <span class="ui">«Этот email уже зарегистрирован»</span>.
           </div>
         </li>
       </ol>
