@@ -856,13 +856,11 @@
         <span class="chip c-corner">корнер-кейс</span>
       </li>
       <li>
-        <a href="#t62">«My bookings»: перенос и отмена своей записи</a>
+        <a href="#t62">«Мои записи»: перенос и отмена своей записи</a>
         <span class="chip c-happy">основной</span>
       </li>
       <li>
-        <a href="#t63"
-          >Сессия клиента: два браузера, «Not your number?», cookie</a
-        >
+        <a href="#t63">Сессия клиента: два браузера, «Не ваш номер?», cookie</a>
         <span class="chip c-corner">корнер-кейс</span>
       </li>
       <li>
@@ -5630,31 +5628,32 @@
       <dl class="pre">
         <dt>Старт</dt>
         <dd>
-          Бэк с настоящим тестовым ботом Telegram (в канале <code>log</code>
-          бота нет). Окно Б в инкогнито на телефоне,
-          <code>localhost:5173/book/yoga-plus-qa</code>; Telegram на том же
-          телефоне.
+          Бэк с настоящим тестовым ботом Telegram (в канале log бота нет). Окно
+          Б в инкогнито на телефоне,
+          <code class="in">localhost:5173/book/yoga-plus-qa</code>; Telegram на
+          том же телефоне
         </dd>
       </dl>
       <ol class="steps">
         <li>
           <div class="act">
-            Время на шаге «When and with whom»,
-            <span class="ui">«Continue»</span>, имя <code>Ира</code>,
-            <span class="ui">«Confirm phone in Telegram»</span>.
+            Время на шаге <span class="ui">«Когда и к кому»</span>,
+            <span class="ui">«Продолжить»</span>, имя
+            <code class="in">Ира</code>,
+            <span class="ui">«Подтвердить телефон в Telegram»</span>.
           </div>
           <div class="exp">
             Крупно четыре цифры кода, под ними
-            <span class="ui">«The bot will ask you to check this code»</span>;
-            спиннер и <span class="ui">«Waiting for confirmation…»</span>; внизу
-            вместо кнопки — синяя кнопка-ссылка на всю ширину
-            <span class="ui">«Open Telegram»</span>.
+            <span class="ui">«Бот попросит сверить этот код»</span>; спиннер и
+            <span class="ui">«Ждём подтверждения…»</span>; внизу вместо кнопки —
+            синяя кнопка-ссылка на всю ширину
+            <span class="ui">«Открыть Telegram»</span>.
           </div>
         </li>
         <li>
           <div class="act">
-            Нажмите <span class="ui">«Open Telegram»</span>, в боте «Start» и
-            поделитесь своим контактом.
+            Нажмите <span class="ui">«Открыть Telegram»</span>, в боте
+            <span class="ui">«Start»</span> и поделитесь своим контактом.
           </div>
           <div class="exp">
             Telegram открылся (на iOS Safari — без блокировки всплывающих окон);
@@ -5664,24 +5663,29 @@
         <li>
           <div class="act">Вернитесь на вкладку записи.</div>
           <div class="exp">
-            Через пару секунд на шаге телефон из Telegram текстом,
-            <span class="ui">«Not your number?»</span> и кнопка
-            <span class="ui">«Book»</span>; имя не потерялось.
+            Через пару секунд на шаге телефон из Telegram текстом (<span
+              class="ui"
+              >«Телефон»</span
+            >), <span class="ui">«Не ваш номер?»</span> и кнопка
+            <span class="ui">«Записаться»</span>; имя не потерялось.
           </div>
         </li>
         <li>
-          <div class="act">Нажмите <span class="ui">«Book»</span>.</div>
+          <div class="act">Нажмите <span class="ui">«Записаться»</span>.</div>
           <div class="exp">
-            <span class="ui">«You are booked»</span>,
-            <span class="ui">«Booked on +…»</span> — тот же телефон. В окне О в
-            календаре запись «Ира» с этим телефоном.
+            <span class="ui">«Вы записаны»</span>,
+            <span class="ui">«Запись на номер +…»</span> — тот же телефон. В
+            окне О (<code class="in">owner.qa@example.com</code> /
+            <code class="in">qa-pass-1234</code>) в календаре запись «Ира» с
+            этим телефоном; в «Клиентах» у неё кнопка
+            <span class="ui">«Написать в Telegram»</span> (сценарий 75).
           </div>
         </li>
         <li>
           <div class="act">Сделайте вторую запись в этом же окне.</div>
           <div class="exp">
-            На шаге данных сразу телефон и <span class="ui">«Book»</span>, без
-            Telegram.
+            На шаге данных сразу телефон и <span class="ui">«Записаться»</span>,
+            без Telegram.
           </div>
         </li>
       </ol>
@@ -5694,18 +5698,18 @@
       </div>
       <dl class="pre">
         <dt>Старт</dt>
-        <dd>Как в сценарии 60, другое окно в инкогнито, сессии нет.</dd>
+        <dd>Как в сценарии 60, другое окно в инкогнито, сессии нет</dd>
       </dl>
       <ol class="steps">
         <li>
           <div class="act">
-            Дойдите до <span class="ui">«Open Telegram»</span>, в боте перешлите
-            вместо своего контакт другого человека.
+            Дойдите до <span class="ui">«Открыть Telegram»</span>, в боте
+            перешлите вместо своего контакт другого человека.
           </div>
           <div class="exp">
             Бот отказывает (принимает только свой контакт); страница всё ещё
-            <span class="ui">«Waiting for confirmation…»</span>, телефона и
-            «Book» нет.
+            <span class="ui">«Ждём подтверждения…»</span>, телефона и
+            <span class="ui">«Записаться»</span> нет.
           </div>
         </li>
         <li>
@@ -5713,16 +5717,18 @@
             Не подтверждая, подождите 10 минут (вкладка открыта).
           </div>
           <div class="exp">
-            <span class="ui">«The link expired»</span> и
-            <span class="ui">«Try again»</span>.
+            <span class="ui">«Ссылка устарела»</span> и
+            <span class="ui">«Попробовать снова»</span>.
           </div>
         </li>
         <li>
           <div class="act">
-            <span class="ui">«Try again»</span> — новая ссылка; подтвердите свой
-            контакт.
+            <span class="ui">«Попробовать снова»</span> — новая ссылка;
+            подтвердите свой контакт.
           </div>
-          <div class="exp">Телефон и «Book», как в сценарии 60.</div>
+          <div class="exp">
+            Телефон и <span class="ui">«Записаться»</span>, как в сценарии 60.
+          </div>
         </li>
         <li>
           <div class="act">
@@ -5739,45 +5745,44 @@
 
     <article class="tc" id="t62">
       <div class="hd">
-        <h3>62. «My bookings»: перенос и отмена своей записи</h3>
+        <h3>62. «Мои записи»: перенос и отмена своей записи</h3>
         <span class="chip c-happy">основной</span>
       </div>
       <dl class="pre">
         <dt>Старт</dt>
         <dd>
           Окно Б после сценария 60 с двумя записями впереди — или после сида:
-          «Confirm phone in Telegram» и <code>npm run qa -- confirm</code>
-          (Ира, две записи к Маше);
-          <code>localhost:5173/book/yoga-plus-qa</code>.
+          <span class="ui">«Подтвердить телефон в Telegram»</span> и
+          <code class="in">npm run qa -- confirm</code> (Ира, две записи к
+          Маше); <code class="in">localhost:5173/book/yoga-plus-qa</code>
         </dd>
       </dl>
       <ol class="steps">
         <li>
           <div class="act">Посмотрите на первый шаг.</div>
           <div class="exp">
-            Над полем «Master» <span class="ui">«My bookings»</span>: обе записи
-            серыми карточками со стрелкой — в заголовке день недели, дата и
-            время в поясе бизнеса («Wed, December 2 · 10:00»), под ним мастер.
-            Вся карточка — ссылка.
+            Над полем <span class="ui">Мастер</span> заголовок
+            <span class="ui">«Мои записи»</span>: обе записи серыми карточками
+            со стрелкой — в заголовке день недели, дата и время в поясе бизнеса
+            («ср, 2 декабря · 10:00»), под ним мастер. Вся карточка — ссылка.
           </div>
         </li>
         <li>
           <div class="act">
-            Откройте первую, <span class="ui">«Change time»</span>, другое
-            время, <span class="ui">«Move»</span>.
+            Откройте первую, <span class="ui">«Изменить время»</span>, другое
+            время, <span class="ui">«Перенести»</span>.
           </div>
           <div class="exp">
-            На странице новое время; в «My bookings» и в календаре окна О —
-            тоже.
+            На странице новое время; в «Мои записи» и в календаре окна О — тоже.
           </div>
         </li>
         <li>
           <div class="act">
-            <span class="ui">«Cancel booking»</span> →
-            <span class="ui">«Yes, cancel»</span>.
+            <span class="ui">«Отменить запись»</span> →
+            <span class="ui">«Да, отменить»</span>.
           </div>
           <div class="exp">
-            <span class="ui">«Cancelled»</span>; в «My bookings» её больше нет.
+            <span class="ui">«Отменена»</span>; в «Мои записи» её больше нет.
           </div>
         </li>
         <li>
@@ -5786,9 +5791,9 @@
             (из календаря окна О) или на любой.
           </div>
           <div class="exp">
-            <span class="ui">«This booking isn't yours or is gone»</span> и
-            синяя кнопка без заливки <span class="ui">«Book online»</span> на
-            первый шаг; чужая запись не показана.
+            <span class="ui">«Эта запись не ваша или её уже нет»</span> и синяя
+            кнопка <span class="ui">«Записаться»</span> на первый шаг; чужая
+            запись не показана.
           </div>
         </li>
       </ol>
@@ -5796,35 +5801,35 @@
 
     <article class="tc" id="t63">
       <div class="hd">
-        <h3>63. Сессия клиента: два браузера, «Not your number?», cookie</h3>
+        <h3>63. Сессия клиента: два браузера, «Не ваш номер?», cookie</h3>
         <span class="chip c-corner">корнер-кейс</span>
       </div>
       <dl class="pre">
         <dt>Старт</dt>
-        <dd>Окно Б с сессией (сценарий 60); второй браузер без неё.</dd>
+        <dd>Окно Б с сессией (сценарий 60); второй браузер без неё</dd>
       </dl>
       <ol class="steps">
         <li>
           <div class="act">
             Во втором браузере откройте
-            <code>localhost:5173/book/yoga-plus-qa</code>; откройте там же
-            ссылку <code>/my/&lt;id&gt;</code> записи из окна Б.
+            <code class="in">localhost:5173/book/yoga-plus-qa</code>; откройте
+            там же ссылку <code>/my/&lt;id&gt;</code> записи из окна Б.
           </div>
           <div class="exp">
-            «My bookings» нет; на странице записи — заголовок «Confirm your
-            phone» и подтверждение телефона, а не запись. Сессия первого
-            браузера сюда не перешла.
+            «Мои записи» нет; на странице записи — заголовок
+            <span class="ui">«Подтвердите телефон»</span> и подтверждение
+            телефона, а не запись. Сессия первого браузера сюда не перешла.
           </div>
         </li>
         <li>
           <div class="act">
             В окне Б на шаге данных нажмите
-            <span class="ui">«Not your number?»</span>.
+            <span class="ui">«Не ваш номер?»</span>.
           </div>
           <div class="exp">
             Телефон пропал, кнопка снова
-            <span class="ui">«Confirm phone in Telegram»</span>; на первом шаге
-            «My bookings» нет.
+            <span class="ui">«Подтвердить телефон в Telegram»</span>; на первом
+            шаге «Мои записи» нет.
           </div>
         </li>
         <li>
@@ -5833,14 +5838,14 @@
             Application → Cookies) и обновите страницу.
           </div>
           <div class="exp">
-            Как без сессии: «My bookings» нет, на шаге данных — подтверждение.
+            Как без сессии: «Мои записи» нет, на шаге данных — подтверждение.
             Ошибок на экране нет.
           </div>
         </li>
         <li>
           <div class="act">
             Удалите cookie на шаге данных, когда телефон уже показан, и нажмите
-            <span class="ui">«Book»</span>.
+            <span class="ui">«Записаться»</span>.
           </div>
           <div class="exp">
             Записи нет, шаг снова просит подтвердить телефон (а не показывает
@@ -5849,9 +5854,12 @@
         </li>
         <li>
           <div class="act">
-            В окне О войдите владельцем, в том же браузере откройте свою
-            <code>/book/yoga-plus-qa</code> без сессии клиента и пройдите до
-            подтверждения.
+            В окне О войдите владельцем (<code class="in"
+              >owner.qa@example.com</code
+            >
+            / <code class="in">qa-pass-1234</code>), в том же браузере откройте
+            свою <code>/book/yoga-plus-qa</code> без сессии клиента и пройдите
+            до подтверждения.
           </div>
           <div class="exp">
             Кабинет не разлогинился: вернитесь на <code>/calendar</code> — вы
@@ -5868,17 +5876,17 @@
       </div>
       <dl class="pre">
         <dt>Старт</dt>
-        <dd>Бэк без токена бота Telegram (канал выключен).</dd>
+        <dd>Бэк без токена бота Telegram (канал выключен)</dd>
       </dl>
       <ol class="steps">
         <li>
           <div class="act">
-            Откройте <code>localhost:5173/book/yoga-plus-qa</code>.
+            Откройте <code class="in">localhost:5173/book/yoga-plus-qa</code>.
           </div>
           <div class="exp">
-            Вместо мастеров
-            <span class="ui">«Online booking isn't available»</span> и
-            <span class="ui">«Call the business to book.»</span>
+            Название бизнеса сверху, вместо мастеров
+            <span class="ui">«Онлайн-запись недоступна»</span> и
+            <span class="ui">«Позвоните в бизнес, чтобы записаться.»</span>
           </div>
         </li>
         <li>
