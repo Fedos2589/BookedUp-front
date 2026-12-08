@@ -5403,26 +5403,42 @@
         <dt>Старт</dt>
         <dd>
           Бэк с настоящим ботом Telegram и шаблонами WhatsApp (тестовый номер);
-          с фиктивным ботом проверяется только вид строк (шаги 1 и 4). Окно Б на
-          телефоне, экран «You are booked» или ссылка управления.
+          с фиктивным ботом проверяется только вид строк (шаги 1, 2 и 7). Окно Б
+          на телефоне, экран <span class="ui">«Вы записаны»</span> или ссылка
+          управления
         </dd>
       </dl>
       <ol class="steps">
         <li>
           <div class="act">
-            Посмотрите блок <span class="ui">«Get a reminder»</span>.
+            Посмотрите блок <span class="ui">«Напоминание о записи»</span>.
           </div>
           <div class="exp">
             Строки каналов, разделённые тонкой линией: слева иконка (Telegram,
-            WhatsApp, колокольчик, конверт), название; справа кнопка
-            <span class="ui">«Turn on»</span> с рамкой. Экранный диктор называет
-            её <span class="ui">«Turn on Telegram»</span> и т. п.
+            WhatsApp, колокольчик, конверт), название (<span class="ui"
+              >Telegram</span
+            >, <span class="ui">WhatsApp</span>,
+            <span class="ui">«Уведомления на этом устройстве»</span>,
+            <span class="ui">Email</span>); справа переключатель, выключен.
+            Экранный диктор называет переключатель по каналу («Telegram» и т.
+            п.).
           </div>
         </li>
         <li>
           <div class="act">
-            У строки Telegram нажмите <span class="ui">«Turn on»</span>, в боте
-            «Start».
+            Включите переключатель <span class="ui">Telegram</span>.
+          </div>
+          <div class="exp">
+            Переключатель в состоянии ожидания (значок загрузки), под строкой
+            синяя кнопка на всю ширину
+            <span class="ui">«Открыть Telegram»</span> и под ней
+            <span class="ui">«Отменить»</span>.
+          </div>
+        </li>
+        <li>
+          <div class="act">
+            Нажмите <span class="ui">«Открыть Telegram»</span>, в боте
+            <span class="ui">«Start»</span>.
           </div>
           <div class="exp">
             Открывается Telegram с ботом (на iOS Safari — без блокировки
@@ -5432,30 +5448,40 @@
         <li>
           <div class="act">Вернитесь на вкладку с записью.</div>
           <div class="exp">
-            Справа в строке Telegram серым <span class="ui">«On»</span> и кнопка
-            <span class="ui">«Turn off»</span>. В Telegram пришло подтверждение
-            со ссылкой на запись.
+            Переключатель Telegram включён (адреса под названием нет); в
+            Telegram пришло подтверждение со ссылкой на запись. Вместо «Открыть
+            Telegram» кнопок под строкой нет.
           </div>
         </li>
         <li>
           <div class="act">
-            У строки <span class="ui">«WhatsApp to +…»</span> нажмите
-            <span class="ui">«Turn on»</span>.
+            Включите переключатель <span class="ui">WhatsApp</span>.
           </div>
           <div class="exp">
-            <span class="ui">«On»</span>; под строкой на всю ширину
+            Включён; под строкой на всю ширину
             <span class="ui"
-              >«Covers all your bookings with this business.»</span
-            >. На тестовый номер пришло подтверждение.
+              >«Действует для всех ваших записей в этом бизнесе.»</span
+            >
+            (эта подпись видна и у выключенного). На тестовый номер пришло
+            подтверждение. (Название «WhatsApp на +…» с номером по коду пока не
+            показывается: бэк не отдаёт номер страницам записи — просто
+            «WhatsApp»; см. заметку исполнителей.)
+          </div>
+        </li>
+        <li>
+          <div class="act">Выключите оба канала.</div>
+          <div class="exp">
+            Обе строки снова с выключенным переключателем. Напоминания не
+            приходят.
           </div>
         </li>
         <li>
           <div class="act">
-            Нажмите <span class="ui">«Turn off»</span> у обоих каналов.
+            Нажмите <span class="ui">«Отменить»</span> под ожидающим Telegram
+            (включите Telegram ещё раз и не нажимайте «Открыть Telegram»).
           </div>
           <div class="exp">
-            Обе строки снова с <span class="ui">«Turn on»</span>. Напоминания не
-            приходят.
+            Кнопки исчезли, переключатель выключен, фокус вернулся на него.
           </div>
         </li>
       </ol>
@@ -5471,32 +5497,32 @@
         <dd>
           Android Chrome и iPhone с установленной страницей бизнеса (сценарий
           55); у бэка включены push (VAPID) и email (Resend). Ссылка управления
-          записью открыта.
+          записью открыта
         </dd>
       </dl>
       <ol class="steps">
         <li>
           <div class="act">
             Android Chrome: у строки
-            <span class="ui">«Notifications on this device»</span> нажмите
-            <span class="ui">«Turn on»</span>, разрешите.
+            <span class="ui">«Уведомления на этом устройстве»</span> включите
+            переключатель, разрешите.
           </div>
           <div class="exp">
-            Справа в строке серым <span class="ui">«On»</span> и
-            <span class="ui">«Turn off»</span>; приходит тестовое
-            push-уведомление при переносе записи в кабинете; по нажатию на него
-            открывается ссылка управления.
+            Переключатель включён; приходит тестовое push-уведомление при
+            переносе записи в кабинете; по нажатию на него открывается ссылка
+            управления.
           </div>
         </li>
         <li>
           <div class="act">
-            Нажмите <span class="ui">«Turn off»</span>, затем снова включите и в
-            настройках браузера запретите уведомления для сайта, нажмите кнопку
-            ещё раз.
+            Выключите, затем снова включите и в настройках браузера запретите
+            уведомления для сайта, нажмите переключатель ещё раз.
           </div>
           <div class="exp">
-            Текст «Notifications are blocked in the browser settings», кнопка не
-            «мёртвая».
+            Красным
+            <span class="ui"
+              >«Уведомления заблокированы в настройках браузера»</span
+            >, переключатель не «мёртвый» (остаётся выключен).
           </div>
         </li>
         <li>
@@ -5504,20 +5530,47 @@
             iPhone, страница открыта в Safari (не установлена).
           </div>
           <div class="exp">
-            Вместо кнопки — «Add this page to your home screen to get
-            notifications». Из установленной страницы кнопка есть и работает.
+            Вместо переключателя текст
+            <span class="ui"
+              >«Добавьте страницу на экран «Домой», чтобы получать
+              уведомления»</span
+            >. Из установленной страницы переключатель есть и работает.
           </div>
         </li>
         <li>
           <div class="act">
-            У строки <span class="ui">«Email»</span> нажмите
-            <span class="ui">«Turn on»</span>, введите
-            <code>ira@example.com</code>, <span class="ui">«Save»</span>. Затем
-            введите неверный адрес <code>ira@</code>.
+            У строки <span class="ui">Email</span> включите переключатель,
+            введите <code class="in">ira@example.com</code>,
+            <span class="ui">«Сохранить»</span>.
           </div>
           <div class="exp">
-            Строка стала «Email i***@example.com · On»; на почту пришло письмо
-            со ссылкой. Неверный адрес — ошибка у поля, а не «On».
+            Появилось поле <span class="ui">Email</span> с кнопками
+            <span class="ui">«Сохранить»</span> и
+            <span class="ui">«Отменить»</span>; после сохранения строка
+            включена, под названием замаскированный адрес
+            <span class="ui">i***@example.com</span>; на почту пришло письмо со
+            ссылкой.
+          </div>
+        </li>
+        <li>
+          <div class="act">
+            Выключите и включите Email снова, введите неверный адрес
+            <code class="in">ira@</code>, <span class="ui">«Сохранить»</span>.
+          </div>
+          <div class="exp">
+            Ошибка у поля (<span class="ui">«Введите корректный email»</span>),
+            переключатель не стал «включён».
+          </div>
+        </li>
+        <li>
+          <div class="act">
+            Когда запись уже начавшаяся или отменённая (после начала времени
+            записи) откройте её ссылку и переключите любой канал.
+          </div>
+          <div class="exp">
+            <span class="ui">«Эту запись уже нельзя изменить.»</span>; при
+            другой ошибке —
+            <span class="ui">«Не удалось изменить. Попробуйте ещё раз.»</span>.
           </div>
         </li>
       </ol>
