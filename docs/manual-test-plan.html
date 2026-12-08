@@ -5402,72 +5402,79 @@
         <dt>Старт</dt>
         <dd>
           Окно Б, без сессии, <code>/sign-in</code>, аккаунт
-          <code>owner2.qa@example.com</code>
+          <code class="in">owner2.qa@example.com</code> /
+          <code class="in">qa-pass-1234</code>; язык русский
         </dd>
       </dl>
       <ol class="steps">
         <li>
           <div class="act">
-            В поле Email введите <code>owner2.qa@example.com</code>, пароль не
-            вводите, нажмите <span class="ui">«Forgot password?»</span>.
+            В поле <span class="ui">Email</span> введите
+            <code class="in">owner2.qa@example.com</code>, пароль не вводите,
+            нажмите кнопку-ссылку <span class="ui">«Забыли пароль?»</span> (под
+            паролем).
           </div>
           <div class="exp">
             Открылась <code>/forgot-password</code>: заголовок
-            <span class="ui">«Reset your password»</span>, текст
+            <span class="ui">«Сброс пароля»</span>, текст
             <span class="ui"
-              >«Enter the email of your account and we'll send a link to set a
-              new password.»</span
-            >, поле Email уже заполнено введённым адресом, кнопка
-            <span class="ui">«Send link»</span>.
-          </div>
-        </li>
-        <li>
-          <div class="act">Очистите поле, нажмите «Send link».</div>
-          <div class="exp">
-            Ошибка у поля, запроса нет. Записать её текст (<span class="ui"
-              >«Required»</span
-            >
-            или <span class="ui">«Enter a valid email»</span>).
+              >«Введите email аккаунта — пришлём ссылку, чтобы задать новый
+              пароль.»</span
+            >, поле <span class="ui">Email</span> уже заполнено введённым
+            адресом, кнопка <span class="ui">«Отправить ссылку»</span>.
           </div>
         </li>
         <li>
           <div class="act">
-            Введите <code>not-an-email</code>, нажмите «Send link».
+            Очистите поле, нажмите <span class="ui">«Отправить ссылку»</span>.
           </div>
           <div class="exp">
-            <span class="ui">«Enter a valid email»</span>, запроса нет.
+            Ошибка у поля <span class="ui">«Введите корректный email»</span>,
+            запроса нет. Если текст другой — записать.
           </div>
         </li>
         <li>
           <div class="act">
-            Введите <code>owner2.qa@example.com</code>, нажмите «Send link».
+            Введите <code class="in">not-an-email</code>, нажмите
+            <span class="ui">«Отправить ссылку»</span>.
+          </div>
+          <div class="exp">
+            <span class="ui">«Введите корректный email»</span>, запроса нет.
+          </div>
+        </li>
+        <li>
+          <div class="act">
+            Введите <code class="in">owner2.qa@example.com</code>, нажмите
+            <span class="ui">«Отправить ссылку»</span>.
           </div>
           <div class="exp">
             Форма заменилась текстом
             <span class="ui"
-              >«If an account with owner2.qa@example.com exists, we sent a link
-              to it. It works for one hour. No letter? Check spam, or try again
-              in a minute.»</span
+              >«Если аккаунт с адресом owner2.qa@example.com есть, мы отправили
+              на него ссылку. Она действует час. Письма нет? Загляните в спам
+              или попробуйте через минуту.»</span
             >
-            Кнопка неактивна: <span class="ui">«Send again (N s)»</span>, N
-            убывает с примерно 60. Ниже ссылка
-            <span class="ui">«Back to sign-in»</span>.
+            Кнопка неактивна: <span class="ui">«Отправить ещё раз (N с)»</span>,
+            N убывает с примерно 60. Ниже кнопка-ссылка
+            <span class="ui">«Назад ко входу»</span>.
           </div>
         </li>
         <li>
           <div class="act">
             Дождитесь конца отсчёта и нажмите
-            <span class="ui">«Send again»</span>.
+            <span class="ui">«Отправить ещё раз»</span>.
           </div>
           <div class="exp">
-            Текст тот же, отсчёт начался заново с 60 s. Это второе письмо.
+            Текст тот же, отсчёт начался заново с 60 с. Это второе письмо.
           </div>
         </li>
         <li>
           <div class="act">
             Достаньте ссылку: локально (письма выключены) найдите в логе бэка
             строку <code>password reset link</code>; на сервере с Resend
-            откройте письмо с темой «Reset your BookedUp password».
+            откройте письмо: тема <code>Сброс пароля BookedUp</code> при русском
+            языке аккаунта, <code>Reset your BookedUp password</code> при
+            английском.
           </div>
           <div class="exp">
             Ссылка вида
@@ -5480,17 +5487,18 @@
         <li>
           <div class="act">
             Откройте <code>/forgot-password</code> заново, введите
-            <code>nobody.qa@example.com</code>, нажмите «Send link».
+            <code class="in">nobody.qa@example.com</code>, нажмите
+            <span class="ui">«Отправить ссылку»</span>.
           </div>
           <div class="exp">
-            Тот же экран и тот же текст, что для существующего адреса:
+            Тот же экран и тот же текст (с этим адресом), что для существующего:
             существование email не раскрывается. Письма и строки со ссылкой в
             логе нет.
           </div>
         </li>
         <li>
           <div class="act">
-            Нажмите <span class="ui">«Back to sign-in»</span>.
+            Нажмите <span class="ui">«Назад ко входу»</span>.
           </div>
           <div class="exp">Открылась <code>/sign-in</code>, форма входа.</div>
         </li>
@@ -5507,8 +5515,9 @@
         <dd>
           Ссылка из сценария 65 (первая из двух). Окно Б без сессии. Второй
           профиль Chrome, где вы вошли как
-          <code>owner2.qa@example.com</code>: окно не закрывать. Нужен локальный
-          стенд (на боевом сервере ссылки нет).
+          <code class="in">owner2.qa@example.com</code> /
+          <code class="in">qa-pass-1234</code>: окно не закрывать. Нужен
+          локальный стенд (на боевом сервере ссылки нет).
         </dd>
       </dl>
       <ol class="steps">
@@ -5516,20 +5525,24 @@
           <div class="act">Откройте ссылку в окне Б.</div>
           <div class="exp">
             <code>/reset-password?token=…</code>, заголовок
-            <span class="ui">«Set a new password»</span>, поле
-            <span class="ui">«New password»</span>, кнопка
-            <span class="ui">«Save»</span>.
-          </div>
-        </li>
-        <li>
-          <div class="act">Введите <code>short1</code>, нажмите «Save».</div>
-          <div class="exp">
-            <span class="ui">«At least 8 characters»</span> у поля, запроса нет.
+            <span class="ui">«Новый пароль»</span>, поле
+            <span class="ui">«Новый пароль»</span>, кнопка
+            <span class="ui">«Сохранить»</span>.
           </div>
         </li>
         <li>
           <div class="act">
-            Нажмите значок показа пароля (<span class="ui">«Show password»</span
+            Введите <code class="in">short1</code>, нажмите
+            <span class="ui">«Сохранить»</span>.
+          </div>
+          <div class="exp">
+            <span class="ui">«Минимум 8 символов»</span> у поля, запроса нет.
+          </div>
+        </li>
+        <li>
+          <div class="act">
+            Нажмите значок показа пароля (<span class="ui"
+              >«Показать пароль»</span
             >).
           </div>
           <div class="exp">
@@ -5538,25 +5551,28 @@
         </li>
         <li>
           <div class="act">
-            Введите <code>new-pass-5678</code>, нажмите «Save».
+            Введите <code class="in">new-pass-5678</code>, нажмите
+            <span class="ui">«Сохранить»</span>.
           </div>
           <div class="exp">
             Переход на <code>/sign-in?reset=1</code>, над формой
-            <span class="ui">«Password changed. Sign in with the new one.»</span
-            >. Автоматического входа нет.
+            <span class="ui">«Пароль изменён. Войдите с новым.»</span>
+            Автоматического входа нет.
           </div>
         </li>
         <li>
           <div class="act">
-            Войдите: <code>owner2.qa@example.com</code>, пароль
-            <code>qa-pass-1234</code> (старый).
+            Войдите: <code class="in">owner2.qa@example.com</code>, пароль
+            <code class="in">qa-pass-1234</code> (старый).
           </div>
           <div class="exp">
-            <span class="ui">«Invalid email or password»</span>.
+            <span class="ui">«Неверный email или пароль»</span>.
           </div>
         </li>
         <li>
-          <div class="act">Войдите с паролем <code>new-pass-5678</code>.</div>
+          <div class="act">
+            Войдите с паролем <code class="in">new-pass-5678</code>.
+          </div>
           <div class="exp">Открылся кабинет владельца.</div>
         </li>
         <li>
@@ -5572,12 +5588,13 @@
         <li>
           <div class="act">В окне Б снова откройте ту же ссылку.</div>
           <div class="exp">
-            <span class="ui">«The link expired or was already used»</span>,
+            <span class="ui">«Ссылка устарела или уже использована»</span>,
             текст
             <span class="ui"
-              >«A reset link works for one hour and only once.»</span
-            >, ссылка <span class="ui">«Ask for a new link»</span>, которая
-            ведёт на <code>/forgot-password</code>.
+              >«Ссылка для сброса работает один час и только один раз.»</span
+            >, главная синяя кнопка-ссылка
+            <span class="ui">«Запросить новую ссылку»</span>, которая ведёт на
+            <code>/forgot-password</code>.
           </div>
         </li>
         <li>
@@ -5610,11 +5627,12 @@
             Откройте <code>/reset-password</code> без параметров.
           </div>
           <div class="exp">
-            <span class="ui">«This link is not valid»</span>,
+            <span class="ui">«Ссылка недействительна»</span>,
             <span class="ui"
-              >«Ask for a new link and open the latest letter.»</span
+              >«Запросите новую ссылку и откройте последнее письмо.»</span
             >
-            и ссылка <span class="ui">«Ask for a new link»</span> на
+            и главная синяя кнопка-ссылка
+            <span class="ui">«Запросить новую ссылку»</span> на
             <code>/forgot-password</code>.
           </div>
         </li>
@@ -5623,39 +5641,42 @@
             Откройте <code>/reset-password?token=abc</code>.
           </div>
           <div class="exp">
-            Тот же экран «This link is not valid», в Network нет запроса
+            Тот же экран «Ссылка недействительна», в Network нет запроса
             подтверждения: токен не того вида отсекается без бэка.
           </div>
         </li>
         <li>
           <div class="act">
             Откройте
-            <code
+            <code class="in"
               >/reset-password?token=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA</code
             >
-            (43 буквы A), введите <code>new-pass-9999</code>, «Save».
+            (43 буквы A), введите <code class="in">new-pass-9999</code>,
+            <span class="ui">«Сохранить»</span>.
           </div>
           <div class="exp">
-            Форма открывается, после «Save»
-            <span class="ui">«The link expired or was already used»</span>: бэк
+            Форма открывается, после «Сохранить»
+            <span class="ui">«Ссылка устарела или уже использована»</span>: бэк
             на любую неизвестную ссылку отвечает одинаково.
           </div>
         </li>
         <li>
-          <div class="act">Нажмите «Ask for a new link».</div>
+          <div class="act">
+            Нажмите <span class="ui">«Запросить новую ссылку»</span>.
+          </div>
           <div class="exp">Открылась <code>/forgot-password</code>.</div>
         </li>
         <li>
           <div class="act">
             Откройте вторую ссылку из сценария 65, смените пароль на
-            <code>new-pass-0000</code>. Затем откройте первую ссылку, если она
-            осталась неиспользованной.
+            <code class="in">new-pass-0000</code>. Затем откройте первую ссылку,
+            если она осталась неиспользованной.
           </div>
           <div class="exp">
             Смена проходит: новый запрос не отменил старую ссылку. Но после
             использования одной ссылки остальные ссылки этого пользователя
             мертвы:
-            <span class="ui">«The link expired or was already used»</span>.
+            <span class="ui">«Ссылка устарела или уже использована»</span>.
             Пароль теперь <code>new-pass-0000</code>, запишите.
           </div>
         </li>
@@ -5667,7 +5688,7 @@
           </div>
           <div class="exp">
             Начиная с одиннадцатой —
-            <span class="ui">«Too many attempts. Try again later.»</span>
+            <span class="ui">«Слишком много попыток. Попробуйте позже.»</span>
             Записать, как долго держится блокировка.
           </div>
         </li>
@@ -5675,34 +5696,40 @@
           <div class="act">
             Остановите бэк (только локально), на
             <code>/forgot-password</code> введите
-            <code>owner2.qa@example.com</code>, «Send link».
+            <code class="in">owner2.qa@example.com</code>,
+            <span class="ui">«Отправить ссылку»</span>.
           </div>
           <div class="exp">
-            <span class="ui">«Something went wrong. Try again.»</span>, форма
-            осталась. Запустите бэк, повторите: проходит.
+            <span class="ui">«Что-то пошло не так. Попробуйте ещё раз.»</span>,
+            форма осталась. Запустите бэк, повторите: проходит.
           </div>
         </li>
         <li>
           <div class="act">
-            Переключите язык на русский (как в сценарии 18), пройдите
-            <code>/forgot-password</code> и <code>/reset-password</code>.
+            Переключите язык на English («Язык» в шапке, как в сценарии 18),
+            пройдите <code>/forgot-password</code> и
+            <code>/reset-password</code>.
           </div>
           <div class="exp">
-            <span class="ui">«Сброс пароля»</span>,
-            <span class="ui">«Отправить ссылку»</span>,
-            <span class="ui">«Новый пароль»</span>,
-            <span class="ui">«Ссылка недействительна»</span>,
-            <span class="ui">«Ссылка устарела или уже использована»</span>,
+            <span class="ui">«Reset your password»</span>,
+            <span class="ui">«Send link»</span>,
+            <span class="ui">«Set a new password»</span>,
+            <span class="ui">«This link is not valid»</span>,
+            <span class="ui">«The link expired or was already used»</span>,
             после смены —
-            <span class="ui">«Пароль изменён. Войдите с новым.»</span>
-            Письмо тоже русское (тема «Сброс пароля BookedUp»), если язык
-            аккаунта русский.
+            <span class="ui"
+              >«Password changed. Sign in with the new one.»</span
+            >
+            Письмо тоже английское (тема
+            <code>Reset your BookedUp password</code>), если язык аккаунта
+            английский. Верните русский.
           </div>
         </li>
         <li>
           <div class="act">Откройте страницы 65 и 66 на телефоне 390 px.</div>
           <div class="exp">
-            Без горизонтального скролла, кнопка «Send link» и поле нового пароля
+            Без горизонтального скролла, кнопка
+            <span class="ui">«Отправить ссылку»</span> и поле нового пароля
             видны полностью при открытой клавиатуре.
           </div>
         </li>
