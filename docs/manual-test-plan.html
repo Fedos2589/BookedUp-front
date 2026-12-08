@@ -840,7 +840,10 @@
         <span class="chip c-happy">основной</span>
       </li>
       <li>
-        <a href="#t58">Время напоминаний и свои каналы в кабинете</a>
+        <a href="#t58"
+          >Настройки бизнеса: страница записи, пояс, время напоминаний
+          клиентам</a
+        >
         <span class="chip c-happy">основной</span>
       </li>
       <li>
@@ -918,6 +921,12 @@
       <li>
         <a href="#t76">«Клиенты»: корнер-кейсы</a>
         <span class="chip c-corner">корнер-кейс</span>
+      </li>
+      <li>
+        <a href="#t77"
+          >«Уведомления» сотрудника: свои каналы и «обо всех онлайн-записях»</a
+        >
+        <span class="chip c-happy">основной</span>
       </li>
     </ol>
   </section>
@@ -5578,31 +5587,86 @@
 
     <article class="tc" id="t58">
       <div class="hd">
-        <h3>58. Время напоминаний и свои каналы в кабинете</h3>
+        <h3>
+          58. Настройки бизнеса: страница записи, пояс, время напоминаний
+          клиентам
+        </h3>
         <span class="chip c-happy">основной</span>
       </div>
       <dl class="pre">
         <dt>Старт</dt>
         <dd>
-          Окно О (владелец), Settings и Notifications; для мастера — окно М.
+          Окно О, <code class="in">owner.qa@example.com</code> /
+          <code class="in">qa-pass-1234</code>, окно шире 1280 px
         </dd>
       </dl>
       <ol class="steps">
         <li>
           <div class="act">
-            Settings → <span class="ui">«Reminders to clients»</span>: отметьте
-            «2 hours before», <span class="ui">«Save»</span>.
+            В меню нажмите <span class="ui">Настройки</span>.
           </div>
           <div class="exp">
-            Выбрать можно не больше трёх, остальные недоступны, подсказка «Up to
-            3»; после сохранения «Saved». Снять все — «Clients get no
-            reminders».
+            Адрес <code>/settings</code>, заголовок
+            <span class="ui">«Настройки бизнеса»</span>; карточка
+            <span class="ui">«Ваша страница записи»</span> (адрес
+            <code>localhost:5173/book/yoga-plus-qa</code>,
+            <span class="ui">«Скопировать ссылку»</span>; как на «Сегодня»);
+            поля <span class="ui">Название</span> — «Студия Йога Плюс Центр» и
+            <span class="ui">«Часовой пояс»</span> — словами, а не
+            <code>Europe/Moscow</code>, и строка
+            <span class="ui">«Там сейчас ЧЧ:ММ»</span> с текущим московским
+            временем.
+          </div>
+        </li>
+        <li>
+          <div class="act">Подождите смену минуты.</div>
+          <div class="exp">Время в строке обновилось без перезагрузки.</div>
+        </li>
+        <li>
+          <div class="act">
+            Нажмите <span class="ui">«Скопировать ссылку»</span> и откройте
+            скопированное.
+          </div>
+          <div class="exp">
+            <span class="ui">«Скопировано»</span>; открывается страница записи
+            <code>/book/yoga-plus-qa</code> без навигации кабинета.
           </div>
         </li>
         <li>
           <div class="act">
-            Запишите клиента через страницу записи с включённым email и
-            подождите время напоминания (или подведите запись под него).
+            В разделе <span class="ui">«Напоминания клиентам»</span> отметьте
+            <span class="ui">«За 2 часа»</span>,
+            <span class="ui">«Сохранить»</span>.
+          </div>
+          <div class="exp">
+            Под заголовком подсказка
+            <span class="ui">«Можно выбрать до 3»</span>; варианты
+            <span class="ui">«За 1 час»</span>,
+            <span class="ui">«За 2 часа»</span>,
+            <span class="ui">«За 3 часа»</span>,
+            <span class="ui">«За 24 часа»</span>,
+            <span class="ui">«За 48 часов»</span>; «Сохранить» неактивна, пока
+            ничего не изменено; после сохранения
+            <span class="ui">«Сохранено»</span>.
+          </div>
+        </li>
+        <li>
+          <div class="act">Отметьте три варианта.</div>
+          <div class="exp">
+            Остальные два недоступны — больше трёх не выбрать. Снимите одну —
+            недоступность проходит.
+          </div>
+        </li>
+        <li>
+          <div class="act">Снимите все отметки и сохраните.</div>
+          <div class="exp">
+            <span class="ui">«Клиенты не получат напоминаний»</span>.
+          </div>
+        </li>
+        <li>
+          <div class="act">
+            Запишите клиента через страницу записи с включённым email (сценарий
+            57) и подождите время напоминания (или подведите запись под него).
           </div>
           <div class="exp">
             Письмо приходит ровно за выбранное время; без отметки — не приходит.
@@ -5610,27 +5674,13 @@
         </li>
         <li>
           <div class="act">
-            Notifications (меню): посмотрите строки каналов — они такие же, как
-            у клиента (сценарий 56): иконка, название, справа
-            <span class="ui">«Turn on»</span> или «On» +
-            <span class="ui">«Turn off»</span>. Выключите
-            <span class="ui">«Email»</span>; для владельца отметьте «All online
-            bookings of this business».
+            Окно М (<code class="in">master.qa@example.com</code> /
+            <code class="in">qa-pass-1234</code>): откройте
+            <code>/settings</code>.
           </div>
           <div class="exp">
-            Своё письмо о записях перестало приходить; «All online» — приходит о
-            каждой онлайн-записи. У мастера (окно М) этой отметки и
-            WhatsApp-строки нет, Settings недоступны.
-          </div>
-        </li>
-        <li>
-          <div class="act">
-            На телефоне и ПК включите push для этого устройства, затем нажмите
-            <span class="ui">«Sign out»</span> на телефоне.
-          </div>
-          <div class="exp">
-            После выхода уведомления на этот телефон не идут; на ПК — идут. На
-            другом устройстве видно «Also on 1 other device».
+            Перенаправление на <code>/</code>; в меню нет «Настройки» (сценарий
+            22).
           </div>
         </li>
       </ol>
@@ -5643,7 +5693,7 @@
       </div>
       <dl class="pre">
         <dt>Старт</dt>
-        <dd>Клиент с включённым напоминанием (сценарии 56–57); окно О.</dd>
+        <dd>Клиент с включённым напоминанием (сценарии 56–57); окно О</dd>
       </dl>
       <ol class="steps">
         <li>
@@ -5662,7 +5712,20 @@
           <div class="act">
             Откройте ссылку управления отменённой или начавшейся записи.
           </div>
-          <div class="exp">Блока «Get a reminder» нет.</div>
+          <div class="exp">
+            Блока <span class="ui">«Напоминание о записи»</span> нет (его
+            показывают только записи, которые можно менять).
+          </div>
+        </li>
+        <li>
+          <div class="act">
+            Откройте ссылку управления будущей записи, подождите, пока её время
+            наступит, и переключите любой канал.
+          </div>
+          <div class="exp">
+            <span class="ui">«Эту запись уже нельзя изменить.»</span> вместо
+            строк каналов.
+          </div>
         </li>
         <li>
           <div class="act">Мастер сам переносит свою запись в кабинете.</div>
@@ -7122,6 +7185,89 @@
             Карточки во всю ширину,
             <span class="ui">«Добавить клиента»</span> не теснит заголовок, нет
             горизонтальной прокрутки.
+          </div>
+        </li>
+      </ol>
+    </article>
+
+    <article class="tc" id="t77">
+      <div class="hd">
+        <h3>
+          77. «Уведомления» сотрудника: свои каналы и «обо всех онлайн-записях»
+        </h3>
+        <span class="chip c-happy">основной</span>
+      </div>
+      <dl class="pre">
+        <dt>Старт</dt>
+        <dd>
+          Окно О, <code class="in">owner.qa@example.com</code> /
+          <code class="in">qa-pass-1234</code>; окно М —
+          <code class="in">master.qa@example.com</code> /
+          <code class="in">qa-pass-1234</code>; для push — телефон и ПК
+        </dd>
+      </dl>
+      <ol class="steps">
+        <li>
+          <div class="act">
+            В меню нажмите <span class="ui">Уведомления</span>.
+          </div>
+          <div class="exp">
+            Адрес <code>/notifications</code>, заголовок
+            <span class="ui">«Уведомления»</span>; раздел
+            <span class="ui">«Как со мной связаться»</span>:
+            строки-переключатели <span class="ui">Email</span> (под включённым —
+            адрес аккаунта), <span class="ui">Telegram</span>,
+            <span class="ui">«Уведомления на этом устройстве»</span> (какие
+            каналы есть, зависит от бэка); WhatsApp здесь нет ни у кого. Ниже
+            раздел <span class="ui">«О чём сообщать»</span> с переключателем
+            <span class="ui">«Обо всех онлайн-записях бизнеса»</span> и
+            подсказкой <span class="ui">«Иначе — только о записях к вам»</span>.
+          </div>
+        </li>
+        <li>
+          <div class="act">
+            Выключите <span class="ui">Email</span>, запишите клиента через
+            страницу записи.
+          </div>
+          <div class="exp">Своё письмо о записи перестало приходить.</div>
+        </li>
+        <li>
+          <div class="act">
+            Включите <span class="ui">«Обо всех онлайн-записях бизнеса»</span>,
+            запишите клиента к другому мастеру.
+          </div>
+          <div class="exp">
+            Письмо приходит о каждой онлайн-записи бизнеса (а при выключенном
+            переключателе — только о записях к вам).
+          </div>
+        </li>
+        <li>
+          <div class="act">
+            Окно М: откройте <span class="ui">Уведомления</span>.
+          </div>
+          <div class="exp">
+            Свои каналы есть; раздела
+            <span class="ui">«О чём сообщать»</span> нет — переключатель только
+            у владельца и админа.
+          </div>
+        </li>
+        <li>
+          <div class="act">
+            На телефоне и ПК включите push для этого устройства.
+          </div>
+          <div class="exp">
+            На каждом устройстве
+            <span class="ui">«Уведомления на этом устройстве»</span> включено;
+            на втором под строкой <span class="ui">«Ещё на 1 устройстве»</span>.
+          </div>
+        </li>
+        <li>
+          <div class="act">
+            На телефоне нажмите <span class="ui">«Меню»</span> →
+            <span class="ui">«Выйти»</span>.
+          </div>
+          <div class="exp">
+            После выхода уведомления на этот телефон не идут; на ПК — идут.
           </div>
         </li>
       </ol>
