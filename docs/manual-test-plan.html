@@ -3989,55 +3989,68 @@
       <dl class="pre">
         <dt>Старт</dt>
         <dd>
-          Окно О, владелец, любая страница кабинета. У Маши (сценарий 11)
-          рабочие часы на всю неделю, шаг записи 30 минут. Сегодня по часам
-          бизнеса — день, в который у Маши есть часы
+          Окно О, <code class="in">owner.qa@example.com</code> /
+          <code class="in">qa-pass-1234</code>, любая страница кабинета, окно
+          шире 1280 px. У Маши (сценарий 11) рабочие часы на всю неделю, шаг
+          записи 30 минут. Сегодня по часам бизнеса — день, в который у Маши
+          есть часы
         </dd>
       </dl>
       <ol class="steps">
         <li>
           <div class="act">
-            В меню кабинета нажмите <span class="ui">«Calendar»</span>.
+            В меню кабинета нажмите <span class="ui">Календарь</span>.
           </div>
           <div class="exp">
             Адрес <code>/calendar</code>, заголовок
-            <span class="ui">Calendar</span>. Сверху: стрелки
-            <span class="ui">Previous day</span> /
-            <span class="ui">Next day</span>, кнопка
-            <span class="ui">Today</span> (неактивна — вы на сегодняшнем дне),
-            дата текстом, вкладки <span class="ui">Day</span> (выбрана) и
-            <span class="ui">Week</span>. Под ними кнопка
-            <span class="ui">«New booking»</span> и сетка
-            <span class="ui">Bookings</span> со столбцом на каждого мастера
-            (Маша, Пётр…); у Маши видны её свободные часы.
+            <span class="ui">«Календарь»</span>. Панель: дата словами (день,
+            число, месяц), стрелки <span class="ui">«Предыдущий день»</span> /
+            <span class="ui">«Следующий день»</span>, кнопка
+            <span class="ui">«Сегодня»</span> (активна всегда), вкладки
+            <span class="ui">«Вид»</span> <span class="ui">День</span> (выбрана)
+            и <span class="ui">Неделя</span>, справа синяя
+            <span class="ui">«Новая запись»</span>. Ниже сетка
+            <span class="ui">«Записи»</span> со столбцом на каждого мастера
+            (Маша, Катя, Пётр…), имена в шапке сетки остаются на месте при
+            прокрутке; у Маши видны её свободные часы.
           </div>
         </li>
         <li>
           <div class="act">
-            Нажмите стрелку <span class="ui">Next day</span>.
+            Нажмите стрелку <span class="ui">«Следующий день»</span>.
           </div>
           <div class="exp">
-            В адресе <code>date=</code> завтрашнего дня, дата в шапке сменилась,
-            кнопка <span class="ui">Today</span> стала активной.
-            <span class="ui">Previous day</span> дважды — вчера.
+            В адресе <code>date=</code> завтрашнего дня, дата в панели
+            сменилась.
           </div>
         </li>
         <li>
-          <div class="act">Нажмите <span class="ui">Today</span>.</div>
-          <div class="exp">Вернулись на сегодня, кнопка снова неактивна.</div>
+          <div class="act">
+            <span class="ui">«Предыдущий день»</span> дважды.
+          </div>
+          <div class="exp">Вчера.</div>
         </li>
         <li>
-          <div class="act">Нажмите вкладку <span class="ui">Week</span>.</div>
+          <div class="act">Нажмите <span class="ui">«Сегодня»</span>.</div>
           <div class="exp">
-            В адресе <code>view=week</code>. В шапке диапазон «пн – вс» текущей
-            недели; сетка — 7 столбцов-дат одного мастера; справа от вкладок
-            выбор мастера (<span class="ui">Master</span>) с Машей или первым в
-            списке. Стрелки теперь <span class="ui">Previous week</span> /
-            <span class="ui">Next week</span> и сдвигают на неделю.
+            Вернулись на сегодня (и на сегодняшнем дне кнопка тоже нажимается,
+            ничего не ломая).
           </div>
         </li>
         <li>
-          <div class="act">Выберите в списке мастера Петра.</div>
+          <div class="act">Нажмите вкладку <span class="ui">Неделя</span>.</div>
+          <div class="exp">
+            В адресе <code>view=week</code>. В панели диапазон «пн – вс» текущей
+            недели; сетка — 7 столбцов-дат одного мастера; рядом с вкладками
+            выбор <span class="ui">Мастер</span> (Маша или первый в списке).
+            Стрелки теперь <span class="ui">«Предыдущая неделя»</span> /
+            <span class="ui">«Следующая неделя»</span> и сдвигают на неделю.
+          </div>
+        </li>
+        <li>
+          <div class="act">
+            Выберите в списке <span class="ui">Мастер</span> Петра.
+          </div>
           <div class="exp">
             В адресе появился <code>staffId=…</code>; столбцы — те же 7 дат, но
             с занятиями Петра.
@@ -4045,21 +4058,28 @@
         </li>
         <li>
           <div class="act">
-            Откройте <code>/calendar?date=2026-02-30</code> (такой даты нет),
-            затем <code>/calendar?view=month</code>.
+            Откройте <code class="in">/calendar?date=2026-02-30</code> (такой
+            даты нет), затем <code class="in">/calendar?view=month</code>.
           </div>
           <div class="exp">
-            В обоих случаях страница открывается на сегодняшнем дне в режиме Day
-            — без ошибки.
+            В обоих случаях страница открывается на сегодняшнем дне в режиме
+            «День» — без ошибки.
           </div>
         </li>
         <li>
           <div class="act">
-            Обновите страницу в режиме Week с выбранным Петром.
+            Обновите страницу в режиме «Неделя» с выбранным Петром.
           </div>
           <div class="exp">
-            Остались те же неделя и мастер. Назад в браузере возвращает по
+            Остались те же неделя и мастер. «Назад» в браузере возвращает по
             одному шагу навигации.
+          </div>
+        </li>
+        <li>
+          <div class="act">Сузьте окно до 390 px, откройте «День».</div>
+          <div class="exp">
+            Столбец один — мастер; выбор <span class="ui">Мастер</span> появился
+            в панели; <span class="ui">«Новая запись»</span> на всю ширину.
           </div>
         </li>
       </ol>
@@ -4073,42 +4093,74 @@
       <dl class="pre">
         <dt>Старт</dt>
         <dd>
-          Окно О, владелец, <code>/calendar</code>, вкладка Day, сегодня; у Маши
-          свободно время позже текущего момента
+          Окно О, <code class="in">owner.qa@example.com</code> /
+          <code class="in">qa-pass-1234</code>, <code>/calendar</code>, вкладка
+          <span class="ui">День</span>, сегодня; у Маши свободно время позже
+          текущего момента
         </dd>
       </dl>
       <ol class="steps">
         <li>
-          <div class="act">Нажмите <span class="ui">«New booking»</span>.</div>
+          <div class="act">Нажмите <span class="ui">«Новая запись»</span>.</div>
           <div class="exp">
-            Модалка <span class="ui">«New booking»</span>: поле
-            <span class="ui">Time</span> (в нём первый свободный слот вида «Маша
-            Мастер · дата, время–время»), <span class="ui">Name</span>,
-            <span class="ui">Phone</span> с выбором страны,
-            <span class="ui">Note</span>; кнопки
-            <span class="ui">«Cancel»</span> и <span class="ui">«Book»</span>.
+            Модалка <span class="ui">«Новая запись»</span>: поле
+            <span class="ui">Время</span> (в нём первый свободный слот вида
+            «Маша Мастер · дата, время–время»), поле
+            <span class="ui">Клиент</span> (поиск в базе), под ним
+            <span class="ui">«+ Новый клиент»</span>, поле
+            <span class="ui">Заметка</span>; кнопки
+            <span class="ui">«Отмена»</span> и
+            <span class="ui">«Записать»</span>.
+            <span class="ui">«Записать»</span> неактивна, пока клиент не выбран.
           </div>
         </li>
         <li>
           <div class="act">
-            Нажмите <span class="ui">«Book»</span> с пустой формой.
-          </div>
-          <div class="exp">
-            Под Name и Phone сообщения валидации, фокус на Name; модалка
-            остаётся.
-          </div>
-        </li>
-        <li>
-          <div class="act">
-            Откройте список <span class="ui">Time</span>, выберите другой слот
-            Маши. <span class="ui">Name</span> — <code>Клиент Первый</code>,
-            <span class="ui">Phone</span> — <code>9001234567</code> (страна RU),
-            <span class="ui">Note</span> — <code>первый визит</code>.
-            <span class="ui">«Book»</span>.
+            Откройте список <span class="ui">Время</span>, выберите другой слот
+            Маши. В <span class="ui">Клиент</span> начните вводить
+            <code class="in">Ира</code> и выберите клиента из списка (в строке
+            имя · телефон), <span class="ui">Заметка</span> —
+            <code class="in">первый визит</code>.
+            <span class="ui">«Записать»</span>.
           </div>
           <div class="exp">
             Модалка закрылась; в столбце Маши на выбранном времени появился блок
-            с текстом <code>Клиент Первый</code>, этот слот больше не свободен.
+            с именем клиента, этот слот больше не свободен.
+          </div>
+        </li>
+        <li>
+          <div class="act">
+            <span class="ui">«Новая запись»</span> →
+            <span class="ui">«+ Новый клиент»</span>.
+          </div>
+          <div class="exp">
+            Вместо поиска поля <span class="ui">Телефон</span> (выбор страны,
+            при русском интерфейсе РФ) и ниже <span class="ui">Имя</span>;
+            кнопка поменялась на <span class="ui">«Найти клиента в базе»</span>.
+            <span class="ui">«Записать»</span> неактивна.
+          </div>
+        </li>
+        <li>
+          <div class="act">
+            <span class="ui">Телефон</span>
+            <code class="in">9001234567</code> (страна RU),
+            <span class="ui">Имя</span> <code class="in">Клиент Первый</code>,
+            <span class="ui">«Записать»</span>.
+          </div>
+          <div class="exp">
+            Запись создана, блок «Клиент Первый» в столбце. (Телефон из сида,
+            например +79990000001, покажет вместо имени выбор «Кто это»: люди
+            этого номера и «Новый человек на этом номере».)
+          </div>
+        </li>
+        <li>
+          <div class="act">
+            Введите в <span class="ui">Телефон</span> неполный номер
+            <code class="in">900</code> и уйдите из поля.
+          </div>
+          <div class="exp">
+            <span class="ui">«Введите номер телефона целиком»</span>;
+            <span class="ui">«Записать»</span> неактивна.
           </div>
         </li>
         <li>
@@ -4116,7 +4168,8 @@
             Кликните мышью по пустому месту сетки в свободном времени Маши.
           </div>
           <div class="exp">
-            Открылась та же модалка, но в Time уже выбран слот под кликом.
+            Открылась та же модалка, но в <span class="ui">Время</span> уже
+            выбран слот под кликом.
           </div>
         </li>
         <li>
@@ -4128,21 +4181,25 @@
         <li>
           <div class="act">
             Откройте модалку, введите имя и закройте её крестиком / Escape,
-            затем попробуйте перейти на другую страницу.
+            затем перейдите на другую страницу.
           </div>
           <div class="exp">
-            Приложение предупреждает о несохранённом вводе (как в других
-            формах); пустую форму закрывает без вопросов.
+            Записать, что происходит (по коду предупреждения при уходе со
+            страницы нет: ввод только не даёт установленному приложению
+            перезагрузиться на новую версию); пустую форму закрывает без
+            вопросов.
           </div>
         </li>
         <li>
           <div class="act">
-            Перейдите в Week и выберите мастера без рабочих часов на этот период
-            (например, нового мастера без графика).
+            Перейдите в <span class="ui">Неделя</span> и выберите мастера без
+            рабочих часов (в сиде — Анна).
           </div>
           <div class="exp">
-            Свободного времени нет: кнопка <span class="ui">«New booking»</span>
-            неактивна, клик по сетке ничего не открывает.
+            Свободного времени нет: кнопка
+            <span class="ui">«Новая запись»</span> неактивна, клик по сетке
+            ничего не открывает; если окно уже открыто —
+            <span class="ui">«В этом промежутке нет свободного времени»</span>.
           </div>
         </li>
       </ol>
@@ -4156,83 +4213,91 @@
       <dl class="pre">
         <dt>Старт</dt>
         <dd>
-          Окно О, <code>/calendar</code>. У Петра в режиме Groups группа «Футбол
-          дети» (12 мест) на каждый день, начало через 2 часа, и группа «Йога»
-          (1 место) на каждый день, начало через 3 часа
+          Окно О, <code>/calendar</code>. У Петра в режиме «Группы» группа
+          «Футбол дети» (12 мест) и «Йога» (1 место). Сид: «Футбол дети» каждый
+          день в 17:00, «Йога» каждый день в 08:00 (завтрашняя занята Анной);
+          подберите время/день так, чтобы занятие было впереди
         </dd>
       </dl>
       <ol class="steps">
         <li>
-          <div class="act">Найдите в столбце Пётра блок «Футбол дети».</div>
+          <div class="act">Найдите в столбце Петра блок «Футбол дети».</div>
           <div class="exp">
-            Текст
-            <span class="ui">«Футбол дети: 12 of 12 free»</span> («свободно 12
-            из 12»).
+            Текст <span class="ui">«Футбол дети: свободно 12 из 12»</span>.
           </div>
         </li>
         <li>
           <div class="act">Нажмите на этот блок.</div>
           <div class="exp">
-            Модалка «Футбол дети», подзаголовок — дата и время занятия.
-            <span class="ui">«Free 12 of 12»</span>,
-            <span class="ui">«Nobody has booked yet»</span>, поле
-            <span class="ui">Client</span>, кнопка
-            <span class="ui">«New client»</span>, поле
-            <span class="ui">Note</span>, кнопки
-            <span class="ui">«Close»</span> и <span class="ui">«Add»</span>.
+            Модалка <span class="ui">«Футбол дети»</span>, подзаголовок — дата и
+            время занятия.
+            <span class="ui">«Свободно 12 из 12 · пока никто не записан»</span>,
+            поле <span class="ui">Клиент</span>, под ним
+            <span class="ui">«+ Новый клиент»</span>, поле
+            <span class="ui">Заметка</span>, кнопки
+            <span class="ui">«Закрыть»</span> и
+            <span class="ui">«Добавить»</span>; «Добавить» неактивна, пока
+            клиент не выбран.
           </div>
         </li>
         <li>
           <div class="act">
-            Нажмите <span class="ui">«New client»</span>: Phone —
-            <code>9007654321</code> (страна RU), Name —
-            <code>Клиент Второй</code>. Нажмите <span class="ui">«Add»</span>.
-            Кнопка неактивна, пока клиент не выбран или не заполнен.
+            Нажмите <span class="ui">«+ Новый клиент»</span>:
+            <span class="ui">Телефон</span>
+            <code class="in">9007654321</code> (страна RU),
+            <span class="ui">Имя</span> <code class="in">Клиент Второй</code>.
+            Нажмите <span class="ui">«Добавить»</span>.
           </div>
           <div class="exp">
-            Форма очистилась, в списке <span class="ui">Booked</span> — Клиент
-            Второй и его телефон, счёт <span class="ui">«Free 11 of 12»</span>.
-            После закрытия блок в сетке читается «свободно 11 из 12».
+            Форма очистилась, в списке <span class="ui">«Записаны»</span> —
+            карточка «Клиент Второй» с телефоном и стрелкой (ведёт в карточку
+            клиента), счёт <span class="ui">«Свободно 11 из 12»</span>. После
+            закрытия блок в сетке читается
+            <span class="ui">«Футбол дети: свободно 11 из 12»</span>.
           </div>
         </li>
         <li>
           <div class="act">
-            Нажмите «Йога» у Петра. В поле <span class="ui">Client</span>
-            выберите «Клиент Второй» из списка (или создайте нового через
-            <span class="ui">«New client»</span>), нажмите
-            <span class="ui">«Add»</span>.
+            Нажмите «Йога» у Петра (на день, где место свободно). В
+            <span class="ui">Клиент</span> выберите «Клиент Второй» из списка
+            (или создайте нового через
+            <span class="ui">«+ Новый клиент»</span>), нажмите
+            <span class="ui">«Добавить»</span>.
           </div>
           <div class="exp">
-            Счёт <span class="ui">«Free 0 of 1»</span>, форма пропала, вместо
-            неё <span class="ui">«Every place is taken.»</span>, кнопки
-            <span class="ui">«Add»</span> нет.
+            Счёт <span class="ui">«Свободно 0 из 1»</span>, форма пропала,
+            вместо неё <span class="ui">«Все места заняты.»</span>, кнопки
+            «Добавить» нет.
           </div>
         </li>
         <li>
           <div class="act">
             Сделайте так, чтобы «Футбол дети» уже начался. Откройте
-            <span class="ui">Schedule</span>, выберите Петра, режим
-            <span class="ui">Groups</span>, у «Футбол дети» нажмите
-            <span class="ui">«Change»</span> и поставьте время начала на 10
-            минут раньше текущего (по часам бизнеса, например сейчас 14:30 —
-            ставьте 14:20; конец оставьте позже текущего времени). Сохраните,
-            откройте <span class="ui">Calendar</span> и нажмите на сегодняшнее
-            занятие «Футбол дети» (не на завтрашнее).
+            <span class="ui">График</span>, выберите Петра, режим
+            <span class="ui">Группы</span>, у «Футбол дети» «Действия: Футбол
+            дети» → <span class="ui">«Изменить»</span> и поставьте
+            <span class="ui">Начало</span> на 10 минут раньше текущего (по часам
+            бизнеса, например сейчас 14:30 — ставьте 14:20; конец оставьте позже
+            текущего времени). Сохраните, откройте
+            <span class="ui">Календарь</span> и нажмите на сегодняшнее занятие
+            (не на завтрашнее).
           </div>
           <div class="exp">
-            Занятие уже идёт: вместо <span class="ui">«Add»</span> кнопка
-            <span class="ui">«Add someone who came»</span>.
+            Занятие уже идёт: вместо «Добавить» кнопка
+            <span class="ui">«Добавить пришедшего»</span>.
           </div>
         </li>
         <li>
           <div class="act">
-            Нажмите <span class="ui">«New client»</span>: Phone —
-            <code>9001112233</code> (страна RU), Name — <code>Пришедший</code>.
-            Нажмите <span class="ui">«Add someone who came»</span>.
+            <span class="ui">«+ Новый клиент»</span>:
+            <span class="ui">Телефон</span>
+            <code class="in">9001112233</code> (страна RU),
+            <span class="ui">Имя</span> <code class="in">Пришедший</code>.
+            Нажмите <span class="ui">«Добавить пришедшего»</span>.
           </div>
           <div class="exp">
             Клиент в списке. Если занятие было заполнено — счёт читается
-            <span class="ui">«All 12 taken, +1 over»</span>.
+            <span class="ui">«Все 12 заняты, +1 сверх»</span>.
           </div>
         </li>
       </ol>
