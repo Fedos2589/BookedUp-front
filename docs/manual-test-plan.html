@@ -742,9 +742,7 @@
         <span class="chip c-corner">корнер-кейс</span>
       </li>
       <li>
-        <a href="#t35"
-          >Запись: «When and with whom» → данные → «You are booked»</a
-        >
+        <a href="#t35">Запись: «Когда и к кому» → данные → «Вы записаны»</a>
         <span class="chip c-happy">основной</span>
       </li>
       <li>
@@ -796,11 +794,11 @@
         <span class="chip c-corner">корнер-кейс</span>
       </li>
       <li>
-        <a href="#t47">Запись «Any free master»</a>
+        <a href="#t47">Запись «Любой свободный мастер»</a>
         <span class="chip c-happy">основной</span>
       </li>
       <li>
-        <a href="#t48">Группа: места, «free X of N», заполненная группа</a>
+        <a href="#t48">Группа: места, «свободно X из N», заполненная группа</a>
         <span class="chip c-corner">корнер-кейс</span>
       </li>
       <li>
@@ -3764,9 +3762,7 @@
 
     <article class="tc" id="t35">
       <div class="hd">
-        <h3>
-          35. Запись к мастеру: «When and with whom» → данные → «You are booked»
-        </h3>
+        <h3>35. Запись к мастеру: «Когда и к кому» → данные → «Вы записаны»</h3>
         <span class="chip c-happy">основной</span>
       </div>
       <dl class="pre">
@@ -3779,26 +3775,35 @@
       <ol class="steps">
         <li>
           <div class="act">
-            Откройте <code>localhost:5173/book/yoga-plus-qa</code>.
+            Откройте <code class="in">localhost:5173/book/yoga-plus-qa</code>.
           </div>
           <div class="exp">
-            Название бизнеса «Студия Йога Плюс Центр» — мелкой серой строкой
-            сверху, без шапки кабинета и без требования входа. Заголовок шага
-            <span class="ui">«When and with whom»</span>, вокруг него нет синей
-            рамки. Поле <span class="ui">«Master»</span> со значением
-            <span class="ui">«Any free master»</span>; под ним полоса из 14 дней
-            (Day) и времена выбранного дня (Time); первый день со свободным
-            временем выбран сам. Внизу кнопка
-            <span class="ui">«Continue»</span>, недоступна до выбора времени.
-            Шага «Choose a master» больше нет.
+            Название бизнеса <span class="ui">«Студия Йога Плюс Центр»</span> —
+            мелкой серой строкой сверху, без шапки кабинета и без требования
+            входа. Заголовок шага <span class="ui">«Когда и к кому»</span>,
+            вокруг него нет синей рамки. Поле <span class="ui">Мастер</span> со
+            значением <span class="ui">«Любой свободный мастер»</span>; под ним
+            полоса дней (<span class="ui">День</span>): от сегодня и на 31 день
+            вперёд, последний день — сегодня + 31, дальше дней нет; и времена
+            выбранного дня (<span class="ui">Время</span>); первый день со
+            свободным временем выбран сам. Внизу кнопка
+            <span class="ui">«Продолжить»</span>, недоступна до выбора времени.
+            Шага выбора мастера отдельно нет.
           </div>
         </li>
         <li>
-          <div class="act">Откройте поле <span class="ui">«Master»</span>.</div>
+          <div class="act">Откройте поле <span class="ui">Мастер</span>.</div>
           <div class="exp">
-            В списке <span class="ui">«Any free master»</span>, «Анна», «Катя»,
-            «Маша Мастер», «Пётр». «Анна» серая, выбрать её нельзя, под ней
-            <span class="ui">«No free time in the next 2 weeks»</span>.
+            В списке <span class="ui">«Любой свободный мастер»</span>,
+            <span class="ui">«Анна»</span>, <span class="ui">«Катя»</span>,
+            <span class="ui">«Маша Мастер»</span>,
+            <span class="ui">«Пётр»</span>.
+            <span class="ui">«Анна»</span> серая, выбрать её нельзя, под ней
+            <span class="ui">«Нет свободного времени на 2 недели»</span>. Текст
+            про «2 недели» не совпадает с горизонтом в 31 день (он по коду
+            <code>booking.noFreeTime</code> «на 2 недели»):
+            <code>Записать</code>, нет ли свободного времени у Анны дальше двух
+            недель — расхождение вынесено в «Заметки исполнителей» плана.
           </div>
         </li>
         <li>
@@ -3806,8 +3811,8 @@
           <div class="exp">
             Список закрылся, времена сменились на Машины, адрес получил
             <code>?staff=…</code>; выбранные день и время сброшены. Кнопка
-            «Назад» браузера после этого не возвращает к «Any free master»
-            (выбор мастера заменяет адрес, а не добавляет шаг).
+            «Назад» браузера после этого не возвращает к «Любой свободный
+            мастер» (выбор мастера заменяет адрес, а не добавляет шаг).
           </div>
         </li>
         <li>
@@ -3823,83 +3828,93 @@
         </li>
         <li>
           <div class="act">
-            Выберите время, нажмите <span class="ui">«Continue»</span>.
+            Выберите время, нажмите <span class="ui">«Продолжить»</span>.
           </div>
           <div class="exp">
-            Шаг <span class="ui">«Your details»</span>: сверху серая карточка
-            без стрелки — в заголовке день недели, дата и время (например «Wed,
-            December 2 · 10:00–10:30»), под ним «Маша Мастер». Поля
-            <span class="ui">«Name»</span> и
-            <span class="ui">«Note (optional)»</span>, поля телефона нет; внизу
-            <span class="ui">«Confirm phone in Telegram»</span> (сессии клиента
-            нет).
+            Шаг <span class="ui">«Ваши данные»</span>: сверху серая карточка без
+            стрелки — в заголовке день недели, дата и время (например «ср, 2
+            декабря · 10:00–10:30»), под ним
+            <span class="ui">«Маша Мастер»</span>. Поля
+            <span class="ui">Имя</span> и
+            <span class="ui">«Комментарий (необязательно)»</span>, поля телефона
+            нет; внизу
+            <span class="ui">«Подтвердить телефон в Telegram»</span> (сессии
+            клиента нет).
           </div>
         </li>
         <li>
           <div class="act">
-            Нажмите <span class="ui">«Confirm phone in Telegram»</span> с пустым
-            <span class="ui">«Name»</span>.
+            Нажмите <span class="ui">«Подтвердить телефон в Telegram»</span> с
+            пустым <span class="ui">Имя</span>.
           </div>
-          <div class="exp">Ошибка под Name, курсор в нём; запроса не было.</div>
+          <div class="exp">
+            Ошибка под <span class="ui">Имя</span>, курсор в нём; запроса не
+            было.
+          </div>
         </li>
         <li>
           <div class="act">
-            В <span class="ui">«Name»</span> — <code>Ира</code>, нажмите
-            <span class="ui">«Confirm phone in Telegram»</span>.
+            <span class="ui">Имя</span> — <code class="in">Ира</code>, нажмите
+            <span class="ui">«Подтвердить телефон в Telegram»</span>.
           </div>
           <div class="exp">
             Под полями крупно четыре цифры, под ними серым
-            <span class="ui">«The bot will ask you to check this code»</span>;
-            рядом со спиннером
-            <span class="ui">«Waiting for confirmation…»</span>. Внизу синяя
-            кнопка на всю ширину <span class="ui">«Open Telegram»</span> (она
+            <span class="ui">«Бот попросит сверить этот код»</span>; рядом со
+            спиннером <span class="ui">«Ждём подтверждения…»</span>. Внизу синяя
+            кнопка на всю ширину <span class="ui">«Открыть Telegram»</span> (она
             ссылка: открывается в новой вкладке).
           </div>
         </li>
         <li>
           <div class="act">
-            Не нажимая «Open Telegram», подтвердите телефон: с настоящим ботом —
-            в Telegram (сценарий 60); с фиктивным — в терминале
-            <code>BookedUp-back</code>
-            <code>npm run qa -- confirm +79990000003</code>.
+            Не нажимая <span class="ui">«Открыть Telegram»</span>, подтвердите
+            телефон: с настоящим ботом — в Telegram (сценарий 60); с фиктивным —
+            в терминале <code>BookedUp-back</code>
+            <code class="in">npm run qa -- confirm +79990000003</code>.
           </div>
           <div class="exp">
             Терминал пишет тот же код, что на странице. Через пару секунд на
-            странице <span class="ui">«Phone»</span> +7 999 000 00 03, ссылка
-            <span class="ui">«Not your number?»</span>, кнопка
-            <span class="ui">«Book»</span>; имя «Ира» на месте.
+            странице <span class="ui">«Телефон»</span>
+            <code>+7 999 000 00 03</code>, ссылка
+            <span class="ui">«Не ваш номер?»</span>, кнопка
+            <span class="ui">«Записаться»</span>; имя «Ира» на месте.
           </div>
         </li>
         <li>
-          <div class="act">Нажмите <span class="ui">«Book»</span>.</div>
+          <div class="act">Нажмите <span class="ui">«Записаться»</span>.</div>
           <div class="exp">
             Экран: зелёный кружок с галочкой, заголовок
-            <span class="ui">«You are booked»</span>. Под ним большая серая
-            карточка: день словами (например «Wednesday, December 2»), крупно
-            время «10:00–10:30», серым «Маша Мастер»; под чертой
-            <span class="ui">«Booked on +7 999 000 00 03»</span> и в конце
-            <span class="ui">«Open booking»</span> со стрелкой. Вся карточка —
+            <span class="ui">«Вы записаны»</span>. Под ним большая серая
+            карточка: день словами (например «среда, 2 декабря»), крупно время
+            «10:00–10:30», серым «Маша Мастер»; под чертой
+            <span class="ui">«Запись на номер +7 999 000-00-03»</span> и в конце
+            <span class="ui">«Открыть запись»</span> со стрелкой. Вся карточка —
             одна ссылка. Под карточкой
-            <span class="ui">«Use the link to move or cancel the booking.»</span
-            >, кнопка <span class="ui">«Copy link»</span>;
-            <span class="ui">«Share»</span> — только в браузере, который умеет
-            делиться (телефон, Safari), в Chrome на компьютере её нет. Названия
-            бизнеса на этом экране нет.
+            <span class="ui"
+              >«По ссылке можно перенести или отменить запись.»</span
+            >, кнопка <span class="ui">«Скопировать ссылку»</span>;
+            <span class="ui">«Поделиться»</span> — только в браузере, который
+            умеет делиться (телефон, Safari), в Chrome на компьютере её может не
+            быть. Ниже блок
+            <span class="ui">«Напоминание о записи»</span> (сценарий 56).
+            Названия бизнеса на этом экране нет.
           </div>
         </li>
         <li>
-          <div class="act">Нажмите <span class="ui">«Copy link»</span>.</div>
+          <div class="act">
+            Нажмите <span class="ui">«Скопировать ссылку»</span>.
+          </div>
           <div class="exp">
-            На 2 секунды подпись <span class="ui">«Copied»</span> с галочкой,
-            затем снова <span class="ui">«Copy link»</span>. Всплывающего
-            уведомления нет. Вставьте из буфера в адресную строку — открывается
-            страница записи (сценарий 49).
+            На 2 секунды подпись <span class="ui">«Скопировано»</span> с
+            галочкой, затем снова <span class="ui">«Скопировать ссылку»</span>.
+            Всплывающего уведомления нет. Вставьте из буфера в адресную строку —
+            открывается страница записи (сценарий 49).
           </div>
         </li>
         <li>
           <div class="act">Вернитесь и нажмите карточку.</div>
           <div class="exp">
-            Открылась та же страница записи (адрес …/manage/…).
+            Открылась та же страница записи (адрес <code>…/manage/…</code>).
           </div>
         </li>
         <li>
@@ -3911,21 +3926,24 @@
         </li>
         <li>
           <div class="act">
-            В окне О (владелец owner.qa@example.com) откройте календарь на этот
+            В окне О (<code class="in">owner.qa@example.com</code> /
+            <code class="in">qa-pass-1234</code>) откройте календарь на этот
             день.
           </div>
           <div class="exp">
-            В колонке Маши запись «Ира» с телефоном, статус Booked.
+            В колонке Маши запись «Ира» (блок со временем), по клику в модалке
+            телефон и тег <span class="ui">«Записан»</span>.
           </div>
         </li>
         <li>
           <div class="act">
-            Обновите <code>localhost:5173/book/yoga-plus-qa</code> в окне Б.
+            Обновите <code class="in">localhost:5173/book/yoga-plus-qa</code> в
+            окне Б.
           </div>
           <div class="exp">
-            Над полем <span class="ui">«Master»</span> заголовок
-            <span class="ui">«My bookings»</span> и карточка этой записи со
-            стрелкой: например «Wed, December 2 · 10:00», под ним «Маша Мастер»
+            Над полем <span class="ui">Мастер</span> заголовок
+            <span class="ui">«Мои записи»</span> и карточка этой записи со
+            стрелкой: например «ср, 2 декабря · 10:00», под ним «Маша Мастер»
             (сценарий 62).
           </div>
         </li>
@@ -4817,26 +4835,29 @@
 
     <article class="tc" id="t47">
       <div class="hd">
-        <h3>47. Запись «Any free master»</h3>
+        <h3>47. Запись «Любой свободный мастер»</h3>
         <span class="chip c-happy">основной</span>
       </div>
       <dl class="pre">
         <dt>Старт</dt>
         <dd>
-          Окно Б, <code>localhost:5173/book/yoga-plus-qa</code>; клиент вошёл с
-          номером без записей (сценарий 35 или
-          <code>npm run qa -- confirm +79990000003</code>)
+          Окно Б, <code class="in">localhost:5173/book/yoga-plus-qa</code>;
+          клиент вошёл с номером без записей (сценарий 35 или
+          <code class="in">npm run qa -- confirm +79990000003</code>)
         </dd>
       </dl>
       <ol class="steps">
         <li>
           <div class="act">
-            Откройте страницу; в поле <span class="ui">«Master»</span> оставьте
-            <span class="ui">«Any free master»</span>, выберите будний день.
+            Откройте страницу; в поле <span class="ui">Мастер</span> оставьте
+            <span class="ui">«Любой свободный мастер»</span>, выберите будний
+            день.
           </div>
           <div class="exp">
-            В Time под каждым временем вторая строка с именем мастера; времена
-            Маши и Кати, без групп Петра и без полных.
+            Времена часов Маши и Кати слиты в одну кнопку на время (без имени
+            мастера); без полных; свободные групповые занятия Петра идут
+            отдельными кнопками с подписью «название · мастер · свободно X из
+            N».
           </div>
         </li>
         <li>
@@ -4849,11 +4870,11 @@
         </li>
         <li>
           <div class="act">
-            Выберите такое время, <span class="ui">«Continue»</span>, имя
-            <code>Олег</code>, <span class="ui">«Book»</span>.
+            Выберите такое время, <span class="ui">«Продолжить»</span>, имя
+            <code class="in">Олег</code>, <span class="ui">«Записаться»</span>.
           </div>
           <div class="exp">
-            <span class="ui">«You are booked»</span>: в карточке назван мастер,
+            <span class="ui">«Вы записаны»</span>: в карточке назван мастер,
             которому досталось время.
           </div>
         </li>
@@ -4864,13 +4885,14 @@
         <li>
           <div class="act">
             Займите в календаре окна О все свободные будущие времена Маши и Кати
-            (или временно уберите их часы в Schedule) и обновите страницу
+            (или временно уберите их часы в «Графике») и обновите страницу
             записи.
           </div>
           <div class="exp">
-            В поле <span class="ui">«Master»</span> нет
-            <span class="ui">«Any free master»</span>; выбран сам первый мастер,
-            у которого есть время (Пётр). Верните часы или запустите сид заново.
+            В поле <span class="ui">Мастер</span> нет
+            <span class="ui">«Любой свободный мастер»</span>; выбран сам первый
+            мастер, у которого есть время (Пётр). Верните часы или запустите сид
+            заново.
           </div>
         </li>
       </ol>
@@ -4878,47 +4900,55 @@
 
     <article class="tc" id="t48">
       <div class="hd">
-        <h3>48. Группа: места, «free X of N», заполненная группа</h3>
+        <h3>48. Группа: места, «свободно X из N», заполненная группа</h3>
         <span class="chip c-corner">корнер-кейс</span>
       </div>
       <dl class="pre">
         <dt>Старт</dt>
         <dd>
-          Окно Б, <code>localhost:5173/book/yoga-plus-qa</code>; сид: у Петра
-          «Йога» (1 место, каждый день 08:00, завтрашняя уже занята) и «Футбол
-          дети» (12 мест, 17:00)
+          Окно Б, <code class="in">localhost:5173/book/yoga-plus-qa</code>; сид:
+          у Петра «Йога» (1 место, каждый день 08:00, завтрашняя уже занята) и
+          «Футбол дети» (12 мест, 17:00)
         </dd>
       </dl>
       <ol class="steps">
         <li>
           <div class="act">
-            В поле <span class="ui">«Master»</span> выберите
+            В поле <span class="ui">Мастер</span> выберите
             <span class="ui">«Пётр»</span>, затем завтрашний день.
           </div>
           <div class="exp">
-            08:00 «Йога» с пометкой <span class="ui">«full»</span> — недоступно;
-            17:00 «Футбол дети» — <span class="ui">«free 12 of 12»</span>.
+            08:00 «Йога» с пометкой <span class="ui">«мест нет»</span> —
+            недоступно; 17:00 «Футбол дети» —
+            <span class="ui">«свободно 12 из 12»</span>.
           </div>
         </li>
         <li>
           <div class="act">Выберите послезавтра.</div>
-          <div class="exp">«Йога» — <span class="ui">«free 1 of 1»</span>.</div>
+          <div class="exp">
+            «Йога» — <span class="ui">«свободно 1 из 1»</span>.
+          </div>
         </li>
         <li>
           <div class="act">
-            Запишитесь на «Футбол дети» (имя <code>Анна</code>; телефон
-            подтверждён, сценарий 35), вернитесь на страницу записи Петра в
-            новой вкладке.
+            Запишитесь на «Футбол дети» (имя <code class="in">Анна</code>;
+            телефон подтверждён, сценарий 35), вернитесь на страницу записи
+            Петра в новой вкладке.
           </div>
           <div class="exp">
-            Этот «Футбол дети» — <span class="ui">«free 11 of 12»</span>.
+            Этот «Футбол дети» — <span class="ui">«свободно 11 из 12»</span>.
           </div>
         </li>
         <li>
           <div class="act">
-            Выберите в поле <span class="ui">«Any free master»</span>.
+            Выберите в поле <span class="ui">Мастер</span>
+            <span class="ui">«Любой свободный мастер»</span>.
           </div>
-          <div class="exp">Групповых времён среди времён нет.</div>
+          <div class="exp">
+            Среди времён есть свободные групповые занятия, каждое отдельно с
+            названием группы, мастером Петром и «свободно X из N»; полные
+            («Йога» завтра) не показываются.
+          </div>
         </li>
       </ol>
     </article>
@@ -6156,36 +6186,37 @@
 
     <article class="tc" id="t68">
       <div class="hd">
-        <h3>
-          68. Старые адреса страницы записи: <code>?staff=</code> и без него
-        </h3>
+        <h3>68. Старые адреса страницы записи: ?staff= и без него</h3>
         <span class="chip c-corner">корнер-кейс</span>
       </div>
       <dl class="pre">
         <dt>Старт</dt>
         <dd>
-          Окно Б; данные из сида. Id Петра — в окне О: Schedule → Пётр, или
+          Окно Б; данные из сида. Id Петра — в окне О: «График» → Пётр, или
           <code>GET /api/public/businesses/yoga-plus-qa</code> (поле
-          <code>masters</code>).
+          <code>masters</code>)
         </dd>
       </dl>
       <ol class="steps">
         <li>
           <div class="act">
             Откройте
-            <code>localhost:5173/book/yoga-plus-qa?staff=&lt;id Петра&gt;</code>
+            <code class="in"
+              >localhost:5173/book/yoga-plus-qa?staff=&lt;id Петра&gt;</code
+            >
             (так выглядели ссылки на шаг мастера до объединения шагов).
           </div>
           <div class="exp">
-            Сразу шаг <span class="ui">«When and with whom»</span>, в поле
-            <span class="ui">«Master»</span> выбран «Пётр», времена — его
-            группы. Шага выбора мастера нет.
+            Сразу шаг <span class="ui">«Когда и к кому»</span>, в поле
+            <span class="ui">Мастер</span> выбран
+            <span class="ui">«Пётр»</span>, времена — его группы. Шага выбора
+            мастера нет.
           </div>
         </li>
         <li>
           <div class="act">
-            Добавьте к адресу <code>&amp;day=</code> с датой послезавтра
-            (<code>ГГГГ-ММ-ДД</code>).
+            Добавьте к адресу <code class="in">&amp;day=</code> с датой
+            послезавтра (ГГГГ-ММ-ДД).
           </div>
           <div class="exp">Выбран Пётр и этот день.</div>
         </li>
@@ -6196,17 +6227,18 @@
           </div>
           <div class="exp">
             Ошибки нет: выбран мастер по умолчанию (<span class="ui"
-              >«Any free master»</span
+              >«Любой свободный мастер»</span
             >).
           </div>
         </li>
         <li>
           <div class="act">
-            Откройте <code>localhost:5173/book/yoga-plus-qa</code> без
+            Откройте
+            <code class="in">localhost:5173/book/yoga-plus-qa</code> без
             параметров.
           </div>
           <div class="exp">
-            Тот же шаг, выбран <span class="ui">«Any free master»</span>.
+            Тот же шаг, выбран <span class="ui">«Любой свободный мастер»</span>.
           </div>
         </li>
       </ol>
