@@ -1937,90 +1937,101 @@
       <dl class="pre">
         <dt>Старт</dt>
         <dd>
-          Окно М (Маша), <code>/schedule</code>, режим
-          <span class="ui">One-to-one</span>
+          Окно М (Маша, <code class="in">master.qa@example.com</code> /
+          <code class="in">qa-pass-1234</code>), <code>/schedule</code>, режим
+          <span class="ui">Индивидуальные клиенты</span>; график пустой (после
+          сценария 10: на сиде у Маши уже есть часы 09–21, тогда шаги 2–5
+          правьте относительно них)
         </dd>
       </dl>
       <ol class="steps">
         <li>
           <div class="act">Посмотрите на страницу.</div>
           <div class="exp">
-            Вкладки <span class="ui">One-to-one</span> (выбрана) и
-            <span class="ui">Groups</span>; раздел
-            <span class="ui">Weekly hours</span>: 7 дней с
-            <span class="ui">Monday</span> по <span class="ui">Sunday</span>, у
-            каждого чекбокс <span class="ui">Working</span>;
-            <span class="ui">Booking step</span> с вариантами
-            <span class="ui">10 min … 60 min</span>; кнопки
-            <span class="ui">«Save»</span> и
-            <span class="ui">«Cancel»</span> неактивны. Ниже разделы
-            <span class="ui">Separate dates</span> и
-            <span class="ui">Time off</span>.
+            Заголовок <span class="ui">«График»</span>, вкладки
+            <span class="ui">«Тип графика»</span>:
+            <span class="ui">Индивидуальные клиенты</span> (выбрана) и
+            <span class="ui">Группы</span>; раздел
+            <span class="ui">«Часы работы по неделе»</span>:
+            <span class="ui">«Шаг записи»</span> с вариантами
+            <span class="ui">10 мин</span>, <span class="ui">15 мин</span>,
+            <span class="ui">20 мин</span>, <span class="ui">30 мин</span>,
+            <span class="ui">45 мин</span>, <span class="ui">60 мин</span>; семь
+            дней с <span class="ui">Понедельник</span> по
+            <span class="ui">Воскресенье</span> (на телефоне
+            <span class="ui">Пн</span>…<span class="ui">Вс</span>), у каждого
+            переключатель <span class="ui">«Работаю»</span> (выключен) и подпись
+            <span class="ui">«Выходной»</span>; кнопки
+            <span class="ui">«Сохранить»</span> и
+            <span class="ui">«Отменить»</span> неактивны. Ниже разделы
+            <span class="ui">«Отдельные даты»</span> и
+            <span class="ui">«Отпуск и выходные»</span>.
           </div>
         </li>
         <li>
-          <div class="act">
-            Отметьте <span class="ui">Working</span> у Monday.
-          </div>
+          <div class="act">Включите переключатель у понедельника.</div>
           <div class="exp">
-            Появился интервал <code>09:00 – 18:00</code> и кнопка
-            <span class="ui">«+ Interval»</span>; Save и Cancel стали активны.
+            Появился интервал 09:00 – 18:00, справа корзина и «+» (подсказки
+            <span class="ui">«Убрать этот интервал»</span> и
+            <span class="ui">«Добавить ещё один интервал (после перерыва)»</span
+            >); <span class="ui">«Сохранить»</span> и
+            <span class="ui">«Отменить»</span> стали активны.
           </div>
         </li>
         <li>
-          <div class="act">
-            Поменяйте конец на <code>13:00</code> и нажмите
-            <span class="ui">«+ Interval»</span>.
-          </div>
+          <div class="act">Поменяйте конец на 13:00 и нажмите «+».</div>
           <div class="exp">
             Второй интервал начинается после первого (с 13:00) длиной 2 часа:
-            <code>13:00 – 15:00</code>.
+            13:00 – 15:00; «+» теперь только у последней строки.
           </div>
         </li>
         <li>
           <div class="act">
-            Поменяйте второй интервал на <code>14:00 – 19:00</code>. Отметьте
-            Tuesday–Friday (по умолчанию 09:00–18:00). В Booking step выберите
-            <span class="ui">60 min</span>. Нажмите
-            <span class="ui">«Save»</span>.
+            Поменяйте второй интервал на 14:00 – 19:00. Включите вторник–пятницу
+            (по умолчанию 09:00–18:00). В
+            <span class="ui">«Шаг записи»</span> выберите
+            <span class="ui">60 мин</span>. Нажмите
+            <span class="ui">«Сохранить»</span>.
           </div>
           <div class="exp">
-            Спиннер на Save, поля на время запроса заблокированы; затем Save и
-            Cancel снова неактивны.
+            Спиннер на кнопке, поля на время запроса заблокированы; затем
+            <span class="ui">«Сохранить»</span> и
+            <span class="ui">«Отменить»</span> снова неактивны.
           </div>
         </li>
         <li>
           <div class="act">Обновите страницу.</div>
           <div class="exp">
-            Всё сохранилось: Monday два интервала, Tue–Fri по одному, шаг 60
-            min.
+            Всё сохранилось: понедельник — два интервала, вторник–пятница по
+            одному, шаг 60 мин.
           </div>
         </li>
         <li>
           <div class="act">
-            Удалите крестиком (<span class="ui">«Monday: remove interval»</span
+            Удалите корзиной (<span class="ui"
+              >«Понедельник: убрать интервал»</span
             >) оба интервала понедельника.
           </div>
           <div class="exp">
-            После удаления последнего интервала галочка Working у Monday
-            снимается сама.
+            После удаления последнего интервала переключатель понедельника
+            выключается сам, появляется «Выходной».
           </div>
         </li>
         <li>
-          <div class="act">Нажмите <span class="ui">«Cancel»</span>.</div>
+          <div class="act">Нажмите <span class="ui">«Отменить»</span>.</div>
           <div class="exp">
             Понедельник вернулся к сохранённому виду, кнопки неактивны.
           </div>
         </li>
         <li>
           <div class="act">
-            Сделайте Sunday рабочим с интервалом <code>22:00 – 02:00</code> и
-            сохраните.
+            Включите воскресенье, интервал 22:00 – 02:00 и сохраните.
           </div>
           <div class="exp">
-            Записать результат: интервал через полночь либо принимается (до
-            02:00 понедельника), либо ошибка
-            <span class="ui">«The end must be after the start»</span>.
+            Интервал, закончившийся раньше начала, читается как окно до утра
+            следующего дня: ошибки нет, сохраняется, после перезагрузки снова
+            22:00 – 02:00 (воскресная ночь не пересекается с понедельником, пока
+            у понедельника нет интервала с 00:00 до 02:00).
           </div>
         </li>
       </ol>
@@ -2034,78 +2045,90 @@
       <dl class="pre">
         <dt>Старт</dt>
         <dd>
-          Окно М, <code>/schedule</code>, One-to-one, недельные часы из сценария
-          11 сохранены
+          Окно М, <code>/schedule</code>,
+          <span class="ui">Индивидуальные клиенты</span>, недельные часы из
+          сценария 11 сохранены
         </dd>
       </dl>
       <ol class="steps">
         <li>
           <div class="act">
-            Посмотрите на раздел <span class="ui">Separate dates</span>.
+            Посмотрите на раздел <span class="ui">«Отдельные даты»</span>.
           </div>
           <div class="exp">
             <span class="ui"
-              >«No separate dates. Add one to change a single day.»</span
+              >«Отдельных дат нет. Добавьте, чтобы изменить один день.»</span
             >
-            и кнопка <span class="ui">«+ Date»</span>.
+            и кнопка <span class="ui">«Добавить дату»</span> под ним.
           </div>
         </li>
         <li>
-          <div class="act">Нажмите <span class="ui">«+ Date»</span>.</div>
+          <div class="act">
+            Нажмите <span class="ui">«Добавить дату»</span>.
+          </div>
           <div class="exp">
-            Модалка <span class="ui">«Add a date»</span>: поле
-            <span class="ui">Date</span>, строка <span class="ui">Day</span> с
-            отмеченным Working и интервалом 09:00–18:00,
-            <span class="ui">Booking step</span>, кнопки
-            <span class="ui">Cancel</span>/<span class="ui">Save</span>.
+            Модалка <span class="ui">«Добавить дату»</span>: поле
+            <span class="ui">Дата</span>, группа <span class="ui">День</span> с
+            включённым <span class="ui">«Работаю»</span> и интервалом 09:00 –
+            18:00, <span class="ui">«Шаг записи»</span>, кнопки
+            <span class="ui">«Отменить»</span> и
+            <span class="ui">«Сохранить»</span>.
           </div>
         </li>
         <li>
-          <div class="act">Откройте календарь в поле Date.</div>
+          <div class="act">
+            Откройте календарь в поле <span class="ui">Дата</span>.
+          </div>
           <div class="exp">
             Дни раньше сегодняшнего (по поясу бизнеса) неактивны.
           </div>
         </li>
         <li>
           <div class="act">
-            Выберите ближайший четверг, интервал <code>10:00 – 14:00</code>,
-            <span class="ui">«Save»</span>.
+            Выберите ближайший четверг, интервал 10:00 – 14:00,
+            <span class="ui">«Сохранить»</span>.
           </div>
           <div class="exp">
-            Модалка закрыта; в списке строка с датой четверга и
-            <code>10:00–14:00</code>, кнопки <span class="ui">«Change»</span> и
-            <span class="ui">«Delete»</span>.
+            Модалка закрыта; в списке строка с датой четверга и «10:00–14:00»,
+            кнопки <span class="ui">«Изменить»</span> и
+            <span class="ui">«Удалить»</span>.
           </div>
         </li>
         <li>
           <div class="act">
-            Добавьте ещё одну дату — ближайшую пятницу — и снимите галочку
-            Working.
+            Добавьте ещё одну дату — ближайшую пятницу — и выключите
+            <span class="ui">«Работаю»</span>.
           </div>
           <div class="exp">
-            Booking step исчез; после Save в списке пятница с
-            <span class="ui">«Day off»</span>.
+            <span class="ui">«Шаг записи»</span> исчез; после
+            <span class="ui">«Сохранить»</span> в списке пятница с
+            <span class="ui">«Выходной»</span>.
           </div>
         </li>
         <li>
           <div class="act">
-            У четверга нажмите <span class="ui">«Change»</span>.
+            У четверга нажмите <span class="ui">«Изменить»</span>.
           </div>
           <div class="exp">
-            Модалка <span class="ui">«Change a date»</span>, поле даты
-            неактивно, интервал 10:00–14:00. Поменяйте на 11:00–15:00, Save — в
-            списке новое время.
+            Модалка <span class="ui">«Изменить дату»</span>, поле даты
+            неактивно, интервал 10:00–14:00. Поменяйте на 11:00–15:00,
+            <span class="ui">«Сохранить»</span> — в списке новое время.
           </div>
         </li>
         <li>
           <div class="act">
-            У пятницы нажмите <span class="ui">«Delete»</span>.
+            У пятницы нажмите <span class="ui">«Удалить»</span>.
           </div>
           <div class="exp">
-            Диалог <span class="ui">«Delete this date?»</span> с датой, кнопки
-            <span class="ui">«Cancel»</span> и <span class="ui">«Delete»</span>.
-            После Delete пятница пропала.
+            Диалог <span class="ui">«Удалить эту дату?»</span> с датой, кнопки
+            отмены и <span class="ui">«Удалить»</span>.
           </div>
+        </li>
+        <li>
+          <div class="act">
+            Нажмите <span class="ui">«Удалить»</span> в диалоге.
+          </div>
+          <div class="exp">Пятница пропала.</div>
         </li>
       </ol>
     </article>
@@ -2122,30 +2145,34 @@
       <ol class="steps">
         <li>
           <div class="act">
-            В разделе <span class="ui">Time off</span> посмотрите текст.
+            В разделе <span class="ui">«Отпуск и выходные»</span> посмотрите
+            текст.
           </div>
           <div class="exp">
-            <span class="ui">«No time off planned.»</span> и кнопка
-            <span class="ui">«+ Time off»</span>.
-          </div>
-        </li>
-        <li>
-          <div class="act">Нажмите <span class="ui">«+ Time off»</span>.</div>
-          <div class="exp">
-            Модалка <span class="ui">«Add time off»</span>, поля
-            <span class="ui">«Days off (from – to)»</span> и
-            <span class="ui">«Note (optional)»</span>.
+            <span class="ui">«Отпусков не запланировано.»</span> и кнопка
+            <span class="ui">«Добавить отпуск»</span>.
           </div>
         </li>
         <li>
           <div class="act">
-            Выберите диапазон с 1 по 5 декабря, заметка <code>Отпуск</code>,
-            <span class="ui">«Save»</span>.
+            Нажмите <span class="ui">«Добавить отпуск»</span>.
           </div>
           <div class="exp">
-            В списке строка с диапазоном 1–5 декабря,
-            <span class="ui">Отпуск</span> и кнопка
-            <span class="ui">«Delete»</span>.
+            Модалка <span class="ui">«Добавить отпуск»</span>, поля
+            <span class="ui">«Дни отсутствия (с – по)»</span> и
+            <span class="ui">«Заметка (необязательно)»</span>.
+          </div>
+        </li>
+        <li>
+          <div class="act">
+            Выберите диапазон: с даты через неделю на 5 дней (например,
+            15–19-е), заметка <code class="in">Отпуск</code>,
+            <span class="ui">«Сохранить»</span>.
+          </div>
+          <div class="exp">
+            В списке строка с диапазоном (от первого до последнего выбранного
+            дня), <span class="ui">Отпуск</span> и кнопка
+            <span class="ui">«Удалить»</span>.
           </div>
         </li>
         <li>
@@ -2153,22 +2180,25 @@
             Добавьте отгул на один день — завтра, без заметки.
           </div>
           <div class="exp">
-            Вторая строка без заметки; список по возрастанию даты.
+            Вторая строка без заметки; список по возрастанию даты (завтрашний
+            выше).
           </div>
         </li>
         <li>
           <div class="act">
-            Переключитесь на вкладку <span class="ui">Groups</span>.
+            Переключите вкладку <span class="ui">«Тип графика»</span> на
+            <span class="ui">Группы</span>.
           </div>
           <div class="exp">
-            Раздел Time off со всеми отгулами остаётся и в режиме групп.
+            Раздел «Отпуск и выходные» со всеми отгулами остаётся и в режиме
+            групп. Верните режим.
           </div>
         </li>
         <li>
           <div class="act">
-            Удалите однодневный отгул (<span class="ui">«Delete»</span> →
-            <span class="ui">«Delete this time off?»</span> →
-            <span class="ui">«Delete»</span>).
+            Удалите однодневный отгул (<span class="ui">«Удалить»</span> →
+            <span class="ui">«Удалить этот отпуск?»</span> →
+            <span class="ui">«Удалить»</span>).
           </div>
           <div class="exp">Строка пропала.</div>
         </li>
@@ -3099,19 +3129,29 @@
       </div>
       <dl class="pre">
         <dt>Старт</dt>
-        <dd>Окно О, <code>/schedule</code>, любой мастер в One-to-one</dd>
+        <dd>
+          Окно О, <code class="in">owner.qa@example.com</code> /
+          <code class="in">qa-pass-1234</code>, <code>/schedule</code>, любой
+          мастер в режиме <span class="ui">Индивидуальные клиенты</span>
+        </dd>
       </dl>
       <ol class="steps">
         <li>
-          <div class="act">У Monday поставьте интервал 09:00–09:00, Save.</div>
+          <div class="act">
+            У понедельника поставьте интервал 09:00–09:00,
+            <span class="ui">«Сохранить»</span>.
+          </div>
           <div class="exp">
             У интервала
-            <span class="ui">«The end must be after the start»</span>, фокус на
+            <span class="ui">«Конец должен быть позже начала»</span>, фокус на
             нём, запроса нет.
           </div>
         </li>
         <li>
-          <div class="act">У Monday поставьте интервал 18:00–09:00, Save.</div>
+          <div class="act">
+            У понедельника поставьте интервал 18:00–09:00,
+            <span class="ui">«Сохранить»</span>.
+          </div>
           <div class="exp">
             Ошибки нет: конец раньше начала читается как следующий день, это
             ночное окно. Запрос ушёл, после перезагрузки интервал снова
@@ -3123,38 +3163,39 @@
             Сделайте два интервала понедельника 09:00–13:00 и 12:00–15:00.
           </div>
           <div class="exp">
-            У второго <span class="ui">«Overlaps another interval»</span>.
+            У второго
+            <span class="ui">«Пересекается с другим интервалом»</span>.
           </div>
         </li>
         <li>
           <div class="act">
-            Интервал 09:00–09:30 при Booking step
-            <span class="ui">60 min</span>.
+            Интервал 09:00–09:30 при шаге <span class="ui">60 мин</span>.
           </div>
           <div class="exp">
-            <span class="ui"
-              >«The booking step is longer than the interval»</span
-            >; при смене шага на 30 min ошибка пропадает сразу.
+            <span class="ui">«Шаг записи длиннее интервала»</span>; при смене
+            шага на <span class="ui">30 мин</span> ошибка пропадает сразу.
           </div>
         </li>
         <li>
           <div class="act">
-            Отметьте Working у Tuesday и удалите его интервал так, чтобы день
-            остался рабочим (если галочка снимается сама — записать и пропустить
-            шаг).
+            Включите вторник и удалите его единственный интервал корзиной.
           </div>
           <div class="exp">
-            <span class="ui">«Add an interval or mark the day off»</span>.
+            Переключатель вторника выключается сам, ошибки
+            <span class="ui">«Добавьте интервал или отметьте выходной»</span>
+            руками не получить (правило покрыто
+            <code>weekSchema.test.ts</code>).
           </div>
         </li>
         <li>
           <div class="act">
-            Измените поле и, не сохраняя, нажмите <span class="ui">Team</span> в
-            навигации.
+            Измените поле и, не сохраняя, нажмите
+            <span class="ui">Команда</span> (или любой другой пункт) в меню.
           </div>
           <div class="exp">
             Записать: предупреждает ли приложение о несохранённых изменениях или
-            молча уходит.
+            молча уходит (по умолчанию уходит; установленное приложение не
+            обновится, пока введено).
           </div>
         </li>
       </ol>
@@ -3168,41 +3209,50 @@
       <dl class="pre">
         <dt>Старт</dt>
         <dd>
-          Окно М, <code>/schedule</code>, One-to-one, в Separate dates есть
-          четверг из сценария 12
+          Окно М, <code>/schedule</code>,
+          <span class="ui">Индивидуальные клиенты</span>, в «Отдельных датах»
+          есть четверг из сценария 12
         </dd>
       </dl>
       <ol class="steps">
         <li>
-          <div class="act"><span class="ui">«+ Date»</span>, сразу Save.</div>
-          <div class="exp">У даты <span class="ui">«Pick a date»</span>.</div>
-        </li>
-        <li>
-          <div class="act">Выберите тот же четверг, Save.</div>
+          <div class="act">
+            <span class="ui">«Добавить дату»</span>, сразу
+            <span class="ui">«Сохранить»</span>.
+          </div>
           <div class="exp">
-            <span class="ui"
-              >«This date is already in the list. Change it there.»</span
-            >
+            У поля <span class="ui">Дата</span>
+            <span class="ui">«Выберите дату»</span>.
           </div>
         </li>
         <li>
           <div class="act">
-            Откройте <span class="ui">«+ Date»</span> около полуночи по поясу
-            бизнеса, выберите сегодня и сохраните после полуночи.
+            Выберите тот же четверг, <span class="ui">«Сохранить»</span>.
           </div>
           <div class="exp">
-            <span class="ui">«This date is in the past»</span> у поля даты.
+            <span class="ui">«Эта дата уже в списке. Измените её там.»</span>
+          </div>
+        </li>
+        <li>
+          <div class="act">
+            Откройте <span class="ui">«Добавить дату»</span> около полуночи по
+            поясу бизнеса, выберите сегодня и сохраните после полуночи.
+          </div>
+          <div class="exp">
+            <span class="ui">«Эта дата уже прошла»</span> у поля даты; если окно
+            «Изменить дату» открыто на уже прошедшей дате —
+            <span class="ui">«Эта дата уже прошла, её нельзя изменить.»</span>
             (Можно имитировать: бизнес в поясе, где скоро полночь — см. сценарий
             34.)
           </div>
         </li>
         <li>
           <div class="act">
-            <span class="ui">«+ Time off»</span>, выберите только начало
-            диапазона, Save.
+            <span class="ui">«Добавить отпуск»</span>, выберите только начало
+            диапазона, <span class="ui">«Сохранить»</span>.
           </div>
           <div class="exp">
-            <span class="ui">«Pick the first and the last day»</span>.
+            <span class="ui">«Выберите первый и последний день»</span>.
           </div>
         </li>
         <li>
@@ -3211,7 +3261,8 @@
         </li>
         <li>
           <div class="act">
-            Отгул, пересекающий существующий (2–3 декабря при 1–5 декабря).
+            Отпуск, пересекающий существующий (например, 2–3-го дня при
+            существующем 1–5-м этого же месяца).
           </div>
           <div class="exp">Записать: сохраняется или ошибка.</div>
         </li>
