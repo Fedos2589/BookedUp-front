@@ -823,7 +823,7 @@
       </li>
       <li>
         <a href="#t54"
-          >Страница записи на телефоне 390px, с клавиатурой и по-русски</a
+          >Страница записи на телефоне 390px, с клавиатурой и на английском</a
         >
         <span class="chip c-corner">корнер-кейс</span>
       </li>
@@ -5217,36 +5217,39 @@
       <ol class="steps">
         <li>
           <div class="act">
-            Откройте <code>localhost:5173/book/no-such-business</code>.
+            Откройте
+            <code class="in">localhost:5173/book/no-such-business</code>.
           </div>
           <div class="exp">
-            <span class="ui">«No such page»</span>, без списка мастеров.
+            <span class="ui">«Такой страницы нет»</span> по центру экрана, без
+            списка мастеров и без ссылки в кабинет.
           </div>
         </li>
         <li>
           <div class="act">
             Остановите бэк, откройте
-            <code>localhost:5173/book/yoga-plus-qa</code>.
+            <code class="in">localhost:5173/book/yoga-plus-qa</code>.
           </div>
           <div class="exp">
-            <span class="ui">«Couldn’t load the booking page.»</span> и кнопка
-            <span class="ui">«Try again»</span>.
+            <span class="ui">«Не удалось загрузить страницу записи.»</span> и
+            кнопка <span class="ui">«Попробовать снова»</span> по центру экрана.
           </div>
         </li>
         <li>
           <div class="act">
-            Запустите бэк, нажмите <span class="ui">«Try again»</span>.
+            Запустите бэк, нажмите <span class="ui">«Попробовать снова»</span>.
           </div>
           <div class="exp">Список мастеров загрузился.</div>
         </li>
         <li>
           <div class="act">
-            Остановите бэк после загрузки страницы и нажмите «Book» на шаге
-            «Your details».
+            Остановите бэк после загрузки страницы и нажмите
+            <span class="ui">«Записаться»</span> на шаге
+            <span class="ui">«Ваши данные»</span> (клиент вошёл, сценарий 35).
           </div>
           <div class="exp">
-            <span class="ui">«Couldn’t book. Try again.»</span>; введённое
-            осталось.
+            <span class="ui">«Не удалось записаться. Попробуйте ещё раз.»</span
+            >; введённое осталось.
           </div>
         </li>
       </ol>
@@ -5255,7 +5258,7 @@
     <article class="tc" id="t54">
       <div class="hd">
         <h3>
-          54. Страница записи на телефоне 390px, с клавиатурой и по-русски
+          54. Страница записи на телефоне 390px, с клавиатурой и на английском
         </h3>
         <span class="chip c-corner">корнер-кейс</span>
       </div>
@@ -5263,12 +5266,14 @@
         <dt>Старт</dt>
         <dd>
           Окно Б, телефон или эмуляция 390×844 (touch),
-          <code>localhost:5173/book/yoga-plus-qa</code>
+          <code class="in">localhost:5173/book/yoga-plus-qa</code>; язык русский
         </dd>
       </dl>
       <ol class="steps">
         <li>
-          <div class="act">Пройдите шаги до «Your details».</div>
+          <div class="act">
+            Пройдите шаги до <span class="ui">«Ваши данные»</span>.
+          </div>
           <div class="exp">
             Страница не скроллится вбок; каждый шаг по центру ширины и, если
             короче экрана, по центру высоты; заголовок шага ниже шапки и выше
@@ -5280,55 +5285,57 @@
             Меняйте дни на первом шаге (будний ↔ суббота у Маши).
           </div>
           <div class="exp">
-            Полоса дней и кнопка «Continue» не двигаются под пальцем.
+            Полоса дней и кнопка <span class="ui">«Продолжить»</span> не
+            двигаются под пальцем.
           </div>
         </li>
         <li>
           <div class="act">
-            Нажмите в поле <span class="ui">«Name»</span> (откроется
-            клавиатура).
+            Нажмите в поле <span class="ui">Имя</span> (откроется клавиатура).
           </div>
           <div class="exp">
             Форма не уезжает за экран; кнопка
-            <span class="ui">«Confirm phone in Telegram»</span> (или
-            <span class="ui">«Book»</span>) поднимается над клавиатурой и видна.
+            <span class="ui">«Подтвердить телефон в Telegram»</span> (или
+            <span class="ui">«Записаться»</span>) поднимается над клавиатурой и
+            видна.
           </div>
         </li>
         <li>
           <div class="act">
-            Переключите язык на русский (выбор в шапке) и пройдите запись до
-            конца.
+            Переключите язык на English (выбор <span class="ui">«Язык»</span> в
+            шапке) и пройдите запись до конца.
           </div>
           <div class="exp">
-            <span class="ui">«Когда и к кому»</span>,
-            <span class="ui">«Мастер»</span>,
-            <span class="ui">«Любой свободный мастер»</span>,
-            <span class="ui">«Нет свободного времени на 2 недели»</span>,
-            <span class="ui">«Продолжить»</span>,
-            <span class="ui">«Ваши данные»</span>,
-            <span class="ui">«Подтвердить телефон в Telegram»</span>,
-            <span class="ui">«Бот попросит сверить этот код»</span>,
-            <span class="ui">«Ждём подтверждения…»</span>,
-            <span class="ui">«Открыть Telegram»</span>,
-            <span class="ui">«Записаться»</span>,
-            <span class="ui">«Вы записаны»</span>, в карточке день словами
-            («среда, 2 декабря») и <span class="ui">«Открыть запись»</span>,
-            <span class="ui"
-              >«По ссылке можно перенести или отменить запись.»</span
-            >, <span class="ui">«Скопировать ссылку»</span> →
-            <span class="ui">«Скопировано»</span>,
-            <span class="ui">«Поделиться»</span> (на телефоне).
+            <span class="ui">«When and with whom»</span>,
+            <span class="ui">«Master»</span>,
+            <span class="ui">«Any free master»</span>,
+            <span class="ui">«No free time in the next 2 weeks»</span>,
+            <span class="ui">«Continue»</span>,
+            <span class="ui">«Your details»</span>,
+            <span class="ui">«Confirm phone in Telegram»</span>,
+            <span class="ui">«The bot will ask you to check this code»</span>,
+            <span class="ui">«Waiting for confirmation…»</span>,
+            <span class="ui">«Open Telegram»</span>,
+            <span class="ui">«Book»</span>,
+            <span class="ui">«You are booked»</span>, в карточке день словами
+            по-английски («Wednesday, December 2») и
+            <span class="ui">«Open booking»</span>,
+            <span class="ui">«Use the link to move or cancel the booking.»</span
+            >, <span class="ui">«Copy link»</span> →
+            <span class="ui">«Copied»</span>,
+            <span class="ui">«Share»</span> (на телефоне); сырых ключей
+            <code>booking.…</code> нет.
           </div>
         </li>
         <li>
           <div class="act">Откройте ссылку управления.</div>
           <div class="exp">
-            <span class="ui">«Ваша запись»</span>, тег
-            <span class="ui">«Создана»</span>,
-            <span class="ui">«Изменить время»</span>,
-            <span class="ui">«Отменить запись»</span>,
-            <span class="ui">«Да, отменить»</span>; строки напоминаний с
-            кнопками <span class="ui">«Включить»</span>.
+            <span class="ui">«Your booking»</span>, тег
+            <span class="ui">«Booked»</span>,
+            <span class="ui">«Change time»</span>,
+            <span class="ui">«Cancel booking»</span>,
+            <span class="ui">«Yes, cancel»</span>; блок напоминаний с
+            переключателями (сценарий 56). Верните русский.
           </div>
         </li>
       </ol>
@@ -5343,7 +5350,7 @@
         <dt>Старт</dt>
         <dd>
           Сборка, не dev:
-          <code>npm run build &amp;&amp; npx vite preview</code> →
+          <code class="in">npm run build &amp;&amp; npx vite preview</code> →
           <code>localhost:4173</code> (бэк запущен; в dev-режиме ссылки на
           манифест нет — ничего не подменяется, это ожидаемо). Телефон (iOS
           Safari или Android Chrome) или Chrome DevTools → Application →
@@ -5353,8 +5360,8 @@
       <ol class="steps">
         <li>
           <div class="act">
-            Откройте <code>localhost:4173/book/yoga-plus-qa</code>, затем
-            DevTools → Application → Manifest.
+            Откройте <code class="in">localhost:4173/book/yoga-plus-qa</code>,
+            затем DevTools → Application → Manifest.
           </div>
           <div class="exp">
             Манифест взят с
@@ -5368,10 +5375,12 @@
           <div class="exp">Манифест и название те же (бизнеса).</div>
         </li>
         <li>
-          <div class="act">Откройте <code>localhost:4173/sign-in</code>.</div>
+          <div class="act">
+            Откройте <code class="in">localhost:4173/sign-in</code>.
+          </div>
           <div class="exp">
             Манифест снова <code>/manifest.webmanifest</code>, название
-            <span class="ui">«BookedUp»</span>.
+            «BookedUp».
           </div>
         </li>
         <li>
@@ -6296,34 +6305,40 @@
           Телефон в той же сети, страница по
           <code>http://&lt;IP компьютера&gt;:5173</code> (как открыть по LAN —
           скилл <code>front-api</code>): на простом HTTP браузер не даёт
-          Clipboard API. Клиент вошёл (<code
+          Clipboard API. Клиент вошёл (<code class="in"
             >npm run qa -- confirm +79990000004</code
-          >).
+          >)
         </dd>
       </dl>
       <ol class="steps">
         <li>
           <div class="act">
-            Запишитесь на любое время до экрана «You are booked».
+            Запишитесь на любое время до экрана
+            <span class="ui">«Вы записаны»</span>.
           </div>
           <div class="exp">
-            Ссылка не видна текстом, есть <span class="ui">«Copy link»</span>.
-          </div>
-        </li>
-        <li>
-          <div class="act">Нажмите <span class="ui">«Copy link»</span>.</div>
-          <div class="exp">
-            Красным
-            <span class="ui">«Couldn’t copy. Select the link and copy it.»</span
-            >, под ним поле только для чтения
-            <span class="ui">«Your booking link»</span> со ссылкой; при нажатии
-            в поле ссылка выделяется целиком. Её можно скопировать руками, и она
-            открывает запись.
+            Ссылка не видна текстом, есть
+            <span class="ui">«Скопировать ссылку»</span>.
           </div>
         </li>
         <li>
           <div class="act">
-            Если на этом телефоне есть «Поделиться» — нажмите его.
+            Нажмите <span class="ui">«Скопировать ссылку»</span>.
+          </div>
+          <div class="exp">
+            Красным
+            <span class="ui"
+              >«Не удалось скопировать. Выделите ссылку и скопируйте её.»</span
+            >, под ним поле только для чтения
+            <span class="ui">«Ссылка на вашу запись»</span> со ссылкой; при
+            нажатии в поле ссылка выделяется целиком. Её можно скопировать
+            руками, и она открывает запись.
+          </div>
+        </li>
+        <li>
+          <div class="act">
+            Если на этом телефоне есть <span class="ui">«Поделиться»</span> —
+            нажмите его.
           </div>
           <div class="exp">
             Открывается системное меню «Поделиться» со ссылкой; закрытие меню
@@ -6345,26 +6360,30 @@
       <ol class="steps">
         <li>
           <div class="act">
-            Откройте <code>localhost:5173/book/solo-qa</code> (у бизнеса один
-            мастер, Ника).
+            Откройте <code class="in">localhost:5173/book/solo-qa</code> (у
+            бизнеса один мастер, Ника).
           </div>
           <div class="exp">
-            Шаг <span class="ui">«When and with whom»</span> без поля
-            <span class="ui">«Master»</span>: сразу дни и времена Ники; строка
-            пояса (сценарий 34).
+            Шаг <span class="ui">«Когда и к кому»</span> без поля
+            <span class="ui">Мастер</span>: сразу дни и времена Ники; строка
+            пояса <span class="ui">«Время указано по поясу: …»</span> (сценарий
+            34).
           </div>
         </li>
         <li>
           <div class="act">
-            Откройте <code>localhost:5173/book/fitness-b-qa</code> (только
+            Откройте
+            <code class="in">localhost:5173/book/fitness-b-qa</code> (только
             групповые: «Лена» без групп, «Олег Тренер» с «Пилатес»).
           </div>
           <div class="exp">
-            В поле <span class="ui">«Master»</span> выбран «Олег Тренер»,
-            времена — «Пилатес» 19:00 с <span class="ui">«free 6 of 6»</span>.
-            Поле не пустое; <span class="ui">«Any free master»</span> в списке
-            нет; «Лена» серая с
-            <span class="ui">«No free time in the next 2 weeks»</span>.
+            В поле <span class="ui">Мастер</span> выбран
+            <span class="ui">«Олег Тренер»</span>, времена — «Пилатес» 19:00 со
+            <span class="ui">«свободно 6 из 6»</span>. Поле не пустое;
+            <span class="ui">«Любой свободный мастер»</span> в списке нет;
+            <span class="ui">«Лена»</span> серая с
+            <span class="ui">«Нет свободного времени на 2 недели»</span> (текст
+            про 2 недели — см. заметку к сценарию 35).
           </div>
         </li>
       </ol>
