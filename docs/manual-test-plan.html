@@ -4969,31 +4969,36 @@
         <li>
           <div class="act">Откройте ссылку без входа в кабинет.</div>
           <div class="exp">
-            Сверху серой строкой «Студия Йога Плюс Центр», заголовок
-            <span class="ui">«Your booking»</span>. Большая серая карточка без
+            Сверху серой строкой
+            <span class="ui">«Студия Йога Плюс Центр»</span>, заголовок
+            <span class="ui">«Ваша запись»</span>. Большая серая карточка без
             ссылки: день словами, крупно время, серым «Маша Мастер», справа
-            сверху тег <span class="ui">«Booked»</span>. Под ней синяя кнопка на
-            всю ширину <span class="ui">«Change time»</span>, ниже красная
-            кнопка без заливки <span class="ui">«Cancel booking»</span>.
+            сверху тег <span class="ui">«Создана»</span>. Под ней синяя кнопка
+            <span class="ui">«Изменить время»</span> и красная кнопка без
+            заливки <span class="ui">«Отменить запись»</span> — на десктопе в
+            одну строку, на телефоне столбиком; ниже блок
+            <span class="ui">«Напоминание о записи»</span> (сценарий 59).
           </div>
         </li>
         <li>
-          <div class="act">Нажмите <span class="ui">«Change time»</span>.</div>
+          <div class="act">
+            Нажмите <span class="ui">«Изменить время»</span>.
+          </div>
           <div class="exp">
             Шаг выбора времени того же мастера, без поля
-            <span class="ui">«Master»</span>; текущее время не предлагается;
-            кнопки <span class="ui">«Move»</span> и
-            <span class="ui">«Back»</span>.
+            <span class="ui">Мастер</span>; текущее время не предлагается;
+            кнопки <span class="ui">«Перенести»</span> (синяя, в панели внизу) и
+            <span class="ui">«Назад»</span>.
           </div>
         </li>
         <li>
-          <div class="act">Нажмите <span class="ui">«Back»</span>.</div>
+          <div class="act">Нажмите <span class="ui">«Назад»</span>.</div>
           <div class="exp">Вернулись к карточке, ничего не изменилось.</div>
         </li>
         <li>
           <div class="act">
-            Снова <span class="ui">«Change time»</span>, другое время,
-            <span class="ui">«Move»</span>.
+            Снова <span class="ui">«Изменить время»</span>, другое время,
+            <span class="ui">«Перенести»</span>.
           </div>
           <div class="exp">
             В карточке новое время. В окне О после обновления календаря запись
@@ -5003,21 +5008,23 @@
         <li>
           <div class="act">
             Откройте ссылку в двух вкладках. В первой дойдите до выбора нового
-            времени и не нажимайте <span class="ui">«Move»</span>. Во второй
-            запишите другого клиента к Маше на это же время. В первой нажмите
-            <span class="ui">«Move»</span>.
+            времени и не нажимайте <span class="ui">«Перенести»</span>. Во
+            второй запишите другого клиента к Маше на это же время. В первой
+            нажмите <span class="ui">«Перенести»</span>.
           </div>
           <div class="exp">
             Перенос не проходит:
-            <span class="ui">«That time was just taken. Choose another.»</span>,
-            остаёмся на выборе времени.
+            <span class="ui"
+              >«Это время только что заняли. Выберите другое.»</span
+            >, остаёмся на выборе времени.
           </div>
         </li>
         <li>
           <div class="act">Остановите бэк, перенесите на другое время.</div>
           <div class="exp">
-            <span class="ui">«Couldn’t save the change. Try again.»</span>;
-            запустите бэк, повторите — перенесло.
+            <span class="ui"
+              >«Не удалось сохранить изменение. Попробуйте ещё раз.»</span
+            >; запустите бэк, повторите — перенесло.
           </div>
         </li>
       </ol>
@@ -5035,43 +5042,45 @@
       <ol class="steps">
         <li>
           <div class="act">
-            Нажмите <span class="ui">«Cancel booking»</span>.
+            Нажмите <span class="ui">«Отменить запись»</span>.
           </div>
           <div class="exp">
-            Диалог <span class="ui">«Cancel this booking?»</span>.
+            Диалог <span class="ui">«Отменить эту запись?»</span>.
           </div>
         </li>
         <li>
           <div class="act">Закройте диалог (Escape).</div>
           <div class="exp">
             Запись не тронута, фокус на кнопке
-            <span class="ui">«Cancel booking»</span>.
+            <span class="ui">«Отменить запись»</span>.
           </div>
         </li>
         <li>
           <div class="act">
-            Снова <span class="ui">«Cancel booking»</span>,
-            <span class="ui">«Yes, cancel»</span>.
+            Снова <span class="ui">«Отменить запись»</span>,
+            <span class="ui">«Да, отменить»</span>.
           </div>
           <div class="exp">
-            Тег в карточке <span class="ui">«Cancelled»</span>, кнопок
-            <span class="ui">«Change time»</span> /
-            <span class="ui">«Cancel booking»</span> нет.
+            Тег в карточке <span class="ui">«Отменена»</span>, кнопок «Изменить
+            время» / «Отменить запись» нет.
           </div>
         </li>
         <li>
           <div class="act">В окне О обновите календарь.</div>
           <div class="exp">
-            Записи нет (или она «Cancelled», как в сценарии 40).
+            Записи нет (или она «Отменена», как в сценарии 40).
           </div>
         </li>
         <li>
           <div class="act">
-            Войдите клиентом +79990000001 (<code>npm run qa -- confirm</code>) и
-            откройте <code>localhost:5173/book/yoga-plus-qa</code>.
+            Войдите клиентом <code class="in">+79990000001</code> (<code
+              class="in"
+              >npm run qa -- confirm</code
+            >) и откройте
+            <code class="in">localhost:5173/book/yoga-plus-qa</code>.
           </div>
           <div class="exp">
-            В <span class="ui">«My bookings»</span> этой записи нет.
+            В <span class="ui">«Мои записи»</span> этой записи нет.
           </div>
         </li>
         <li>
@@ -5079,7 +5088,7 @@
             Откройте ссылку записи, исправив в токене одну букву.
           </div>
           <div class="exp">
-            <span class="ui">«This link doesn&#39;t work»</span>, без кнопок.
+            <span class="ui">«Эта ссылка не работает»</span>, без кнопок.
           </div>
         </li>
       </ol>
@@ -5093,73 +5102,103 @@
       <dl class="pre">
         <dt>Старт</dt>
         <dd>
-          Две вкладки окна Б ( B1 и B2 ),
-          <code>localhost:5173/book/yoga-plus-qa</code>, Маша, у выбранного
-          времени одно место
+          Две вкладки окна Б (<code class="in">B1</code> и
+          <code class="in">B2</code>),
+          <code class="in">localhost:5173/book/yoga-plus-qa</code>, Маша, у
+          выбранного времени одно место
         </dd>
       </dl>
       <ol class="steps">
         <li>
           <div class="act">
-            В обеих вкладках дойдите до шага «Your details» с одним и тем же
-            временем.
+            В обеих вкладках дойдите до шага
+            <span class="ui">«Ваши данные»</span> с одним и тем же временем.
           </div>
           <div class="exp">Обе показывают одно время.</div>
         </li>
         <li>
           <div class="act">
-            В B1 заполните и нажмите <span class="ui">«Book»</span>.
+            В B1 заполните и нажмите <span class="ui">«Записаться»</span>.
           </div>
-          <div class="exp"><span class="ui">«You are booked»</span>.</div>
+          <div class="exp"><span class="ui">«Вы записаны»</span>.</div>
         </li>
         <li>
           <div class="act">
             В B2 заполните (другое имя) и нажмите
-            <span class="ui">«Book»</span>.
+            <span class="ui">«Записаться»</span>.
           </div>
           <div class="exp">
             Возврат на шаг выбора времени, над ним
-            <span class="ui">«That time was just taken. Choose another.»</span>;
-            этого времени в списке уже нет.
+            <span class="ui"
+              >«Это время только что заняли. Выберите другое.»</span
+            >; этого времени в списке уже нет.
           </div>
         </li>
         <li>
           <div class="act">Выберите другое время и запишитесь.</div>
-          <div class="exp"><span class="ui">«You are booked»</span>.</div>
+          <div class="exp"><span class="ui">«Вы записаны»</span>.</div>
         </li>
       </ol>
     </article>
 
     <article class="tc" id="t52">
       <div class="hd">
-        <h3>52. Не больше трёх предстоящих записей</h3>
+        <h3>52. Не больше 15 предстоящих записей и не дальше 31 дня</h3>
         <span class="chip c-corner">корнер-кейс</span>
       </div>
       <dl class="pre">
         <dt>Старт</dt>
-        <dd>Окно Б, телефон подтверждён в Telegram (сценарий 60)</dd>
+        <dd>
+          Окно Б, телефон <code class="in">+79990000001</code> подтверждён в
+          Telegram (сценарий 60; <code class="in">npm run qa -- confirm</code>);
+          у этого номера в сиде уже 2 предстоящие записи к Маше. Сценарий
+          длинный: 13 одинаковых записей
+        </dd>
       </dl>
       <ol class="steps">
         <li>
-          <div class="act">Запишитесь трижды на разные времена.</div>
+          <div class="act">
+            Запишитесь ещё 13 раз на разные времена (ближайшие свободные времена
+            Маши и Кати подойдут; каждый раз
+            <span class="ui">«Продолжить»</span>,
+            <span class="ui">«Записаться»</span>), так чтобы всего было 15
+            предстоящих.
+          </div>
           <div class="exp">
-            Три раза <span class="ui">«You are booked»</span>.
+            Тринадцать раз <span class="ui">«Вы записаны»</span>. (Времена в
+            страницах других мастеров считаются тоже: лимит на телефон, не на
+            мастера.)
           </div>
         </li>
         <li>
-          <div class="act">Попробуйте записать в четвёртый раз.</div>
+          <div class="act">Попробуйте записать в шестнадцатый раз.</div>
           <div class="exp">
             <span class="ui"
-              >«You already have 3 bookings to come. Cancel one to book
-              another.»</span
-            >; запись не создана.
+              >«У вас уже много предстоящих записей. Отмените одну, чтобы
+              записаться ещё.»</span
+            >
+            под кнопкой; форма осталась, запись не создана.
           </div>
         </li>
         <li>
           <div class="act">
             Отмените одну запись по её ссылке и запишитесь снова.
           </div>
-          <div class="exp">Четвёртая запись проходит.</div>
+          <div class="exp">Шестнадцатая запись проходит.</div>
+        </li>
+        <li>
+          <div class="act">
+            Горизонт: откройте страницу записи и посмотрите полосу дней.
+          </div>
+          <div class="exp">
+            Последний день — сегодня + 31; следующего дня нет. Запись на этот
+            последний день (если у Маши в него есть часы) проходит; день сегодня
+            + 32 руками не выбрать, поэтому
+            <span class="ui"
+              >«Это время слишком далеко. Выберите более раннюю дату.»</span
+            >
+            (<code>tooFar</code>) руками не получить.
+          </div>
         </li>
       </ol>
     </article>
