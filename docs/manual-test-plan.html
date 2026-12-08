@@ -911,6 +911,18 @@
         <a href="#t73">«Клиенты»: новый клиент и правка</a>
         <span class="chip c-happy">основной</span>
       </li>
+      <li>
+        <a href="#t74">«Клиенты»: карточка клиента</a>
+        <span class="chip c-happy">основной</span>
+      </li>
+      <li>
+        <a href="#t75">«Клиенты»: «Написать в Telegram»</a>
+        <span class="chip c-happy">основной</span>
+      </li>
+      <li>
+        <a href="#t76">«Клиенты»: корнер-кейсы</a>
+        <span class="chip c-corner">корнер-кейс</span>
+      </li>
     </ol>
   </section>
 
@@ -6671,6 +6683,292 @@
             Поля <span class="ui">Телефон</span> нет (у него нет своего), можно
             сменить имя и заметку. <span class="ui">«Сохранить»</span> без
             изменений просто закрывает окно.
+          </div>
+        </li>
+      </ol>
+    </article>
+
+    <article class="tc" id="t74">
+      <div class="hd">
+        <h3>74. «Клиенты»: карточка клиента</h3>
+        <span class="chip c-happy">основной</span>
+      </div>
+      <dl class="pre">
+        <dt>Старт</dt>
+        <dd>
+          Окно О, <code class="in">owner.qa@example.com</code> /
+          <code class="in">qa-pass-1234</code>, после
+          <code class="in">npm run qa -- seed</code>; клиенты из сценария 73
+          (Дарья К. и её подопечный «Ребёнок Дарьи»), <code>/clients</code>
+        </dd>
+      </dl>
+      <ol class="steps">
+        <li>
+          <div class="act">Откройте карточку Иры.</div>
+          <div class="exp">
+            Заголовок <span class="ui">Ира</span>; кнопки: телефон
+            <span class="ui">+7 999 000-00-01</span> (ссылка <code>tel:</code>)
+            и <span class="ui">«Редактировать»</span>; плитки
+            <span class="ui">Визиты</span> и
+            <span class="ui">Неявки</span> (числа; у «Неявки» больше 0 —
+            красным); заметка, если есть; <span class="ui">«История»</span> —
+            карточки записей, новые выше: когда (дата и время по часам бизнеса),
+            <span class="ui">«Мастер: Маша Мастер»</span>, тег статуса (<span
+              class="ui"
+              >«Записан»</span
+            >…). У Иры две записи из сида.
+          </div>
+        </li>
+        <li>
+          <div class="act">Откройте карточку Дарьи К.</div>
+          <div class="exp">
+            Плитки 0 и 0, заметка <span class="ui">любит утро</span>,
+            <span class="ui">«История»</span> и текст
+            <span class="ui">«Записей пока нет»</span>; блок
+            <span class="ui">«Приходят с этим клиентом»</span> с кнопкой
+            <span class="ui">Ребёнок Дарьи</span>.
+          </div>
+        </li>
+        <li>
+          <div class="act">Нажмите <span class="ui">Ребёнок Дарьи</span>.</div>
+          <div class="exp">
+            Карточка подопечного: под именем
+            <span class="ui">«через Дарья К.»</span> (имя — ссылка на её
+            карточку), кнопки телефона нет, есть
+            <span class="ui">«Редактировать»</span>. Нажмите «через Дарья К.» —
+            вы на карточке Дарьи.
+          </div>
+        </li>
+        <li>
+          <div class="act">
+            Отметьте в календаре начавшуюся запись клиента как
+            <span class="ui">«Отметить: не пришёл»</span> (как в сценарии 41),
+            вернитесь к его карточке.
+          </div>
+          <div class="exp">
+            <span class="ui">Неявки</span> стали 1 (красным), в списке
+            <span class="ui">Клиенты</span> у него
+            <span class="ui">«Неявок: 1»</span>, в истории тег
+            <span class="ui">«Не пришёл»</span>; плитка
+            <span class="ui">Визиты</span> считает только «Был».
+          </div>
+        </li>
+        <li>
+          <div class="act">
+            «История» по курсору: после 20 записей кнопка
+            <span class="ui">«Показать ещё»</span>.
+          </div>
+          <div class="exp">
+            Если записей меньше 21 — кнопки нет (ожидаемо; руками 21+ не набрать
+            — в «Вручную не проверить»: <code>useClientHistory</code> (фронт,
+            <code>client.test.tsx</code>) и
+            <code>test/clients.int-spec.ts</code> бэка).
+          </div>
+        </li>
+      </ol>
+    </article>
+
+    <article class="tc" id="t75">
+      <div class="hd">
+        <h3>75. «Клиенты»: «Написать в Telegram»</h3>
+        <span class="chip c-happy">основной</span>
+      </div>
+      <dl class="pre">
+        <dt>Старт</dt>
+        <dd>
+          Окно О, <code class="in">owner.qa@example.com</code> /
+          <code class="in">qa-pass-1234</code>; сид и фиктивный бот (сценарий
+          0); номер <code class="in">+79990000003</code> свободен
+        </dd>
+      </dl>
+      <ol class="steps">
+        <li>
+          <div class="act">
+            Окно К (без входа):
+            <code class="in">localhost:5173/book/yoga-plus-qa</code>, войдите
+            как клиент (<span class="ui">«Подтвердить телефон в Telegram»</span
+            >, затем
+            <code class="in">npm run qa -- confirm +79990000003</code> — как в
+            сценарии 60), запишитесь к Маше на любое время, имя
+            <code class="in">Тест Телеграм</code>.
+          </div>
+          <div class="exp">
+            Запись создана, экран <span class="ui">«Вы записаны»</span>. Вход
+            подтвердил Telegram-чат номера: бэк кладёт его на карточку клиента
+            (<code>ensureCardTelegram</code>).
+          </div>
+        </li>
+        <li>
+          <div class="act">
+            Окно О: <span class="ui">Клиенты</span> → поиск
+            <code class="in">0003</code> → карточка «Тест Телеграм».
+          </div>
+          <div class="exp">
+            Рядом с телефоном и «Редактировать» кнопка
+            <span class="ui">«Написать в Telegram»</span> (иконка Telegram);
+            ссылка <code>https://t.me/+79990000003</code> и открывается в новой
+            вкладке (ника у чата нет — по телефону).
+          </div>
+        </li>
+        <li>
+          <div class="act">
+            Клиент без Telegram: <span class="ui">«Добавить клиента»</span> →
+            <code class="in">Без Телеграма</code>,
+            <code class="in">9005550199</code>,
+            <span class="ui">«Сохранить»</span>.
+          </div>
+          <div class="exp">
+            На карточке нет кнопки
+            <span class="ui">«Написать в Telegram»</span> (канала Telegram у
+            этого клиента нет).
+          </div>
+        </li>
+        <li>
+          <div class="act">
+            У «Тест Телеграм» создайте подопечного:
+            <span class="ui">«Добавить клиента»</span> →
+            <span class="ui">«Приходит с кем-то»</span> →
+            <code class="in">Дочь</code>, «Приходит с» «Тест Телеграм».
+          </div>
+          <div class="exp">
+            На карточке подопечного кнопка
+            <span class="ui">«Написать в Telegram»</span> есть: чат опекуна
+            читается и по его подопечным (и наоборот).
+          </div>
+        </li>
+        <li>
+          <div class="act">
+            Ник: в терминале в <code>BookedUp-back</code> выполните
+            <code class="in"
+              >docker compose exec postgres psql -U bookedup bookedup -c
+              &quot;UPDATE client_channels SET username = &#39;ira_qa&#39; WHERE
+              kind = &#39;TELEGRAM&#39; AND address =
+              &#39;79990000003&#39;&quot;</code
+            >, обновите карточку.
+          </div>
+          <div class="exp">
+            Ссылка стала <code>https://t.me/ira_qa</code>. (С настоящим ботом
+            ник приходит от Telegram сам.)
+          </div>
+        </li>
+        <li>
+          <div class="act">
+            Окно Ф: <code class="in">owner2.qa@example.com</code> /
+            <code class="in">qa-pass-1234</code> («Фитнес Б»).
+            <span class="ui">Клиенты</span> →
+            <span class="ui">«Добавить клиента»</span> →
+            <code class="in">Тест Телеграм</code>,
+            <code class="in">9990000003</code>,
+            <span class="ui">«Сохранить»</span>.
+          </div>
+          <div class="exp">
+            В этом бизнесе клиент тот же человек по телефону, но кнопки
+            <span class="ui">«Написать в Telegram»</span> нет: Telegram-канал
+            держится на бизнесе и появляется только после записи именно в нём.
+          </div>
+        </li>
+        <li>
+          <div class="act">
+            Клиент выключает Telegram: по ссылке управления записью «Тест
+            Телеграм» (окно К) выключите Telegram в
+            <span class="ui">«Напоминание о записи»</span> (как в сценарии 59).
+            Окно О: обновите карточку.
+          </div>
+          <div class="exp">
+            Кнопка <span class="ui">«Написать в Telegram»</span> пропала. Если
+            не пропала — <code>Записать</code>: бэк прячет канал, выключенный
+            клиентом (<code>switchClientChannelOff</code>), карточка читает
+            только включённые.
+          </div>
+        </li>
+      </ol>
+    </article>
+
+    <article class="tc" id="t76">
+      <div class="hd">
+        <h3>76. «Клиенты»: корнер-кейсы</h3>
+        <span class="chip c-corner">корнер-кейс</span>
+      </div>
+      <dl class="pre">
+        <dt>Старт</dt>
+        <dd>
+          Окно О, <code class="in">owner.qa@example.com</code> /
+          <code class="in">qa-pass-1234</code>, <code>/clients</code>
+        </dd>
+      </dl>
+      <ol class="steps">
+        <li>
+          <div class="act">
+            Откройте
+            <code class="in"
+              >localhost:5173/clients/00000000-0000-4000-8000-000000000000</code
+            >.
+          </div>
+          <div class="exp">
+            <span class="ui">«Такого клиента нет»</span> и ссылка
+            <span class="ui">«Все клиенты»</span> на <code>/clients</code>;
+            кнопки «Попробовать снова» нет.
+          </div>
+        </li>
+        <li>
+          <div class="act">
+            Откройте <code class="in">localhost:5173/clients/abc</code>.
+          </div>
+          <div class="exp">
+            Записать, что показано (бэк на не-UUID, скорее всего, отвечает 400:
+            ожидается <span class="ui">«Не удалось загрузить клиента»</span>,
+            <span class="ui">«Попробовать снова»</span> и
+            <span class="ui">«Все клиенты»</span>).
+          </div>
+        </li>
+        <li>
+          <div class="act">
+            Остановите бэк (только локально) и откройте список клиентов, затем
+            карточку клиента.
+          </div>
+          <div class="exp">
+            Список: <span class="ui">«Не удалось загрузить клиентов»</span> и
+            <span class="ui">«Попробовать снова»</span>; карточка:
+            <span class="ui">«Не удалось загрузить клиента»</span>,
+            <span class="ui">«Попробовать снова»</span>,
+            <span class="ui">«Все клиенты»</span>. Запустите бэк — «Попробовать
+            снова» загружает.
+          </div>
+        </li>
+        <li>
+          <div class="act">
+            При работающем бэке: DevTools → Network → Request blocking, шаблон
+            <code class="in">*appointments*</code>, откройте карточку Иры.
+          </div>
+          <div class="exp">
+            Карточка загрузилась, под <span class="ui">«История»</span>:
+            <span class="ui">«Не удалось загрузить историю»</span> и
+            <span class="ui">«Попробовать снова»</span>. Снимите блокировку и
+            нажмите кнопку — записи появились.
+          </div>
+        </li>
+        <li>
+          <div class="act">
+            Окно М (Маша, <code class="in">master.qa@example.com</code> /
+            <code class="in">qa-pass-1234</code>):
+            <span class="ui">Клиенты</span>.
+          </div>
+          <div class="exp">
+            Мастер видит пункт <span class="ui">Клиенты</span>, список и
+            карточки всех клиентов бизнеса; в
+            <span class="ui">«История»</span> клиента только записи к самой Маше
+            (бэк: <code>seeAllBookings</code>), у клиента без её записей —
+            <span class="ui">«Записей пока нет»</span>. Записать, что видно
+            иначе, и что отвечает <span class="ui">«Добавить клиента»</span> у
+            мастера.
+          </div>
+        </li>
+        <li>
+          <div class="act">Сузьте окно до 390 px.</div>
+          <div class="exp">
+            Карточки во всю ширину,
+            <span class="ui">«Добавить клиента»</span> не теснит заголовок, нет
+            горизонтальной прокрутки.
           </div>
         </li>
       </ol>
