@@ -379,33 +379,37 @@
 
 <div class="wrap">
   <header class="top">
-    <div class="eyebrow">План ручного тестирования · 01.12.2026</div>
+    <div class="eyebrow">План ручного тестирования · 08.12.2026</div>
     <h1>BookedUp — весь текущий функционал</h1>
     <div class="meta">
-      <span>BookedUp-front <code>design/book-5 @ a5a2f43</code></span>
-      <span>BookedUp-back <code>chore/qa-seed @ c242f8b</code></span>
-      <span>70 сценариев</span>
+      <span>BookedUp-front <code>main @ fa661da</code></span>
+      <span>BookedUp-back <code>main @ 13a2826</code></span>
+      <span>70 сценариев</span><!-- A6 -->
     </div>
     <p>
       Что сейчас есть в приложении: регистрация владельца вместе с бизнесом,
-      вход и выход, кабинет с навигацией по ролям, настройки бизнеса (только
-      просмотр), страница «Team» (приглашения по ссылке, роли, удаление, мастера
-      без аккаунта), страница приглашения, страница «Schedule» в двух режимах
-      (индивидуальные часы с отдельными датами или группы с разовыми занятиями)
-      и отгулы, английский и русский интерфейс, PWA. Календарь записей (E6):
-      день и неделя, запись в свободное время, места в группах и «пришедший»,
-      статусы, перенос и отмена, прошедшие занятия, отказ расписания из-за
-      записей. Публичная страница записи (E7): выбор мастера или «любого
-      свободного», день и время, данные клиента, личная ссылка для просмотра,
-      переноса и отмены, установка страницы бизнеса на главный экран. Вход
-      клиента (E7b): телефон подтверждается в боте Telegram перед записью,
-      дальше страница знает клиента — «My bookings» на первом шаге, перенос и
-      отмена своей записи, «Not your number?». Напоминания (E9): клиент включает
-      Telegram, WhatsApp, push или email на экране «You are booked» и на
-      странице управления; сотрудник выбирает свои каналы в «Notifications»;
-      владелец и админ задают время напоминаний в настройках. Восстановление
-      пароля (E21): «Forgot password?» на входе, ссылка для нового пароля
-      работает один час и один раз, после смены закрываются все сессии аккаунта.
+      вход и выход, кабинет с навигацией по ролям и экран «Сегодня» (записи дня,
+      карточка «Ваша страница записи»), «Календарь», «Клиенты» (список, карточка
+      с историей, «Написать в Telegram»), «Команда» (приглашения по ссылке,
+      роли, удаление, мастера без аккаунта), страница приглашения, «График» в
+      двух режимах (индивидуальные часы с отдельными датами или группы с
+      разовыми занятиями) и отгулы, «Уведомления» сотрудника, настройки бизнеса
+      (название, часовой пояс, время напоминаний клиентам), переключатель «Язык»
+      в шапке (русский и английский), PWA. Календарь записей: день и неделя,
+      запись в свободное время, места в группах и «пришедший», статусы, перенос
+      и отмена, прошедшие занятия, отказ графика из-за записей. Публичная
+      страница записи: выбор мастера или «любого свободного», день и время,
+      данные клиента, личная ссылка для просмотра, переноса и отмены, установка
+      страницы бизнеса на главный экран. Лимиты записи: у телефона не больше 15
+      предстоящих записей и не дальше 31 дня вперёд. Вход клиента: телефон
+      подтверждается в боте Telegram перед записью, дальше страница знает
+      клиента — «Мои записи» на первом шаге, перенос и отмена своей записи, «Не
+      ваш номер?». Напоминания: клиент включает Telegram, WhatsApp, push или
+      email на экране «Вы записаны» и на странице управления; сотрудник выбирает
+      свои каналы в «Уведомлениях»; владелец и админ задают время напоминаний в
+      настройках. Восстановление пароля: «Забыли пароль?» на входе, ссылка для
+      нового пароля работает один час и один раз, после смены закрываются все
+      сессии аккаунта.
     </p>
   </header>
 
@@ -444,6 +448,15 @@
         и 67 заблокирует только ваш IP, но сброс блокировки — перезапуск боевого
         API (<code>docker compose restart api</code> в
         <code>/opt/bookedup</code>): ничего не ломайте ради этого.
+      </li>
+      <li>
+        Признак Telegram на карточке клиента («Написать в Telegram» с ником
+        <code>t.me/&lt;username&gt;</code>) проверяется только с настоящим
+        ботом: у фиктивного бота из сида ника у клиента не будет.
+      </li>
+      <li>
+        Номера сценариев в этом списке сверяются после всех правок
+        <!-- A6 -->.
       </li>
       <li>
         Страниц <code>/terms</code> и <code>/privacy</code> ещё нет, их сценарии
@@ -527,6 +540,49 @@
           </tr>
           <tr>
             <td>—</td>
+            <td>Клиентка Ира: две записи к Маше (завтра и через ~2 недели)</td>
+            <td>
+              <code class="in">+79990000001</code> (телефон на странице записи;
+              email нет)
+            </td>
+            <td>—</td>
+            <td>сид (<code>npm run qa -- seed</code>)</td>
+          </tr>
+          <tr>
+            <td>—</td>
+            <td>Клиентка Анна: завтрашняя «Йога» у Петра</td>
+            <td>
+              <code class="in">+79990000002</code> (телефон на странице записи;
+              email нет)
+            </td>
+            <td>—</td>
+            <td>сид (<code>npm run qa -- seed</code>)</td>
+          </tr>
+          <tr>
+            <td>—</td>
+            <td>
+              Свободный номер для новой записи (другой, чем у Иры, — у телефона
+              не больше 15 предстоящих записей)
+            </td>
+            <td>
+              <code class="in">+79990000003</code> (телефон на странице записи;
+              email нет)
+            </td>
+            <td>—</td>
+            <td>сид (<code>npm run qa -- seed</code>)</td>
+          </tr>
+          <tr>
+            <td>—</td>
+            <td>Ещё один свободный номер для новой записи</td>
+            <td>
+              <code class="in">+79990000004</code> (телефон на странице записи;
+              email нет)
+            </td>
+            <td>—</td>
+            <td>сид (<code>npm run qa -- seed</code>)</td>
+          </tr>
+          <tr>
+            <td>—</td>
             <td>Несуществующий аккаунт для ошибки входа (не создаётся)</td>
             <td><code>nobody.qa@example.com</code></td>
             <td>любой</td>
@@ -556,7 +612,7 @@
         <span class="chip c-happy">основной</span>
       </li>
       <li>
-        <a href="#t3">Кабинет владельца: навигация и настройки</a>
+        <a href="#t3">Кабинет владельца: меню и «Сегодня»</a>
         <span class="chip c-happy">основной</span>
       </li>
       <li>
@@ -618,7 +674,7 @@
         <span class="chip c-happy">основной</span>
       </li>
       <li>
-        <a href="#t18">Русский интерфейс</a>
+        <a href="#t18">Язык интерфейса</a>
         <span class="chip c-happy">основной</span>
       </li>
       <li>
@@ -843,6 +899,10 @@
         <a href="#t70">Один мастер; только групповые мастера</a>
         <span class="chip c-corner">корнер-кейс</span>
       </li>
+      <li>
+        <a href="#t71">«Сегодня»: записи дня</a>
+        <span class="chip c-happy">основной</span>
+      </li>
     </ol>
   </section>
 
@@ -877,21 +937,26 @@
         <dt>Быстрый старт: данные из сида</dt>
         <dd>
           Чтобы не заводить бизнес, мастеров и графики руками (нужно для 34–35,
-          47–50, 54, 56–57, 60–63, 68–70): в <code>BookedUp-back</code> (ветка с
-          <code>npm run qa</code>, <code>docs/qa.md</code>) один раз добавьте в
+          47–50, 54, 56–57, 60–63, 68–70): в <code>BookedUp-back</code> (ветка
+          <code>main</code>, <code>docs/qa.md</code>) один раз добавьте в
           <code>.env</code> фиктивный бот —
           <code>TELEGRAM_BOT_TOKEN=0:qa-fake</code>,
           <code>TELEGRAM_BOT_USERNAME=bookedup_qa_bot</code>,
           <code>TELEGRAM_WEBHOOK_SECRET=qa-fake</code> — и перезапустите
           <code>npm run start:dev</code>; затем <code>npm run qa -- seed</code>.
           Он пересоздаёт <code>owner.qa</code> со «Студия Йога Плюс Центр»
-          (<code>/book/yoga-plus-qa</code>: Маша Мастер, Катя, Пётр с группами,
-          Анна без часов), <code>owner2.qa</code> с «Фитнес Б»
-          (<code>/book/fitness-b-qa</code>, только группы) и
+          (<code>/book/yoga-plus-qa</code>: Маша Мастер, Катя, Пётр с группами
+          «Йога» и «Футбол дети», Анна без часов), <code>owner2.qa</code> с
+          «Фитнес Б» (<code>/book/fitness-b-qa</code>, только группы) и
           <code>owner4.qa</code> с «Кабинет Ники» (<code>/book/solo-qa</code>,
-          один мастер, пояс Pacific/Kiritimati); клиентке Ире (+79990000001) —
-          две записи к Маше, их ссылки управления он печатает. Вместо бота
-          телефон подтверждает <code>npm run qa -- confirm [+7999…]</code>.
+          один мастер, пояс Pacific/Kiritimati); клиентка Ира (+79990000001) —
+          две записи к Маше, клиентка Анна (+79990000002) — завтрашняя «Йога» у
+          Петра (занято единственное место); их ссылки управления он печатает. У
+          телефона не больше 15 предстоящих записей, не дальше 31 дня вперёд:
+          для новых записей берите <code class="in">+79990000003</code> или
+          <code class="in">+79990000004</code> (подтверждение —
+          <code class="in">npm run qa -- confirm +79990000003</code>). Вместо
+          бота телефон подтверждает <code>npm run qa -- confirm [+7999…]</code>.
           Сценарии регистрации (1, 7) после сида — только после
           <code>npm run qa -- clean</code>.
         </dd>
@@ -947,10 +1012,17 @@
         </li>
         <li>
           <div class="act">
-            Проверьте язык браузера: во всех окнах английский первым (Chrome →
-            Settings → Languages), кроме сценария 18.
+            На странице входа в шапке нажмите <span class="ui">«Язык»</span> →
+            <span class="ui">Русский</span>. Гость стартует с языка браузера
+            (английский, если русского в списке нет); выбор запоминается в
+            cookie <code>lang</code>, после входа — на аккаунте. Сделайте это в
+            каждом окне.
           </div>
-          <div class="exp">Интерфейс на английском.</div>
+          <div class="exp">
+            Интерфейс на русском (заголовок <span class="ui">«Вход»</span>);
+            после перезагрузки страницы язык остаётся русским. Английский
+            проверяется только в сценарии 18, 45 и 54.
+          </div>
         </li>
       </ol>
     </article>
@@ -962,64 +1034,72 @@
       </div>
       <dl class="pre">
         <dt>Старт</dt>
-        <dd>Окно О, <code>/sign-in</code></dd>
+        <dd>
+          Окно О (ширина окна не меньше 1280 px — навигация в шапке),
+          <code class="in">/sign-in</code>; сначала
+          <code>npm run qa -- clean</code>
+        </dd>
       </dl>
       <ol class="steps">
         <li>
           <div class="act">
-            Нажмите ссылку <span class="ui">«Create an account»</span> под
-            формой.
+            Нажмите кнопку-ссылку <span class="ui">«Создать аккаунт»</span> под
+            формой (рядом с «Впервые в BookedUp?»).
           </div>
           <div class="exp">
             Адрес <code>/sign-up</code>, заголовок
-            <span class="ui">«Create your account»</span>, над формой
-            <span class="ui">«Step 1 of 2»</span>, поля
-            <span class="ui">Your name</span>, <span class="ui">Email</span>,
-            <span class="ui">Password</span>, кнопка
-            <span class="ui">«Continue»</span>.
+            <span class="ui">«Создайте аккаунт»</span>, над формой
+            <span class="ui">«Шаг 1 из 2»</span>, поля
+            <span class="ui">Ваше имя</span>, <span class="ui">Email</span>,
+            <span class="ui">Пароль</span>, кнопка
+            <span class="ui">«Продолжить»</span>.
           </div>
         </li>
         <li>
           <div class="act">
-            <span class="ui">Your name</span>: <code>Олег Владелец</code>,
-            <span class="ui">Email</span>: <code>owner.qa@example.com</code>,
-            <span class="ui">Password</span>: <code>qa-pass-1234</code>. Нажмите
-            глаз <span class="ui">«Show password»</span>.
+            <span class="ui">Ваше имя</span>:
+            <code class="in">Олег Владелец</code>,
+            <span class="ui">Email</span>:
+            <code class="in">owner.qa@example.com</code>,
+            <span class="ui">Пароль</span>:
+            <code class="in">qa-pass-1234</code>. Нажмите глаз
+            <span class="ui">«Показать пароль»</span>.
           </div>
           <div class="exp">
             Пароль виден открытым текстом, повторный клик снова скрывает.
           </div>
         </li>
         <li>
-          <div class="act">Нажмите <span class="ui">«Continue»</span>.</div>
+          <div class="act">Нажмите <span class="ui">«Продолжить»</span>.</div>
           <div class="exp">
-            Заголовок <span class="ui">«Your business»</span>,
-            <span class="ui">«Step 2 of 2»</span>, поля
-            <span class="ui">Business name</span>,
-            <span class="ui">Booking page address</span>,
-            <span class="ui">Time zone</span> (уже заполнен поясом браузера),
-            кнопки <span class="ui">«Create account»</span> и
-            <span class="ui">«Back»</span>. Ничего ещё не создано.
+            Заголовок <span class="ui">«Ваш бизнес»</span>,
+            <span class="ui">«Шаг 2 из 2»</span>, поля
+            <span class="ui">Название бизнеса</span>,
+            <span class="ui">Адрес страницы записи</span>,
+            <span class="ui">Часовой пояс</span> (уже заполнен поясом браузера,
+            словами: название и смещение UTC, не «Europe/…»), кнопки
+            <span class="ui">«Создать аккаунт»</span> и
+            <span class="ui">«Назад»</span>. Ничего ещё не создано.
           </div>
         </li>
         <li>
           <div class="act">
-            <span class="ui">Business name</span>:
-            <code>Студия Йога Плюс</code>.
+            <span class="ui">Название бизнеса</span>:
+            <code class="in">Студия Йога Плюс</code>.
           </div>
           <div class="exp">
             Адрес заполняется сам: <code>studiya-yoga-plyus</code>; подсказка
             под ним
             <span class="ui"
-              >«Clients will book at
+              >«Клиенты будут записываться на
               localhost:5173/book/studiya-yoga-plyus»</span
             >.
           </div>
         </li>
         <li>
           <div class="act">
-            Нажмите <span class="ui">«Back»</span>, затем
-            <span class="ui">«Continue»</span>.
+            Нажмите <span class="ui">«Назад»</span>, затем
+            <span class="ui">«Продолжить»</span>.
           </div>
           <div class="exp">
             На шаге 1 имя, email и пароль на месте; на шаге 2 — название и адрес
@@ -1028,8 +1108,8 @@
         </li>
         <li>
           <div class="act">
-            Сотрите адрес и введите <code>yoga-plus-qa</code>, затем допишите к
-            названию <code> Центр</code>.
+            Сотрите адрес и введите <code class="in">yoga-plus-qa</code>, затем
+            допишите к названию <code class="in"> Центр</code>.
           </div>
           <div class="exp">
             Адрес остался <code>yoga-plus-qa</code> — после ручной правки он
@@ -1038,24 +1118,39 @@
         </li>
         <li>
           <div class="act">
-            Кликните в <span class="ui">Time zone</span>, наберите
-            <code>Moscow</code>, выберите <code>Europe/Moscow</code>.
+            Кликните в <span class="ui">Часовой пояс</span>, наберите
+            <code class="in">Moscow</code>, выберите вариант, который
+            заканчивается на <code>· Moscow</code> (например «Москва (UTC+3) ·
+            Moscow»).
           </div>
           <div class="exp">
-            Подсказка под полем
-            <span class="ui">«Bookings are shown in this time zone»</span>.
+            Список отфильтрован; в поле выбранный пояс словами; подсказка под
+            полем
+            <span class="ui">«Записи показываются в этом часовом поясе»</span>.
           </div>
         </li>
         <li>
           <div class="act">
-            Нажмите <span class="ui">«Create account»</span>.
+            Нажмите <span class="ui">«Создать аккаунт»</span>.
           </div>
           <div class="exp">
-            Адрес <code>/</code>; сверху навигация
-            <span class="ui">Dashboard · Schedule · Settings · Team</span> и
-            кнопка <span class="ui">«Sign out»</span>; заголовок
-            <span class="ui">«Студия Йога Плюс Центр»</span>, под ним
-            <span class="ui">«Business dashboard»</span>.
+            Адрес <code>/</code>; в шапке логотип, меню
+            <span class="ui">Сегодня</span> ·
+            <span class="ui">Календарь</span> ·
+            <span class="ui">Клиенты</span> · <span class="ui">График</span> ·
+            <span class="ui">Команда</span> ·
+            <span class="ui">Уведомления</span> ·
+            <span class="ui">Настройки</span> (текущий пункт
+            <span class="ui">Сегодня</span> выделен),
+            <span class="ui">«Язык»</span> и кнопка
+            <span class="ui">«Выйти»</span>; над заголовком
+            <span class="ui">«Студия Йога Плюс Центр»</span>, заголовок
+            <span class="ui">«Сегодня, &lt;день недели и дата&gt;»</span>; ниже
+            <span class="ui">«Сегодня записей нет»</span> с кнопкой
+            <span class="ui">«Поделиться ссылкой»</span> и карточка
+            <span class="ui">«Ваша страница записи»</span>. Кнопки
+            <span class="ui">«Новая запись»</span> нет: в бизнесе ещё нет
+            мастера.
           </div>
         </li>
         <li>
@@ -1074,12 +1169,21 @@
       </div>
       <dl class="pre">
         <dt>Старт</dt>
-        <dd>Окно О, владелец в кабинете, <code>/</code></dd>
+        <dd>
+          Окно О (ширина не меньше 1280 px), владелец в кабинете, <code>/</code>
+        </dd>
       </dl>
       <ol class="steps">
         <li>
-          <div class="act">Нажмите <span class="ui">«Sign out»</span>.</div>
-          <div class="exp">Адрес <code>/sign-in</code>, форма входа.</div>
+          <div class="act">
+            Нажмите <span class="ui">«Выйти»</span> в шапке. (На телефоне:
+            <span class="ui">«Меню»</span> →
+            <span class="ui">«Выйти»</span> внизу окна.)
+          </div>
+          <div class="exp">
+            Адрес <code>/sign-in</code>, заголовок
+            <span class="ui">«Вход»</span>, форма входа.
+          </div>
         </li>
         <li>
           <div class="act">Нажмите «Назад» в браузере.</div>
@@ -1089,16 +1193,17 @@
         </li>
         <li>
           <div class="act">
-            Email <code>owner.qa@example.com</code>, Password
-            <code>qa-pass-1234</code>, нажмите
-            <span class="ui">«Sign in»</span> (кнопку формы).
+            Email <code class="in">owner.qa@example.com</code>, Пароль
+            <code class="in">qa-pass-1234</code>, нажмите
+            <span class="ui">«Войти»</span>.
           </div>
-          <div class="exp">Адрес <code>/</code>, дашборд бизнеса.</div>
+          <div class="exp">Адрес <code>/</code>, «Сегодня».</div>
         </li>
         <li>
           <div class="act">
-            Введите в адресной строке <code>localhost:5173/sign-in</code>, затем
-            <code>localhost:5173/sign-up</code>.
+            Введите в адресной строке
+            <code class="in">localhost:5173/sign-in</code>, затем
+            <code class="in">localhost:5173/sign-up</code>.
           </div>
           <div class="exp">
             Оба раза перенаправляет на <code>/</code> — вошедшему форма не
@@ -1107,7 +1212,8 @@
         </li>
         <li>
           <div class="act">
-            Закройте вкладку, откройте новую на <code>localhost:5173</code>.
+            Закройте вкладку, откройте новую на
+            <code class="in">localhost:5173</code>.
           </div>
           <div class="exp">Сразу кабинет, без входа (сессия в cookie).</div>
         </li>
@@ -1116,64 +1222,121 @@
 
     <article class="tc" id="t3">
       <div class="hd">
-        <h3>3. Кабинет владельца: навигация и настройки</h3>
+        <h3>3. Кабинет владельца: меню и «Сегодня»</h3>
         <span class="chip c-happy">основной</span>
       </div>
       <dl class="pre">
         <dt>Старт</dt>
-        <dd>Окно О, владелец, <code>/</code></dd>
+        <dd>
+          Окно О, <code class="in">owner.qa@example.com</code> /
+          <code class="in">qa-pass-1234</code>, <code>/</code>, ширина не меньше
+          1280 px
+        </dd>
       </dl>
       <ol class="steps">
         <li>
-          <div class="act">Нажмите <span class="ui">Settings</span>.</div>
+          <div class="act">Посмотрите на шапку.</div>
           <div class="exp">
-            Адрес <code>/settings</code>, заголовок
-            <span class="ui">«Business settings»</span>; поля
-            <span class="ui">Name</span> — «Студия Йога Плюс Центр»,
-            <span class="ui">Booking page</span> — ссылка
-            <code>localhost:5173/book/yoga-plus-qa</code>,
-            <span class="ui">Time zone</span> — <code>Europe/Moscow</code> и
-            строка <span class="ui">«It’s HH:MM there now»</span> с текущим
-            московским временем.
-          </div>
-        </li>
-        <li>
-          <div class="act">Подождите смену минуты.</div>
-          <div class="exp">Время в строке обновилось без перезагрузки.</div>
-        </li>
-        <li>
-          <div class="act">Нажмите ссылку страницы записи.</div>
-          <div class="exp">
-            Адрес <code>/book/yoga-plus-qa</code>, заголовок
-            <span class="ui">«Студия Йога Плюс Центр»</span>, шаг
-            <span class="ui">«Choose a master»</span>, навигации кабинета нет.
+            Меню <span class="ui">Сегодня</span> ·
+            <span class="ui">Календарь</span> ·
+            <span class="ui">Клиенты</span> · <span class="ui">График</span> ·
+            <span class="ui">Команда</span> ·
+            <span class="ui">Уведомления</span> ·
+            <span class="ui">Настройки</span>; текущий пункт (<span class="ui"
+              >Сегодня</span
+            >) выделен заливкой и жирнее, не только цветом. Справа
+            <span class="ui">«Язык»</span> и <span class="ui">«Выйти»</span>.
           </div>
         </li>
         <li>
           <div class="act">
-            Вернитесь, нажмите <span class="ui">Team</span>.
+            Нажмите по очереди <span class="ui">Календарь</span>,
+            <span class="ui">Клиенты</span>, <span class="ui">График</span>,
+            <span class="ui">Команда</span>,
+            <span class="ui">Уведомления</span>,
+            <span class="ui">Настройки</span>.
           </div>
           <div class="exp">
-            Адрес <code>/team</code>, заголовок <span class="ui">«Team»</span>;
-            разделы <span class="ui">Members</span> (один участник — вы,
-            <span class="ui">Owner</span>, без кнопок смены роли и удаления),
-            <span class="ui">Invitations</span> с кнопкой
-            <span class="ui">«Invite»</span> и текстом
-            <span class="ui">«No pending invitations»</span>,
-            <span class="ui">Masters without an account</span> с полем
-            <span class="ui">Name</span> и кнопкой
-            <span class="ui">«Add»</span>.
+            Адреса <code>/calendar</code>, <code>/clients</code>,
+            <code>/schedule</code>, <code>/team</code>,
+            <code>/notifications</code>, <code>/settings</code>; выделенным
+            каждый раз становится нажатый пункт. Содержимое экранов — в своих
+            сценариях (настройки — 58).
           </div>
         </li>
         <li>
-          <div class="act">Нажмите <span class="ui">Schedule</span>.</div>
+          <div class="act">
+            На <span class="ui">График</span>: посмотрите текст.
+          </div>
           <div class="exp">
-            Заголовок <span class="ui">«Schedule»</span> и текст
             <span class="ui"
-              >«There is no schedule to edit yet. Add one on the Team
-              page.»</span
+              >«Пока нет графика, который можно менять. Добавьте его на странице
+              «Команда».»</span
             >
             (у владельца ещё нет своего графика).
+          </div>
+        </li>
+        <li>
+          <div class="act">
+            Нажмите логотип <span class="ui">BookedUp</span>.
+          </div>
+          <div class="exp">Адрес <code>/</code>, «Сегодня».</div>
+        </li>
+        <li>
+          <div class="act">
+            Сузьте окно до 390 px (или откройте на телефоне), нажмите кнопку
+            <span class="ui">«Меню»</span>.
+          </div>
+          <div class="exp">
+            Меню не в шапке, а в окне <span class="ui">«Меню»</span>: пункты
+            строками с иконками в двух группах (Сегодня · Календарь · Клиенты,
+            затем График · Команда · Уведомления · Настройки), ниже
+            <span class="ui">«Язык»</span> и <span class="ui">«Выйти»</span>.
+            Нажатие на пункт закрывает окно и открывает страницу; фокус
+            возвращается на кнопку меню.
+          </div>
+        </li>
+        <li>
+          <div class="act">
+            Вернитесь на <code>/</code>. В карточке
+            <span class="ui">«Ваша страница записи»</span> посмотрите адрес и
+            кнопки.
+          </div>
+          <div class="exp">
+            Адрес <code>localhost:5173/book/yoga-plus-qa</code>; кнопка
+            <span class="ui">«Скопировать ссылку»</span>;
+            <span class="ui">«Поделиться»</span> — только там, где браузер умеет
+            делиться (телефон, Safari); если кнопки нет — не ошибка.
+          </div>
+        </li>
+        <li>
+          <div class="act">
+            Нажмите <span class="ui">«Скопировать ссылку»</span>.
+          </div>
+          <div class="exp">
+            Кнопка на 2 секунды становится
+            <span class="ui">«Скопировано»</span> с галочкой, затем
+            возвращается. Вставьте из буфера в адресную строку:
+            <code>localhost:5173/book/yoga-plus-qa</code>.
+          </div>
+        </li>
+        <li>
+          <div class="act">Откройте эту ссылку.</div>
+          <div class="exp">
+            Страница записи <code>/book/yoga-plus-qa</code>, заголовок
+            <span class="ui">«Студия Йога Плюс Центр»</span>, меню кабинета нет,
+            логотип не ведёт во вход кабинета.
+          </div>
+        </li>
+        <li>
+          <div class="act">
+            Вернитесь на <code>/</code> и нажмите
+            <span class="ui">«Поделиться ссылкой»</span> под
+            <span class="ui">«Сегодня записей нет»</span>.
+          </div>
+          <div class="exp">
+            Страница прокручивается к карточке, фокус на
+            <span class="ui">«Скопировать ссылку»</span>.
           </div>
         </li>
       </ol>
@@ -2189,52 +2352,98 @@
 
     <article class="tc" id="t18">
       <div class="hd">
-        <h3>18. Русский интерфейс</h3>
+        <h3>18. Язык интерфейса</h3>
         <span class="chip c-happy">основной</span>
       </div>
       <dl class="pre">
         <dt>Старт</dt>
         <dd>
-          Окно О; в настройках Chrome поставьте «Русский» первым языком и
-          перезапустите вкладку
+          Окно О, <code class="in">owner.qa@example.com</code> /
+          <code class="in">qa-pass-1234</code>, <code>/</code>, интерфейс
+          русский (шаг 0.4)
         </dd>
       </dl>
       <ol class="steps">
         <li>
-          <div class="act">Откройте <code>/</code>.</div>
+          <div class="act">
+            В шапке нажмите <span class="ui">«Язык»</span> (на телефоне —
+            <span class="ui">«Меню»</span> → <span class="ui">«Язык»</span>) и
+            выберите <span class="ui">English</span>.
+          </div>
           <div class="exp">
-            Навигация
-            <span class="ui">Кабинет · График · Настройки · Команда</span>,
-            кнопка <span class="ui">«Выйти»</span>.
+            Интерфейс сразу английский, без перезагрузки:
+            <span class="ui">«Today, &lt;day&gt;»</span>, меню
+            <span class="ui"
+              >Today · Calendar · Clients · Schedule · Team · Notifications ·
+              Settings</span
+            >, кнопка <span class="ui">«Sign out»</span>; в шапке
+            <span class="ui">«Language»</span>.
+          </div>
+        </li>
+        <li>
+          <div class="act">Обновите страницу.</div>
+          <div class="exp">Остаётся английский.</div>
+        </li>
+        <li>
+          <div class="act">
+            Откройте <span class="ui">Settings</span>,
+            <span class="ui">Team</span>, <span class="ui">Schedule</span>,
+            <span class="ui">Clients</span>, <span class="ui">Calendar</span>,
+            откройте <span class="ui">«New booking»</span> и модалки на этих
+            страницах.
+          </div>
+          <div class="exp">
+            Заголовки <span class="ui">«Business settings»</span>,
+            <span class="ui">«Team»</span>, <span class="ui">«Clients»</span>;
+            вкладки типа графика <span class="ui">One-to-one / Groups</span>;
+            нигде нет русского текста и ключей вида
+            <code>schedule.groups.…</code>; даты и месяцы в календаре
+            по-английски.
           </div>
         </li>
         <li>
           <div class="act">
-            Откройте <span class="ui">Настройки</span>,
-            <span class="ui">Команда</span>, <span class="ui">График</span>,
-            откройте каждую модалку.
+            Окно Б (инкогнито), войдите как
+            <code class="in">owner.qa@example.com</code> /
+            <code class="in">qa-pass-1234</code> (тот же аккаунт).
           </div>
           <div class="exp">
-            Заголовок <span class="ui">«Настройки бизнеса»</span>; вкладки
-            <span class="ui">Индивидуальные клиенты / Группы</span>; нигде нет
-            английского текста, ключей вида <code>schedule.groups.…</code>; даты
-            и названия месяцев в календаре по-русски, неделя с понедельника.
+            Сразу английский: язык хранится на аккаунте, а не в браузере (после
+            входа свежий ответ аккаунта переключает язык).
           </div>
         </li>
         <li>
-          <div class="act">Выйдите.</div>
+          <div class="act">
+            Окно Б: выйдите, на <code>/sign-in</code> выберите
+            <span class="ui">«Язык»</span> → <span class="ui">Русский</span>,
+            затем снова войдите.
+          </div>
           <div class="exp">
             Заголовок <span class="ui">«Вход»</span>, кнопка
-            <span class="ui">«Войти»</span>, ссылка
-            <span class="ui">«Создать аккаунт»</span>.
+            <span class="ui">«Войти»</span>, кнопка-ссылка
+            <span class="ui">«Создать аккаунт»</span>. После входа русский;
+            вернитесь в окно О и обновите страницу — тоже русский (язык
+            аккаунта).
           </div>
         </li>
         <li>
-          <div class="act">Верните английский первым языком.</div>
-          <div class="exp">
-            После перезагрузки — английский. Переключателя языка в приложении
-            нет — это ожидаемо.
+          <div class="act">
+            Окно В (новый профиль Chrome без входа), откройте
+            <code>/sign-in</code>; язык браузера — английский.
           </div>
+          <div class="exp">
+            Заголовок <span class="ui">«Sign in»</span>: гость стартует с языка
+            браузера. Выберите <span class="ui">Русский</span> в
+            <span class="ui">«Language»</span>, обновите страницу — остаётся
+            русский (cookie <code>lang</code>).
+          </div>
+        </li>
+        <li>
+          <div class="act">
+            Окно О: верните <span class="ui">Русский</span> через
+            <span class="ui">«Язык»</span>.
+          </div>
+          <div class="exp">Интерфейс русский, дальше — как в плане.</div>
         </li>
       </ol>
     </article>
@@ -2248,14 +2457,16 @@
         <dt>Старт</dt>
         <dd>
           В BookedUp-front:
-          <code>npm run build &amp;&amp; npx vite preview</code> →
+          <code class="in">npm run build &amp;&amp; npx vite preview</code> →
           <code>http://localhost:4173</code> (бэк запущен). Окно О
         </dd>
       </dl>
       <ol class="steps">
         <li>
           <div class="act">
-            Откройте <code>localhost:4173</code>, войдите как владелец.
+            Откройте <code class="in">localhost:4173</code>, войдите как
+            <code class="in">owner.qa@example.com</code> /
+            <code class="in">qa-pass-1234</code>.
           </div>
           <div class="exp">
             Кабинет. В адресной строке Chrome значок установки приложения.
@@ -2264,8 +2475,8 @@
         <li>
           <div class="act">Установите приложение и откройте его.</div>
           <div class="exp">
-            Отдельное окно без адресной строки, иконка BookedUp, шрифт
-            Montserrat.
+            Отдельное окно без адресной строки, иконка BookedUp, шрифт тот же,
+            что на вкладке.
           </div>
         </li>
         <li>
@@ -2275,13 +2486,16 @@
           </div>
           <div class="exp">
             Оболочка приложения грузится (не страница «нет сети» Chrome); данные
-            не загружаются — видна ошибка загрузки с
-            <span class="ui">«Try again»</span> (записать, какая).
+            не загружаются — ошибка загрузки с кнопкой
+            <span class="ui">«Попробовать снова»</span> (ожидается
+            <span class="ui">«Не удалось загрузить аккаунт»</span>; записать,
+            что показано на самом деле).
           </div>
         </li>
         <li>
           <div class="act">
-            Снимите Offline, нажмите <span class="ui">«Try again»</span>.
+            Снимите Offline, нажмите
+            <span class="ui">«Попробовать снова»</span>.
           </div>
           <div class="exp">Данные загрузились.</div>
         </li>
@@ -2305,62 +2519,79 @@
       </div>
       <dl class="pre">
         <dt>Старт</dt>
-        <dd>Окно Б (инкогнито, не вошедший), <code>/sign-up</code></dd>
+        <dd>
+          Окно Б (инкогнито, не вошедший), <code>/sign-up</code>; язык русский
+        </dd>
       </dl>
       <ol class="steps">
         <li>
           <div class="act">
-            Сразу нажмите <span class="ui">«Continue»</span>.
+            Сразу нажмите <span class="ui">«Продолжить»</span>.
           </div>
           <div class="exp">
-            Под Your name <span class="ui">«Required»</span>, под Email ошибка,
-            под Password <span class="ui">«At least 8 characters»</span>; фокус
-            в первом ошибочном поле; шаг 2 не открылся.
+            Под <span class="ui">Ваше имя</span>
+            <span class="ui">«Обязательное поле»</span>, под
+            <span class="ui">Email</span>
+            <span class="ui">«Введите корректный email»</span>, под
+            <span class="ui">Пароль</span>
+            <span class="ui">«Минимум 8 символов»</span>; фокус в первом
+            ошибочном поле; шаг 2 не открылся.
           </div>
         </li>
         <li>
           <div class="act">
-            Email <code>не-почта</code>, пароль <code>1234567</code>.
+            Email <code class="in">не-почта</code>, пароль
+            <code class="in">1234567</code>.
           </div>
           <div class="exp">
-            <span class="ui">«Enter a valid email»</span>,
-            <span class="ui">«At least 8 characters»</span>.
+            <span class="ui">«Введите корректный email»</span>,
+            <span class="ui">«Минимум 8 символов»</span>.
           </div>
         </li>
         <li>
           <div class="act">
-            Имя <code>Тест</code>, Email
-            <code>owner.qa@example.com</code> (занятый), пароль
-            <code>qa-pass-1234</code>, Continue. Название <code>Тест</code>,
-            адрес <code>yoga-plus-qa</code> (занятый), Create account.
+            Имя <code class="in">Тест</code>, Email
+            <code class="in">owner.qa@example.com</code> (занятый), пароль
+            <code class="in">qa-pass-1234</code>,
+            <span class="ui">«Продолжить»</span>. Название бизнеса
+            <code class="in">Тест</code>, адрес
+            <code class="in">yoga-plus-qa</code> (занятый),
+            <span class="ui">«Создать аккаунт»</span>.
           </div>
           <div class="exp">
             Записать, какое сообщение показано первым. Ожидается: возврат на шаг
-            1 с <span class="ui">«This email is already registered»</span> у
-            Email и фокусом в нём, а на шаге 2 у адреса
-            <span class="ui">«This address is taken»</span>.
+            1 с <span class="ui">«Этот email уже зарегистрирован»</span> у
+            <span class="ui">Email</span> и фокусом в нём, а на шаге 2 у адреса
+            <span class="ui">«Этот адрес занят»</span>.
           </div>
         </li>
         <li>
           <div class="act">
-            Поменяйте email на свободный <code>owner3.qa@example.com</code>,
-            Continue, Create account.
+            Поменяйте email на свободный
+            <code class="in">owner3.qa@example.com</code>,
+            <span class="ui">«Продолжить»</span>,
+            <span class="ui">«Создать аккаунт»</span>.
           </div>
           <div class="exp">
-            У адреса <span class="ui">«This address is taken»</span>, фокус в
-            поле адреса.
-          </div>
-        </li>
-        <li>
-          <div class="act">Сотрите адрес и введите <code>Bad--Slug</code>.</div>
-          <div class="exp">
-            <span class="ui">«Latin letters, digits and single hyphens»</span>.
+            У адреса <span class="ui">«Этот адрес занят»</span>, фокус в поле
+            адреса.
           </div>
         </li>
         <li>
-          <div class="act">Очистите Time zone, нажмите Create account.</div>
+          <div class="act">
+            Сотрите адрес и введите <code class="in">Bad--Slug</code>.
+          </div>
           <div class="exp">
-            <span class="ui">«Pick a time zone from the list»</span>.
+            <span class="ui">«Латинские буквы, цифры и одиночные дефисы»</span>.
+          </div>
+        </li>
+        <li>
+          <div class="act">
+            Очистите <span class="ui">Часовой пояс</span>, нажмите
+            <span class="ui">«Создать аккаунт»</span>.
+          </div>
+          <div class="exp">
+            <span class="ui">«Выберите часовой пояс из списка»</span>.
           </div>
         </li>
         <li>
@@ -2371,7 +2602,7 @@
         </li>
         <li>
           <div class="act">Название из 101 символа.</div>
-          <div class="exp"><span class="ui">«Too long»</span>.</div>
+          <div class="exp"><span class="ui">«Слишком длинно»</span>.</div>
         </li>
       </ol>
     </article>
@@ -2385,28 +2616,32 @@
         <dt>Старт</dt>
         <dd>
           Окно Б, <code>/sign-in</code>, аккаунт
-          <code>owner2.qa@example.com</code>
+          <code class="in">owner2.qa@example.com</code> /
+          <code class="in">qa-pass-1234</code>; язык русский
         </dd>
       </dl>
       <ol class="steps">
         <li>
           <div class="act">
-            Нажмите <span class="ui">«Sign in»</span> с пустыми полями.
-          </div>
-          <div class="exp">Ошибки у полей, запроса нет.</div>
-        </li>
-        <li>
-          <div class="act">
-            Email <code>owner2.qa@example.com</code>, пароль
-            <code>wrong-pass</code>, Sign in.
+            Нажмите <span class="ui">«Войти»</span> с пустыми полями.
           </div>
           <div class="exp">
-            <span class="ui">«Invalid email or password»</span>.
+            Ошибки у полей (<span class="ui">«Введите корректный email»</span>,
+            <span class="ui">«Обязательное поле»</span>), запроса нет.
           </div>
         </li>
         <li>
           <div class="act">
-            Email <code>nobody.qa@example.com</code>, любой пароль.
+            Email <code class="in">owner2.qa@example.com</code>, пароль
+            <code class="in">wrong-pass</code>, <span class="ui">«Войти»</span>.
+          </div>
+          <div class="exp">
+            <span class="ui">«Неверный email или пароль»</span>.
+          </div>
+        </li>
+        <li>
+          <div class="act">
+            Email <code class="in">nobody.qa@example.com</code>, любой пароль.
           </div>
           <div class="exp">
             Тот же текст — существование email не раскрывается.
@@ -2414,22 +2649,24 @@
         </li>
         <li>
           <div class="act">
-            Ещё 4 раза неверный пароль для <code>owner2.qa@example.com</code>,
-            затем правильный.
+            Ещё 4 раза неверный пароль для
+            <code class="in">owner2.qa@example.com</code>, затем правильный
+            <code class="in">qa-pass-1234</code>.
           </div>
           <div class="exp">
             Начиная с шестой попытки —
-            <span class="ui">«Too many attempts. Try again later.»</span>, даже
-            с верным паролем. Перезапуск бэка снимает блокировку.
+            <span class="ui">«Слишком много попыток. Попробуйте позже.»</span>,
+            даже с верным паролем. Перезапуск бэка снимает блокировку.
           </div>
         </li>
         <li>
           <div class="act">
-            Email с пробелами и заглавными: <code> Owner.QA@Example.com </code>,
-            верный пароль.
+            Email с пробелами и заглавными:
+            <code class="in"> Owner.QA@Example.com </code>, верный пароль.
           </div>
           <div class="exp">
-            Записать: входит или «Invalid email or password».
+            Записать: входит или
+            <span class="ui">«Неверный email или пароль»</span>.
           </div>
         </li>
       </ol>
@@ -2442,32 +2679,63 @@
       </div>
       <dl class="pre">
         <dt>Старт</dt>
-        <dd>Окно М (мастер Маша), затем окно Б после выхода</dd>
+        <dd>
+          Окно М (мастер Маша, <code class="in">master.qa@example.com</code> /
+          <code class="in">qa-pass-1234</code>), затем окно Б без входа
+        </dd>
       </dl>
       <ol class="steps">
         <li>
           <div class="act">
-            Окно М: в адресной строке <code>localhost:5173/settings</code>.
+            Окно М: в адресной строке
+            <code class="in">localhost:5173/settings</code>.
           </div>
-          <div class="exp">Перенаправление на <code>/</code>, дашборд.</div>
-        </li>
-        <li>
-          <div class="act">Окно М: <code>localhost:5173/team</code>.</div>
-          <div class="exp">Перенаправление на <code>/</code>.</div>
+          <div class="exp">Перенаправление на <code>/</code>, «Сегодня».</div>
         </li>
         <li>
           <div class="act">
-            Окно Б не вошедший: <code>/</code>, <code>/schedule</code>,
-            <code>/team</code>, <code>/settings</code>.
+            Окно М: <code class="in">localhost:5173/team</code>.
+          </div>
+          <div class="exp">Перенаправление на <code>/</code>.</div>
+        </li>
+        <li>
+          <div class="act">Окно М: посмотрите меню.</div>
+          <div class="exp">
+            <span class="ui">Сегодня</span> ·
+            <span class="ui">Календарь</span> ·
+            <span class="ui">Клиенты</span> · <span class="ui">График</span> ·
+            <span class="ui">Уведомления</span> — без
+            <span class="ui">Команда</span> и <span class="ui">Настройки</span>.
+          </div>
+        </li>
+        <li>
+          <div class="act">
+            Окно М: <code class="in">localhost:5173/clients</code>, откройте
+            любого клиента (<code>/clients/&lt;id&gt;</code>), затем
+            <code class="in">localhost:5173/notifications</code>.
+          </div>
+          <div class="exp">
+            Страницы открываются; что видит мастер в «Клиентах» — сценарий 76.
+          </div>
+        </li>
+        <li>
+          <div class="act">
+            Окно Б не вошедший: <code class="in">/</code>,
+            <code class="in">/calendar</code>, <code class="in">/clients</code>,
+            <code class="in">/clients/00000000-0000-4000-8000-000000000000</code
+            >, <code class="in">/schedule</code>,
+            <code class="in">/notifications</code>,
+            <code class="in">/team</code>, <code class="in">/settings</code>.
           </div>
           <div class="exp">Каждый раз <code>/sign-in</code>.</div>
         </li>
         <li>
           <div class="act">
-            Любое окно: <code>localhost:5173/nonexistent</code>.
+            Любое окно: <code class="in">localhost:5173/nonexistent</code>.
           </div>
           <div class="exp">
-            Записать, что показано (отдельной страницы 404 в роутере нет).
+            Записать, что показано (в роутере нет своей страницы «не найдено» —
+            ожидается стандартный текст «Not Found» TanStack Router под шапкой).
           </div>
         </li>
       </ol>
@@ -5496,6 +5764,129 @@
             Поле не пустое; <span class="ui">«Any free master»</span> в списке
             нет; «Лена» серая с
             <span class="ui">«No free time in the next 2 weeks»</span>.
+          </div>
+        </li>
+      </ol>
+    </article>
+
+    <article class="tc" id="t71">
+      <div class="hd">
+        <h3>71. «Сегодня»: записи дня</h3>
+        <span class="chip c-happy">основной</span>
+      </div>
+      <dl class="pre">
+        <dt>Старт</dt>
+        <dd>
+          Окно О, <code class="in">owner.qa@example.com</code> /
+          <code class="in">qa-pass-1234</code>, после
+          <code>npm run qa -- seed</code>, <code>/</code>; окно М — мастер Маша
+          (аккаунт <code class="in">master.qa@example.com</code> /
+          <code class="in">qa-pass-1234</code> появляется после сценариев 5–6,
+          на сиде Маша без входа); окно А —
+          <code class="in">admin.qa@example.com</code> /
+          <code class="in">qa-pass-1234</code>
+        </dd>
+      </dl>
+      <ol class="steps">
+        <li>
+          <div class="act">
+            Посмотрите на пустой день (в сиде нет записей на сегодня).
+          </div>
+          <div class="exp">
+            <span class="ui">«Сегодня, &lt;день&gt;»</span>,
+            <span class="ui">«Сегодня записей нет»</span>,
+            <span class="ui">«Поделиться ссылкой»</span>, кнопка
+            <span class="ui">«Новая запись»</span> (в бизнесе есть мастера) и
+            карточка <span class="ui">«Ваша страница записи»</span> ниже.
+          </div>
+        </li>
+        <li>
+          <div class="act">Нажмите <span class="ui">«Новая запись»</span>.</div>
+          <div class="exp">
+            Адрес
+            <code
+              >/calendar?view=day&amp;date=&lt;сегодня&gt;&amp;newBooking=true</code
+            >, открыта форма <span class="ui">«Новая запись»</span>.
+          </div>
+        </li>
+        <li>
+          <div class="act">
+            Запишите клиента к Маше на ближайшее свободное время сегодня, как в
+            сценарии 38. Затем ещё одного на время позже. Если свободного
+            времени нет (сегодня воскресенье или после 21:00):
+            <code>Записать: что видите</code>, дальше сценарий не пройти.
+          </div>
+          <div class="exp">Обе записи созданы.</div>
+        </li>
+        <li>
+          <div class="act">Вернитесь в <span class="ui">Сегодня</span>.</div>
+          <div class="exp">
+            Две карточки в порядке времени: крупно время
+            <code>ЧЧ:ММ–ЧЧ:ММ</code>, под ним имя клиента и
+            <span class="ui">«Мастер: Маша Мастер»</span> (мастеров больше
+            одного). У первой тег <span class="ui">«Следующая»</span>, у второй
+            тега нет. Под карточками <span class="ui">«Новая запись»</span>,
+            затем карточка со ссылкой.
+          </div>
+        </li>
+        <li>
+          <div class="act">Нажмите на первую карточку.</div>
+          <div class="exp">
+            Адрес <code>/calendar?view=day&amp;date=&lt;сегодня&gt;</code>:
+            календарь на сегодняшний день (не на конкретной записи).
+          </div>
+        </li>
+        <li>
+          <div class="act">
+            В календаре откройте первую запись и нажмите
+            <span class="ui">«Подтвердить»</span>, закройте, вернитесь в
+            <span class="ui">Сегодня</span>.
+          </div>
+          <div class="exp">
+            В серой строке карточки: <span class="ui">«· Подтверждена»</span>.
+            Метка <span class="ui">«Следующая»</span> осталась.
+          </div>
+        </li>
+        <li>
+          <div class="act">
+            Дождитесь начала первой записи, обновите страницу.
+          </div>
+          <div class="exp">
+            Тег <span class="ui">«Идёт сейчас»</span> вместо «Следующая»;
+            «Следующая» переходит ко второй записи. Задержка — до 30 минут (шаг
+            записи); если ждать нельзя,
+            <code>Записать: не проверено</code> (покрыто
+            <code>today.test.tsx</code>).
+          </div>
+        </li>
+        <li>
+          <div class="act">После конца первой записи (если дождались).</div>
+          <div class="exp">
+            Тега нет; в серой строке остаётся
+            <span class="ui">«· Подтверждена»</span> (у неподтверждённой записи
+            — <span class="ui">«· Прошла»</span>). Отметка
+            <span class="ui">«Отметить: был»</span> в календаре → в «Сегодня»
+            <span class="ui">«· Состоялась»</span>;
+            <span class="ui">«Отметить: не пришёл»</span> →
+            <span class="ui">«· Клиент не пришёл»</span>.
+          </div>
+        </li>
+        <li>
+          <div class="act">
+            Окно А: войдите как админ, откройте <code>/</code>.
+          </div>
+          <div class="exp">
+            Те же две карточки и карточка
+            <span class="ui">«Ваша страница записи»</span> (админ управляет
+            бизнесом).
+          </div>
+        </li>
+        <li>
+          <div class="act">Окно М: Маша, <code>/</code>.</div>
+          <div class="exp">
+            Только записи самой Маши; «Мастер: …» не показывается; карточки
+            <span class="ui">«Ваша страница записи»</span> нет; кнопка
+            <span class="ui">«Новая запись»</span> есть.
           </div>
         </li>
       </ol>
