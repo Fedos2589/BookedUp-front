@@ -1349,61 +1349,103 @@
       </div>
       <dl class="pre">
         <dt>Старт</dt>
-        <dd>Окно О, владелец, <code>/team</code></dd>
+        <dd>
+          Окно О, <code class="in">owner.qa@example.com</code> /
+          <code class="in">qa-pass-1234</code>, <code>/team</code>, окно шире
+          1280 px
+        </dd>
       </dl>
       <ol class="steps">
         <li>
-          <div class="act">Нажмите <span class="ui">«Invite»</span>.</div>
+          <div class="act">Посмотрите на список.</div>
           <div class="exp">
-            Модалка <span class="ui">«Invite to the team»</span>: группа
-            <span class="ui">Role</span> с вариантами
-            <span class="ui">Admin</span> и
-            <span class="ui">Master</span> (выбран Master), поле
-            <span class="ui">«Who is it for (optional)»</span>, кнопки
-            <span class="ui">«Cancel»</span> и
-            <span class="ui">«Create link»</span>.
+            Заголовок <span class="ui">«Команда»</span>, кнопка
+            <span class="ui">«Добавить в команду»</span>; одна строка на
+            человека: аватар, <span class="ui">Олег Владелец</span>, тег роли
+            <span class="ui">«Владелец»</span>, под именем email. Кнопок смены
+            роли и удаления у владельца нет.
           </div>
         </li>
         <li>
           <div class="act">
-            Выберите <span class="ui">Admin</span>, в поле впишите
-            <code>Аня, администратор</code>, нажмите
-            <span class="ui">«Create link»</span>.
+            Нажмите <span class="ui">«Добавить в команду»</span>.
+          </div>
+          <div class="exp">
+            Модалка <span class="ui">«Добавить в команду»</span> с двумя
+            вариантами:
+            <span class="ui"
+              >«Пригласить по ссылке — человек будет сам входить»</span
+            >
+            и
+            <span class="ui"
+              >«Добавить мастера без входа — записывать к нему клиентов»</span
+            >.
+          </div>
+        </li>
+        <li>
+          <div class="act">
+            Нажмите
+            <span class="ui"
+              >«Пригласить по ссылке — человек будет сам входить»</span
+            >.
+          </div>
+          <div class="exp">
+            Модалка <span class="ui">«Пригласить в команду»</span>: группа
+            <span class="ui">Роль</span> с вариантами
+            <span class="ui">Админ</span> и
+            <span class="ui">Мастер</span> (выбран Мастер), поле
+            <span class="ui">«Для кого (необязательно)»</span>, кнопки
+            <span class="ui">«Отмена»</span> и
+            <span class="ui">«Создать ссылку»</span>.
+          </div>
+        </li>
+        <li>
+          <div class="act">
+            Выберите <span class="ui">Админ</span>, в поле впишите
+            <code class="in">Аня, администратор</code>, нажмите
+            <span class="ui">«Создать ссылку»</span>.
           </div>
           <div class="exp">
             Текст
             <span class="ui"
-              >«Send this link to the person you invite. It works once, until
-              &lt;дата и время через 7 дней&gt;, and is shown only now.»</span
-            >, поле <span class="ui">Invitation link</span> со ссылкой
-            <code>http://localhost:5173/invite/…</code>, кнопка копирования,
-            внизу <span class="ui">«Done»</span>.
+              >«Отправьте эту ссылку тому, кого приглашаете. Она сработает один
+              раз, до &lt;дата и время через 7 дней&gt;, и показывается только
+              сейчас.»</span
+            >, поле <span class="ui">Ссылка-приглашение</span> со ссылкой
+            <code>http://localhost:5173/invite/…</code>, значок копирования,
+            внизу <span class="ui">«Готово»</span>.
           </div>
         </li>
         <li>
           <div class="act">
-            Нажмите кнопку копирования (<span class="ui">«Copy link»</span>).
+            Нажмите значок копирования (<span class="ui"
+              >«Копировать ссылку»</span
+            >).
           </div>
           <div class="exp">
-            Появляется <span class="ui">«Copied»</span>. Вставьте в заметки —
-            ссылка целиком. Сохраните её как <b>ССЫЛКА-А</b>.
+            Под полем <span class="ui">«Скопировано»</span>. Вставьте в заметки
+            — ссылка целиком. Сохраните её как <b>ССЫЛКА-А</b>.
           </div>
         </li>
         <li>
-          <div class="act">Нажмите <span class="ui">«Done»</span>.</div>
+          <div class="act">Нажмите <span class="ui">«Готово»</span>.</div>
           <div class="exp">
-            Модалка закрыта; в <span class="ui">Invitations</span> строка
-            <span class="ui">«Admin · Аня, администратор»</span>, под ней
+            Модалка закрыта; в списке новая строка
+            <span class="ui">Аня, администратор</span> с тегами
+            <span class="ui">«Админ»</span> и
+            <span class="ui">«Приглашён»</span>, под ней
             <span class="ui"
-              >«Invited by Олег Владелец · Valid until &lt;дата&gt;»</span
+              >«Пригласил(а) Олег Владелец · Действует до &lt;дата&gt;»</span
             >
-            и кнопка <span class="ui">«Revoke»</span>.
+            и кнопка <span class="ui">«Отозвать»</span>.
           </div>
         </li>
         <li>
           <div class="act">
-            Снова <span class="ui">«Invite»</span>, ничего не меняя, нажмите
-            <span class="ui">«Cancel»</span>.
+            Снова <span class="ui">«Добавить в команду»</span> →
+            <span class="ui"
+              >«Пригласить по ссылке — человек будет сам входить»</span
+            >, ничего не меняя, нажмите <span class="ui">«Отмена»</span>.
           </div>
           <div class="exp">Модалка закрыта, новых приглашений нет.</div>
         </li>
@@ -1423,48 +1465,55 @@
         <li>
           <div class="act">Откройте ССЫЛКУ-А.</div>
           <div class="exp">
-            Заголовок <span class="ui">«Join Студия Йога Плюс Центр»</span>,
-            текст
-            <span class="ui">«Олег Владелец invites you as an admin»</span>,
-            поля <span class="ui">Your name</span>,
-            <span class="ui">Email</span>, <span class="ui">Password</span>,
-            кнопка <span class="ui">«Create account and join»</span>, ниже
-            <span class="ui">«Already have an account? Sign in»</span>.
+            Заголовок
+            <span class="ui">«Вступить в «Студия Йога Плюс Центр»»</span>, текст
+            <span class="ui"
+              >«Олег Владелец приглашает вас в роли администратора»</span
+            >, поля <span class="ui">Ваше имя</span>,
+            <span class="ui">Email</span>, <span class="ui">Пароль</span>,
+            кнопка <span class="ui">«Создать аккаунт и вступить»</span>, ниже
+            <span class="ui">«Уже есть аккаунт? Войти»</span>.
           </div>
         </li>
         <li>
           <div class="act">
-            Your name <code>Аня Админ</code>, Email
-            <code>admin.qa@example.com</code>, Password
-            <code>qa-pass-1234</code>, нажмите
-            <span class="ui">«Create account and join»</span>.
+            <span class="ui">Ваше имя</span> <code class="in">Аня Админ</code>,
+            <span class="ui">Email</span>
+            <code class="in">admin.qa@example.com</code>,
+            <span class="ui">Пароль</span> <code class="in">qa-pass-1234</code>,
+            нажмите <span class="ui">«Создать аккаунт и вступить»</span>.
           </div>
           <div class="exp">
-            Адрес <code>/</code>; навигация
-            <span class="ui">Dashboard · Schedule · Settings · Team</span>;
-            заголовок «Студия Йога Плюс Центр». Своего бизнеса у Ани нет — она
-            сразу в команде.
+            Адрес <code>/</code>; меню <span class="ui">Сегодня</span> ·
+            <span class="ui">Календарь</span> ·
+            <span class="ui">Клиенты</span> · <span class="ui">График</span> ·
+            <span class="ui">Команда</span> ·
+            <span class="ui">Уведомления</span> ·
+            <span class="ui">Настройки</span>; над заголовком «Сегодня»
+            <span class="ui">«Студия Йога Плюс Центр»</span>. Своего бизнеса у
+            Ани нет — она сразу в команде.
           </div>
         </li>
         <li>
           <div class="act">В окне О обновите <code>/team</code>.</div>
           <div class="exp">
-            В Members две строки: Олег Владелец — <span class="ui">Owner</span>;
-            Аня Админ, <code>admin.qa@example.com</code> —
-            <span class="ui">Admin</span> с кнопками
-            <span class="ui">«Make master»</span> и
-            <span class="ui">«Remove»</span>. В Invitations снова
-            <span class="ui">«No pending invitations»</span>.
+            В списке две строки без «Приглашён»: Олег Владелец —
+            <span class="ui">«Владелец»</span>; Аня Админ,
+            <code>admin.qa@example.com</code> — <span class="ui">«Админ»</span>,
+            у неё меню <span class="ui">«Действия: Аня Админ»</span> (пункты
+            <span class="ui">«Сделать мастером»</span> и
+            <span class="ui">«Удалить»</span>). Строки с приглашением больше
+            нет.
           </div>
         </li>
         <li>
           <div class="act">В окне А откройте ССЫЛКУ-А ещё раз.</div>
           <div class="exp">
-            Экран <span class="ui">«This invitation no longer works»</span> с
+            Экран <span class="ui">«Приглашение больше не действует»</span> с
             текстом
             <span class="ui"
-              >«It was used, cancelled or has expired. Ask the person who
-              invited you for a new link.»</span
+              >«Им уже воспользовались, его отменили или истёк срок. Попросите у
+              пригласившего новую ссылку.»</span
             >
           </div>
         </li>
@@ -1478,59 +1527,78 @@
       </div>
       <dl class="pre">
         <dt>Старт</dt>
-        <dd>Окно А, администратор Аня, <code>/team</code></dd>
+        <dd>
+          Окно А, администратор Аня (<code class="in"
+            >admin.qa@example.com</code
+          >
+          / <code class="in">qa-pass-1234</code>), <code>/team</code>
+        </dd>
       </dl>
       <ol class="steps">
         <li>
-          <div class="act">Посмотрите на раздел Members.</div>
+          <div class="act">Посмотрите на список.</div>
           <div class="exp">
-            У строки владельца нет кнопок; у своей строки (Admin) тоже нет
-            кнопок смены роли и удаления.
-          </div>
-        </li>
-        <li>
-          <div class="act">Нажмите <span class="ui">«Invite»</span>.</div>
-          <div class="exp">
-            В модалке нет выбора роли (администратор может звать только
-            мастеров); есть поле заметки и
-            <span class="ui">«Create link»</span>.
+            У строки владельца нет меню действий; у своей строки (Админ) тоже —
+            только кнопка <span class="ui">«Я тоже мастер»</span> с подсказкой
+            <span class="ui">«Клиенты смогут записываться к вам»</span> (не
+            нажимайте).
           </div>
         </li>
         <li>
           <div class="act">
-            Заметка <code>Маша</code>, <span class="ui">«Create link»</span>,
-            скопируйте ссылку (<b>ССЫЛКА-М</b>), <span class="ui">«Done»</span>.
+            <span class="ui">«Добавить в команду»</span> →
+            <span class="ui"
+              >«Пригласить по ссылке — человек будет сам входить»</span
+            >.
           </div>
           <div class="exp">
-            В Invitations <span class="ui">«Master · Маша»</span>,
-            <span class="ui">«Invited by Аня Админ · Valid until …»</span>.
+            В модалке <span class="ui">«Пригласить в команду»</span> нет выбора
+            роли (администратор может звать только мастеров); есть поле
+            <span class="ui">«Для кого (необязательно)»</span> и
+            <span class="ui">«Создать ссылку»</span>.
+          </div>
+        </li>
+        <li>
+          <div class="act">
+            Заметка <code class="in">Маша</code>,
+            <span class="ui">«Создать ссылку»</span>, скопируйте ссылку
+            (<b>ССЫЛКА-М</b>), <span class="ui">«Готово»</span>.
+          </div>
+          <div class="exp">
+            В списке строка <span class="ui">Маша</span> с тегами
+            <span class="ui">«Мастер»</span> и
+            <span class="ui">«Приглашён»</span>, под ней
+            <span class="ui">«Пригласил(а) Аня Админ · Действует до …»</span>.
           </div>
         </li>
         <li>
           <div class="act">В окне М откройте ССЫЛКУ-М.</div>
           <div class="exp">
-            <span class="ui">«Join Студия Йога Плюс Центр»</span>,
-            <span class="ui">«Аня Админ invites you as a master»</span>.
+            <span class="ui">«Вступить в «Студия Йога Плюс Центр»»</span>,
+            <span class="ui">«Аня Админ приглашает вас в роли мастера»</span>.
           </div>
         </li>
         <li>
           <div class="act">
-            Your name <code>Маша Мастер</code>, Email
-            <code>master.qa@example.com</code>, Password
-            <code>qa-pass-1234</code>,
-            <span class="ui">«Create account and join»</span>.
+            <span class="ui">Ваше имя</span>
+            <code class="in">Маша Мастер</code>, <span class="ui">Email</span>
+            <code class="in">master.qa@example.com</code>,
+            <span class="ui">Пароль</span> <code class="in">qa-pass-1234</code>,
+            <span class="ui">«Создать аккаунт и вступить»</span>.
           </div>
           <div class="exp">
-            Адрес <code>/</code>; навигация только
-            <span class="ui">Dashboard · Schedule</span> — без Settings и Team.
+            Адрес <code>/</code>; меню только <span class="ui">Сегодня</span> ·
+            <span class="ui">Календарь</span> ·
+            <span class="ui">Клиенты</span> · <span class="ui">График</span> ·
+            <span class="ui">Уведомления</span> — без «Команда» и «Настройки».
           </div>
         </li>
         <li>
-          <div class="act">Нажмите <span class="ui">Schedule</span>.</div>
+          <div class="act">Нажмите <span class="ui">График</span>.</div>
           <div class="exp">
             <span class="ui"
-              >«You have no schedule yet. Ask the owner or an admin to add
-              one.»</span
+              >«Вашего графика пока нет. Попросите владельца или админа добавить
+              его.»</span
             >
           </div>
         </li>
@@ -1544,58 +1612,68 @@
       </div>
       <dl class="pre">
         <dt>Старт</dt>
-        <dd>Окно Б (инкогнито), <code>localhost:5173/sign-up</code></dd>
+        <dd>
+          Окно Б (инкогнито), <code class="in">localhost:5173/sign-up</code>;
+          перед сценарием выполните <code class="in">npm run qa -- clean</code>,
+          если есть данные сида
+        </dd>
       </dl>
       <ol class="steps">
         <li>
           <div class="act">
-            Зарегистрируйте второго владельца: <code>Борис</code>,
-            <code>owner2.qa@example.com</code>, <code>qa-pass-1234</code>,
-            бизнес <code>Фитнес Б</code>, адрес по умолчанию, пояс по умолчанию.
-            Затем <span class="ui">«Sign out»</span>.
+            Зарегистрируйте второго владельца: <code class="in">Борис</code>,
+            <code class="in">owner2.qa@example.com</code>,
+            <code class="in">qa-pass-1234</code>, бизнес
+            <code class="in">Фитнес Б</code>, адрес по умолчанию, пояс по
+            умолчанию. Затем <span class="ui">«Выйти»</span>.
           </div>
           <div class="exp">После выхода — <code>/sign-in</code>.</div>
         </li>
         <li>
           <div class="act">
-            В окне О на <code>/team</code> создайте приглашение
-            <span class="ui">Master</span> с заметкой <code>Борис</code>,
-            скопируйте (<b>ССЫЛКА-Б</b>).
+            В окне О на <code>/team</code> создайте приглашение с ролью
+            <span class="ui">Мастер</span> и заметкой
+            <code class="in">Борис</code>, скопируйте (<b>ССЫЛКА-Б</b>).
           </div>
           <div class="exp">Приглашение в списке.</div>
         </li>
         <li>
           <div class="act">
             В окне Б откройте ССЫЛКУ-Б и нажмите
-            <span class="ui">«Sign in»</span> под формой.
+            <span class="ui">«Войти»</span> под формой («Уже есть аккаунт?»).
           </div>
           <div class="exp">
             Адрес <code>/sign-in?invitation=…</code>, форма входа; под ней
-            ссылка <span class="ui">«Create an account»</span> ведёт обратно на
+            <span class="ui">«Создать аккаунт»</span> ведёт обратно на
             приглашение, а не на <code>/sign-up</code>.
           </div>
         </li>
         <li>
-          <div class="act">Войдите как <code>owner2.qa@example.com</code>.</div>
+          <div class="act">
+            Войдите как <code class="in">owner2.qa@example.com</code>.
+          </div>
           <div class="exp">
             Возврат на <code>/invite/…</code>:
-            <span class="ui">«Join Студия Йога Плюс Центр»</span>,
-            <span class="ui">«Signed in as owner2.qa@example.com»</span>, кнопки
-            <span class="ui">«Join»</span> и <span class="ui">«Sign out»</span>.
+            <span class="ui">«Вступить в «Студия Йога Плюс Центр»»</span>,
+            <span class="ui">«Вы вошли как owner2.qa@example.com»</span>, кнопки
+            <span class="ui">«Вступить»</span> и
+            <span class="ui">«Выйти»</span>.
           </div>
         </li>
         <li>
-          <div class="act">Нажмите <span class="ui">«Join»</span>.</div>
+          <div class="act">Нажмите <span class="ui">«Вступить»</span>.</div>
           <div class="exp">
-            Открывается кабинет. Записать, какой бизнес показан — «Фитнес Б» или
-            «Студия Йога Плюс Центр» (переключателя бизнесов пока нет; это
-            открытый вопрос).
+            Открывается кабинет. Показан бизнес
+            <span class="ui">«Фитнес Б»</span> (кабинет берёт самое старое
+            членство, <code>currentBusiness.ts</code>); переключателя бизнесов
+            нет. Если показана Студия — записать.
           </div>
         </li>
         <li>
           <div class="act">В окне О обновите <code>/team</code>.</div>
           <div class="exp">
-            Борис в Members с ролью <span class="ui">Master</span>.
+            Борис в списке с тегом <span class="ui">«Мастер»</span>, без
+            «Приглашён».
           </div>
         </li>
       </ol>
@@ -1608,65 +1686,75 @@
       </div>
       <dl class="pre">
         <dt>Старт</dt>
-        <dd>Окно О, владелец, <code>/team</code></dd>
+        <dd>
+          Окно О, <code class="in">owner.qa@example.com</code> /
+          <code class="in">qa-pass-1234</code>, <code>/team</code>
+        </dd>
       </dl>
       <ol class="steps">
         <li>
           <div class="act">
-            У Маши Мастер нажмите <span class="ui">«Make admin»</span>.
+            У Маши Мастер откройте меню
+            <span class="ui">«Действия: Маша Мастер»</span> →
+            <span class="ui">«Сделать админом»</span>.
           </div>
           <div class="exp">
-            На кнопке спиннер, остальные кнопки на время запроса неактивны;
-            затем роль Маши <span class="ui">Admin</span>, кнопка сменилась на
-            <span class="ui">«Make master»</span>.
+            На меню спиннер, остальные кнопки на время запроса неактивны; затем
+            тег Маши <span class="ui">«Админ»</span>, в меню вместо этого пункт
+            <span class="ui">«Сделать мастером»</span>.
           </div>
         </li>
         <li>
           <div class="act">В окне М обновите страницу.</div>
           <div class="exp">
-            В навигации Маши появились <span class="ui">Settings</span> и
-            <span class="ui">Team</span>.
+            В меню Маши появились <span class="ui">Команда</span> и
+            <span class="ui">Настройки</span>.
           </div>
         </li>
         <li>
           <div class="act">
-            В окне О нажмите у Маши <span class="ui">«Make master»</span>; в
-            окне М обновите.
-          </div>
-          <div class="exp">Снова Master; Settings и Team пропали.</div>
-        </li>
-        <li>
-          <div class="act">
-            В окне А (администратор) на <code>/team</code> посмотрите на Машу и
-            Бориса.
+            В окне О у Маши <span class="ui">«Действия: Маша Мастер»</span> →
+            <span class="ui">«Сделать мастером»</span>; в окне М обновите.
           </div>
           <div class="exp">
-            У мастеров кнопки <span class="ui">«Remove»</span>, кнопок «Make
-            admin» нет (админ не повышает до админа).
+            Снова «Мастер»; «Команда» и «Настройки» пропали.
           </div>
         </li>
         <li>
           <div class="act">
-            В окне О у Бориса нажмите <span class="ui">«Remove»</span>.
+            В окне А (<code class="in">admin.qa@example.com</code> /
+            <code class="in">qa-pass-1234</code>) на
+            <code>/team</code> посмотрите на Машу и Бориса.
           </div>
           <div class="exp">
-            Модалка <span class="ui">«Remove Борис from the team?»</span> с
+            У мастеров меню действий только с пунктом
+            <span class="ui">«Удалить»</span>; пункта «Сделать админом» нет
+            (админ не повышает до админа).
+          </div>
+        </li>
+        <li>
+          <div class="act">
+            В окне О у Бориса: <span class="ui">«Действия: Борис»</span> →
+            <span class="ui">«Удалить»</span>.
+          </div>
+          <div class="exp">
+            Модалка <span class="ui">«Удалить Борис из команды?»</span> с
             текстом
             <span class="ui"
-              >«They will no longer sign in to Студия Йога Плюс Центр. Their
-              schedule stays, without an account.»</span
-            >, кнопки <span class="ui">«Cancel»</span> и красная
-            <span class="ui">«Remove»</span>.
+              >«Этот человек больше не сможет войти в Студия Йога Плюс Центр.
+              Расписание останется, без аккаунта.»</span
+            >, кнопки <span class="ui">«Отмена»</span> и красная
+            <span class="ui">«Удалить»</span>.
           </div>
         </li>
         <li>
           <div class="act">
-            Нажмите <span class="ui">«Cancel»</span>, затем снова
-            <span class="ui">«Remove»</span> и в модалке
-            <span class="ui">«Remove»</span>.
+            Нажмите <span class="ui">«Отмена»</span>, затем снова
+            <span class="ui">«Удалить»</span> в меню и в модалке
+            <span class="ui">«Удалить»</span>.
           </div>
           <div class="exp">
-            Первый раз ничего не удалено. Второй — Бориса нет в Members.
+            Первый раз ничего не удалено. Второй — Бориса нет в списке.
           </div>
         </li>
       </ol>
