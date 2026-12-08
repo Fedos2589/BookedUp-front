@@ -4311,26 +4311,32 @@
       <dl class="pre">
         <dt>Старт</dt>
         <dd>
-          Окно О, <code>/calendar</code>, режим Week у Петра; у группы «Футбол
-          дети» занятия каждый день, в понедельник ≥ 1 запись
+          Окно О, <code class="in">owner.qa@example.com</code> /
+          <code class="in">qa-pass-1234</code>, <code>/calendar</code>, режим
+          <span class="ui">Неделя</span> у Петра; у группы «Футбол дети» занятия
+          каждый день, в понедельник ≥ 1 запись
         </dd>
       </dl>
       <ol class="steps">
         <li>
-          <div class="act">Перейдите на неделю назад (Previous week).</div>
+          <div class="act">
+            Перейдите на неделю назад (<span class="ui"
+              >«Предыдущая неделя»</span
+            >).
+          </div>
           <div class="exp">
-            У занятий текст с пометкой <span class="ui">(ended)</span> — «Футбол
-            дети: 11 of 12 free (ended)» — и бледный вид; они на месте и
-            кликабельны, со своими записями.
+            У занятий текст с пометкой <span class="ui">(прошло)</span> —
+            <span class="ui">«Футбол дети: свободно 11 из 12 (прошло)»</span> —
+            и бледный вид; они на месте и кликабельны, со своими записями.
           </div>
         </li>
         <li>
           <div class="act">Откройте прошедшее занятие.</div>
           <div class="exp">
-            Список записанных виден; формы и кнопки
-            <span class="ui">«Add»</span> /
-            <span class="ui">«Add someone who came»</span> нет, вместо них
-            <span class="ui">«This meeting is over.»</span>.
+            Список <span class="ui">«Записаны»</span> виден; формы и кнопок
+            <span class="ui">«Добавить»</span> /
+            <span class="ui">«Добавить пришедшего»</span> нет, вместо них
+            <span class="ui">«Встреча прошла.»</span>
           </div>
         </li>
         <li>
@@ -4339,9 +4345,8 @@
             которое уже закончилось.
           </div>
           <div class="exp">
-            Оно с пометкой <span class="ui">(ended)</span>, внутри
-            <span class="ui">«This meeting is over.»</span> — даже для
-            «пришедшего».
+            Оно с пометкой <span class="ui">(прошло)</span>, внутри
+            <span class="ui">«Встреча прошла.»</span> — даже для «пришедшего».
           </div>
         </li>
         <li>
@@ -4349,21 +4354,21 @@
             Откройте занятие вчерашнего дня, которое шло (начало в прошлом).
           </div>
           <div class="exp">
-            <span class="ui">«This meeting is over.»</span> — walk-in
-            добавляется только в день занятия.
+            <span class="ui">«Встреча прошла.»</span> — «пришедший» добавляется
+            только в день занятия.
           </div>
         </li>
         <li>
           <div class="act">Откройте занятие завтрашнего дня.</div>
           <div class="exp">
-            Доступно <span class="ui">«Add»</span> (место), а не
-            <span class="ui">«Add someone who came»</span>.
+            Доступно <span class="ui">«Добавить»</span> (место), а не
+            <span class="ui">«Добавить пришедшего»</span>.
           </div>
         </li>
         <li>
           <div class="act">
             В сегодняшнем занятии, которое началось, но не закончилось, нажмите
-            <span class="ui">«Add someone who came»</span>.
+            <span class="ui">«Добавить пришедшего»</span>.
           </div>
           <div class="exp">
             Добавляется (сценарий 39). Занятие в процессе не бледное.
@@ -4380,9 +4385,12 @@
       <dl class="pre">
         <dt>Старт</dt>
         <dd>
-          Окно О, <code>/calendar</code>; у Маши запись «Клиент Первый» на
-          будущее время из сценария 38 и вторая запись, начавшаяся 30 минут
-          назад
+          Окно О, <code class="in">owner.qa@example.com</code> /
+          <code class="in">qa-pass-1234</code>, <code>/calendar</code>; у Маши
+          запись «Клиент Первый» на будущее время из сценария 38 и вторая
+          запись, которая уже началась: прошлое время форма «Новая запись» не
+          предлагает, поэтому запишите клиента на ближайший свободный слот и
+          дождитесь его начала (до 30 минут)
         </dd>
       </dl>
       <ol class="steps">
@@ -4391,38 +4399,43 @@
             Нажмите на блок «Клиент Первый» (будущая запись).
           </div>
           <div class="exp">
-            Модалка <span class="ui">«Booking»</span>: подзаголовок — дата и
-            время; имя, телефон ссылкой <code>tel:</code>,
-            <span class="ui">Note: первый визит</span>, статус
-            <span class="ui">Booked</span>. Внизу кнопка
-            <span class="ui">«Confirm»</span> и в теле
-            <span class="ui">«Move»</span>,
-            <span class="ui">«Cancel booking»</span>; кнопок «Mark as done» /
-            «Mark as no-show» нет — запись ещё не началась.
+            Модалка <span class="ui">«Запись»</span>: большая карточка — день
+            недели, время крупно, мастер, тег <span class="ui">«Записан»</span>;
+            ниже карточка клиента (имя, телефон, стрелка →
+            <code>/clients/&lt;id&gt;</code>), кнопка
+            <span class="ui">«Позвонить»</span> (<code>tel:</code>),
+            <span class="ui">Заметка: первый визит</span>, кнопки
+            <span class="ui">«Перенести»</span> и красная
+            <span class="ui">«Отменить запись»</span>; внизу
+            <span class="ui">«Закрыть»</span> и главная
+            <span class="ui">«Подтвердить»</span>. Кнопок «Отметить: был» /
+            «Отметить: не пришёл» нет — запись ещё не началась.
           </div>
         </li>
         <li>
-          <div class="act">Нажмите <span class="ui">«Confirm»</span>.</div>
+          <div class="act">Нажмите <span class="ui">«Подтвердить»</span>.</div>
           <div class="exp">
-            Статус <span class="ui">Confirmed</span>, кнопка
-            <span class="ui">«Confirm»</span> исчезла.
+            Тег <span class="ui">«Подтверждён»</span>, кнопка «Подтвердить»
+            исчезла.
           </div>
         </li>
         <li>
-          <div class="act">Нажмите <span class="ui">«Move»</span>.</div>
+          <div class="act">Нажмите <span class="ui">«Перенести»</span>.</div>
           <div class="exp">
-            Тот же диалог перешёл на шаг <span class="ui">«Move booking»</span>:
-            <span class="ui">Day</span> (дата, нельзя раньше сегодня),
-            <span class="ui">Time</span> со свободными слотами мастера, кнопки
-            <span class="ui">«Back»</span> и <span class="ui">«Move»</span>. У
-            владельца в Time слоты нескольких мастеров.
+            Тот же диалог перешёл на шаг
+            <span class="ui">«Перенос записи»</span> (подзаголовок — имя
+            клиента): <span class="ui">День</span> (нельзя раньше сегодня),
+            <span class="ui">Время</span> со свободными слотами, кнопки
+            <span class="ui">«Назад»</span> и
+            <span class="ui">«Перенести»</span>. У владельца в «Время» слоты
+            нескольких мастеров.
           </div>
         </li>
         <li>
           <div class="act">
             Выберите другой день и время, нажмите
-            <span class="ui">«Back»</span>, затем снова
-            <span class="ui">«Move»</span>.
+            <span class="ui">«Назад»</span>, затем снова
+            <span class="ui">«Перенести»</span> (в деталях).
           </div>
           <div class="exp">
             Выбранные день и время сохранились; новая модалка не открывалась —
@@ -4431,7 +4444,7 @@
         </li>
         <li>
           <div class="act">
-            Нажмите <span class="ui">«Move»</span> в диалоге.
+            Нажмите <span class="ui">«Перенести»</span> в диалоге.
           </div>
           <div class="exp">
             Окно закрылось; блок «Клиент Первый» стоит на новом месте (или
@@ -4441,37 +4454,41 @@
         <li>
           <div class="act">
             Откройте запись, которая началась 30 минут назад. Нажмите
-            <span class="ui">«Cancel booking»</span>.
+            <span class="ui">«Отменить запись»</span>.
           </div>
           <div class="exp">
-            Шаг-вопрос <span class="ui">«Cancel this booking?»</span> с кнопками
-            <span class="ui">«Keep»</span> и
-            <span class="ui">«Cancel booking»</span>.
-            <span class="ui">«Keep»</span> возвращает к деталям.
+            Шаг-вопрос <span class="ui">«Отменить эту запись?»</span> с кнопками
+            <span class="ui">«Оставить»</span> и
+            <span class="ui">«Отменить запись»</span>.
+            <span class="ui">«Оставить»</span> возвращает к деталям.
           </div>
         </li>
         <li>
           <div class="act">
-            Нажмите <span class="ui">«Mark as no-show»</span> (из деталей).
+            В деталях начавшейся записи: главная кнопка
+            <span class="ui">«Отметить: был»</span>, в теле
+            <span class="ui">«Подтвердить»</span> (если не подтверждена),
+            <span class="ui">«Отметить: не пришёл»</span>. Нажмите
+            <span class="ui">«Отметить: не пришёл»</span>.
           </div>
           <div class="exp">
-            Статус <span class="ui">No-show</span>; время Маши снова свободно
-            (слот можно забронировать). У записи со статусом No-show кнопок
-            смены статуса нет.
+            Тег <span class="ui">«Не пришёл»</span>; время Маши снова свободно
+            (слот можно забронировать). У записи с этим статусом кнопок смены
+            нет.
           </div>
         </li>
         <li>
           <div class="act">
-            Другую начавшуюся запись: <span class="ui">«Mark as done»</span>.
+            Другая начавшаяся запись: <span class="ui">«Отметить: был»</span>.
           </div>
           <div class="exp">
-            Статус <span class="ui">Done</span>, кнопок смены нет.
+            Тег <span class="ui">«Был»</span>, кнопок смены нет.
           </div>
         </li>
         <li>
           <div class="act">
-            Новая запись: <span class="ui">«Cancel booking»</span> →
-            <span class="ui">«Cancel booking»</span> в вопросе.
+            Новая запись: <span class="ui">«Отменить запись»</span> →
+            <span class="ui">«Отменить запись»</span> в вопросе.
           </div>
           <div class="exp">
             Окно закрылось, блока записи в сетке больше нет, слот свободен.
@@ -4488,19 +4505,24 @@
       <dl class="pre">
         <dt>Старт</dt>
         <dd>
-          Окно М, Маша (роль Master), <code>/calendar</code>; у Маши и Петра
-          есть записи на сегодня
+          Окно М, Маша (роль «Мастер»,
+          <code class="in">master.qa@example.com</code> /
+          <code class="in">qa-pass-1234</code>), <code>/calendar</code>; у Маши
+          и Петра есть записи на сегодня
         </dd>
       </dl>
       <ol class="steps">
         <li>
           <div class="act">Откройте календарь.</div>
           <div class="exp">
-            Один столбец — Маша; записей Петра и его групп нет.
+            Один столбец — Маша; записей Петра и его групп нет. Выбора мастера
+            нет ни на телефоне, ни на десктопе.
           </div>
         </li>
         <li>
-          <div class="act">Откройте вкладку Week.</div>
+          <div class="act">
+            Откройте вкладку <span class="ui">Неделя</span>.
+          </div>
           <div class="exp">
             Выбора мастера нет (мастер один); 7 дат с её записями.
           </div>
@@ -4515,8 +4537,8 @@
         <li>
           <div class="act">Откройте запись Маши.</div>
           <div class="exp">
-            Все кнопки статуса и переноса доступны; в переносе в списке Time
-            только её слоты.
+            Все кнопки статуса и переноса доступны; в переносе в списке
+            <span class="ui">Время</span> только её слоты.
           </div>
         </li>
       </ol>
@@ -4530,14 +4552,17 @@
       <dl class="pre">
         <dt>Старт</dt>
         <dd>
-          Окно О и окно А (админ), оба на <code>/calendar</code>, сегодня; у
-          Маши свободен слот, у «Футбол дети» осталось 1 место
+          Окно О (<code class="in">owner.qa@example.com</code> /
+          <code class="in">qa-pass-1234</code>) и окно А (админ,
+          <code class="in">admin.qa@example.com</code> /
+          <code class="in">qa-pass-1234</code>), оба на <code>/calendar</code>,
+          сегодня; у Маши свободен слот, у «Футбол дети» осталось 1 место
         </dd>
       </dl>
       <ol class="steps">
         <li>
           <div class="act">
-            В окне О нажмите <span class="ui">«New booking»</span>, выберите
+            В окне О нажмите <span class="ui">«Новая запись»</span>, выберите
             слот Маши (запомните его), заполните форму, но пока не отправляйте.
           </div>
           <div class="exp">Форма готова.</div>
@@ -4545,45 +4570,48 @@
         <li>
           <div class="act">
             В окне А запишите клиента на этот же слот Маши (<span class="ui"
-              >«Book»</span
+              >«Записать»</span
             >).
           </div>
           <div class="exp">Запись есть.</div>
         </li>
         <li>
           <div class="act">
-            В окне О нажмите <span class="ui">«Book»</span>.
+            В окне О нажмите <span class="ui">«Записать»</span>.
           </div>
           <div class="exp">
             Под формой
-            <span class="ui">«This time was just taken. Pick another.»</span>,
-            модалка осталась, поле Time пустое, введённые Name/Phone сохранены,
-            сетка обновилась (слот занят).
+            <span class="ui"
+              >«Это время только что заняли. Выберите другое.»</span
+            >, модалка осталась, поле <span class="ui">Время</span> пустое,
+            введённые имя и телефон сохранены, сетка обновилась (слот занят).
           </div>
         </li>
         <li>
-          <div class="act">Выберите другой слот и нажмите «Book».</div>
+          <div class="act">
+            Выберите другой слот и нажмите <span class="ui">«Записать»</span>.
+          </div>
           <div class="exp">Запись создаётся.</div>
         </li>
         <li>
           <div class="act">
             Повторите с последним местом группы: в окне О откройте занятие, в
-            окне А займите последнее место, в окне О нажмите «Add».
+            окне А займите последнее место, в окне О нажмите
+            <span class="ui">«Добавить»</span>.
           </div>
           <div class="exp">
-            <span class="ui">«Every place was just taken.»</span>; счёт
+            <span class="ui">«Все места только что заняли.»</span>; счёт
             обновился.
           </div>
         </li>
         <li>
           <div class="act">
             В окне А отмените запись, которую окно О держит открытой, в окне О
-            нажмите в деталях «Confirm».
+            нажмите в деталях <span class="ui">«Подтвердить»</span>.
           </div>
           <div class="exp">
-            <span class="ui"
-              >«This booking has changed. Here it is as it is now.»</span
-            >; в деталях актуальный статус.
+            <span class="ui">«Запись изменилась. Вот как она сейчас.»</span>; в
+            деталях актуальный статус.
           </div>
         </li>
       </ol>
