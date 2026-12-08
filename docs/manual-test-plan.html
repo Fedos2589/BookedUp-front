@@ -903,6 +903,14 @@
         <a href="#t71">«Сегодня»: записи дня</a>
         <span class="chip c-happy">основной</span>
       </li>
+      <li>
+        <a href="#t72">«Клиенты»: список и поиск</a>
+        <span class="chip c-happy">основной</span>
+      </li>
+      <li>
+        <a href="#t73">«Клиенты»: новый клиент и правка</a>
+        <span class="chip c-happy">основной</span>
+      </li>
     </ol>
   </section>
 
@@ -6395,6 +6403,274 @@
             Только записи самой Маши; «Мастер: …» не показывается; карточки
             <span class="ui">«Ваша страница записи»</span> нет; кнопка
             <span class="ui">«Новая запись»</span> есть.
+          </div>
+        </li>
+      </ol>
+    </article>
+
+    <article class="tc" id="t72">
+      <div class="hd">
+        <h3>72. «Клиенты»: список и поиск</h3>
+        <span class="chip c-happy">основной</span>
+      </div>
+      <dl class="pre">
+        <dt>Старт</dt>
+        <dd>
+          Окно О, <code class="in">owner.qa@example.com</code> /
+          <code class="in">qa-pass-1234</code>, после
+          <code class="in">npm run qa -- seed</code> (клиенты Ира и Анна; плюс
+          те, кого вы записали в сценариях 38–39), окно шире 1280 px, любая
+          страница кабинета
+        </dd>
+      </dl>
+      <ol class="steps">
+        <li>
+          <div class="act">
+            В меню кабинета нажмите <span class="ui">Клиенты</span>.
+          </div>
+          <div class="exp">
+            Адрес <code>/clients</code>, заголовок
+            <span class="ui">«Клиенты»</span>, справа синяя кнопка
+            <span class="ui">«Добавить клиента»</span>, ниже поле поиска с
+            подсказкой <span class="ui">«Имя или телефон»</span>. Клиенты —
+            карточки-ссылки: имя, под ним телефон в виде
+            <code>+7 999 000-00-01</code>, справа стрелка; у кого были неявки —
+            красным <span class="ui">«Неявок: N»</span>.
+          </div>
+        </li>
+        <li>
+          <div class="act">Найдите карточку Иры.</div>
+          <div class="exp">
+            <span class="ui">Ира</span> и под ней <code>+7 999 000-00-01</code>.
+          </div>
+        </li>
+        <li>
+          <div class="act">
+            В поле поиска введите <code class="in">Ир</code> (через полсекунды
+            после последней буквы).
+          </div>
+          <div class="exp">
+            В адресе <code>?q=Ир</code>; в списке только подходящие по имени
+            (поиск без учёта регистра).
+          </div>
+        </li>
+        <li>
+          <div class="act">
+            Замените текст на <code class="in">0000001</code>.
+          </div>
+          <div class="exp">
+            Находится Ира (поиск по цифрам телефона, в любом написании: пробелы
+            и скобки не мешают); подопечных клиента находит по телефону того, с
+            кем они приходят.
+          </div>
+        </li>
+        <li>
+          <div class="act">Введите <code class="in">zzzz</code>.</div>
+          <div class="exp">
+            <span class="ui">«Никого не нашли»</span> и текст
+            <span class="ui">«Попробуйте другое имя или номер телефона.»</span>
+          </div>
+        </li>
+        <li>
+          <div class="act">Очистите поле.</div>
+          <div class="exp">Весь список; в адресе нет <code>q</code>.</div>
+        </li>
+        <li>
+          <div class="act">Нажмите карточку Иры, затем «Назад» браузера.</div>
+          <div class="exp">
+            Открылась её карточка (<code>/clients/&lt;id&gt;</code>); «Назад»
+            вернул на <code>/clients</code> с тем же поиском, если он был.
+          </div>
+        </li>
+        <li>
+          <div class="act">
+            «Показать ещё»: список показывает по 20 клиентов.
+          </div>
+          <div class="exp">
+            Если клиентов меньше 21 — кнопки
+            <span class="ui">«Показать ещё»</span> нет (ожидаемо; проверка с 21+
+            клиентом — в «Вручную не проверить»: <code>paging.test.ts</code>,
+            <code>clients.test.tsx</code>).
+          </div>
+        </li>
+        <li>
+          <div class="act">
+            Окно Н: войдите как <code class="in">owner4.qa@example.com</code> /
+            <code class="in">qa-pass-1234</code> (бизнес «Кабинет Ники»,
+            клиентов нет), откройте <span class="ui">Клиенты</span>.
+          </div>
+          <div class="exp">
+            <span class="ui">«Клиентов пока нет»</span> и текст
+            <span class="ui"
+              >«Клиенты появятся здесь, когда вы их добавите или
+              запишете.»</span
+            >
+          </div>
+        </li>
+      </ol>
+    </article>
+
+    <article class="tc" id="t73">
+      <div class="hd">
+        <h3>73. «Клиенты»: новый клиент и правка</h3>
+        <span class="chip c-happy">основной</span>
+      </div>
+      <dl class="pre">
+        <dt>Старт</dt>
+        <dd>
+          Окно О, <code class="in">owner.qa@example.com</code> /
+          <code class="in">qa-pass-1234</code>, <code>/clients</code>
+        </dd>
+      </dl>
+      <ol class="steps">
+        <li>
+          <div class="act">
+            Нажмите <span class="ui">«Добавить клиента»</span>.
+          </div>
+          <div class="exp">
+            Модалка <span class="ui">«Новый клиент»</span>:
+            <span class="ui">Имя</span>, группа
+            <span class="ui">«Кто это»</span> (<span class="ui"
+              >«Со своим телефоном»</span
+            >
+            выбрано, <span class="ui">«Приходит с кем-то»</span>),
+            <span class="ui">Телефон</span> (с выбором страны, при русском
+            интерфейсе РФ), <span class="ui">Заметка</span>; кнопки
+            <span class="ui">«Отменить»</span> и
+            <span class="ui">«Сохранить»</span>.
+          </div>
+        </li>
+        <li>
+          <div class="act">
+            Нажмите <span class="ui">«Сохранить»</span> с пустой формой.
+          </div>
+          <div class="exp">
+            У <span class="ui">Имя</span>
+            <span class="ui">«Обязательное поле»</span>, у
+            <span class="ui">Телефон</span>
+            <span class="ui">«Введите номер телефона целиком»</span>; модалка
+            открыта.
+          </div>
+        </li>
+        <li>
+          <div class="act">
+            <span class="ui">Имя</span> <code class="in">Дарья Клиентка</code>,
+            <span class="ui">Телефон</span> <code class="in">9005550101</code>,
+            <span class="ui">Заметка</span> <code class="in">любит утро</code>,
+            <span class="ui">«Сохранить»</span>.
+          </div>
+          <div class="exp">
+            Модалка закрылась, открылась карточка нового клиента
+            (<code>/clients/&lt;id&gt;</code>), а не список. По
+            <span class="ui">«Все клиенты»</span> Дарья есть в списке с
+            телефоном <code>+7 900 555-01-01</code>.
+          </div>
+        </li>
+        <li>
+          <div class="act">
+            <span class="ui">«Добавить клиента»</span>:
+            <span class="ui">Имя</span> <code class="in">Дубль</code>,
+            <span class="ui">Телефон</span>
+            <code class="in">9990000001</code> (номер Иры),
+            <span class="ui">«Сохранить»</span>.
+          </div>
+          <div class="exp">
+            У <span class="ui">Телефон</span>
+            <span class="ui">«Этот номер уже есть у клиента»</span> и ссылка
+            <span class="ui">«Открыть: Ира»</span>; модалка открыта. Нажмите
+            ссылку — открылась карточка Иры, модалка закрылась.
+          </div>
+        </li>
+        <li>
+          <div class="act">
+            <span class="ui">«Добавить клиента»</span>, выберите
+            <span class="ui">«Приходит с кем-то»</span>.
+          </div>
+          <div class="exp">
+            Поле <span class="ui">Телефон</span> исчезло, появилось
+            <span class="ui">«Приходит с»</span>.
+          </div>
+        </li>
+        <li>
+          <div class="act">
+            <span class="ui">Имя</span> <code class="in">Ребёнок Дарьи</code>,
+            сразу <span class="ui">«Сохранить»</span>.
+          </div>
+          <div class="exp">
+            У <span class="ui">«Приходит с»</span>
+            <span class="ui">«Обязательное поле»</span>.
+          </div>
+        </li>
+        <li>
+          <div class="act">
+            В <span class="ui">«Приходит с»</span> начните вводить
+            <code class="in">Дар</code> и выберите
+            <span class="ui">Дарья Клиентка</span>,
+            <span class="ui">«Сохранить»</span>.
+          </div>
+          <div class="exp">
+            Открылась карточка подопечного. В списке
+            <span class="ui">Клиенты</span> у него под именем
+            <span class="ui">«через Дарья Клиентка»</span> вместо телефона.
+          </div>
+        </li>
+        <li>
+          <div class="act">
+            Снова <span class="ui">«Добавить клиента»</span> →
+            <span class="ui">«Приходит с кем-то»</span>, в
+            <span class="ui">«Приходит с»</span> введите
+            <code class="in">Ребёнок</code>.
+          </div>
+          <div class="exp">
+            Подопечный в выборе не предлагается: опекуном может быть только
+            клиент со своим телефоном. (Текст
+            <span class="ui"
+              >«Этот клиент приходит с кем-то, поэтому не может быть
+              опекуном.»</span
+            >
+            приходит только от бэка при гонке — руками не получить, покрыто
+            <code>clientDialog.test.tsx</code>.) Закройте модалку.
+          </div>
+        </li>
+        <li>
+          <div class="act">
+            Откройте карточку Дарьи, нажмите
+            <span class="ui">«Редактировать»</span>.
+          </div>
+          <div class="exp">
+            Модалка <span class="ui">«Изменить клиента»</span>:
+            <span class="ui">Имя</span>, <span class="ui">Телефон</span>,
+            <span class="ui">Заметка</span> с текущими значениями; группы «Кто
+            это» нет.
+          </div>
+        </li>
+        <li>
+          <div class="act">
+            Смените имя на <code class="in">Дарья К.</code>,
+            <span class="ui">«Сохранить»</span>.
+          </div>
+          <div class="exp">
+            Модалка закрылась, имя в карточке и в списке новое.
+          </div>
+        </li>
+        <li>
+          <div class="act">
+            Снова <span class="ui">«Редактировать»</span>, смените телефон на
+            номер Иры <code class="in">9990000001</code>,
+            <span class="ui">«Сохранить»</span>.
+          </div>
+          <div class="exp">
+            <span class="ui">«Этот номер уже есть у клиента»</span> и
+            <span class="ui">«Открыть: Ира»</span>, имя и данные Дарьи не
+            менялись.
+          </div>
+        </li>
+        <li>
+          <div class="act">Откройте «Редактировать» у подопечного.</div>
+          <div class="exp">
+            Поля <span class="ui">Телефон</span> нет (у него нет своего), можно
+            сменить имя и заметку. <span class="ui">«Сохранить»</span> без
+            изменений просто закрывает окно.
           </div>
         </li>
       </ol>
