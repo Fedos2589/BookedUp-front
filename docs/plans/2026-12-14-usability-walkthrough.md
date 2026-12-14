@@ -168,7 +168,7 @@ Warm-up on a short flow, to shake out the tool before the long ones.
 **Check:** spec passes (phone + desk for the owner part, phone for the invitee); findings complete.
 Commit `docs(usability): team walkthrough`.
 
-### - [ ] U7: daily work and notifications (flow 3 + rest of flow 5)
+### - [x] U7: daily work and notifications (flow 3 + rest of flow 5)
 
 **Files:** `walkthrough/daily.spec.ts`, `docs/usability/daily.md`.
 
