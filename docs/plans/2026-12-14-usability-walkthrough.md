@@ -112,7 +112,7 @@ Warm-up on a short flow, to shake out the tool before the long ones.
 **Check:** the spec passes on both projects; every shot has a `##` section; Summary filled. Commit
 `docs(usability): sign-in walkthrough`.
 
-### - [ ] U2: client — book (flow 4, part 1) — phone only
+### - [x] U2: client — book (flow 4, part 1) — phone only
 
 **Files:** `walkthrough/book.spec.ts`, `docs/usability/book.md`. Read: `walkthrough/TEMPLATE.md`,
 `.claude/skills/front-design/SKILL.md`.
@@ -125,7 +125,7 @@ Warm-up on a short flow, to shake out the tool before the long ones.
 
 **Check:** the spec passes; findings file complete. Commit `docs(usability): client booking walkthrough`.
 
-### - [ ] U3: client — move and cancel (flow 4, part 2) — phone only
+### - [x] U3: client — move and cancel (flow 4, part 2) — phone only
 
 **Files:** `walkthrough/manage.spec.ts`, `docs/usability/manage.md`.
 
@@ -135,7 +135,7 @@ Warm-up on a short flow, to shake out the tool before the long ones.
 
 **Check:** spec passes; findings complete. Commit `docs(usability): client move and cancel walkthrough`.
 
-### - [ ] U4: owner — sign up to a business with services and hours (flow 1, part 1)
+### - [x] U4: owner — sign up to a business with services and hours (flow 1, part 1)
 
 **Files:** `walkthrough/onboarding.spec.ts`, `docs/usability/onboarding.md`. Read: skill `front-cabinet`.
 
@@ -182,6 +182,29 @@ Commit `docs(usability): team walkthrough`.
 ---
 
 ## After the PR (not Sonnet tasks)
+
+- **F0 — slots window bug, first, own branch from `main` (Sonnet task, small).** Found in U2 (finding
+  00.1): `useBookingData` asks for `to = today + maxDaysAhead` (31); the back allows `to ≤ from + 30`
+  (31 days with both ends, `MAX_DAYS` in `BookedUp-back/src/schedule/schedule.schema.ts`), so every
+  `/book/<slug>` shows «Не удалось загрузить». **Files:** `src/pages/book/useBookingData.ts`, its test in
+  `src/pages/book/booking.test.tsx`. Ask for `maxDaysAhead - 1` days after today (the last day a visitor
+  may book is `today + maxDaysAhead`, so check that the back's own limit on booking/moving a day fits,
+  `public-booking.service.ts`: if it lets one book on `today + 31`, the window needs two requests or the
+  back's `MAX_DAYS` must grow — stop and ask). Test first: fake API refuses a window over 31 days.
+  **Check:** `npm test`; with the back, `/book/yoga-plus-qa` opens without the trim of
+  `walkthrough/trimSlotsWindow.ts` (delete that file and its `beforeEach` call in `book`, `manage` and `onboarding` specs). Commit `fix(book): the times window fits the back's limit`.
+
+- **F1 — the account is made in English whatever the page said (Sonnet task, small, own branch from
+  `main`, independent of F0).** Found in U4 (`onboarding.md` 03.1): the sign-up page does not send
+  `locale`, the back then sets `en` (`BookedUp-front` `SignUpPage.tsx` → `POST /auth/sign-up`; back
+  `sign-up.schema.ts`: «English when the front doesn't say»), and the page follows the account, so the whole
+  cabinet flips to English after a sign-up made in Russian. The generated body already has an optional
+  `locale`. **Files:** `src/pages/signUp/SignUpPage.tsx` (send `currentLanguage(i18n.language)` from
+  `@/language` in the body), `src/pages/signUp/signUp.test.tsx`; the same for joining by invitation —
+  `src/pages/invite/SignUpToJoin.tsx` and its test (`invite.test.tsx`). Test first: with the
+  page in Russian, the request body carries `locale: 'ru'`; in English, `'en'`. **Check:** `npm test`;
+  with the back, a sign-up on `ru-RU` opens the cabinet in Russian (`walkthrough/onboarding.spec.ts` can then
+  use the Russian names; change them in the same commit). Commit `fix(auth): sign-up sends the page's language`.
 
 - **U8 — triage, Opus, own session.** Read `docs/usability/*.md` only. Merge duplicates across flows
   (the same header/button issue seen in five flows is one finding), decide kit vs app for each, order

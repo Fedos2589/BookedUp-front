@@ -130,7 +130,11 @@ export async function shoot(
 
   // A sheet or dialog is not part of the full-page capture: shoot what is on screen.
   const fullPage =
-    options.fullPage ?? (await page.getByRole('dialog').count()) === 0
+    options.fullPage ??
+    (await page
+      .getByRole('dialog')
+      .or(page.getByRole('alertdialog'))
+      .count()) === 0
   // A sheet slides in: let it settle before the shot.
   if (!fullPage) await page.waitForTimeout(500)
   await page.screenshot({ path: `${base}.png`, fullPage })
