@@ -194,6 +194,18 @@ Commit `docs(usability): team walkthrough`.
   **Check:** `npm test`; with the back, `/book/yoga-plus-qa` opens without the trim of
   `walkthrough/trimSlotsWindow.ts` (delete that file and its `beforeEach` call in `book`, `manage` and `onboarding` specs). Commit `fix(book): the times window fits the back's limit`.
 
+- **F1 — the account is made in English whatever the page said (Sonnet task, small, own branch from
+  `main`, independent of F0).** Found in U4 (`onboarding.md` 03.1): the sign-up page does not send
+  `locale`, the back then sets `en` (`BookedUp-front` `SignUpPage.tsx` → `POST /auth/sign-up`; back
+  `sign-up.schema.ts`: «English when the front doesn't say»), and the page follows the account, so the whole
+  cabinet flips to English after a sign-up made in Russian. The generated body already has an optional
+  `locale`. **Files:** `src/pages/signUp/SignUpPage.tsx` (send `currentLanguage(i18n.language)` from
+  `@/language` in the body), `src/pages/signUp/signUp.test.tsx`; the same for joining by invitation —
+  `src/pages/invite/SignUpToJoin.tsx` and its test (`invite.test.tsx`). Test first: with the
+  page in Russian, the request body carries `locale: 'ru'`; in English, `'en'`. **Check:** `npm test`;
+  with the back, a sign-up on `ru-RU` opens the cabinet in Russian (`walkthrough/onboarding.spec.ts` can then
+  use the Russian names; change them in the same commit). Commit `fix(auth): sign-up sends the page's language`.
+
 - **U8 — triage, Opus, own session.** Read `docs/usability/*.md` only. Merge duplicates across flows
   (the same header/button issue seen in five flows is one finding), decide kit vs app for each, order
   by severity × audience (client flow first), and write the fix plan
