@@ -112,7 +112,7 @@ Warm-up on a short flow, to shake out the tool before the long ones.
 **Check:** the spec passes on both projects; every shot has a `##` section; Summary filled. Commit
 `docs(usability): sign-in walkthrough`.
 
-### - [ ] U2: client — book (flow 4, part 1) — phone only
+### - [x] U2: client — book (flow 4, part 1) — phone only
 
 **Files:** `walkthrough/book.spec.ts`, `docs/usability/book.md`. Read: `walkthrough/TEMPLATE.md`,
 `.claude/skills/front-design/SKILL.md`.
