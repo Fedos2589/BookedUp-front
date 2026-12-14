@@ -15,6 +15,7 @@ import { useUnsavedInput } from '@/pwa/unsavedInput'
 import { refusalOf } from './bookRefusal'
 import { BookingCard } from '@/booking/BookingCard'
 import styles from './BookingPage.module.scss'
+import type { Contacts } from './contacts'
 import { ConfirmPhone } from './ConfirmPhone'
 import { ContactsPhone } from './ContactsPhone'
 import {
@@ -30,6 +31,8 @@ import { useStepHeading } from './useStepHeading'
 type Props = {
   slug: string
   timeZone: string
+  // How to reach the business, if Telegram turns off while the client books.
+  contacts: Contacts
   slot: PickerSlot
   // The master's name, or undefined for "any" (known after booking).
   master: string | undefined
@@ -42,6 +45,7 @@ type Props = {
 export function ContactsStep({
   slug,
   timeZone,
+  contacts,
   slot,
   master,
   onBooked,
@@ -178,7 +182,9 @@ export function ContactsStep({
           {t(refusal.key)}
         </Typography>
       )}
-      {!signedIn && confirming && <ConfirmPhone onConfirmed={confirmed} />}
+      {!signedIn && confirming && (
+        <ConfirmPhone onConfirmed={confirmed} contacts={contacts} />
+      )}
       {!confirming && (
         <ActionBar flush>
           {signedIn && (

@@ -73,7 +73,7 @@ export function BookingPage() {
         <Typography variant="t2" color="grey-500" component="h1">
           {business.data.name}
         </Typography>
-        <OnlineBookingOff />
+        <OnlineBookingOff contacts={business.data} />
       </main>
     )
   }
@@ -123,6 +123,7 @@ export function BookingPage() {
         <ContactsStep
           slug={businessSlug}
           timeZone={business.data.timeZone}
+          contacts={business.data}
           slot={contacts}
           master={
             business.data.masters.find((m) => m.id === contacts.staffId)?.name
