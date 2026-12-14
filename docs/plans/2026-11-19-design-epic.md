@@ -2,7 +2,8 @@
 
 > **Status:** done 2026-12-07 — all three parts below are implemented and merged (the last, PRs
 > #97–#99). One item is left outside the parts: the business phone on «Онлайн-запись недоступна»
-> (part 1, item 13) needs the back to send the phone in the public business answer.
+> (part 1, item 13): a business has no phone yet — planned in
+> [`2026-12-14-business-phone-front.md`](2026-12-14-business-phone-front.md) and its back plan.
 
 **Goal:** the whole interface — the business cabinet and the public booking page — looks good and
 is convenient to use. Today's look (found while testing by hand on 2026-11-19) is not good enough.
