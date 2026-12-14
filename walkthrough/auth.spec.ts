@@ -65,7 +65,9 @@ test('sign in, sign out, forgot password', async ({ page }, testInfo) => {
   await shoot(page, testInfo, flow, 'reset-link-unknown')
 })
 
-// Needs no sign-in, so it can be rerun at once without touching the back's limits.
+// Needs no sign-in, so it spends none of the back's password checks. Rerun the whole
+// file, not this test alone: a new run starts the flow's folder of shots afresh
+// (walkthrough/shoot.ts), and the other test's shots would be gone.
 test('language switch', async ({ page }, testInfo) => {
   await page.goto('/sign-in')
   await expect(page.getByRole('heading', { name: 'Вход' })).toBeVisible()

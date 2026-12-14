@@ -1,6 +1,7 @@
 import { execFileSync } from 'node:child_process'
 import { expect, type Page, test } from '@playwright/test'
 import { shoot } from './shoot.ts'
+import { trimSlotsWindow } from './trimSlotsWindow.ts'
 
 // Flow 4, part 1: a client books on a phone. Phone only (the epic's decision).
 // Needs the back with the QA seed (`npm run qa -- seed` in BookedUp-back).
@@ -13,22 +14,7 @@ const BACK = '../BookedUp-back'
 
 test.skip(({ isMobile }) => !isMobile, 'client flow: phone only')
 
-// FINDING (blocks): the page asks for the times of `maxDaysAhead` (31) days after
-// today, which is 32 days counted with both ends, and the back refuses more than 31
-// («to: More than 31 days after from», 400): every booking page shows «Не удалось
-// загрузить». The spec asks for one day less to get past it and see the rest.
-test.beforeEach(async ({ page }) => {
-  await page.route('**/api/public/businesses/*/slots*', async (route) => {
-    const url = new URL(route.request().url())
-    const from = url.searchParams.get('from')
-    if (from) {
-      const last = new Date(`${from}T00:00:00Z`)
-      last.setUTCDate(last.getUTCDate() + 30)
-      url.searchParams.set('to', last.toISOString().slice(0, 10))
-    }
-    await route.continue({ url: url.toString() })
-  })
-})
+test.beforeEach(({ page }) => trimSlotsWindow(page))
 
 const freshPhone = () => `+7999${String(Date.now()).slice(-7)}`
 

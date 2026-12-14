@@ -1,6 +1,7 @@
 import { execFileSync } from 'node:child_process'
 import { expect, test } from '@playwright/test'
 import { shoot } from './shoot.ts'
+import { trimSlotsWindow } from './trimSlotsWindow.ts'
 
 // Flow 4, part 2: a client moves and cancels a booking. Phone only.
 // Needs the back with the QA seed. A booking is made first (the few lines of
@@ -11,20 +12,7 @@ const slug = 'yoga-plus-qa'
 
 test.skip(({ isMobile }) => !isMobile, 'client flow: phone only')
 
-// The page asks for 32 days of times, the back allows 31 (finding 00.1 of book.md,
-// fix F0 of the plan): the request is trimmed so that the page opens.
-test.beforeEach(async ({ page }) => {
-  await page.route('**/api/public/businesses/*/slots*', async (route) => {
-    const url = new URL(route.request().url())
-    const from = url.searchParams.get('from')
-    if (from) {
-      const last = new Date(`${from}T00:00:00Z`)
-      last.setUTCDate(last.getUTCDate() + 30)
-      url.searchParams.set('to', last.toISOString().slice(0, 10))
-    }
-    await route.continue({ url: url.toString() })
-  })
-})
+test.beforeEach(({ page }) => trimSlotsWindow(page))
 
 test('book, open the link, move, cancel', async ({ page }, testInfo) => {
   const phone = `+7999${String(Date.now()).slice(-7)}`

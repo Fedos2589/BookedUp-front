@@ -191,8 +191,8 @@ Commit `docs(usability): team walkthrough`.
   may book is `today + maxDaysAhead`, so check that the back's own limit on booking/moving a day fits,
   `public-booking.service.ts`: if it lets one book on `today + 31`, the window needs two requests or the
   back's `MAX_DAYS` must grow — stop and ask). Test first: fake API refuses a window over 31 days.
-  **Check:** `npm test`; with the back, `/book/yoga-plus-qa` opens without the spec's `beforeEach`
-  rewrite in `walkthrough/book.spec.ts` (delete it then). Commit `fix(book): the times window fits the back's limit`.
+  **Check:** `npm test`; with the back, `/book/yoga-plus-qa` opens without the trim of
+  `walkthrough/trimSlotsWindow.ts` (delete that file and its `beforeEach` call in `book`, `manage` and `onboarding` specs). Commit `fix(book): the times window fits the back's limit`.
 
 - **U8 — triage, Opus, own session.** Read `docs/usability/*.md` only. Merge duplicates across flows
   (the same header/button issue seen in five flows is one finding), decide kit vs app for each, order
