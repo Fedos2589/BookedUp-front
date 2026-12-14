@@ -135,7 +135,7 @@ Warm-up on a short flow, to shake out the tool before the long ones.
 
 **Check:** spec passes; findings complete. Commit `docs(usability): client move and cancel walkthrough`.
 
-### - [ ] U4: owner — sign up to a business with services and hours (flow 1, part 1)
+### - [x] U4: owner — sign up to a business with services and hours (flow 1, part 1)
 
 **Files:** `walkthrough/onboarding.spec.ts`, `docs/usability/onboarding.md`. Read: skill `front-cabinet`.
 
