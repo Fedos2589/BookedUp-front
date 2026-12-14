@@ -147,7 +147,7 @@ Warm-up on a short flow, to shake out the tool before the long ones.
 **Check:** spec passes on both projects; findings complete. Commit
 `docs(usability): owner onboarding walkthrough`.
 
-### - [ ] U5: owner — schedule and the first booking (flow 1, part 2)
+### - [x] U5: owner — schedule and the first booking (flow 1, part 2)
 
 **Files:** `walkthrough/firstBooking.spec.ts`, `docs/usability/first-booking.md`.
 
