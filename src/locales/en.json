@@ -5,6 +5,11 @@
   "booking": {
     "offTitle": "Online booking isn't available",
     "offText": "Call the business to book.",
+    "offTextContacts": "Call or message the business to book.",
+    "contacts": {
+      "call": "Call {{phone}}",
+      "telegram": "Message on Telegram"
+    },
     "anyMaster": "Any free master",
     "noFreeTime": "No free time in the next 2 weeks",
     "noSuchPage": "No such page",
@@ -56,6 +61,7 @@
     "back": "Back",
     "confirm": {
       "channelOff": "Online booking isn't available — call the business",
+      "channelOffContacts": "Online booking isn't available — call or message the business",
       "code": "The bot will ask you to check this code",
       "expired": "The link expired",
       "failed": "Couldn't confirm the phone. Try again.",
@@ -156,7 +162,8 @@
     "dateRequired": "Pick a date",
     "pastDate": "This date is in the past",
     "dateTaken": "This date is already in the list. Change it there.",
-    "phone": "Enter a valid phone number"
+    "phone": "Enter a valid phone number",
+    "telegram": "Latin letters, digits and _, 5–32 characters"
   },
   "header": {
     "language": "Language",
@@ -188,6 +195,13 @@
     "name": "Name",
     "timeZone": "Time zone",
     "localTime": "It’s {{time}} there now",
+    "contacts": {
+      "title": "Contacts for clients",
+      "hint": "Clients see them when online booking isn’t available",
+      "phone": "Phone",
+      "telegram": "Telegram",
+      "saved": "Saved"
+    },
     "reminders": {
       "title": "Reminders to clients",
       "before_one": "{{count}} hour before",

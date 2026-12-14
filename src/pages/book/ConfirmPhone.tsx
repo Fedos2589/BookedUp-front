@@ -13,6 +13,8 @@ import {
 } from '@/api/client-session/client-session'
 import { ApiError } from '@/apiFetch'
 import { currentLanguage } from '@/language'
+import { ContactLinks } from './ContactLinks'
+import { type Contacts, hasContacts } from './contacts'
 import styles from './ConfirmPhone.module.scss'
 
 const POLL_MS = 2000
@@ -22,9 +24,12 @@ const POLL_MS = 2000
 // means the back has set the session cookie; the parent then asks for the phone.
 export function ConfirmPhone({
   onConfirmed,
+  contacts,
 }: {
   // Asks the parent for the session; false: the bot said yes, the session isn't there.
   onConfirmed: () => Promise<boolean>
+  // Where the client goes if Telegram turns off under them.
+  contacts?: Contacts
 }) {
   const { t, i18n } = useTranslation()
   const queryClient = useQueryClient()
@@ -84,7 +89,16 @@ export function ConfirmPhone({
         : { status: 0, body: undefined }
     if (code === 404 && (body as { code?: string })?.code === 'channelOff')
       return (
-        <Typography role="alert">{t('booking.confirm.channelOff')}</Typography>
+        <>
+          <Typography role="alert">
+            {t(
+              hasContacts(contacts)
+                ? 'booking.confirm.channelOffContacts'
+                : 'booking.confirm.channelOff',
+            )}
+          </Typography>
+          <ContactLinks contacts={contacts} />
+        </>
       )
   }
 

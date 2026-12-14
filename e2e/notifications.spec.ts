@@ -238,7 +238,10 @@ test('an owner sets the reminder times and turns their email off', async ({
     page.getByRole('heading', { name: 'Reminders to clients' }),
   ).toBeVisible()
   await page.getByRole('button', { name: '2 hours before' }).click()
-  await page.getByRole('button', { name: 'Save' }).click()
+  await page
+    .getByRole('form', { name: 'Reminders to clients' })
+    .getByRole('button', { name: 'Save' })
+    .click()
   await expect(page.getByText('Saved', { exact: true })).toBeVisible()
 
   await page.goto('/notifications')

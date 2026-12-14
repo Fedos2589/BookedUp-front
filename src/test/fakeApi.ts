@@ -68,6 +68,8 @@ export const account = {
       timeZone: 'Asia/Bangkok',
       role: 'OWNER',
       reminderOffsets: [1440],
+      phone: null,
+      telegram: null,
     },
   ],
 }

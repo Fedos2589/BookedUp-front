@@ -68,6 +68,10 @@ export type SignUpControllerSignUp201Business = {
   slug: string;
   timeZone: string;
   reminderOffsets: number[];
+  /** @nullable */
+  phone: string | null;
+  /** @nullable */
+  telegram: string | null;
 };
 
 export type SignUpControllerSignUp201 = {
@@ -173,6 +177,10 @@ export type SessionControllerSignIn200BusinessesItem = {
   slug: string;
   timeZone: string;
   reminderOffsets: number[];
+  /** @nullable */
+  phone: string | null;
+  /** @nullable */
+  telegram: string | null;
   role: SessionControllerSignIn200BusinessesItemRole;
 };
 
@@ -320,6 +328,10 @@ export type MeControllerMe200BusinessesItem = {
   slug: string;
   timeZone: string;
   reminderOffsets: number[];
+  /** @nullable */
+  phone: string | null;
+  /** @nullable */
+  telegram: string | null;
   role: MeControllerMe200BusinessesItemRole;
 };
 
@@ -377,6 +389,10 @@ export type BusinessControllerDescribe200 = {
   slug: string;
   timeZone: string;
   reminderOffsets: number[];
+  /** @nullable */
+  phone: string | null;
+  /** @nullable */
+  telegram: string | null;
   role: BusinessControllerDescribe200Role;
 };
 
@@ -412,6 +428,10 @@ export type BusinessControllerSetReminders200 = {
   slug: string;
   timeZone: string;
   reminderOffsets: number[];
+  /** @nullable */
+  phone: string | null;
+  /** @nullable */
+  telegram: string | null;
   role: BusinessControllerSetReminders200Role;
 };
 
@@ -433,6 +453,67 @@ export type BusinessControllerSetReminders400 = {
   statusCode: BusinessControllerSetReminders400StatusCode;
   error: string;
   code: BusinessControllerSetReminders400Code;
+  message: string[];
+};
+
+export type BusinessControllerSetContactsBody = {
+  /**
+     * E.164; null removes it
+     * @maxLength 16
+     * @nullable
+     * @pattern ^\+[1-9]\d{6,14}$
+     */
+  phone: string | null;
+  /**
+     * Telegram username without @; null removes it
+     * @maxLength 32
+     * @nullable
+     * @pattern ^[A-Za-z][A-Za-z0-9_]{3,30}[A-Za-z0-9]$
+     */
+  telegram: string | null;
+};
+
+export type BusinessControllerSetContacts200Role = typeof BusinessControllerSetContacts200Role[keyof typeof BusinessControllerSetContacts200Role];
+
+
+export const BusinessControllerSetContacts200Role = {
+  OWNER: 'OWNER',
+  ADMIN: 'ADMIN',
+  MASTER: 'MASTER',
+} as const;
+
+export type BusinessControllerSetContacts200 = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  id: string;
+  name: string;
+  slug: string;
+  timeZone: string;
+  reminderOffsets: number[];
+  /** @nullable */
+  phone: string | null;
+  /** @nullable */
+  telegram: string | null;
+  role: BusinessControllerSetContacts200Role;
+};
+
+export type BusinessControllerSetContacts400StatusCode = typeof BusinessControllerSetContacts400StatusCode[keyof typeof BusinessControllerSetContacts400StatusCode];
+
+
+export const BusinessControllerSetContacts400StatusCode = {
+  NUMBER_400: 400,
+} as const;
+
+export type BusinessControllerSetContacts400Code = typeof BusinessControllerSetContacts400Code[keyof typeof BusinessControllerSetContacts400Code];
+
+
+export const BusinessControllerSetContacts400Code = {
+  badRequest: 'badRequest',
+} as const;
+
+export type BusinessControllerSetContacts400 = {
+  statusCode: BusinessControllerSetContacts400StatusCode;
+  error: string;
+  code: BusinessControllerSetContacts400Code;
   message: string[];
 };
 
@@ -3086,6 +3167,10 @@ export type InvitationLinkControllerAccept200 = {
   slug: string;
   timeZone: string;
   reminderOffsets: number[];
+  /** @nullable */
+  phone: string | null;
+  /** @nullable */
+  telegram: string | null;
   role: InvitationLinkControllerAccept200Role;
 };
 
@@ -3146,6 +3231,10 @@ export type InvitationLinkControllerSignUp201Business = {
   slug: string;
   timeZone: string;
   reminderOffsets: number[];
+  /** @nullable */
+  phone: string | null;
+  /** @nullable */
+  telegram: string | null;
   role: InvitationLinkControllerSignUp201BusinessRole;
 };
 
@@ -3247,6 +3336,16 @@ export type PublicBookingControllerBusiness200 = {
      * @nullable
      */
   pushKey: string | null;
+  /**
+     * E.164; what a visitor may call, null when not given
+     * @nullable
+     */
+  phone: string | null;
+  /**
+     * Telegram username without @; null when not given
+     * @nullable
+     */
+  telegramUsername: string | null;
   masters: PublicBookingControllerBusiness200MastersItem[];
   /**
      * How many days after today (business clock) a visitor may book or move to
@@ -3959,6 +4058,16 @@ export type PublicBookingControllerManaged200Business = {
   name: string;
   slug: string;
   timeZone: string;
+  /**
+     * E.164; what a visitor may call, null when not given
+     * @nullable
+     */
+  phone: string | null;
+  /**
+     * Telegram username without @; null when not given
+     * @nullable
+     */
+  telegramUsername: string | null;
 };
 
 export type PublicBookingControllerManaged200BookingStatus = typeof PublicBookingControllerManaged200BookingStatus[keyof typeof PublicBookingControllerManaged200BookingStatus];
@@ -4066,6 +4175,16 @@ export type PublicBookingControllerMove200Business = {
   name: string;
   slug: string;
   timeZone: string;
+  /**
+     * E.164; what a visitor may call, null when not given
+     * @nullable
+     */
+  phone: string | null;
+  /**
+     * Telegram username without @; null when not given
+     * @nullable
+     */
+  telegramUsername: string | null;
 };
 
 export type PublicBookingControllerMove200BookingStatus = typeof PublicBookingControllerMove200BookingStatus[keyof typeof PublicBookingControllerMove200BookingStatus];
@@ -4187,6 +4306,16 @@ export type PublicBookingControllerCancel201Business = {
   name: string;
   slug: string;
   timeZone: string;
+  /**
+     * E.164; what a visitor may call, null when not given
+     * @nullable
+     */
+  phone: string | null;
+  /**
+     * Telegram username without @; null when not given
+     * @nullable
+     */
+  telegramUsername: string | null;
 };
 
 export type PublicBookingControllerCancel201BookingStatus = typeof PublicBookingControllerCancel201BookingStatus[keyof typeof PublicBookingControllerCancel201BookingStatus];

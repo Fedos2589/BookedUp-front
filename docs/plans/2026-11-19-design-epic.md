@@ -1,9 +1,9 @@
 # Design epic — the whole interface, visually good and convenient
 
-> **Status:** done 2026-12-07 — all three parts below are implemented and merged (the last, PRs
-> #97–#99). One item is left outside the parts: the business phone on «Онлайн-запись недоступна»
-> (part 1, item 13): a business has no phone or Telegram yet — planned in
-> [`2026-12-14-business-contacts-front.md`](2026-12-14-business-contacts-front.md) and its back plan.
+> **Status:** done 2026-12-14 — all three parts below are implemented and merged (the last, PRs
+> #97–#99), and so is the item that was left outside them: the business's phone and Telegram on
+> «Онлайн-запись недоступна» (part 1, item 13) — see
+> [`2026-12-14-business-contacts-front.md`](2026-12-14-business-contacts-front.md).
 
 **Goal:** the whole interface — the business cabinet and the public booking page — looks good and
 is convenient to use. Today's look (found while testing by hand on 2026-11-19) is not good enough.

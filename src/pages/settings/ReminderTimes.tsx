@@ -51,8 +51,9 @@ export function ReminderTimes() {
 
   return (
     <form
-      className={styles.reminders}
+      className={styles.section}
       noValidate
+      aria-labelledby={titleId}
       onSubmit={(event) => {
         event.preventDefault()
         save.mutate({ businessId: business.id, data: { offsets: chosen } })

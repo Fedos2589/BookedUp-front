@@ -88,6 +88,7 @@ export function MyBookingPage() {
               {t('booking.confirmPhoneTitle')}
             </Typography>
             <ConfirmPhone
+              contacts={business.data}
               onConfirmed={async () => {
                 const { data } = await session.refresh()
                 return Boolean(data?.phone)
@@ -95,7 +96,7 @@ export function MyBookingPage() {
             />
           </>
         ) : (
-          <OnlineBookingOff />
+          <OnlineBookingOff contacts={business.data} />
         )}
       </main>
     )

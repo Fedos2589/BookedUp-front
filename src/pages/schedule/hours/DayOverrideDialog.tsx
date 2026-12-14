@@ -18,7 +18,7 @@ import { fieldErrorText } from '@/forms/fieldError'
 import { useUnsavedInput } from '@/pwa/unsavedInput'
 import styles from '@/pages/schedule/Schedule.module.scss'
 import { DayRow } from './DayRow'
-import { focusFirstInvalid } from './focusFirstInvalid'
+import { focusFirstInvalid } from '@/forms/focusFirstInvalid'
 import {
   newOverrideWeek,
   overrideFromWeek,

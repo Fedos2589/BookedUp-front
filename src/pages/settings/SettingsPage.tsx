@@ -7,6 +7,7 @@ import { useCurrentBusiness } from '@/business/currentBusiness'
 import { roleCan } from '@/business/roles'
 import { timeIn, zoneNameIn } from '@/dates'
 import { useNow } from '@/useNow'
+import { ContactsSettings } from './ContactsSettings'
 import { ReminderTimes } from './ReminderTimes'
 import styles from './SettingsPage.module.scss'
 
@@ -57,6 +58,7 @@ export function SettingsPage() {
           </dd>
         </div>
       </dl>
+      <ContactsSettings />
       <ReminderTimes />
     </main>
   )
