@@ -1,7 +1,8 @@
 # Usability epic — anyone can do it without help
 
-> **Status:** recorded, not split into tasks yet. Splitting and planning happen on Opus, by the
-> owner, in a plan file of its own; this file only keeps the epic's intent.
+> **Status:** part 1 — walkthrough — planned 2026-12-14:
+> [`2026-12-14-usability-walkthrough.md`](2026-12-14-usability-walkthrough.md). Fixes get their own
+> plan after its triage (U8). This file only keeps the epic's intent.
 
 **Goal:** anyone can do what they came for without help or explanation, just by looking at the
 screen. That includes a grandmother who rarely uses a phone, a child, and someone who doesn't know
