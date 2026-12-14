@@ -5,7 +5,7 @@
 > If the task turns out bigger than described, stop and say so — it gets split, not pushed through.
 > Tick the task's box when its check passes, commit, don't push.
 
-**Status:** planned 2026-12-14. Waits for the back's B1–B2.
+**Status:** done 2026-12-14 — P1 and P2 implemented on `feat/business-contacts` (back's B1–B2 merged, PR #91).
 
 **Spec:** the [design epic](2026-11-19-design-epic.md)'s last item — [part 1](2026-12-01-design-book.md),
 item 13: «Онлайн-запись недоступна. Позвоните в бизнес» has no phone to call. The owner asked (2026-12-14)
@@ -39,7 +39,7 @@ its own diff. P1 starts with `npm run api:generate` (the back running locally).
 
 ## Tasks
 
-### - [ ] P1: the contacts in settings
+### - [x] P1: the contacts in settings
 
 **Files:** `src/api/` (regenerated, not edited), `src/pages/settings/SettingsPage.tsx`, new
 `src/pages/settings/BusinessContacts.tsx`, `src/pages/settings/businessContactsForm.ts` (schema +
@@ -55,19 +55,19 @@ Read as patterns: `ReminderTimes.tsx` (the mutation and how it refreshes `GET /m
 **Check:** `npm run typecheck && npm run lint && npm test -- settings businessContacts`; screenshots at
 390×844 and 1440. Commit `feat(settings): contacts for clients`.
 
-### - [ ] P2: call or write on `/book`
+### - [x] P2: call or write on `/book`
 
 **Files:** new `src/pages/book/BusinessContacts.tsx`, `src/pages/book/OnlineBookingOff.tsx`,
 `src/pages/book/BookingPage.tsx`, `src/pages/book/MyBookingPage.tsx`, `src/pages/book/ConfirmPhone.tsx`
 (and whoever renders it, to pass the contacts), `src/locales/en.json`, `ru.json`, the `/book` tests next to
 them. Skill `front-design`.
 
-- Decision 2: `OnlineBookingOff` and `ConfirmPhone` take `{ phone, telegram }` as props from the public
+- Decision 2: `OnlineBookingOff` and `ConfirmPhone` take `{ phone, telegramUsername }` (the public answer's field name) as props from the public
   business answer the page already has.
 - Tests: phone only — a `tel:+7…` link and the formatted number, no Telegram; Telegram only —
   `https://t.me/name`, no call; both — both; none — no links, the text as today.
 
 **Check:** `npm run typecheck && npm run lint && npm test -- book && npm run build && npm run check:chunks`;
 screenshot of the «off» screen at 390×844 with both contacts. Commit
-`feat(book): call or message the business when online booking is off`. **After P2:** push, open the PR; mark the
-[design epic](2026-11-19-design-epic.md) done without the leftover.
+`feat(book): call or message the business when online booking is off`. **After P2:** push, open the PR. (The
+[design epic](2026-11-19-design-epic.md) is marked done without the leftover.)
