@@ -13,7 +13,7 @@ import {
 } from '@/api/client-session/client-session'
 import { ApiError } from '@/apiFetch'
 import { currentLanguage } from '@/language'
-import { BusinessContacts } from './BusinessContacts'
+import { ContactLinks } from './ContactLinks'
 import { type Contacts, hasContacts } from './contacts'
 import styles from './ConfirmPhone.module.scss'
 
@@ -97,7 +97,7 @@ export function ConfirmPhone({
                 : 'booking.confirm.channelOff',
             )}
           </Typography>
-          <BusinessContacts contacts={contacts} />
+          <ContactLinks contacts={contacts} />
         </>
       )
   }

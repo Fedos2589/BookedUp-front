@@ -8,7 +8,7 @@ import {
 } from '@testing-library/react'
 import { afterEach, expect, test } from 'vitest'
 
-import { account, fakeApi } from '@/test/fakeApi'
+import { account, deferredAnswer, fakeApi } from '@/test/fakeApi'
 import { renderApp } from '@/test/renderApp'
 
 afterEach(cleanup)
@@ -115,4 +115,93 @@ test('a failed save says so', async () => {
   save()
 
   await screen.findAllByText(/^Couldn.t/)
+})
+
+test('what is typed while the save is on its way is kept, not reset', async () => {
+  const later = deferredAnswer()
+  const api = fakeApi({
+    'GET /api/me': [200, withContacts({ phone: null, telegram: null })],
+    [CONTACTS]: later.answer,
+  })
+  renderApp('/settings')
+  await screen.findByRole('heading', heading)
+
+  typeInto('Telegram', 'name_1')
+  save()
+  typeInto('Phone', '+66 81 234 5678')
+  await waitFor(() => expect(bodyOf(api)).toBeDefined())
+  later.send([
+    200,
+    { ...account.businesses[0], phone: null, telegram: 'name_1' },
+  ])
+
+  // The save is answered and /me asked again: only then is a reset possible.
+  await waitFor(() =>
+    expect(api.calls.filter((c) => c.route === 'GET /api/me').length).toBe(2),
+  )
+  expect((screen.getByLabelText('Phone') as HTMLInputElement).value).toMatch(
+    /81/,
+  )
+  expect(
+    within(screen.getByRole('form', heading))
+      .getByRole('button', { name: 'Save' })
+      .hasAttribute('disabled'),
+  ).toBe(false)
+})
+
+test('a newer saved value from /me replaces the untouched form', async () => {
+  const api = fakeApi({
+    'GET /api/me': [200, withContacts({ phone: null, telegram: null })],
+  })
+  const { queryClient } = renderApp('/settings')
+  await screen.findByRole('heading', heading)
+
+  api.set('GET /api/me', [
+    200,
+    withContacts({ phone: null, telegram: 'new_1' }),
+  ])
+  await queryClient.invalidateQueries()
+
+  await waitFor(() =>
+    expect((screen.getByLabelText('Telegram') as HTMLInputElement).value).toBe(
+      '@new_1',
+    ),
+  )
+})
+
+test('a newer saved value does not replace what the owner is typing', async () => {
+  const api = fakeApi({
+    'GET /api/me': [200, withContacts({ phone: null, telegram: null })],
+  })
+  const { queryClient } = renderApp('/settings')
+  await screen.findByRole('heading', heading)
+
+  typeInto('Telegram', 'mine_1')
+  api.set('GET /api/me', [
+    200,
+    withContacts({ phone: null, telegram: 'new_1' }),
+  ])
+  await queryClient.invalidateQueries()
+
+  await waitFor(() =>
+    expect(api.calls.filter((c) => c.route === 'GET /api/me').length).toBe(2),
+  )
+  expect((screen.getByLabelText('Telegram') as HTMLInputElement).value).toBe(
+    'mine_1',
+  )
+})
+
+test('a half-typed phone puts the focus on the phone field', async () => {
+  fakeApi({
+    'GET /api/me': [200, withContacts({ phone: null, telegram: null })],
+  })
+  renderApp('/settings')
+  await screen.findByRole('heading', heading)
+
+  typeInto('Phone', '912')
+  save()
+
+  await waitFor(() =>
+    expect(document.activeElement).toBe(screen.getByLabelText('Phone')),
+  )
 })

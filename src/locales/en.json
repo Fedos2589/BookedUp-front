@@ -61,7 +61,7 @@
     "back": "Back",
     "confirm": {
       "channelOff": "Online booking isn't available — call the business",
-      "channelOffContacts": "Online booking isn’t available — call or message the business",
+      "channelOffContacts": "Online booking isn't available — call or message the business",
       "code": "The bot will ask you to check this code",
       "expired": "The link expired",
       "failed": "Couldn't confirm the phone. Try again.",

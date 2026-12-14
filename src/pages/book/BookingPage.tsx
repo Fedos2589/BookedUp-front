@@ -123,7 +123,7 @@ export function BookingPage() {
         <ContactsStep
           slug={businessSlug}
           timeZone={business.data.timeZone}
-          contacts={business.data}
+          businessContacts={business.data}
           slot={contacts}
           master={
             business.data.masters.find((m) => m.id === contacts.staffId)?.name

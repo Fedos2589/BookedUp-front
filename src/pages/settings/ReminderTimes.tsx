@@ -51,7 +51,7 @@ export function ReminderTimes() {
 
   return (
     <form
-      className={styles.reminders}
+      className={styles.section}
       noValidate
       aria-labelledby={titleId}
       onSubmit={(event) => {

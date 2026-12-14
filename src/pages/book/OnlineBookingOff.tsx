@@ -2,7 +2,7 @@ import { RiPhoneLine } from '@remixicon/react'
 import { useTranslation } from 'react-i18next'
 import { EmptyState } from 'ted-ui/EmptyState'
 
-import { BusinessContacts } from './BusinessContacts'
+import { ContactLinks } from './ContactLinks'
 import { type Contacts, hasContacts } from './contacts'
 
 // The server has no Telegram, so nobody can confirm a phone: no booking online.
@@ -18,7 +18,7 @@ export function OnlineBookingOff({ contacts }: { contacts?: Contacts }) {
         hasContacts(contacts) ? 'booking.offTextContacts' : 'booking.offText',
       )}
     >
-      <BusinessContacts contacts={contacts} />
+      <ContactLinks contacts={contacts} />
     </EmptyState>
   )
 }

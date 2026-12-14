@@ -4,11 +4,11 @@ import { Button } from 'ted-ui/Button'
 
 import { formatPhone } from '@/phone/formatPhone'
 import type { Contacts } from './contacts'
-import styles from './BusinessContacts.module.scss'
+import styles from './ContactLinks.module.scss'
 
 // What the business gave for a client to reach it: a call and a chat. Nothing
 // given, nothing shown.
-export function BusinessContacts({ contacts }: { contacts?: Contacts }) {
+export function ContactLinks({ contacts }: { contacts?: Contacts }) {
   const { t } = useTranslation()
   if (!contacts?.phone && !contacts?.telegramUsername) return null
   return (

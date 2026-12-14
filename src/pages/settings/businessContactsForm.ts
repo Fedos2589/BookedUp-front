@@ -12,7 +12,7 @@ const USERNAME = /^[A-Za-z][A-Za-z0-9_]{3,30}[A-Za-z0-9]$/
 export function telegramUsername(pasted: string): string {
   return pasted
     .trim()
-    .replace(/^(https?:\/\/)?(t\.me\/)?@?/i, '')
+    .replace(/^(https?:\/\/)?(www\.)?(t(elegram)?\.me\/)?@?/i, '')
     .replace(/[/?#].*$/, '')
 }
 
@@ -49,9 +49,16 @@ export function contactsDefaults(
   const parsed = business.phone
     ? parsePhoneNumberFromString(business.phone)
     : undefined
+  const fallback: CountryCode = language === 'ru' ? 'RU' : 'US'
   return {
-    country: parsed?.country ?? (language === 'ru' ? 'RU' : 'US'),
-    phone: parsed?.nationalNumber ?? '',
+    // A number with no country (+800, +882…) is shown whole, with its +: the
+    // field reads it as international whatever the country is.
+    country: parsed?.country ?? fallback,
+    phone: parsed
+      ? parsed.country
+        ? parsed.nationalNumber
+        : parsed.number
+      : (business.phone ?? ''),
     telegram: business.telegram ? `@${business.telegram}` : '',
   }
 }

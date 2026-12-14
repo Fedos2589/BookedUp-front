@@ -28,7 +28,7 @@ its own diff. P1 starts with `npm run api:generate` (the back running locally).
      back with `@`. Validation (`validation.*` key) matches the back's pattern.
    - An empty field saves `null`. One form, one `PUT …/contacts`: react-hook-form + zod, `useUnsavedInput`,
      the main action as skill `front-pwa` says.
-2. **`/book`**, when online booking is off: a `BusinessContacts` block with what the business gave —
+2. **`/book`**, when online booking is off: a `ContactLinks` block with what the business gave —
    «Позвонить» / «Call» (`tel:<phone>`, `RiPhoneLine`, the number formatted with `formatPhone` in the label
    or under it) and «Написать в Telegram» / «Message on Telegram» (`https://t.me/<telegram>`,
    `RiTelegramLine`, `target="_blank" rel="noopener"`), as the client card's buttons
@@ -42,7 +42,7 @@ its own diff. P1 starts with `npm run api:generate` (the back running locally).
 ### - [x] P1: the contacts in settings
 
 **Files:** `src/api/` (regenerated, not edited), `src/pages/settings/SettingsPage.tsx`, new
-`src/pages/settings/BusinessContacts.tsx`, `src/pages/settings/businessContactsForm.ts` (schema +
+`src/pages/settings/ContactsSettings.tsx`, `src/pages/settings/businessContactsForm.ts` (schema +
 username normalising), `src/pages/settings/businessContacts.test.tsx`; `src/locales/en.json`, `ru.json`.
 Read as patterns: `ReminderTimes.tsx` (the mutation and how it refreshes `GET /me`),
 `src/pages/clients/ClientDialog.tsx` (`PhoneNumberField` in a form). Skills `front-pwa`, `front-design`.
@@ -57,7 +57,7 @@ Read as patterns: `ReminderTimes.tsx` (the mutation and how it refreshes `GET /m
 
 ### - [x] P2: call or write on `/book`
 
-**Files:** new `src/pages/book/BusinessContacts.tsx`, `src/pages/book/OnlineBookingOff.tsx`,
+**Files:** new `src/pages/book/ContactLinks.tsx`, `src/pages/book/OnlineBookingOff.tsx`,
 `src/pages/book/BookingPage.tsx`, `src/pages/book/MyBookingPage.tsx`, `src/pages/book/ConfirmPhone.tsx`
 (and whoever renders it, to pass the contacts), `src/locales/en.json`, `ru.json`, the `/book` tests next to
 them. Skill `front-design`.

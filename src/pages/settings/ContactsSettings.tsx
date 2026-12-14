@@ -1,6 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useQueryClient } from '@tanstack/react-query'
-import { useId } from 'react'
+import { useId, useRef, useState } from 'react'
 import { useForm, useWatch } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { ActionBar } from 'ted-ui/ActionBar'
@@ -13,6 +13,7 @@ import { Typography } from 'ted-ui/Typography'
 import { getMeControllerMeQueryKey } from '@/api/account/account'
 import { useBusinessControllerSetContacts } from '@/api/businesses/businesses'
 import { useCurrentBusiness } from '@/business/currentBusiness'
+import { focusFirstInvalid } from '@/forms/focusFirstInvalid'
 import { fieldErrorText } from '@/forms/fieldError'
 import { useUnsavedInput } from '@/pwa/unsavedInput'
 import {
@@ -26,12 +27,13 @@ import styles from './SettingsPage.module.scss'
 // How a client reaches the business when online booking is off: a phone and a
 // Telegram, both optional. Only on the settings page, which a master never
 // reaches.
-export function BusinessContacts() {
+export function ContactsSettings() {
   const { t, i18n } = useTranslation()
   const business = useCurrentBusiness()
   const queryClient = useQueryClient()
   const titleId = useId()
   const hintId = useId()
+  const formRef = useRef<HTMLFormElement>(null)
   const form = useForm<ContactsForm>({
     resolver: zodResolver(contactsSchema),
     defaultValues: contactsDefaults(business, i18n.language),
@@ -41,20 +43,29 @@ export function BusinessContacts() {
   const errors = form.formState.errors
   useUnsavedInput(form.formState.isDirty)
 
+  // The saved contacts can change under an open form (another window, a
+  // refetch): an untouched form follows them, a touched one keeps its input.
+  const savedKey = `${business.phone}|${business.telegram}`
+  const [seen, setSeen] = useState(savedKey)
+  if (seen !== savedKey) {
+    setSeen(savedKey)
+    if (!form.formState.isDirty)
+      form.reset(contactsDefaults(business, i18n.language))
+  }
+
   const save = useBusinessControllerSetContacts({
     mutation: {
-      // The answer is the business as GET /me has it now: refetch, then the
-      // form starts from the saved values and is clean again.
-      onSuccess: async (_, { data }) => {
-        await queryClient.invalidateQueries({
+      // The answer is the saved business: no need to wait for GET /me, and
+      // what was typed while the request was on its way is not thrown away.
+      onSuccess: (saved, { data }) => {
+        void queryClient.invalidateQueries({
           queryKey: getMeControllerMeQueryKey(),
         })
-        form.reset(
-          contactsDefaults(
-            { phone: data.phone, telegram: data.telegram },
-            i18n.language,
-          ),
+        if (
+          contactsBody(form.getValues()).phone === data.phone &&
+          contactsBody(form.getValues()).telegram === data.telegram
         )
+          form.reset(contactsDefaults(saved, i18n.language))
       },
     },
   })
@@ -66,12 +77,19 @@ export function BusinessContacts() {
 
   return (
     <form
-      className={styles.reminders}
+      className={styles.section}
       noValidate
+      ref={formRef}
       aria-labelledby={titleId}
-      onSubmit={form.handleSubmit((values) => {
-        save.mutate({ businessId: business.id, data: contactsBody(values) })
-      })}
+      aria-describedby={hintId}
+      onSubmit={(event) =>
+        void form.handleSubmit(
+          (values) => {
+            save.mutate({ businessId: business.id, data: contactsBody(values) })
+          },
+          () => focusFirstInvalid(formRef.current),
+        )(event)
+      }
     >
       <div className={styles.head}>
         <Typography variant="h5" component="h2" id={titleId}>

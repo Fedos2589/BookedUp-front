@@ -1,5 +1,6 @@
 import { expect, test } from 'vitest'
 
+import { clientPhone } from '@/pages/calendar/newBooking'
 import {
   contactsBody,
   contactsDefaults,
@@ -14,6 +15,8 @@ test.each([
   ['t.me/name_1', 'name_1'],
   ['https://t.me/name_1', 'name_1'],
   ['http://t.me/name_1/', 'name_1'],
+  ['https://telegram.me/name_1', 'name_1'],
+  ['https://www.t.me/name_1', 'name_1'],
   ['https://t.me/name_1?start=x', 'name_1'],
   ['', ''],
 ])('a pasted %j is the bare username %j', (pasted, bare) => {
@@ -70,4 +73,12 @@ test('the form starts from the saved contacts, the username with its @', () => {
     phone: '',
     telegram: '',
   })
+})
+
+test('a number with no country is shown whole, not cut by a guessed country', () => {
+  const form = contactsDefaults(
+    { phone: '+883510012345678', telegram: null },
+    'ru',
+  )
+  expect(clientPhone(form.country, form.phone)).toBe('+883510012345678')
 })

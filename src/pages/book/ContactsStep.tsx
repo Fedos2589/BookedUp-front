@@ -32,7 +32,7 @@ type Props = {
   slug: string
   timeZone: string
   // How to reach the business, if Telegram turns off while the client books.
-  contacts: Contacts
+  businessContacts: Contacts
   slot: PickerSlot
   // The master's name, or undefined for "any" (known after booking).
   master: string | undefined
@@ -45,7 +45,7 @@ type Props = {
 export function ContactsStep({
   slug,
   timeZone,
-  contacts,
+  businessContacts,
   slot,
   master,
   onBooked,
@@ -183,7 +183,7 @@ export function ContactsStep({
         </Typography>
       )}
       {!signedIn && confirming && (
-        <ConfirmPhone onConfirmed={confirmed} contacts={contacts} />
+        <ConfirmPhone onConfirmed={confirmed} contacts={businessContacts} />
       )}
       {!confirming && (
         <ActionBar flush>
