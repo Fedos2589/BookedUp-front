@@ -75,6 +75,8 @@ export async function shoot(
   testInfo: TestInfo,
   flow: string,
   name: string,
+  // A popup (the language list) is not in a full-page capture: shoot the screen.
+  options: { fullPage?: boolean } = {},
 ) {
   const dir = join('walkthrough', 'shots', testInfo.project.name, flow)
   mkdirSync(dir, { recursive: true })
@@ -83,7 +85,12 @@ export async function shoot(
   counters.set(key, Number(n))
   const base = join(dir, `${n}-${name}`)
 
-  await page.screenshot({ path: `${base}.png`, fullPage: true })
+  // A sheet or dialog is not part of the full-page capture: shoot what is on screen.
+  const fullPage =
+    options.fullPage ?? (await page.getByRole('dialog').count()) === 0
+  // A sheet slides in: let it settle before the shot.
+  if (!fullPage) await page.waitForTimeout(500)
+  await page.screenshot({ path: `${base}.png`, fullPage })
   writeFileSync(
     `${base}.json`,
     JSON.stringify(await page.evaluate(measure), null, 2),
@@ -91,7 +98,7 @@ export async function shoot(
 
   await page.evaluate(scramble)
   try {
-    await page.screenshot({ path: `${base}.scrambled.png`, fullPage: true })
+    await page.screenshot({ path: `${base}.scrambled.png`, fullPage })
   } finally {
     await page.evaluate(unscramble)
   }

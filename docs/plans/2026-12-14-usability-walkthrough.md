@@ -97,7 +97,7 @@ what is unclear; fixes are split from its findings on Opus into a plan of their 
 `git status` shows no PNG. `npm run typecheck && npm run lint` green. Commit
 `chore(walkthrough): a tool to shoot flows for the usability pass`.
 
-### - [ ] U1: the tool's first real use — sign-in, reset, language (flow 5, part)
+### - [x] U1: the tool's first real use — sign-in, reset, language (flow 5, part)
 
 Warm-up on a short flow, to shake out the tool before the long ones.
 
