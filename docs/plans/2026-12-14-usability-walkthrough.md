@@ -50,7 +50,7 @@ what is unclear; fixes are split from its findings on Opus into a plan of their 
 
 ---
 
-### - [ ] U0: the walkthrough tool
+### - [x] U0: the walkthrough tool
 
 **Files:** new `playwright.walkthrough.config.ts`, `walkthrough/shoot.ts`, `walkthrough/smoke.spec.ts`,
 `walkthrough/TEMPLATE.md`; `package.json` (script `walkthrough`); `.gitignore`. Read first:
