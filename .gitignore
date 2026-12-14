@@ -32,3 +32,6 @@ playwright-report
 .env
 .env.*
 !.env.example
+
+# Usability walkthrough: screenshots stay local, findings are committed
+walkthrough/shots

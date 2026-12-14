@@ -24,6 +24,8 @@
     "orval.config.ts",
     "playwright.config.ts",
     "playwright.pwa.config.ts",
+    "playwright.walkthrough.config.ts",
+    "walkthrough",
     "e2e",
     "e2e-pwa",
     "scripts"
