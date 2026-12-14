@@ -1,7 +1,6 @@
 import { expect, test } from '@playwright/test'
-import type { BrowserContext, Page } from '@playwright/test'
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
-import { dirname, join } from 'node:path'
+import type { Page } from '@playwright/test'
+import { signIn } from './ownerSession.ts'
 import { shoot } from './shoot.ts'
 import { trimSlotsWindow } from './trimSlotsWindow.ts'
 
@@ -44,9 +43,6 @@ async function applyPicker(page: Page) {
   if (await apply.isVisible()) await apply.click()
 }
 
-// The back counts 5 password checks per account per 15 minutes, so the session is
-// kept in a file (not committed, next to the shots) and signing in happens only
-// when it is gone or over.
 // Clicks the day in the open picker, turning to the next month if it is not there.
 async function pickDay(page: Page, ahead: number) {
   const cell = dayCell(page, ahead)
@@ -55,23 +51,22 @@ async function pickDay(page: Page, ahead: number) {
   await cell.click()
 }
 
-async function signIn(page: Page, project: string) {
-  const file = join('walkthrough', 'shots', `.session-${project}.json`)
-  if (existsSync(file)) {
-    const saved = JSON.parse(readFileSync(file, 'utf8')) as {
-      cookies: Parameters<BrowserContext['addCookies']>[0]
-    }
-    await page.context().addCookies(saved.cookies)
-    await page.goto('/')
-    if (!page.url().includes('/sign-in')) return
+// The groups and sessions that earlier runs of this spec left (the back refuses
+// overlapping ones): their menus «Действия: Растяжка …» / «Мастер-класс …» are
+// opened and «Удалить» confirmed, until none is left.
+async function removeLeftovers(page: Page) {
+  const menu = page.getByRole('button', {
+    name: /^Действия: (Растяжка|Мастер-класс) /,
+  })
+  for (let left = await menu.count(); left > 0; left--) {
+    await menu.first().click()
+    await page.getByRole('button', { name: 'Удалить', exact: true }).click()
+    await page
+      .getByRole('alertdialog')
+      .getByRole('button', { name: 'Удалить', exact: true })
+      .click()
+    await expect(menu).toHaveCount(left - 1)
   }
-  await page.goto('/sign-in')
-  await page.getByLabel('Email').fill('owner.qa@example.com')
-  await page.getByLabel('Пароль', { exact: true }).fill('qa-pass-1234')
-  await page.getByRole('button', { name: 'Войти' }).click()
-  await expect(page).toHaveURL('/')
-  mkdirSync(dirname(file), { recursive: true })
-  writeFileSync(file, JSON.stringify(await page.context().storageState()))
 }
 
 async function pickMaster(page: Page, name: string) {
@@ -108,6 +103,11 @@ test('schedule: time off, a group with dates, a one-off session', async ({
 
   // The group master: the group's days and a cancelled day.
   await pickMaster(page, 'Пётр')
+  await expect(
+    page.getByRole('button', { name: 'Добавить группу' }),
+  ).toBeVisible()
+  await expect(page.getByText('Футбол дети')).toBeVisible()
+  await removeLeftovers(page)
   await shoot(page, testInfo, flow, 'schedule-group-master')
   await page.getByRole('button', { name: 'Добавить группу' }).click()
   await expect(page.getByRole('dialog')).toBeVisible()
