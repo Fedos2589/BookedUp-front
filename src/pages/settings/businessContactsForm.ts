@@ -1,0 +1,70 @@
+import { type CountryCode, parsePhoneNumberFromString } from 'libphonenumber-js'
+import { z } from 'zod'
+
+import type { BusinessControllerSetContactsBody } from '@/api/generated.schemas'
+import { clientPhone } from '@/pages/calendar/newBooking'
+
+// The back's pattern for a Telegram username (5–32 characters, no @).
+const USERNAME = /^[A-Za-z][A-Za-z0-9_]{3,30}[A-Za-z0-9]$/
+
+// What an owner pastes — `@name`, `name`, `t.me/name`, `https://t.me/name` —
+// as the bare username. Not checked: that is the schema's job.
+export function telegramUsername(pasted: string): string {
+  return pasted
+    .trim()
+    .replace(/^(https?:\/\/)?(t\.me\/)?@?/i, '')
+    .replace(/[/?#].*$/, '')
+}
+
+export const contactsSchema = z
+  .object({
+    country: z.custom<CountryCode>(),
+    phone: z.string(),
+    telegram: z.string(),
+  })
+  .superRefine((v, ctx) => {
+    if (v.phone.trim() && !clientPhone(v.country, v.phone))
+      ctx.addIssue({
+        code: 'custom',
+        path: ['phone'],
+        message: 'validation.phone',
+      })
+    const username = telegramUsername(v.telegram)
+    if (username && !USERNAME.test(username))
+      ctx.addIssue({
+        code: 'custom',
+        path: ['telegram'],
+        message: 'validation.telegram',
+      })
+  })
+
+export type ContactsForm = z.infer<typeof contactsSchema>
+
+// The form's start: the saved phone split into country and number (the country
+// of the language when there is none), the username with its @.
+export function contactsDefaults(
+  business: { phone: string | null; telegram: string | null },
+  language: string,
+): ContactsForm {
+  const parsed = business.phone
+    ? parsePhoneNumberFromString(business.phone)
+    : undefined
+  return {
+    country: parsed?.country ?? (language === 'ru' ? 'RU' : 'US'),
+    phone: parsed?.nationalNumber ?? '',
+    telegram: business.telegram ? `@${business.telegram}` : '',
+  }
+}
+
+// The body of `PUT /contacts` for a form that passed the schema: an empty
+// field removes the contact.
+export function contactsBody(
+  values: ContactsForm,
+): BusinessControllerSetContactsBody {
+  return {
+    phone: values.phone.trim()
+      ? (clientPhone(values.country, values.phone) ?? null)
+      : null,
+    telegram: telegramUsername(values.telegram) || null,
+  }
+}

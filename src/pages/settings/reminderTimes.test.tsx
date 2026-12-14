@@ -1,5 +1,11 @@
 // @vitest-environment happy-dom
-import { cleanup, fireEvent, screen, waitFor } from '@testing-library/react'
+import {
+  cleanup,
+  fireEvent,
+  screen,
+  waitFor,
+  within,
+} from '@testing-library/react'
 import { afterEach, expect, test } from 'vitest'
 
 import { account, fakeApi } from '@/test/fakeApi'
@@ -9,6 +15,12 @@ afterEach(cleanup)
 
 const REMINDERS = `PUT /api/businesses/${account.businesses[0].id}/reminders`
 const chip = (name: string) => screen.getByRole('button', { name })
+const save = () =>
+  fireEvent.click(
+    within(
+      screen.getByRole('form', { name: 'Reminders to clients' }),
+    ).getByRole('button', { name: 'Save' }),
+  )
 const tick = (name: string) => fireEvent.click(chip(name))
 
 test('the settings show the business reminder times, a 4th is not allowed', async () => {
@@ -38,7 +50,7 @@ test('save sends the offsets sorted and says so', async () => {
 
   tick('48 hours before')
   tick('1 hour before')
-  fireEvent.click(screen.getByRole('button', { name: 'Save' }))
+  save()
 
   await waitFor(() =>
     expect(api.calls.find((c) => c.route === REMINDERS)?.body).toEqual({
@@ -58,7 +70,7 @@ test('no times at all is allowed and says clients get no reminders', async () =>
 
   tick('24 hours before')
   expect(await screen.findByText('Clients get no reminders')).toBeTruthy()
-  fireEvent.click(screen.getByRole('button', { name: 'Save' }))
+  save()
 
   await waitFor(() =>
     expect(api.calls.find((c) => c.route === REMINDERS)?.body).toEqual({
@@ -104,7 +116,9 @@ test('a newer saved choice from /me replaces the untouched form', async () => {
   )
   // Nothing was typed, so there is nothing to save.
   expect(
-    screen.getByRole('button', { name: 'Save' }).hasAttribute('disabled'),
+    within(screen.getByRole('form', { name: 'Reminders to clients' }))
+      .getByRole('button', { name: 'Save' })
+      .hasAttribute('disabled'),
   ).toBe(true)
 })
 
@@ -117,7 +131,7 @@ test('a failed save shows its error until the choice changes', async () => {
   await screen.findByRole('heading', { name: 'Reminders to clients' })
 
   tick('1 hour before')
-  fireEvent.click(screen.getByRole('button', { name: 'Save' }))
+  save()
   await screen.findAllByText(/^Couldn.t/)
 
   tick('2 hours before')

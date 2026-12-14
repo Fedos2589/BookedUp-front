@@ -156,7 +156,8 @@
     "dateRequired": "Pick a date",
     "pastDate": "This date is in the past",
     "dateTaken": "This date is already in the list. Change it there.",
-    "phone": "Enter a valid phone number"
+    "phone": "Enter a valid phone number",
+    "telegram": "Latin letters, digits and _, 5–32 characters"
   },
   "header": {
     "language": "Language",
@@ -188,6 +189,13 @@
     "name": "Name",
     "timeZone": "Time zone",
     "localTime": "It’s {{time}} there now",
+    "contacts": {
+      "title": "Contacts for clients",
+      "hint": "Clients see them when online booking isn’t available",
+      "phone": "Phone",
+      "telegram": "Telegram",
+      "saved": "Saved"
+    },
     "reminders": {
       "title": "Reminders to clients",
       "before_one": "{{count}} hour before",
