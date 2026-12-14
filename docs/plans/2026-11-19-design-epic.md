@@ -1,7 +1,9 @@
 # Design epic — the whole interface, visually good and convenient
 
-> **Status:** recorded, not split into tasks yet. Splitting and planning happen on Opus, by the
-> owner, in a plan file of its own; this file only keeps the epic's intent.
+> **Status:** done 2026-12-07 — all three parts below are implemented and merged (the last, PRs
+> #97–#99). One item is left outside the parts: the business phone on «Онлайн-запись недоступна»
+> (part 1, item 13): a business has no phone or Telegram yet — planned in
+> [`2026-12-14-business-contacts-front.md`](2026-12-14-business-contacts-front.md) and its back plan.
 
 **Goal:** the whole interface — the business cabinet and the public booking page — looks good and
 is convenient to use. Today's look (found while testing by hand on 2026-11-19) is not good enough.
@@ -21,4 +23,4 @@ reference product; which product goes first; what the kit has to gain.
 centring rule for full-screen pages (PR #38).
 
 **Parts:** 1 — [`/book`](2026-12-01-design-book.md) (done); 2 — [the cabinet](2026-12-03-design-cabinet.md)
-(done); 3 — [the rest](2026-12-07-design-rest.md) (planned 2026-12-07).
+(done); 3 — [the rest](2026-12-07-design-rest.md) (done).
