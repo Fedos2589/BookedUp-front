@@ -157,7 +157,7 @@ Warm-up on a short flow, to shake out the tool before the long ones.
 **Check:** spec passes on both projects; findings complete. Commit
 `docs(usability): schedule and first booking walkthrough`.
 
-### - [ ] U6: team — invite and accept (flow 2)
+### - [x] U6: team — invite and accept (flow 2)
 
 **Files:** `walkthrough/team.spec.ts`, `docs/usability/team.md`.
 
