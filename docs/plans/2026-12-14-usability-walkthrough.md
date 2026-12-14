@@ -125,7 +125,7 @@ Warm-up on a short flow, to shake out the tool before the long ones.
 
 **Check:** the spec passes; findings file complete. Commit `docs(usability): client booking walkthrough`.
 
-### - [ ] U3: client — move and cancel (flow 4, part 2) — phone only
+### - [x] U3: client — move and cancel (flow 4, part 2) — phone only
 
 **Files:** `walkthrough/manage.spec.ts`, `docs/usability/manage.md`.
 
@@ -182,6 +182,17 @@ Commit `docs(usability): team walkthrough`.
 ---
 
 ## After the PR (not Sonnet tasks)
+
+- **F0 — slots window bug, first, own branch from `main` (Sonnet task, small).** Found in U2 (finding
+  00.1): `useBookingData` asks for `to = today + maxDaysAhead` (31); the back allows `to ≤ from + 30`
+  (31 days with both ends, `MAX_DAYS` in `BookedUp-back/src/schedule/schedule.schema.ts`), so every
+  `/book/<slug>` shows «Не удалось загрузить». **Files:** `src/pages/book/useBookingData.ts`, its test in
+  `src/pages/book/booking.test.tsx`. Ask for `maxDaysAhead - 1` days after today (the last day a visitor
+  may book is `today + maxDaysAhead`, so check that the back's own limit on booking/moving a day fits,
+  `public-booking.service.ts`: if it lets one book on `today + 31`, the window needs two requests or the
+  back's `MAX_DAYS` must grow — stop and ask). Test first: fake API refuses a window over 31 days.
+  **Check:** `npm test`; with the back, `/book/yoga-plus-qa` opens without the spec's `beforeEach`
+  rewrite in `walkthrough/book.spec.ts` (delete it then). Commit `fix(book): the times window fits the back's limit`.
 
 - **U8 — triage, Opus, own session.** Read `docs/usability/*.md` only. Merge duplicates across flows
   (the same header/button issue seen in five flows is one finding), decide kit vs app for each, order
