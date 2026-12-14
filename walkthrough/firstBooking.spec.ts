@@ -69,6 +69,23 @@ async function removeLeftovers(page: Page) {
   }
 }
 
+// The vacations that earlier runs of this spec left («Море …»): the back lets
+// them overlap, so they would only pile up in the list the shots show.
+async function removeOldTimeOff(page: Page) {
+  const rows = page.getByRole('listitem').filter({ hasText: 'Море ' })
+  for (let left = await rows.count(); left > 0; left--) {
+    await rows
+      .first()
+      .getByRole('button', { name: /^Удалить отпуск/ })
+      .click()
+    await page
+      .getByRole('alertdialog')
+      .getByRole('button', { name: 'Удалить', exact: true })
+      .click()
+    await expect(rows).toHaveCount(left - 1)
+  }
+}
+
 async function pickMaster(page: Page, name: string) {
   await page.getByLabel('Мастер', { exact: true }).click()
   await page.getByRole('option', { name }).click()
@@ -84,6 +101,10 @@ test('schedule: time off, a group with dates, a one-off session', async ({
   await page.goto('/schedule')
   await expect(page.getByRole('heading', { name: 'График' })).toBeVisible()
   await page.waitForLoadState('networkidle')
+  await expect(
+    page.getByRole('button', { name: 'Добавить отпуск' }),
+  ).toBeVisible()
+  await removeOldTimeOff(page)
   await shoot(page, testInfo, flow, 'schedule-first-master')
 
   // Time off for the first master.
@@ -169,12 +190,10 @@ test('calendar: a new booking with a new client, open, move, status, cancel', as
   await page.goto('/calendar')
   await expect(page.getByRole('heading', { name: 'Календарь' })).toBeVisible()
   await page.waitForLoadState('networkidle')
-  // The next working day: the first master works on weekdays only.
-  const ahead = [1, 1, 1, 1, 1, 3, 2][
-    new Date(Date.now() + 3 * 3600_000).getUTCDay() === 0
-      ? 6
-      : new Date(Date.now() + 3 * 3600_000).getUTCDay() - 1
-  ]!
+  // The next weekday (Monday to Friday), counted in the QA businesses' time
+  // (Moscow, UTC+3); the table is indexed by `getUTCDay()`, 0 = Sunday.
+  const today = new Date(Date.now() + 3 * 3600_000).getUTCDay()
+  const ahead = [1, 1, 1, 1, 1, 3, 2][today]!
   for (let i = 0; i < ahead; i++) {
     await page.getByRole('button', { name: 'Следующий день' }).click()
   }

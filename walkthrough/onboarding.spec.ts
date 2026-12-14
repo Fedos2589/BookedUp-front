@@ -4,8 +4,10 @@ import { trimSlotsWindow } from './trimSlotsWindow.ts'
 
 // Flow 1, part 1: a new owner signs up, lands in the cabinet, looks at the
 // settings and sets the working hours. A fresh email each run, no seed needed.
-// The back lets 10 sign-ups an hour from one address and a run spends 2: after
-// five runs wait an hour (or restart the back, the count is in its memory).
+// The back lets 10 sign-ups an hour from one address. This file spends 2 per run
+// (phone, desk); the whole `npm run walkthrough` spends 4 (add the invitee of
+// team.spec and the master of daily.spec): after two full runs wait an hour (or
+// restart the back, the count is in its memory).
 const flow = 'onboarding'
 // The address is made from the name on the sign-up page (see signUp/slug.ts).
 const slugOf = (name: string) => `studiya-krasoty-${name.split(' ').pop()}`

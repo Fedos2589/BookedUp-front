@@ -63,7 +63,11 @@ test('team: invite an admin, add a master, accept the invitation', async ({
   await shoot(page, testInfo, flow, 'team-with-invitation')
 
   if (!phone) {
-    await page.getByRole('button', { name: 'Отозвать' }).first().click()
+    await page
+      .getByRole('listitem')
+      .filter({ hasText: `Админ ${stamp}` })
+      .getByRole('button', { name: 'Отозвать' })
+      .click()
     await page.waitForLoadState('networkidle')
     await shoot(page, testInfo, flow, 'invitation-revoked')
     return
@@ -75,18 +79,12 @@ test('team: invite an admin, add a master, accept the invitation', async ({
   await invitee.goto(new URL(url).pathname)
   await invitee.waitForLoadState('networkidle')
   await shoot(invitee, testInfo, flow, 'invite-page')
-  await invitee
-    .getByRole('button', { name: 'Создать аккаунт и вступить' })
-    .first()
-    .click()
-  await shoot(invitee, testInfo, flow, 'invite-sign-up')
   await invitee.getByLabel('Ваше имя').fill(`Админ ${stamp}`)
   await invitee.getByLabel('Email').fill(`admin+${stamp}@example.com`)
   await invitee.getByLabel('Пароль', { exact: true }).fill('long enough pass')
   await shoot(invitee, testInfo, flow, 'invite-sign-up-filled')
   await invitee
     .getByRole('button', { name: 'Создать аккаунт и вступить' })
-    .last()
     .click()
   await expect(invitee).toHaveURL('/')
   await invitee.waitForLoadState('networkidle')

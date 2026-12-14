@@ -13,8 +13,9 @@ export async function signIn(page: Page, project: string) {
       cookies: Parameters<BrowserContext['addCookies']>[0]
     }
     await page.context().addCookies(saved.cookies)
-    await page.goto('/')
-    if (!page.url().includes('/sign-in')) return
+    // Ask the back itself: right after `goto` the app has not yet redirected an
+    // expired session to /sign-in, so the address would still look signed in.
+    if ((await page.request.get('/api/me')).ok()) return
   }
   await page.goto('/sign-in')
   await page.getByLabel('Email').fill('owner.qa@example.com')
