@@ -6,8 +6,10 @@ import { shoot } from './shoot.ts'
 // The back's mail is not reachable from here, so the reset link is shot with
 // a made-up token: a malformed one and a well-formed one the back doesn't know.
 const flow = 'auth'
-// The back counts 5 password checks per account per 15 minutes, so each project
-// has its own owner: a rerun right after a run should not hit «too many attempts».
+// The back counts 5 password checks per account per 15 minutes, right or wrong.
+// A run spends 2 per owner (a wrong password, then the right one), so two runs fit
+// in a window and the third gets «too many attempts»; each project has its own owner
+// so that phone and desk don't share the count.
 const ownerOf = (project: string) =>
   project === 'phone' ? 'owner2.qa@example.com' : 'owner4.qa@example.com'
 
@@ -49,7 +51,7 @@ test('sign in, sign out, forgot password', async ({ page }, testInfo) => {
   await shoot(page, testInfo, flow, 'forgot-password')
 
   await page.getByLabel('Email').fill(email)
-  await page.getByRole('button').filter({ hasNotText: /Язык/ }).last().click()
+  await page.getByRole('button', { name: 'Отправить ссылку' }).click()
   await expect(page.getByText(/мы отправили на него ссылку/)).toBeVisible()
   await shoot(page, testInfo, flow, 'forgot-password-sent')
 

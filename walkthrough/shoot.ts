@@ -1,4 +1,10 @@
-import { mkdirSync, writeFileSync } from 'node:fs'
+import {
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs'
 import { join } from 'node:path'
 import type { Page, TestInfo } from '@playwright/test'
 
@@ -12,18 +18,40 @@ import type { Page, TestInfo } from '@playwright/test'
 
 const scramble = `(() => {
   const letter = /\\p{L}/gu
+  const isGeorgian = (ch) => ch >= '\\u10a0' && ch <= '\\u10ff'
   const georgian = (ch) =>
-    String.fromCharCode(0x10d0 + (ch.codePointAt(0) % 33))
+    isGeorgian(ch) ? ch : String.fromCharCode(0x10d0 + (ch.codePointAt(0) % 33))
   const swap = (text) => text.replace(letter, georgian)
   const undo = []
-  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT)
-  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+  // The app goes on rendering (a countdown ticks): what React writes while the
+  // shot is taken is scrambled too, and the latest real text is what comes back.
+  const real = new Map()
+  const hide = (node) => {
     const tag = node.parentElement?.tagName
-    if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT') continue
-    const before = node.nodeValue
-    node.nodeValue = swap(before)
-    undo.push(() => { node.nodeValue = before })
+    if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT') return
+    const text = node.nodeValue
+    const swapped = swap(text)
+    if (swapped === text) return
+    real.set(node, text)
+    node.nodeValue = swapped
   }
+  const hideIn = (root) => {
+    if (root.nodeType === Node.TEXT_NODE) return hide(root)
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT)
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) hide(node)
+  }
+  hideIn(document.body)
+  const observer = new MutationObserver((records) => {
+    for (const record of records) {
+      if (record.type === 'characterData') hide(record.target)
+      record.addedNodes.forEach(hideIn)
+    }
+  })
+  observer.observe(document.body, {
+    characterData: true,
+    childList: true,
+    subtree: true,
+  })
   for (const field of document.querySelectorAll('input, textarea')) {
     const placeholder = field.getAttribute('placeholder')
     if (placeholder) {
@@ -36,7 +64,11 @@ const scramble = `(() => {
       undo.push(() => { field.value = value })
     }
   }
-  window.__unscramble = () => undo.forEach((restore) => restore())
+  window.__unscramble = () => {
+    observer.disconnect()
+    real.forEach((text, node) => { node.nodeValue = text })
+    undo.forEach((restore) => restore())
+  }
 })()`
 
 const unscramble = `window.__unscramble()`
@@ -68,7 +100,21 @@ const measure = `(() => {
   }
 })()`
 
-const counters = new Map<string, number>()
+// A run (the config sets WALKTHROUGH_RUN once, for every worker) starts a flow's
+// folder afresh; a worker restarted after a failure goes on from the next number.
+const runId = process.env.WALKTHROUGH_RUN ?? ''
+
+function nextNumber(dir: string) {
+  const marker = join(dir, '.run')
+  const known = readdirSync(dir).includes('.run')
+  if (!known || readFileSync(marker, 'utf8') !== runId) {
+    rmSync(dir, { recursive: true, force: true })
+    mkdirSync(dir, { recursive: true })
+    writeFileSync(marker, runId)
+  }
+  const taken = readdirSync(dir).filter((f) => /^\d+-.*\.json$/.test(f)).length
+  return String(taken + 1).padStart(2, '0')
+}
 
 export async function shoot(
   page: Page,
@@ -80,10 +126,7 @@ export async function shoot(
 ) {
   const dir = join('walkthrough', 'shots', testInfo.project.name, flow)
   mkdirSync(dir, { recursive: true })
-  const key = `${dir}`
-  const n = String((counters.get(key) ?? 0) + 1).padStart(2, '0')
-  counters.set(key, Number(n))
-  const base = join(dir, `${n}-${name}`)
+  const base = join(dir, `${nextNumber(dir)}-${name}`)
 
   // A sheet or dialog is not part of the full-page capture: shoot what is on screen.
   const fullPage =

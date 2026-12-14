@@ -19,10 +19,10 @@ Clear: a title, two fields, one big blue button at the bottom, «Создать 
 
 Clear: the email stays, the password is hidden, the button is still there.
 
-| #    | Q   | What is unclear (what a person would do wrong)                                                                                                                     | Severity | Guess |
-| ---- | --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------- | ----- |
-| 02.1 | 4,6 | The error is a small red line between «Забыли пароль?» and the button; neither field is marked. Someone who looks at the fields sees nothing wrong and taps again. | slows    | kit   |
-| 02.2 | 4   | After a wrong password the next step is not offered: «Забыли пароль?» is right there but plain, not tied to the error.                                             | minor    | app   |
+| #    | Q   | What is unclear (what a person would do wrong)                                                                                                                                                                                                                                                                         | Severity | Guess |
+| ---- | --- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | ----- |
+| 02.1 | 4,6 | The error is a small red line between «Забыли пароль?» and the button; neither field is marked. Someone who looks at the fields sees nothing wrong and taps again. The page draws the line itself and passes `error` to the fields only from zod, so the fix is in the app (`form.setError` on a 401), not in the kit. | slows    | app   |
+| 02.2 | 4   | After a wrong password the next step is not offered: «Забыли пароль?» is right there but plain, not tied to the error.                                                                                                                                                                                                 | minor    | app   |
 
 ## 03 Cabinet after sign-in — `/`
 
@@ -82,5 +82,5 @@ Clear: a globe plus the current language's own name; the list shows each languag
 3. **03.1** — two blue buttons on the first screen of a new owner; unclear which is the next step.
 
 Tool notes from this run (for later walkthroughs): the back allows 5 password checks per account and
-15 minutes, so a spec that signs in must use a fresh owner per project and not be rerun within the
-window; popups and sheets are shot on the screen, not full page.
+15 minutes, right or wrong, so a spec that signs in must use an owner of its own per project; a run
+with a wrong and a right password spends 2, so two runs fit in a window and the third fails; popups and sheets are shot on the screen, not full page.

@@ -2,6 +2,9 @@ import { defineConfig } from '@playwright/test'
 
 // The usability walkthrough: shoots real screens against a running back.
 // Not part of CI (the default config only runs `e2e/`); see walkthrough/shoot.ts.
+// One id for the whole run, read by every worker (see walkthrough/shoot.ts).
+process.env.WALKTHROUGH_RUN ??= String(Date.now())
+
 const phone = {
   locale: 'ru-RU',
   isMobile: true,
