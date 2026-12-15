@@ -1,4 +1,3 @@
-import { RiArrowLeftLine } from '@remixicon/react'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useEffect, useRef, useState } from 'react'
 import { useForm } from 'react-hook-form'
@@ -153,16 +152,6 @@ export function ContactsStep({
       className={styles.form}
       onSubmit={form.handleSubmit(submit, invalid)}
     >
-      <Button
-        type="button"
-        variant="ghost"
-        colorScheme="grey"
-        className={styles.back}
-        onClick={onBack}
-      >
-        <RiArrowLeftLine size={16} aria-hidden />
-        {t('booking.back')}
-      </Button>
       <Typography variant="h3" component="h2" tabIndex={-1} ref={heading}>
         {t('booking.contactsTitle')}
       </Typography>
@@ -214,7 +203,17 @@ export function ContactsStep({
         </>
       )}
       {!confirming && (
-        <ActionBar flush>
+        <ActionBar row compact flush>
+          <Button
+            type="button"
+            variant="ghost"
+            colorScheme="grey"
+            size="large"
+            fullWidth
+            onClick={onBack}
+          >
+            {t('booking.back')}
+          </Button>
           {signedIn && (
             <Button
               ref={bookButton}
