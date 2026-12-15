@@ -136,7 +136,7 @@ Read: skill `front-pwa` (ActionBar).
 **Check:** `npm test`; at 390 px no horizontal scroll (`npm run test:e2e` if the step's layout changed).
 Commit `fix(book): the contacts step says why it asks for a phone`.
 
-### - [ ] A6: waiting for Telegram — steps, the code explained, a way back, nothing jumps
+### - [x] A6: waiting for Telegram — steps, the code explained, a way back, nothing jumps
 
 `book:04.1, 04.2` (blocks), `04.3, 04.4, 04.5`, `manage:08.1, 08.2`.
 
@@ -158,7 +158,11 @@ locales.
 
 **Check:** `npm test`. Commit `fix(book): waiting for Telegram says what to do and can be left`.
 
-### - [ ] A7: the phone is confirmed — say it; «not my number» asks first
+**Done, except** `manage:08.1` (code on the tap): the bot link comes in the same answer as the code, and the `href` must
+be there before the tap (iOS blocks `window.open` after an answer), so the login still starts on opening. Needs a back
+change (link without a login) — not done here.
+
+### - [x] A7: the phone is confirmed — say it; «not my number» asks first
 
 `book:05.1, 05.2`.
 
@@ -171,7 +175,7 @@ locales.
 
 **Check:** `npm test`. Commit `fix(book): a confirmed phone says so`.
 
-### - [ ] A8: the times of «any master» are not doubled; seats in plain words
+### - [x] A8: the times of «any master» are not doubled; seats in plain words
 
 `book:01.2, 01.3, 07.3` (text part).
 
@@ -185,6 +189,10 @@ master» (find from `BookingPage.tsx`), locales.
 - Test first in `slotsForPicker.test.ts`: two masters free at 14:00 → one 14:00.
 
 **Check:** `npm test`. Commit `fix(book): one time per start for any master`.
+
+**Review of #112:** merging by start alone books only the shortest slot's master (the back needs the exact start and
+end), so the front merges identical start+end again. If masters of one business have slots of different length, one
+button per start needs a back change: «any» searched by start, the end taken from the chosen master's slot.
 
 ### - [ ] A9: a business of classes opens on all its classes
 

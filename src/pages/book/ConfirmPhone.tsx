@@ -18,6 +18,8 @@ import { type Contacts, hasContacts } from './contacts'
 import styles from './ConfirmPhone.module.scss'
 
 const POLL_MS = 2000
+// The back's LOGIN_TTL_MS (client-cookies.ts); the answer doesn't carry it.
+const LOGIN_MINUTES = 10
 
 // The client confirms their phone in the Telegram bot: a login is started, the
 // page gives a link to the bot and polls until the bot answers. `confirmed`
@@ -25,11 +27,15 @@ const POLL_MS = 2000
 export function ConfirmPhone({
   onConfirmed,
   contacts,
+  onCancel,
 }: {
   // Asks the parent for the session; false: the bot said yes, the session isn't there.
   onConfirmed: () => Promise<boolean>
   // Where the client goes if Telegram turns off under them.
   contacts?: Contacts
+  // Stops the waiting and returns to the form. Without it (a page that is
+  // only this confirmation) there is nowhere to return to, so no button.
+  onCancel?: () => void
 }) {
   const { t, i18n } = useTranslation()
   const queryClient = useQueryClient()
@@ -82,6 +88,20 @@ export function ConfirmPhone({
   const link = useRef<HTMLAnchorElement>(null)
   useEffect(() => link.current?.focus(), [start.data])
 
+  // The way back to the form, in every state of the wait.
+  const cancelButton = onCancel && (
+    <Button
+      type="button"
+      variant="ghost"
+      colorScheme="grey"
+      size="large"
+      fullWidth
+      onClick={onCancel}
+    >
+      {t('common.cancel')}
+    </Button>
+  )
+
   if (start.isError) {
     const { status: code, body } =
       start.error instanceof ApiError
@@ -98,6 +118,7 @@ export function ConfirmPhone({
             )}
           </Typography>
           <ContactLinks contacts={contacts} />
+          {onCancel && <ActionBar flush>{cancelButton}</ActionBar>}
         </>
       )
   }
@@ -119,7 +140,7 @@ export function ConfirmPhone({
             )}
           </Typography>
         </div>
-        <ActionBar flush>
+        <ActionBar row flush>
           <Button
             type="button"
             fullWidth
@@ -129,6 +150,7 @@ export function ConfirmPhone({
           >
             {t('common.tryAgain')}
           </Button>
+          {cancelButton}
         </ActionBar>
       </>
     )
@@ -137,6 +159,14 @@ export function ConfirmPhone({
   return (
     <>
       <div className={styles.block}>
+        <Typography component="ol" variant="t3" className={styles.steps}>
+          <li>{t('booking.confirm.step1')}</li>
+          <li>{t('booking.confirm.step2')}</li>
+          <li>{t('booking.confirm.step3')}</li>
+        </Typography>
+        <Typography variant="t3" color="grey-500">
+          {t('booking.confirm.continues')}
+        </Typography>
         {start.data?.code && (
           <>
             <Typography variant="h2" component="p">
@@ -147,6 +177,9 @@ export function ConfirmPhone({
             </Typography>
           </>
         )}
+        <Typography variant="t3" color="grey-500">
+          {t('booking.confirm.lifetime', { count: LOGIN_MINUTES })}
+        </Typography>
         <div className={styles.waiting} role="status">
           <Spinner size="small" />
           <Typography variant="t3">{t('booking.confirm.waiting')}</Typography>
@@ -155,7 +188,7 @@ export function ConfirmPhone({
       {/* A link the client taps: window.open after the answer is blocked by iOS
         Safari, which only allows it inside the tap itself. */}
       {start.data && (
-        <ActionBar flush>
+        <ActionBar row flush>
           <Button
             ref={link}
             href={start.data.url}
@@ -167,6 +200,7 @@ export function ConfirmPhone({
           >
             {t('notify.openTelegram')}
           </Button>
+          {cancelButton}
         </ActionBar>
       )}
     </>

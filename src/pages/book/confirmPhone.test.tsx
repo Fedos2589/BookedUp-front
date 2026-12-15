@@ -132,7 +132,7 @@ test('shows the code while waiting', async () => {
   show()
   expect(await screen.findByText('4821')).toBeTruthy()
   expect(
-    screen.getByText('The bot will ask you to check this code'),
+    screen.getByText('The bot shows the same code — check they match'),
   ).toBeTruthy()
   expect(screen.getByRole('status').textContent).toContain(
     'Waiting for confirmation…',
@@ -210,4 +210,70 @@ test('a login confirmed before is not this login’s answer', async () => {
 
   await screen.findByRole('link', { name: 'Open Telegram' })
   expect(onConfirmed).not.toHaveBeenCalled()
+})
+
+test('says what to do, explains the code and its lifetime', async () => {
+  fakeApi({
+    [START]: [201, { url: 'https://t.me/bot?start=abc', code: '4821' }],
+    [STATUS]: [200, { status: 'pending' }],
+  })
+  show()
+
+  await screen.findByRole('link', { name: 'Open Telegram' })
+  const steps = screen.getAllByRole('listitem').map((li) => li.textContent)
+  expect(steps).toEqual([
+    'Open Telegram.',
+    'Press “Start”.',
+    'Share your contact.',
+  ])
+  expect(screen.getByText('4821')).toBeTruthy()
+  expect(
+    screen.getByText(/The bot shows the same code — check they match/),
+  ).toBeTruthy()
+  expect(screen.getByText('The code is valid for 10 minutes')).toBeTruthy()
+})
+
+test('«Cancel» leaves the waiting; without a way back there is no such button', async () => {
+  fakeApi({
+    [START]: [201, { url: 'https://t.me/bot?start=abc' }],
+    [STATUS]: [200, { status: 'pending' }],
+  })
+  const onCancel = vi.fn()
+  const queryClient = new QueryClient({
+    defaultOptions: { queries: { retry: false } },
+  })
+  const { rerender } = render(
+    <QueryClientProvider client={queryClient}>
+      <ConfirmPhone onConfirmed={vi.fn(async () => true)} />
+    </QueryClientProvider>,
+  )
+  await screen.findByRole('link', { name: 'Open Telegram' })
+  expect(screen.queryByRole('button', { name: 'Cancel' })).toBeNull()
+
+  rerender(
+    <QueryClientProvider client={queryClient}>
+      <ConfirmPhone onConfirmed={vi.fn(async () => true)} onCancel={onCancel} />
+    </QueryClientProvider>,
+  )
+  screen.getByRole('button', { name: 'Cancel' }).click()
+  expect(onCancel).toHaveBeenCalledTimes(1)
+})
+
+test('a failed start still has a way back', async () => {
+  fakeApi({
+    [START]: [429, { statusCode: 429 }],
+  })
+  const onCancel = vi.fn()
+  const queryClient = new QueryClient({
+    defaultOptions: { queries: { retry: false } },
+  })
+  render(
+    <QueryClientProvider client={queryClient}>
+      <ConfirmPhone onConfirmed={vi.fn(async () => true)} onCancel={onCancel} />
+    </QueryClientProvider>,
+  )
+
+  await screen.findByRole('button', { name: 'Try again' })
+  screen.getByRole('button', { name: 'Cancel' }).click()
+  expect(onCancel).toHaveBeenCalledTimes(1)
 })

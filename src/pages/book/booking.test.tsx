@@ -361,6 +361,26 @@ test('?staff=any with no free hours opens with the default master, as "any" is n
   expect(((await masterField()) as HTMLInputElement).value).toBe('Cara')
 })
 
+test("a class's hint is its title and the free seats in words", async () => {
+  fakeApi({
+    [BUSINESS]: [200, business],
+    [SLOTS]: [
+      200,
+      [
+        slot(GROUPS_CARA, {
+          groupId: 'g',
+          title: 'Pilates',
+          capacity: 6,
+          booked: 5,
+        }),
+      ],
+    ],
+  })
+  renderApp(`/book/judo?staff=${GROUPS_CARA}`)
+
+  expect(await screen.findByText('Pilates · 1 seat')).toBeTruthy()
+})
+
 const BOOK = 'POST /api/public/businesses/judo/bookings'
 const booked = (staffId: string) =>
   [
@@ -939,6 +959,54 @@ test('without a session the phone is confirmed in Telegram, then one tap books; 
   )
 })
 
+test('«Cancel» while waiting for Telegram returns to the form with the name kept', async () => {
+  fakeApi({
+    [SESSION]: [200, { phone: null }],
+    [BUSINESS]: [200, business],
+    [SLOTS]: [200, [slot(HOURS_ANNA)]],
+    [LOGIN]: [201, { url: 'https://t.me/bot?start=abc' }],
+    [LOGIN_STATUS]: [200, { status: 'pending' }],
+  })
+  await toContacts(HOURS_ANNA)
+  await screen.findByRole('heading', { name: 'Your details' })
+  typeInto('Name', 'Ira')
+
+  fireEvent.click(await confirmButton())
+  fireEvent.click(await screen.findByRole('button', { name: 'Cancel' }))
+
+  expect(
+    await screen.findByRole('button', { name: 'Confirm phone in Telegram' }),
+  ).toBeTruthy()
+  expect(screen.queryByText('Waiting for confirmation…')).toBeNull()
+  expect((screen.getByLabelText('Name') as HTMLInputElement).value).toBe('Ira')
+  expect(document.activeElement).toBe(
+    screen.getByRole('button', { name: 'Confirm phone in Telegram' }),
+  )
+})
+
+test('a confirmed phone says so; "Not your number?" asks before signing out', async () => {
+  const api: ReturnType<typeof fakeApi> = fakeApi({
+    [BUSINESS]: [200, business],
+    [SLOTS]: [200, [slot(HOURS_ANNA)]],
+  })
+  await toContacts(HOURS_ANNA)
+  await screen.findByText(PHONE_SHOWN)
+  expect(screen.getByText('Phone confirmed')).toBeTruthy()
+
+  fireEvent.click(screen.getByRole('button', { name: 'Not your number?' }))
+  expect(
+    await screen.findByRole('alertdialog', {
+      name: 'Sign out of this number?',
+    }),
+  ).toBeTruthy()
+  expect(api.calls.some((c) => c.route === SIGN_OUT)).toBe(false)
+
+  fireEvent.click(screen.getByRole('button', { name: 'Cancel' }))
+  await waitFor(() => expect(screen.queryByRole('alertdialog')).toBeNull())
+  expect(api.calls.some((c) => c.route === SIGN_OUT)).toBe(false)
+  expect(screen.getByText(PHONE_SHOWN)).toBeTruthy()
+})
+
 test('"Not your number?" signs the client out and asks to confirm again', async () => {
   const api: ReturnType<typeof fakeApi> = fakeApi({
     [BUSINESS]: [200, business],
@@ -952,6 +1020,7 @@ test('"Not your number?" signs the client out and asks to confirm again', async 
   await screen.findByText(PHONE_SHOWN)
 
   fireEvent.click(screen.getByRole('button', { name: 'Not your number?' }))
+  fireEvent.click(await screen.findByRole('button', { name: 'Sign out' }))
 
   expect(
     await screen.findByRole('button', { name: 'Confirm phone in Telegram' }),
@@ -1013,6 +1082,7 @@ test('after "Not your number?" the next confirmation starts a fresh login, not t
   fireEvent.click(await confirmButton())
   await screen.findByText(PHONE_SHOWN)
   fireEvent.click(screen.getByRole('button', { name: 'Not your number?' }))
+  fireEvent.click(await screen.findByRole('button', { name: 'Sign out' }))
   fireEvent.click(await confirmButton())
 
   expect(
@@ -1033,6 +1103,7 @@ test('the old number cannot be booked while "Not your number?" is on its way', a
   await screen.findByText(PHONE_SHOWN)
   typeInto('Name', 'Ira')
   fireEvent.click(screen.getByRole('button', { name: 'Not your number?' }))
+  fireEvent.click(await screen.findByRole('button', { name: 'Sign out' }))
 
   await waitFor(() =>
     expect(api.calls.some((c) => c.route === SIGN_OUT)).toBe(true),
@@ -1051,6 +1122,7 @@ test('a failed sign-out says so and keeps the phone', async () => {
   await toContacts(HOURS_ANNA)
   await screen.findByText(PHONE_SHOWN)
   fireEvent.click(screen.getByRole('button', { name: 'Not your number?' }))
+  fireEvent.click(await screen.findByRole('button', { name: 'Sign out' }))
 
   expect(await screen.findByText("Couldn't sign out. Try again.")).toBeTruthy()
   expect(screen.getByText(PHONE_SHOWN)).toBeTruthy()
@@ -1099,6 +1171,7 @@ test('focus follows the client from the button they pressed', async () => {
   )
 
   fireEvent.click(screen.getByRole('button', { name: 'Not your number?' }))
+  fireEvent.click(await screen.findByRole('button', { name: 'Sign out' }))
   await waitFor(() =>
     expect(document.activeElement).toBe(
       screen.getByRole('button', { name: 'Confirm phone in Telegram' }),

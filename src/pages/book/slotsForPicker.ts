@@ -13,7 +13,7 @@ export type PickerSlot = {
   staffId: string
   title: string | null
   master: string | null
-  free: { left: number; of: number } | null
+  free: number | null
   full: boolean
 }
 
@@ -84,16 +84,15 @@ function pickerSlot(
       meeting && masters
         ? (masters.find((master) => master.id === slot.staffId)?.name ?? null)
         : null,
-    free: meeting
-      ? { left: Math.max(slot.capacity - slot.booked, 0), of: slot.capacity }
-      : null,
+    free: meeting ? Math.max(slot.capacity - slot.booked, 0) : null,
     full: slot.full,
   }
 }
 
 // The times the picker offers for the chosen master, or for "any": a master's
 // own hours and meetings, full ones shown but disabled; for "any" the free
-// hours of all masters merged by start and end (one button each), and every
+// hours of all masters merged by start and end (one button each; the back books
+// whoever is free at exactly that start and end), and every
 // free meeting on its own. Days and times are the business's, not the browser's.
 export function slotsForPicker({
   slots,
@@ -108,8 +107,9 @@ export function slotsForPicker({
   const seen = new Set<string>()
   const byDay = new Map<string, PickerSlot[]>()
 
-  for (const slot of [...slots].sort((a, b) =>
-    a.startsAt.localeCompare(b.startsAt),
+  for (const slot of [...slots].sort(
+    (a, b) =>
+      a.startsAt.localeCompare(b.startsAt) || a.endsAt.localeCompare(b.endsAt),
   )) {
     if (!any && slot.staffId !== staff) continue
     if (any && slot.full) continue
