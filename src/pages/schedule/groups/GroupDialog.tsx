@@ -152,7 +152,7 @@ export function GroupDialog({
               </Typography>
               <TagSelect
                 align="start"
-                className={styles.weekdays}
+                dense
                 aria-labelledby={daysId}
                 options={WEEKDAYS.map((d) => ({
                   value: d,
