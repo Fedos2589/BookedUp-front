@@ -120,7 +120,7 @@ AM/PM real → kit task K4 (a 24-hour `TimePicker`, planned then); tab real → 
 
 **Check:** `npm test`. Commit `fix(book): dead links say why and where to go`.
 
-### - [ ] A5: the contacts step says why the phone is needed and offers a way without Telegram
+### - [x] A5: the contacts step says why the phone is needed and offers a way without Telegram
 
 `book:03.1, 03.2` (blocks), `03.3`.
 

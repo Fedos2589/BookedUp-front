@@ -143,21 +143,19 @@ export function NotifyMe({
               {/* A link the client taps: window.open after the answer is blocked
                 by iOS Safari, which only allows it inside the tap itself. */}
               {telegram.data && (
-                <div className={styles.telegramWait}>
+                <div className={styles.actions}>
                   <Button
                     href={telegram.data.url}
                     target="_blank"
                     rel="noopener noreferrer"
                     variant="solid"
                     colorScheme="blue"
-                    fullWidth
                   >
                     {t('notify.openTelegram')}
                   </Button>
                   <Button
                     variant="ghost"
                     colorScheme="grey"
-                    fullWidth
                     onClick={() => {
                       telegram.reset()
                       // The button that had the focus goes away with the link.

@@ -36,7 +36,13 @@ export function ClientsPage() {
     const wanted = text.trim() || undefined
     if (wanted === q) return
     const timer = setTimeout(
-      () => void navigate({ search: { q: wanted }, replace: true }),
+      () =>
+        void navigate({
+          search: { q: wanted },
+          replace: true,
+          // The text is typed on this page: a new address must not move it.
+          resetScroll: false,
+        }),
       SEARCH_DELAY_MS,
     )
     return () => clearTimeout(timer)

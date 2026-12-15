@@ -15,6 +15,7 @@ import { useUnsavedInput } from '@/pwa/unsavedInput'
 import { refusalOf } from './bookRefusal'
 import { BookingCard } from '@/booking/BookingCard'
 import styles from './BookingPage.module.scss'
+import { ContactLinks } from './ContactLinks'
 import type { Contacts } from './contacts'
 import { ConfirmPhone } from './ConfirmPhone'
 import { ContactsPhone } from './ContactsPhone'
@@ -37,6 +38,8 @@ type Props = {
   // The master's name, or undefined for "any" (known after booking).
   master: string | undefined
   onBooked: (booked: PublicBookingControllerBook201) => void
+  // Back to the time step, the time kept.
+  onBack: () => void
   // The time is gone: the client picks another.
   onTaken: () => void
 }
@@ -49,6 +52,7 @@ export function ContactsStep({
   slot,
   master,
   onBooked,
+  onBack,
   onTaken,
 }: Props) {
   const { t, i18n } = useTranslation()
@@ -185,8 +189,40 @@ export function ContactsStep({
       {!signedIn && confirming && (
         <ConfirmPhone onConfirmed={confirmed} contacts={businessContacts} />
       )}
+      {!signedIn && !confirming && !session.isLoading && (
+        <Typography variant="t3" color="grey-500" component="p">
+          {t('booking.phoneWhy')}
+        </Typography>
+      )}
+      {/* The offer is for a client without Telegram: the business's phone alone. */}
+      {!signedIn &&
+        !confirming &&
+        !session.isLoading &&
+        businessContacts.phone && (
+          <>
+            <Typography variant="t3" color="grey-500" component="p">
+              {t('booking.noTelegramCall')}
+            </Typography>
+            <ContactLinks
+              contacts={{
+                phone: businessContacts.phone,
+                telegramUsername: null,
+              }}
+            />
+          </>
+        )}
       {!confirming && (
-        <ActionBar flush>
+        <ActionBar row compact flush>
+          <Button
+            type="button"
+            variant="ghost"
+            colorScheme="grey"
+            size="large"
+            fullWidth
+            onClick={onBack}
+          >
+            {t('booking.back')}
+          </Button>
           {signedIn && (
             <Button
               ref={bookButton}

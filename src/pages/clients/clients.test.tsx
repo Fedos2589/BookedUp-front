@@ -14,6 +14,7 @@ import { renderApp } from '@/test/renderApp'
 afterEach(() => {
   cleanup()
   vi.unstubAllGlobals()
+  vi.restoreAllMocks()
 })
 
 const businessId = account.businesses[0].id
@@ -224,4 +225,31 @@ test('the search field hints what it looks for', async () => {
 
   const field = await screen.findByRole('searchbox', { name: 'Search clients' })
   expect(field.getAttribute('placeholder')).toBe('Name or phone')
+})
+
+test('typing in the search does not scroll the page to the top', async () => {
+  fakeApi({
+    'GET /api/me': me(),
+    [clientsUrl('limit=20&offset=0')]: [
+      200,
+      { items: [anna, masha], total: 2 },
+    ],
+    [clientsUrl('q=mas&limit=20&offset=0')]: [
+      200,
+      { items: [masha], total: 1 },
+    ],
+  })
+  const { router } = renderApp('/clients')
+  await screen.findByRole('list', { name: 'Clients' })
+  const scrollTo = vi.spyOn(window, 'scrollTo').mockImplementation(() => {})
+
+  fireEvent.change(screen.getByRole('searchbox', { name: 'Search clients' }), {
+    target: { value: 'mas' },
+  })
+  await waitFor(() =>
+    expect(router.state.location.search).toEqual({ q: 'mas' }),
+  )
+  await screen.findByText('Masha')
+
+  expect(scrollTo).not.toHaveBeenCalled()
 })
