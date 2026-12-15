@@ -16,7 +16,7 @@ import { refusalOf } from './bookRefusal'
 import { BookingCard } from '@/booking/BookingCard'
 import styles from './BookingPage.module.scss'
 import { ContactLinks } from './ContactLinks'
-import { type Contacts, hasContacts } from './contacts'
+import type { Contacts } from './contacts'
 import { ConfirmPhone } from './ConfirmPhone'
 import { ContactsPhone } from './ContactsPhone'
 import {
@@ -189,19 +189,28 @@ export function ContactsStep({
       {!signedIn && confirming && (
         <ConfirmPhone onConfirmed={confirmed} contacts={businessContacts} />
       )}
-      {!signedIn && !confirming && (
-        <Typography variant="t3" color="grey-500">
+      {!signedIn && !confirming && !session.isLoading && (
+        <Typography variant="t3" color="grey-500" component="p">
           {t('booking.phoneWhy')}
         </Typography>
       )}
-      {!signedIn && !confirming && hasContacts(businessContacts) && (
-        <>
-          <Typography variant="t3" color="grey-500">
-            {t('booking.noTelegramCall')}
-          </Typography>
-          <ContactLinks contacts={businessContacts} />
-        </>
-      )}
+      {/* The offer is for a client without Telegram: the business's phone alone. */}
+      {!signedIn &&
+        !confirming &&
+        !session.isLoading &&
+        businessContacts.phone && (
+          <>
+            <Typography variant="t3" color="grey-500" component="p">
+              {t('booking.noTelegramCall')}
+            </Typography>
+            <ContactLinks
+              contacts={{
+                phone: businessContacts.phone,
+                telegramUsername: null,
+              }}
+            />
+          </>
+        )}
       {!confirming && (
         <ActionBar row compact flush>
           <Button

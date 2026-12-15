@@ -15,6 +15,7 @@ afterEach(() => {
   cleanup()
   vi.useRealTimers()
   vi.unstubAllGlobals()
+  vi.restoreAllMocks()
 })
 
 const HOURS_ANNA = '11111111-1111-4111-8111-111111111111'
@@ -1192,6 +1193,9 @@ test('«Back» on a contacts step opened by its address leaves it too', async ()
   expect(
     await screen.findByRole('heading', { name: 'When and with whom' }),
   ).toBeTruthy()
+  // Nothing to go back to, and the chosen time is still chosen.
+  const time = await screen.findByRole('radio', { name: '10:00' })
+  expect(time.getAttribute('aria-checked')).toBe('true')
 })
 
 test('choosing a day or a time does not scroll the page to the top', async () => {
@@ -1208,6 +1212,70 @@ test('choosing a day or a time does not scroll the page to the top', async () =>
     expect(
       screen.getByRole('radio', { name: '10:00' }).getAttribute('aria-checked'),
     ).toBe('true'),
+  )
+
+  expect(scrollTo).not.toHaveBeenCalled()
+})
+
+test('the call offer is the business phone alone: a Telegram-only business offers none, and a business with both offers no Telegram', async () => {
+  fakeApi({
+    [SESSION]: [200, { phone: null }],
+    [BUSINESS]: [200, { ...business, telegramUsername: 'judo_kids' }],
+    [SLOTS]: [200, [slot(HOURS_ANNA)]],
+  })
+  await toContacts(HOURS_ANNA)
+  await screen.findByText(/We need your phone to book you/)
+  expect(screen.queryByText('No Telegram? Call:')).toBeNull()
+  expect(screen.queryByRole('link', { name: /Telegram/ })).toBeNull()
+  cleanup()
+
+  fakeApi({
+    [SESSION]: [200, { phone: null }],
+    [BUSINESS]: [
+      200,
+      { ...business, phone: '+66812345678', telegramUsername: 'judo_kids' },
+    ],
+    [SLOTS]: [200, [slot(HOURS_ANNA)]],
+  })
+  await toContacts(HOURS_ANNA)
+  await screen.findByText('No Telegram? Call:')
+  expect(screen.getByRole('link', { name: /Call/ })).toBeTruthy()
+  expect(screen.queryByRole('link', { name: /Message on Telegram/ })).toBeNull()
+})
+
+test('while the session is loading the phone hint and the call offer are not shown', async () => {
+  const later = deferredAnswer()
+  fakeApi({
+    [SESSION]: later.answer,
+    [BUSINESS]: [200, { ...business, phone: '+66812345678' }],
+    [SLOTS]: [200, [slot(HOURS_ANNA)]],
+  })
+  await toContacts(HOURS_ANNA)
+  await screen.findByRole('heading', { name: 'Your details' })
+
+  expect(screen.queryByText(/We need your phone/)).toBeNull()
+  expect(screen.queryByText('No Telegram? Call:')).toBeNull()
+
+  later.send([200, { phone: PHONE }])
+  await screen.findByText(PHONE_SHOWN)
+  expect(screen.queryByText(/We need your phone/)).toBeNull()
+})
+
+test('choosing another master does not scroll the page to the top either', async () => {
+  fakeApi({
+    [BUSINESS]: [200, business],
+    [SLOTS]: [200, [slot(HOURS_ANNA), slot(HOURS_BORIS)]],
+  })
+  renderApp(`/book/judo?staff=${HOURS_ANNA}`)
+  await screen.findByRole('radio', { name: '10:00' })
+  const scrollTo = vi.spyOn(window, 'scrollTo').mockImplementation(() => {})
+
+  await pickMaster(/Boris/)
+  await waitFor(() =>
+    expect(
+      (screen.getByRole('combobox', { name: 'Master' }) as HTMLInputElement)
+        .value,
+    ).toBe('Boris'),
   )
 
   expect(scrollTo).not.toHaveBeenCalled()

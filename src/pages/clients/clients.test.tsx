@@ -14,6 +14,7 @@ import { renderApp } from '@/test/renderApp'
 afterEach(() => {
   cleanup()
   vi.unstubAllGlobals()
+  vi.restoreAllMocks()
 })
 
 const businessId = account.businesses[0].id

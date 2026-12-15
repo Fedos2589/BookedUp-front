@@ -109,11 +109,18 @@ export function BookingPage() {
   if (wanted) setChosen(wanted)
   const contacts =
     search.contacts && chosen?.id === search.slot ? chosen : undefined
-  // Back to the time step the client came from; opened by its address there
-  // is nothing behind, so the step replaces this one.
-  const leaveContacts = () => {
+  // Back to the time step the client came from. Opened by its address there is
+  // nothing behind, so the step replaces this one: with the chosen time for
+  // «Back», without it when the time is gone.
+  const leaveContacts = (keepTime: boolean) => {
     if (router.history.canGoBack()) router.history.back()
-    else void navigate({ search: { staff: search.staff }, replace: true })
+    else
+      void navigate({
+        search: keepTime
+          ? { staff: search.staff, day: search.day, slot: search.slot }
+          : { staff: search.staff },
+        replace: true,
+      })
   }
 
   return (
@@ -134,11 +141,11 @@ export function BookingPage() {
           master={
             business.data.masters.find((m) => m.id === contacts.staffId)?.name
           }
-          onBack={leaveContacts}
+          onBack={() => leaveContacts(true)}
           onTaken={() => {
             setTaken(true)
             void slots.refetch()
-            leaveContacts()
+            leaveContacts(false)
           }}
           onBooked={(result) => {
             setBooked(result)
