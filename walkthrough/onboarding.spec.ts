@@ -1,6 +1,5 @@
 import { expect, test } from '@playwright/test'
 import { shoot } from './shoot.ts'
-import { trimSlotsWindow } from './trimSlotsWindow.ts'
 
 // Flow 1, part 1: a new owner signs up, lands in the cabinet, looks at the
 // settings and sets the working hours. A fresh email each run, no seed needed.
@@ -11,8 +10,6 @@ import { trimSlotsWindow } from './trimSlotsWindow.ts'
 const flow = 'onboarding'
 // The address is made from the name on the sign-up page (see signUp/slug.ts).
 const slugOf = (name: string) => `studiya-krasoty-${name.split(' ').pop()}`
-
-test.beforeEach(({ page }) => trimSlotsWindow(page))
 
 test('sign up, first cabinet screen, settings, hours', async ({
   page,
