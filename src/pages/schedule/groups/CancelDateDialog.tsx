@@ -59,7 +59,7 @@ export function CancelDateDialog({
           variant: 'ghost',
           colorScheme: 'grey',
           type: 'button',
-          children: t('common.cancel'),
+          children: t('schedule.groups.cancelKeep'),
           onClick: onClose,
         },
         {

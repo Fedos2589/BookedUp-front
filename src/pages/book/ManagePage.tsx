@@ -108,6 +108,8 @@ export function ManagePage() {
               <CancelBooking
                 onCancel={() => cancel.mutateAsync({ token })}
                 isPending={cancel.isPending}
+                startsAt={booking.startsAt}
+                timeZone={business.timeZone}
               />
             </ActionBar>
             {channels.data && (

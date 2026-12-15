@@ -92,6 +92,16 @@ test('cancels after a confirmation', async () => {
   )
 })
 
+test('the cancel question names the booking and keeps it by default', async () => {
+  fakeApi({ [MANAGED]: [200, managed()] })
+  renderApp('/book/judo/manage/secret-token')
+
+  await openCancel()
+
+  expect(screen.getByText(/Tuesday, November 24, 10:00/)).toBeTruthy()
+  expect(screen.getByRole('button', { name: 'Keep it' })).toBeTruthy()
+})
+
 test('shows the cancelled status without the cancel button afterwards', async () => {
   const api = fakeApi({
     [MANAGED]: [200, managed()],

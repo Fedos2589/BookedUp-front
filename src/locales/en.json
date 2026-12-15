@@ -53,8 +53,9 @@
       "CANCELLED": "Cancelled"
     },
     "cancelBooking": "Cancel booking",
-    "cancelTitle": "Cancel this booking?",
+    "cancelTitle": "Cancel the booking for {{when}}?",
     "cancelConfirm": "Yes, cancel",
+    "cancelKeep": "Keep it",
     "changeTime": "Change time",
     "move": "Move",
     "changeFailed": "Couldn't save the change. Try again.",
@@ -558,6 +559,7 @@
       "cancelDay": "Cancel a day",
       "cancelTitle": "Cancel a session",
       "cancelSession": "Cancel the session",
+      "cancelKeep": "Keep it",
       "cancelFailed": "Couldn't cancel the session. Try again.",
       "restore": "Restore {{date}}",
       "restoreShort": "Restore",

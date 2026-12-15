@@ -4,6 +4,7 @@ import { Button } from 'ted-ui/Button'
 import { ConfirmDialog } from 'ted-ui/ConfirmDialog'
 import { Typography } from 'ted-ui/Typography'
 
+import { timeIn, weekdayDateIn } from '@/dates'
 import styles from './BookingPage.module.scss'
 import { changeFailureKey } from './bookRefusal'
 
@@ -12,11 +13,26 @@ type Props = {
   // (and what is refetched after it), so a token and an id both fit.
   onCancel: () => Promise<unknown>
   isPending: boolean
+  // The booking's start, named in the question, in the business's zone.
+  startsAt: string
+  timeZone: string
 }
 
 // «Cancel booking» behind a confirmation. A failure is said under the button.
-export function CancelBooking({ onCancel, isPending }: Props) {
-  const { t } = useTranslation()
+export function CancelBooking({
+  onCancel,
+  isPending,
+  startsAt,
+  timeZone,
+}: Props) {
+  const { t, i18n } = useTranslation()
+  const start = new Date(startsAt)
+  const when = [
+    weekdayDateIn(start, timeZone, i18n.language, 'long'),
+    timeIn(start, timeZone),
+  ]
+    .filter(Boolean)
+    .join(', ')
   const [asking, setAsking] = useState(false)
   const [error, setError] = useState<unknown>()
   const opener = useRef<HTMLButtonElement>(null)
@@ -44,8 +60,9 @@ export function CancelBooking({ onCancel, isPending }: Props) {
       <ConfirmDialog
         isVisible={asking}
         colorScheme="red"
-        title={t('booking.cancelTitle')}
+        title={t('booking.cancelTitle', { when })}
         confirmLabel={t('booking.cancelConfirm')}
+        cancelLabel={t('booking.cancelKeep')}
         loading={isPending}
         finalFocus={opener}
         onClose={() => setAsking(false)}

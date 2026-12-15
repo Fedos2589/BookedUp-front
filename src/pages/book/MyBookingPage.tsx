@@ -168,6 +168,8 @@ export function MyBookingPage() {
               <CancelBooking
                 onCancel={() => cancel.mutateAsync({ slug, id: booking.id })}
                 isPending={cancel.isPending}
+                startsAt={booking.startsAt}
+                timeZone={timeZone}
               />
             </ActionBar>
           </>

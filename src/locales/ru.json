@@ -53,8 +53,9 @@
       "CANCELLED": "Отменена"
     },
     "cancelBooking": "Отменить запись",
-    "cancelTitle": "Отменить эту запись?",
+    "cancelTitle": "Отменить запись на {{when}}?",
     "cancelConfirm": "Да, отменить",
+    "cancelKeep": "Не отменять",
     "changeTime": "Изменить время",
     "move": "Перенести",
     "changeFailed": "Не удалось сохранить изменение. Попробуйте ещё раз.",
@@ -568,6 +569,7 @@
       "cancelDay": "Отменить день",
       "cancelTitle": "Отмена занятия",
       "cancelSession": "Отменить занятие",
+      "cancelKeep": "Не отменять",
       "cancelFailed": "Не удалось отменить занятие. Попробуйте ещё раз.",
       "restore": "Вернуть {{date}}",
       "restoreShort": "Вернуть",

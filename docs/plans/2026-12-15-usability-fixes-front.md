@@ -60,7 +60,7 @@ On a desk Chrome: `/calendar` → «Неделя» — does the chip move to «�
 AM/PM real → kit task K4 (a 24-hour `TimePicker`, planned then); tab real → a kit bug for `TabsRounded`.
 **Check:** both answers written here.
 
-### - [ ] A1: the cancel question reads the right way round; toasts available
+### - [x] A1: the cancel question reads the right way round; toasts available
 
 `manage:05.1` (blocks), `first-booking:05.3`.
 
