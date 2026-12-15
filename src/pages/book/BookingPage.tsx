@@ -170,7 +170,11 @@ export function BookingPage() {
                   // Another master, other times: the day and the time go.
                   onChange={(next) => {
                     setTaken(false)
-                    void navigate({ search: { staff: next }, replace: true })
+                    void navigate({
+                      search: { staff: next },
+                      replace: true,
+                      resetScroll: false,
+                    })
                   }}
                 />
               )}
@@ -186,7 +190,12 @@ export function BookingPage() {
           // Day and time refine the step: Back leaves it, not each tap.
           onChange={(choice) => {
             setTaken(false)
-            void navigate({ search: { staff, ...choice }, replace: true })
+            void navigate({
+              search: { staff, ...choice },
+              replace: true,
+              // Refining the step on screen, not a new one: the page stays put.
+              resetScroll: false,
+            })
           }}
           onContinue={() =>
             void navigate({

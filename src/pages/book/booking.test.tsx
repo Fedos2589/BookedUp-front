@@ -1193,3 +1193,22 @@ test('«Back» on a contacts step opened by its address leaves it too', async ()
     await screen.findByRole('heading', { name: 'When and with whom' }),
   ).toBeTruthy()
 })
+
+test('choosing a day or a time does not scroll the page to the top', async () => {
+  fakeApi({
+    [BUSINESS]: [200, business],
+    [SLOTS]: [200, [slot(HOURS_ANNA)]],
+  })
+  renderApp(`/book/judo?staff=${HOURS_ANNA}`)
+  const time = await screen.findByRole('radio', { name: '10:00' })
+  const scrollTo = vi.spyOn(window, 'scrollTo').mockImplementation(() => {})
+
+  fireEvent.click(time)
+  await waitFor(() =>
+    expect(
+      screen.getByRole('radio', { name: '10:00' }).getAttribute('aria-checked'),
+    ).toBe('true'),
+  )
+
+  expect(scrollTo).not.toHaveBeenCalled()
+})
