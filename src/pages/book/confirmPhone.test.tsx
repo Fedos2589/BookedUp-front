@@ -258,3 +258,22 @@ test('«Cancel» leaves the waiting; without a way back there is no such button'
   screen.getByRole('button', { name: 'Cancel' }).click()
   expect(onCancel).toHaveBeenCalledTimes(1)
 })
+
+test('a failed start still has a way back', async () => {
+  fakeApi({
+    [START]: [429, { statusCode: 429 }],
+  })
+  const onCancel = vi.fn()
+  const queryClient = new QueryClient({
+    defaultOptions: { queries: { retry: false } },
+  })
+  render(
+    <QueryClientProvider client={queryClient}>
+      <ConfirmPhone onConfirmed={vi.fn(async () => true)} onCancel={onCancel} />
+    </QueryClientProvider>,
+  )
+
+  await screen.findByRole('button', { name: 'Try again' })
+  screen.getByRole('button', { name: 'Cancel' }).click()
+  expect(onCancel).toHaveBeenCalledTimes(1)
+})

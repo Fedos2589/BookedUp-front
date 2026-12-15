@@ -979,6 +979,9 @@ test('«Cancel» while waiting for Telegram returns to the form with the name ke
   ).toBeTruthy()
   expect(screen.queryByText('Waiting for confirmation…')).toBeNull()
   expect((screen.getByLabelText('Name') as HTMLInputElement).value).toBe('Ira')
+  expect(document.activeElement).toBe(
+    screen.getByRole('button', { name: 'Confirm phone in Telegram' }),
+  )
 })
 
 test('a confirmed phone says so; "Not your number?" asks before signing out', async () => {

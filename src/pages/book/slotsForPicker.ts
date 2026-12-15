@@ -13,7 +13,7 @@ export type PickerSlot = {
   staffId: string
   title: string | null
   master: string | null
-  free: { left: number } | null
+  free: number | null
   full: boolean
 }
 
@@ -84,14 +84,15 @@ function pickerSlot(
       meeting && masters
         ? (masters.find((master) => master.id === slot.staffId)?.name ?? null)
         : null,
-    free: meeting ? { left: Math.max(slot.capacity - slot.booked, 0) } : null,
+    free: meeting ? Math.max(slot.capacity - slot.booked, 0) : null,
     full: slot.full,
   }
 }
 
 // The times the picker offers for the chosen master, or for "any": a master's
 // own hours and meetings, full ones shown but disabled; for "any" the free
-// hours of all masters merged by start (one button each), and every
+// hours of all masters merged by start and end (one button each; the back books
+// whoever is free at exactly that start and end), and every
 // free meeting on its own. Days and times are the business's, not the browser's.
 export function slotsForPicker({
   slots,
@@ -115,11 +116,8 @@ export function slotsForPicker({
     // "Any" books no master: its hours times carry none.
     const staffId = any && !isMeeting(slot) ? '' : slot.staffId
     const picked = pickerSlot(slot, staffId, timeZone, any ? masters : null)
-    // "Any" is one button per start: masters whose times end differently take
-    // the first end, and the back books whoever is free at exactly that.
-    const seenKey = any && !isMeeting(slot) ? `any|${slot.startsAt}` : picked.id
-    if (seen.has(seenKey)) continue
-    seen.add(seenKey)
+    if (seen.has(picked.id)) continue
+    seen.add(picked.id)
     const date = dayOf(slot, timeZone)
     byDay.set(date, [...(byDay.get(date) ?? []), picked])
   }

@@ -79,7 +79,9 @@
       "step1": "Open Telegram.",
       "step2": "Press “Start”.",
       "step3": "Share your contact.",
-      "lifetime": "The code is valid for {{minutes}} minutes",
+      "lifetime_one": "The code is valid for {{count}} minute",
+      "lifetime_other": "The code is valid for {{count}} minutes",
+      "continues": "This page continues on its own.",
       "waiting": "Waiting for confirmation…"
     },
     "phoneWhy": "We need your phone to book you. Confirm it in Telegram — once; then press “Book”.",

@@ -190,6 +190,10 @@ master» (find from `BookingPage.tsx`), locales.
 
 **Check:** `npm test`. Commit `fix(book): one time per start for any master`.
 
+**Review of #112:** merging by start alone books only the shortest slot's master (the back needs the exact start and
+end), so the front merges identical start+end again. If masters of one business have slots of different length, one
+button per start needs a back change: «any» searched by start, the end taken from the chosen master's slot.
+
 ### - [ ] A9: a business of classes opens on all its classes
 
 `book:07.2` (blocks), `07.1`.

@@ -88,6 +88,20 @@ export function ConfirmPhone({
   const link = useRef<HTMLAnchorElement>(null)
   useEffect(() => link.current?.focus(), [start.data])
 
+  // The way back to the form, in every state of the wait.
+  const cancelButton = onCancel && (
+    <Button
+      type="button"
+      variant="ghost"
+      colorScheme="grey"
+      size="large"
+      fullWidth
+      onClick={onCancel}
+    >
+      {t('common.cancel')}
+    </Button>
+  )
+
   if (start.isError) {
     const { status: code, body } =
       start.error instanceof ApiError
@@ -104,6 +118,7 @@ export function ConfirmPhone({
             )}
           </Typography>
           <ContactLinks contacts={contacts} />
+          {onCancel && <ActionBar flush>{cancelButton}</ActionBar>}
         </>
       )
   }
@@ -125,7 +140,7 @@ export function ConfirmPhone({
             )}
           </Typography>
         </div>
-        <ActionBar flush>
+        <ActionBar row flush>
           <Button
             type="button"
             fullWidth
@@ -135,6 +150,7 @@ export function ConfirmPhone({
           >
             {t('common.tryAgain')}
           </Button>
+          {cancelButton}
         </ActionBar>
       </>
     )
@@ -148,6 +164,9 @@ export function ConfirmPhone({
           <li>{t('booking.confirm.step2')}</li>
           <li>{t('booking.confirm.step3')}</li>
         </Typography>
+        <Typography variant="t3" color="grey-500">
+          {t('booking.confirm.continues')}
+        </Typography>
         {start.data?.code && (
           <>
             <Typography variant="h2" component="p">
@@ -159,7 +178,7 @@ export function ConfirmPhone({
           </>
         )}
         <Typography variant="t3" color="grey-500">
-          {t('booking.confirm.lifetime', { minutes: LOGIN_MINUTES })}
+          {t('booking.confirm.lifetime', { count: LOGIN_MINUTES })}
         </Typography>
         <div className={styles.waiting} role="status">
           <Spinner size="small" />
@@ -181,18 +200,7 @@ export function ConfirmPhone({
           >
             {t('notify.openTelegram')}
           </Button>
-          {onCancel && (
-            <Button
-              type="button"
-              variant="ghost"
-              colorScheme="grey"
-              size="large"
-              fullWidth
-              onClick={onCancel}
-            >
-              {t('common.cancel')}
-            </Button>
-          )}
+          {cancelButton}
         </ActionBar>
       )}
     </>

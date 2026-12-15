@@ -1,9 +1,8 @@
 import { RiCheckLine } from '@remixicon/react'
-import { useEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from 'ted-ui/Button'
 import { ConfirmDialog } from 'ted-ui/ConfirmDialog'
-import { LiveRegion } from 'ted-ui/LiveRegion/LiveRegion'
 import { Typography } from 'ted-ui/Typography'
 
 import { formatPhone } from '@/phone/formatPhone'
@@ -24,14 +23,6 @@ export function ContactsPhone({
   const [asking, setAsking] = useState(false)
   const opener = useRef<HTMLButtonElement>(null)
 
-  // A live region announces a change of text, not text that arrives with it:
-  // the message is set once the block is on the page.
-  const [announced, setAnnounced] = useState('')
-  useEffect(() => {
-    const timer = setTimeout(() => setAnnounced(t('booking.phoneConfirmed')))
-    return () => clearTimeout(timer)
-  }, [t])
-
   return (
     <div className={styles.block}>
       <Typography variant="t3" color="grey-500">
@@ -42,7 +33,6 @@ export function ContactsPhone({
         <RiCheckLine size={16} aria-hidden />
         {t('booking.phoneConfirmed')}
       </Typography>
-      <LiveRegion message={announced} politeness="polite" />
       <Button
         ref={opener}
         type="button"
@@ -60,6 +50,7 @@ export function ContactsPhone({
       {asking && (
         <ConfirmDialog
           isVisible
+          colorScheme="red"
           title={t('booking.signOutTitle')}
           confirmLabel={t('booking.signOut')}
           finalFocus={opener}

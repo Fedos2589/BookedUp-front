@@ -2,6 +2,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { useEffect, useRef, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
+import { LiveRegion } from 'ted-ui/LiveRegion/LiveRegion'
 import { ActionBar } from 'ted-ui/ActionBar'
 import { Button } from 'ted-ui/Button'
 import { Input, Textarea } from 'ted-ui/Input'
@@ -67,6 +68,8 @@ export function ContactsStep({
   // client is on their way to the bot; it also covers a session that ran out.
   const session = useClientSession()
   const [confirming, setConfirming] = useState(false)
+  // Said once, when the confirmation arrives; not on every visit to the step.
+  const [announced, setAnnounced] = useState('')
   const phone = confirming ? null : session.phone
   const signedIn = phone !== null
 
@@ -138,9 +141,15 @@ export function ContactsStep({
     if (!data?.phone) return false
     refocus.current = true
     setConfirming(false)
+    setAnnounced(t('booking.phoneConfirmed'))
     return true
   }
+  const cancelConfirming = () => {
+    refocus.current = true
+    setConfirming(false)
+  }
   const notYours = () => {
+    setAnnounced('')
     refocus.current = true
     setConfirming(false)
     session.signOut()
@@ -167,6 +176,7 @@ export function ContactsStep({
         errorText={fieldErrorText(t, errors.name)}
         {...form.register('name')}
       />
+      <LiveRegion message={announced} politeness="polite" />
       {phone !== null && (
         <ContactsPhone
           phone={phone}
@@ -190,7 +200,7 @@ export function ContactsStep({
         <ConfirmPhone
           onConfirmed={confirmed}
           contacts={businessContacts}
-          onCancel={() => setConfirming(false)}
+          onCancel={cancelConfirming}
         />
       )}
       {!signedIn && !confirming && !session.isLoading && (
