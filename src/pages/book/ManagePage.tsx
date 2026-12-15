@@ -1,9 +1,10 @@
 import { useQueryClient } from '@tanstack/react-query'
 import { getRouteApi } from '@tanstack/react-router'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ActionBar } from 'ted-ui/ActionBar'
 import { Button } from 'ted-ui/Button'
+import { toast } from 'ted-ui/Toast/Toast'
 import { Typography } from 'ted-ui/Typography'
 
 import {
@@ -16,7 +17,9 @@ import {
 import { ApiError } from '@/apiFetch'
 import { PagePending } from '@/pages/PagePending'
 import styles from './BookingPage.module.scss'
+import { bookingWhen } from './bookingWhen'
 import { CancelBooking } from './CancelBooking'
+import { CancelledNote } from './CancelledNote'
 import { LoadFailed } from './LoadFailed'
 import { ManagedBooking } from './ManagedBooking'
 import { MoveBooking } from './MoveBooking'
@@ -28,7 +31,8 @@ const route = getRouteApi('/book/$businessSlug/manage/$token')
 // The client's private link: what they booked. No sign-in; the token is the key.
 export function ManagePage() {
   const { token } = route.useParams()
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
+  const heading = useRef<HTMLHeadingElement>(null)
   const managed = usePublicBookingControllerManaged(token)
   const [moving, setMoving] = useState(false)
   const queryClient = useQueryClient()
@@ -44,7 +48,17 @@ export function ManagePage() {
   })
   const move = usePublicBookingControllerMove({
     mutation: {
-      onSuccess: () => setMoving(false),
+      onSuccess: (_answer, { data }) => {
+        setMoving(false)
+        heading.current?.focus()
+        const zone = managed.data?.business.timeZone
+        if (zone)
+          toast(
+            t('booking.moved', {
+              when: bookingWhen(data.startsAt, zone, i18n.language),
+            }),
+          )
+      },
       onSettled: invalidate,
     },
   })
@@ -80,10 +94,11 @@ export function ManagePage() {
       <Typography variant="t2" color="grey-500" component="p">
         {business.name}
       </Typography>
-      <Typography variant="h3" component="h1">
+      <Typography variant="h3" component="h1" tabIndex={-1} ref={heading}>
         {t('booking.manageTitle')}
       </Typography>
       <ManagedBooking booking={booking} timeZone={business.timeZone} />
+      {booking.status === 'CANCELLED' && <CancelledNote slug={business.slug} />}
       {managed.data.canChange &&
         (moving ? (
           <MoveBooking

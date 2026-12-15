@@ -1,9 +1,10 @@
 import { useQueryClient } from '@tanstack/react-query'
 import { getRouteApi } from '@tanstack/react-router'
-import { useEffect, useEffectEvent, useState } from 'react'
+import { useEffect, useEffectEvent, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ActionBar } from 'ted-ui/ActionBar'
 import { Button } from 'ted-ui/Button'
+import { toast } from 'ted-ui/Toast/Toast'
 import { Typography } from 'ted-ui/Typography'
 
 import {
@@ -17,7 +18,9 @@ import { ApiError } from '@/apiFetch'
 import { PagePending } from '@/pages/PagePending'
 import styles from './BookingPage.module.scss'
 import { refusalOf } from './bookRefusal'
+import { bookingWhen } from './bookingWhen'
 import { CancelBooking } from './CancelBooking'
+import { CancelledNote } from './CancelledNote'
 import { ConfirmPhone } from './ConfirmPhone'
 import { LoadFailed } from './LoadFailed'
 import { ManagedBooking } from './ManagedBooking'
@@ -33,7 +36,8 @@ const route = getRouteApi('/book/$businessSlug/my/$bookingId')
 // no GET by id). Without a session the phone is confirmed first.
 export function MyBookingPage() {
   const { businessSlug: slug, bookingId } = route.useParams()
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
+  const heading = useRef<HTMLHeadingElement>(null)
   const session = useClientSession()
   const business = usePublicBookingControllerBusiness(slug)
   const mine = usePublicBookingControllerMyBookings(slug, {
@@ -57,7 +61,17 @@ export function MyBookingPage() {
   })
   const move = usePublicBookingControllerMoveMine({
     mutation: {
-      onSuccess: () => setMoving(false),
+      onSuccess: (_answer, { data }) => {
+        setMoving(false)
+        heading.current?.focus()
+        const zone = business.data?.timeZone
+        if (zone)
+          toast(
+            t('booking.moved', {
+              when: bookingWhen(data.startsAt, zone, i18n.language),
+            }),
+          )
+      },
       onSettled: invalidate,
       onError: lostSession,
     },
@@ -140,10 +154,11 @@ export function MyBookingPage() {
       <Typography variant="t2" color="grey-500" component="p">
         {business.data.name}
       </Typography>
-      <Typography variant="h3" component="h1">
+      <Typography variant="h3" component="h1" tabIndex={-1} ref={heading}>
         {t('booking.manageTitle')}
       </Typography>
       <ManagedBooking booking={booking} timeZone={timeZone} />
+      {booking.status === 'CANCELLED' && <CancelledNote slug={slug} />}
       {booking.canChange &&
         (moving ? (
           <MoveBooking

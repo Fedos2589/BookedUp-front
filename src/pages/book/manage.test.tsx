@@ -115,6 +115,25 @@ test('shows the cancelled status without the cancel button afterwards', async ()
   expect(screen.queryByRole('button', { name: 'Cancel booking' })).toBeNull()
 })
 
+test('a cancelled booking says so and leads to booking again', async () => {
+  const api = fakeApi({
+    [MANAGED]: [200, managed()],
+    [CANCEL]: [201, {}],
+  })
+  renderApp('/book/judo/manage/secret-token')
+
+  fireEvent.click(await openCancel())
+  api.set(MANAGED, [200, managed({ status: 'CANCELLED' }, false)])
+  fireEvent.click(await screen.findByRole('button', { name: 'Yes, cancel' }))
+
+  expect(
+    await screen.findByText('The booking is cancelled. The master is told.'),
+  ).toBeTruthy()
+  expect(
+    screen.getByRole('link', { name: 'Book again' }).getAttribute('href'),
+  ).toBe('/book/judo')
+})
+
 test('a booking that cannot change has no cancel button', async () => {
   fakeApi({ [MANAGED]: [200, managed({ status: 'DONE' }, false)] })
   renderApp('/book/judo/manage/secret-token')
@@ -216,6 +235,9 @@ test('moves the booking to another time of the same master', async () => {
 
   await waitFor(() => expect(screen.queryByRole('radio')).toBeNull())
   expect(screen.getByText(/14:00–15:00/)).toBeTruthy()
+  expect(
+    await screen.findByText('Booking moved to Wednesday, November 25, 14:00'),
+  ).toBeTruthy()
   expect(api.calls.find((c) => c.route === MOVE)?.body).toEqual({
     staffId: ANNA,
     startsAt: '2026-11-25T13:00:00.000Z',

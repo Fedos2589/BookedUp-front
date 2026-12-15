@@ -74,7 +74,7 @@ AM/PM real → kit task K4 (a 24-hour `TimePicker`, planned then); tab real → 
 
 **Check:** `npm test`. Commit `fix(book): the cancel question says what it cancels`.
 
-### - [ ] A2: after a move or a cancel the page says so and leads on
+### - [x] A2: after a move or a cancel the page says so and leads on
 
 `manage:06.1` (blocks), `06.2`, `02.3`.
 

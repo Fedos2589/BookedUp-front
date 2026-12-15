@@ -4,8 +4,8 @@ import { Button } from 'ted-ui/Button'
 import { ConfirmDialog } from 'ted-ui/ConfirmDialog'
 import { Typography } from 'ted-ui/Typography'
 
-import { timeIn, weekdayDateIn } from '@/dates'
 import styles from './BookingPage.module.scss'
+import { bookingWhen } from './bookingWhen'
 import { changeFailureKey } from './bookRefusal'
 
 type Props = {
@@ -26,13 +26,7 @@ export function CancelBooking({
   timeZone,
 }: Props) {
   const { t, i18n } = useTranslation()
-  const start = new Date(startsAt)
-  const when = [
-    weekdayDateIn(start, timeZone, i18n.language, 'long'),
-    timeIn(start, timeZone),
-  ]
-    .filter(Boolean)
-    .join(', ')
+  const when = bookingWhen(startsAt, timeZone, i18n.language)
   const [asking, setAsking] = useState(false)
   const [error, setError] = useState<unknown>()
   const opener = useRef<HTMLButtonElement>(null)
