@@ -1,7 +1,9 @@
 import { useTranslation } from 'react-i18next'
+import { Tag } from 'ted-ui/Tag'
 import { Typography } from 'ted-ui/Typography'
 
 import { usePublicBookingControllerMyBookings } from '@/api/public-booking/public-booking'
+import { STATUS_TONE } from '@/booking/statusTone'
 import { timeIn, weekdayDateIn } from '@/dates'
 import { BookingCard } from '@/booking/BookingCard'
 import styles from './BookingPage.module.scss'
@@ -42,6 +44,13 @@ export function MyBookings({ slug, timeZone }: Props) {
                 subtitle={[b.title ?? b.staffName, several && b.clientName]
                   .filter(Boolean)
                   .join(', ')}
+                status={
+                  <Tag
+                    variant="tinted"
+                    colorScheme={STATUS_TONE[b.status]}
+                    label={t(`booking.manageStatus.${b.status}`)}
+                  />
+                }
                 href={`/book/${slug}/my/${b.id}`}
               />
             </li>

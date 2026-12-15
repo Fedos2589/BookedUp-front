@@ -206,7 +206,9 @@ Commit `docs(usability): team walkthrough`.
   with the back, a sign-up on `ru-RU` opens the cabinet in Russian (`walkthrough/onboarding.spec.ts` can then
   use the Russian names; change them in the same commit). Commit `fix(auth): sign-up sends the page's language`.
 
-- **U8 — triage, Opus, own session.** Read `docs/usability/*.md` only. Merge duplicates across flows
+- **U8 — triage, Opus, own session.** _Done 2026-12-15:_
+  [`2026-12-15-usability-fixes-front.md`](2026-12-15-usability-fixes-front.md) + the kit's
+  `docs/plans/2026-12-15-usability-fixes-kit.md`. Read `docs/usability/*.md` only. Merge duplicates across flows
   (the same header/button issue seen in five flows is one finding), decide kit vs app for each, order
   by severity × audience (client flow first), and write the fix plan
   `docs/plans/<date>-usability-fixes-front.md` (+ a kit plan in TedUI if needed) in the format of

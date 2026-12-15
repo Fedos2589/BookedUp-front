@@ -1,6 +1,6 @@
 import { useQueryClient } from '@tanstack/react-query'
-import { getRouteApi } from '@tanstack/react-router'
-import { useEffect, useEffectEvent, useState } from 'react'
+import { getRouteApi, Link } from '@tanstack/react-router'
+import { useEffect, useEffectEvent, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ActionBar } from 'ted-ui/ActionBar'
 import { Button } from 'ted-ui/Button'
@@ -18,12 +18,16 @@ import { PagePending } from '@/pages/PagePending'
 import styles from './BookingPage.module.scss'
 import { refusalOf } from './bookRefusal'
 import { CancelBooking } from './CancelBooking'
+import { CancelledNote } from './CancelledNote'
+import { ContactLinks } from './ContactLinks'
 import { ConfirmPhone } from './ConfirmPhone'
 import { LoadFailed } from './LoadFailed'
 import { ManagedBooking } from './ManagedBooking'
 import { MoveBooking } from './MoveBooking'
+import { movedToast } from './movedToast'
 import { NoSuchPage } from './NoSuchPage'
 import { OnlineBookingOff } from './OnlineBookingOff'
+import { ToBookingPage } from './ToBookingPage'
 import { useBusinessManifest } from './useBusinessManifest'
 import { useClientSession } from './useClientSession'
 
@@ -33,7 +37,8 @@ const route = getRouteApi('/book/$businessSlug/my/$bookingId')
 // no GET by id). Without a session the phone is confirmed first.
 export function MyBookingPage() {
   const { businessSlug: slug, bookingId } = route.useParams()
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
+  const heading = useRef<HTMLHeadingElement>(null)
   const session = useClientSession()
   const business = usePublicBookingControllerBusiness(slug)
   const mine = usePublicBookingControllerMyBookings(slug, {
@@ -53,11 +58,20 @@ export function MyBookingPage() {
     if (refusalOf(error).kind === 'signIn') void session.refresh()
   }
   const cancel = usePublicBookingControllerCancelMine({
-    mutation: { onSettled: invalidate, onError: lostSession },
+    mutation: {
+      onSuccess: () => heading.current?.focus(),
+      onSettled: invalidate,
+      onError: lostSession,
+    },
   })
   const move = usePublicBookingControllerMoveMine({
     mutation: {
-      onSuccess: () => setMoving(false),
+      onSuccess: (_answer, { data }) => {
+        setMoving(false)
+        heading.current?.focus()
+        const zone = business.data?.timeZone
+        if (zone) movedToast(t, data.startsAt, zone, i18n.language)
+      },
       onSettled: invalidate,
       onError: lostSession,
     },
@@ -119,31 +133,38 @@ export function MyBookingPage() {
         <Typography variant="h3" component="h1">
           {t('booking.notMine')}
         </Typography>
-        <ActionBar flush>
-          <Button
-            href={`/book/${slug}`}
-            variant="solid"
-            colorScheme="blue"
-            fullWidth
-          >
-            {t('booking.toBooking')}
-          </Button>
-        </ActionBar>
+        <ToBookingPage slug={slug} label={t('booking.toBooking')} />
       </main>
     )
   }
 
   const { timeZone } = business.data
+  // The way back sits in the page's action bar; a cancelled booking has «Book
+  // again» for it, and a booking that can change has it in the bar above.
+  const allMine = (
+    <Button
+      variant="ghost"
+      colorScheme="grey"
+      fullWidth
+      nativeButton={false}
+      role="link"
+      render={<Link to="/book/$businessSlug" params={{ businessSlug: slug }} />}
+    >
+      {t('booking.allMine')}
+    </Button>
+  )
 
   return (
     <main className={styles.page}>
       <Typography variant="t2" color="grey-500" component="p">
         {business.data.name}
       </Typography>
-      <Typography variant="h3" component="h1">
+      <Typography variant="h3" component="h1" tabIndex={-1} ref={heading}>
         {t('booking.manageTitle')}
       </Typography>
       <ManagedBooking booking={booking} timeZone={timeZone} />
+      {booking.status === 'CANCELLED' && <CancelledNote slug={slug} />}
+      <ContactLinks contacts={business.data} />
       {booking.canChange &&
         (moving ? (
           <MoveBooking
@@ -168,10 +189,16 @@ export function MyBookingPage() {
               <CancelBooking
                 onCancel={() => cancel.mutateAsync({ slug, id: booking.id })}
                 isPending={cancel.isPending}
+                startsAt={booking.startsAt}
+                timeZone={timeZone}
               />
+              {allMine}
             </ActionBar>
           </>
         ))}
+      {!booking.canChange && booking.status !== 'CANCELLED' && (
+        <ActionBar flush>{allMine}</ActionBar>
+      )}
     </main>
   )
 }

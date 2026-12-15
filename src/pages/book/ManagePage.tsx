@@ -1,6 +1,6 @@
 import { useQueryClient } from '@tanstack/react-query'
 import { getRouteApi } from '@tanstack/react-router'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ActionBar } from 'ted-ui/ActionBar'
 import { Button } from 'ted-ui/Button'
@@ -17,18 +17,23 @@ import { ApiError } from '@/apiFetch'
 import { PagePending } from '@/pages/PagePending'
 import styles from './BookingPage.module.scss'
 import { CancelBooking } from './CancelBooking'
+import { CancelledNote } from './CancelledNote'
+import { ContactLinks } from './ContactLinks'
 import { LoadFailed } from './LoadFailed'
 import { ManagedBooking } from './ManagedBooking'
 import { MoveBooking } from './MoveBooking'
+import { movedToast } from './movedToast'
 import { NotifyMe } from '@/pages/book/notify/NotifyMe'
+import { ToBookingPage } from './ToBookingPage'
 import { useBusinessManifest } from './useBusinessManifest'
 
 const route = getRouteApi('/book/$businessSlug/manage/$token')
 
 // The client's private link: what they booked. No sign-in; the token is the key.
 export function ManagePage() {
-  const { token } = route.useParams()
-  const { t } = useTranslation()
+  const { token, businessSlug } = route.useParams()
+  const { t, i18n } = useTranslation()
+  const heading = useRef<HTMLHeadingElement>(null)
   const managed = usePublicBookingControllerManaged(token)
   const [moving, setMoving] = useState(false)
   const queryClient = useQueryClient()
@@ -40,11 +45,19 @@ export function ManagePage() {
       queryKey: getPublicBookingControllerManagedQueryKey(token),
     })
   const cancel = usePublicBookingControllerCancel({
-    mutation: { onSettled: invalidate },
+    mutation: {
+      onSuccess: () => heading.current?.focus(),
+      onSettled: invalidate,
+    },
   })
   const move = usePublicBookingControllerMove({
     mutation: {
-      onSuccess: () => setMoving(false),
+      onSuccess: (_answer, { data }) => {
+        setMoving(false)
+        heading.current?.focus()
+        const zone = managed.data?.business.timeZone
+        if (zone) movedToast(t, data.startsAt, zone, i18n.language)
+      },
       onSettled: invalidate,
     },
   })
@@ -65,6 +78,13 @@ export function ManagePage() {
         <Typography variant="h3" component="h1">
           {t('booking.badLink')}
         </Typography>
+        <Typography variant="t2" color="grey-500" component="p">
+          {t('booking.badLinkHint')}
+        </Typography>
+        <ToBookingPage
+          slug={businessSlug}
+          label={t('booking.openBookingPage')}
+        />
       </main>
     )
   }
@@ -80,10 +100,12 @@ export function ManagePage() {
       <Typography variant="t2" color="grey-500" component="p">
         {business.name}
       </Typography>
-      <Typography variant="h3" component="h1">
+      <Typography variant="h3" component="h1" tabIndex={-1} ref={heading}>
         {t('booking.manageTitle')}
       </Typography>
       <ManagedBooking booking={booking} timeZone={business.timeZone} />
+      {booking.status === 'CANCELLED' && <CancelledNote slug={business.slug} />}
+      <ContactLinks contacts={channels.data} />
       {managed.data.canChange &&
         (moving ? (
           <MoveBooking
@@ -108,6 +130,8 @@ export function ManagePage() {
               <CancelBooking
                 onCancel={() => cancel.mutateAsync({ token })}
                 isPending={cancel.isPending}
+                startsAt={booking.startsAt}
+                timeZone={business.timeZone}
               />
             </ActionBar>
             {channels.data && (

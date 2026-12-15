@@ -1,5 +1,5 @@
 import { RiCheckLine, RiFileCopyLine, RiShareLine } from '@remixicon/react'
-import { type Ref, useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from 'ted-ui/Button'
 import { Input } from 'ted-ui/Input'
@@ -15,13 +15,10 @@ import styles from './ShareLink.module.scss'
 export function ShareLink({
   url,
   label,
-  copyRef,
   compact,
 }: {
   url: string
   label: string
-  // The «Copy link» button, for a page that sends the eye to it.
-  copyRef?: Ref<HTMLButtonElement>
   // Quiet text buttons in a row, for a page where the link is not the point.
   compact?: boolean
 }) {
@@ -52,7 +49,6 @@ export function ShareLink({
     <>
       <div className={compact ? styles.row : styles.pair}>
         <Button
-          ref={copyRef}
           type="button"
           variant={compact ? 'ghost' : 'solid'}
           colorScheme={compact ? 'blue' : 'outline'}

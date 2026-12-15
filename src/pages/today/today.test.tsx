@@ -98,7 +98,7 @@ test('a master sees only their own bookings and no booking-link card', async () 
   ).toBeNull()
 })
 
-test('a day without bookings says so; the owner can go to the link, a master cannot', async () => {
+test('a day without bookings says so; the owner has the link below, a master has none', async () => {
   const routes = (me: typeof account) => ({
     'GET /api/me': [200, me] as [number, unknown],
     [staffUrl]: [200, [vera]] as [number, unknown],
@@ -111,28 +111,16 @@ test('a day without bookings says so; the owner can go to the link, a master can
     name: 'No bookings today',
   })
   expect(empty).toBeTruthy()
-  expect(screen.getByRole('button', { name: 'Share the link' })).toBeTruthy()
+  // One way to the link — the card below — not a second button that only
+  // scrolls to it; and one blue button on the page, «New booking».
+  expect(screen.queryByRole('button', { name: 'Share the link' })).toBeNull()
+  expect(screen.getByRole('button', { name: 'Copy link' })).toBeTruthy()
 
   cleanup()
   fakeApi(routes(asMaster))
   open()
   await screen.findByRole('heading', { name: 'No bookings today' })
-  expect(screen.queryByRole('button', { name: 'Share the link' })).toBeNull()
-})
-
-test('«Share the link» on an empty day takes the eye to the card’s «Copy link»', async () => {
-  fakeApi({
-    'GET /api/me': [200, account],
-    [staffUrl]: [200, [vera]],
-    [listUrl]: [200, []],
-  })
-  open()
-
-  fireEvent.click(await screen.findByRole('button', { name: 'Share the link' }))
-
-  expect(document.activeElement).toBe(
-    screen.getByRole('button', { name: 'Copy link' }),
-  )
+  expect(screen.queryByRole('button', { name: 'Copy link' })).toBeNull()
 })
 
 test('a failed list of masters says so and can be asked again', async () => {

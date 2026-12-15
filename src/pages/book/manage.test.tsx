@@ -64,11 +64,33 @@ test('shows the booking in the business time zone', async () => {
   expect(screen.queryByRole('link', { name: /Open booking/ })).toBeNull()
 })
 
+test('the business contacts are under the booking', async () => {
+  fakeApi({
+    [MANAGED]: [200, managed()],
+    [BUSINESS]: [200, { ...judo, phone: '+79994067567' }],
+  })
+  renderApp('/book/judo/manage/secret-token')
+
+  const call = await screen.findByRole('link', { name: /Call/ })
+  expect(call.getAttribute('href')).toBe('tel:+79994067567')
+  // One main action per page: «Change time» is the only solid blue button.
+  const solidBlue = Array.from(document.querySelectorAll('a, button')).filter(
+    (el) => /solid/.test(el.className) && /blue/.test(el.className),
+  )
+  expect(solidBlue.map((el) => el.textContent)).toEqual(['Change time'])
+})
+
 test('an unknown link says it does not work', async () => {
   fakeApi({ [MANAGED]: [404, { statusCode: 404, message: 'Not found' }] })
   renderApp('/book/judo/manage/secret-token')
 
   expect(await screen.findByText("This link doesn't work")).toBeTruthy()
+  expect(screen.getByText(/cut off when it was forwarded/)).toBeTruthy()
+  expect(
+    screen
+      .getByRole('link', { name: 'Open the booking page' })
+      .getAttribute('href'),
+  ).toBe('/book/judo')
 })
 
 const CANCEL = 'POST /api/public/bookings/secret-token/cancel'
@@ -92,6 +114,33 @@ test('cancels after a confirmation', async () => {
   )
 })
 
+test('the cancel question names the booking and keeps it by default', async () => {
+  fakeApi({ [MANAGED]: [200, managed()] })
+  renderApp('/book/judo/manage/secret-token')
+
+  await openCancel()
+
+  expect(screen.getByText(/Tuesday, November 24, 10:00/)).toBeTruthy()
+  expect(screen.getByRole('button', { name: 'Keep it' })).toBeTruthy()
+})
+
+test('a time zone this browser does not know still gives a whole question', async () => {
+  fakeApi({
+    [MANAGED]: [
+      200,
+      {
+        ...managed(),
+        business: { name: 'Judo Kids', slug: 'judo', timeZone: 'Mars/Base' },
+      },
+    ],
+  })
+  renderApp('/book/judo/manage/secret-token')
+
+  await openCancel()
+
+  expect(screen.getByText('Cancel this booking?')).toBeTruthy()
+})
+
 test('shows the cancelled status without the cancel button afterwards', async () => {
   const api = fakeApi({
     [MANAGED]: [200, managed()],
@@ -103,6 +152,30 @@ test('shows the cancelled status without the cancel button afterwards', async ()
 
   expect(await screen.findByText('Cancelled')).toBeTruthy()
   expect(screen.queryByRole('button', { name: 'Cancel booking' })).toBeNull()
+})
+
+test('a cancelled booking says so and leads to booking again', async () => {
+  const api = fakeApi({
+    [MANAGED]: [200, managed()],
+    [CANCEL]: [201, {}],
+  })
+  renderApp('/book/judo/manage/secret-token')
+
+  fireEvent.click(await openCancel())
+  api.set(MANAGED, [200, managed({ status: 'CANCELLED' }, false)])
+  fireEvent.click(await screen.findByRole('button', { name: 'Yes, cancel' }))
+
+  expect(
+    await screen.findByText('The booking is cancelled. The master is told.'),
+  ).toBeTruthy()
+  expect(
+    screen.getByRole('link', { name: 'Book again' }).getAttribute('href'),
+  ).toBe('/book/judo')
+  // Focus goes to the heading, not to <body>, once the cancel button is gone.
+  expect(document.activeElement).toBe(
+    screen.getByRole('heading', { name: 'Your booking' }),
+  )
+  expect(screen.queryByRole('link', { name: 'All my bookings' })).toBeNull()
 })
 
 test('a booking that cannot change has no cancel button', async () => {
@@ -206,6 +279,9 @@ test('moves the booking to another time of the same master', async () => {
 
   await waitFor(() => expect(screen.queryByRole('radio')).toBeNull())
   expect(screen.getByText(/14:00–15:00/)).toBeTruthy()
+  expect(
+    await screen.findByText('Booking moved to Wednesday, November 25, 14:00'),
+  ).toBeTruthy()
   expect(api.calls.find((c) => c.route === MOVE)?.body).toEqual({
     staffId: ANNA,
     startsAt: '2026-11-25T13:00:00.000Z',

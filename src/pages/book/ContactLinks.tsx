@@ -7,8 +7,15 @@ import type { Contacts } from './contacts'
 import styles from './ContactLinks.module.scss'
 
 // What the business gave for a client to reach it: a call and a chat. Nothing
-// given, nothing shown.
-export function ContactLinks({ contacts }: { contacts?: Contacts }) {
+// given, nothing shown. Both are secondary buttons — a page has one blue main
+// action — unless the call is the page's only way on (`primary`).
+export function ContactLinks({
+  contacts,
+  primary = false,
+}: {
+  contacts?: Contacts
+  primary?: boolean
+}) {
   const { t } = useTranslation()
   if (!contacts?.phone && !contacts?.telegramUsername) return null
   return (
@@ -16,7 +23,7 @@ export function ContactLinks({ contacts }: { contacts?: Contacts }) {
       {contacts.phone && (
         <Button
           variant="solid"
-          colorScheme="blue"
+          colorScheme={primary ? 'blue' : 'outline'}
           fullWidth
           href={`tel:${contacts.phone}`}
         >
