@@ -594,7 +594,6 @@
   "today": {
     "title": "Today, {{day}}",
     "empty": "No bookings today",
-    "share": "Share the link",
     "master": "Master: {{name}}",
     "ended": "Ended",
     "status": {

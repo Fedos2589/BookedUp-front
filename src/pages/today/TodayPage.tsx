@@ -1,4 +1,3 @@
-import { useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from '@tanstack/react-router'
 import { Button } from 'ted-ui/Button'
@@ -31,12 +30,6 @@ export function TodayPage() {
   // The calendar has no dialog without a master to book with.
   const canBook =
     mastersOf(staff.data ?? [], business.role, account.user.id).length > 0
-  const copyLink = useRef<HTMLButtonElement>(null)
-  // The empty day's «Share»: take the eye to the card's «Copy link».
-  const showShare = () => {
-    copyLink.current?.scrollIntoView({ block: 'center' })
-    copyLink.current?.focus()
-  }
 
   return (
     <main className={styles.page}>
@@ -46,7 +39,7 @@ export function TodayPage() {
       <Typography variant="h3" component="h1">
         {t('today.title', { day })}
       </Typography>
-      <TodayBookings today={today} onShare={manages ? showShare : undefined} />
+      <TodayBookings today={today} />
       {canBook && (
         <Button
           variant="solid"
@@ -63,9 +56,7 @@ export function TodayPage() {
           {t('calendar.new.button')}
         </Button>
       )}
-      {manages && (
-        <BookingLinkCard slug={business.slug} copyRef={copyLink} compact />
-      )}
+      {manages && <BookingLinkCard slug={business.slug} compact />}
     </main>
   )
 }

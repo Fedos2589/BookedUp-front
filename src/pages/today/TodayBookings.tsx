@@ -22,14 +22,7 @@ import styles from './Today.module.scss'
 
 // Today's bookings as cards linking to the calendar's day. A master sees only
 // their own, whatever the back sends (as the calendar shows only their column).
-// `onShare` (for those who manage the business) is the empty day's «Share».
-export function TodayBookings({
-  today,
-  onShare,
-}: {
-  today: string
-  onShare?: () => void
-}) {
+export function TodayBookings({ today }: { today: string }) {
   const { t } = useTranslation()
   const now = useNow()
   const business = useCurrentBusiness()
@@ -82,13 +75,7 @@ export function TodayBookings({
         icon={<RiCalendarLine />}
         headingLevel={2}
         title={t('today.empty')}
-      >
-        {onShare && (
-          <Button variant="solid" colorScheme="blue" onClick={onShare}>
-            {t('today.share')}
-          </Button>
-        )}
-      </EmptyState>
+      />
     )
 
   const timeOf = (iso: string) =>
