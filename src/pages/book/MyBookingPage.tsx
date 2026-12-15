@@ -1,5 +1,5 @@
 import { useQueryClient } from '@tanstack/react-query'
-import { getRouteApi } from '@tanstack/react-router'
+import { getRouteApi, Link } from '@tanstack/react-router'
 import { useEffect, useEffectEvent, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ActionBar } from 'ted-ui/ActionBar'
@@ -21,6 +21,7 @@ import { refusalOf } from './bookRefusal'
 import { bookingWhen } from './bookingWhen'
 import { CancelBooking } from './CancelBooking'
 import { CancelledNote } from './CancelledNote'
+import { ContactLinks } from './ContactLinks'
 import { ConfirmPhone } from './ConfirmPhone'
 import { LoadFailed } from './LoadFailed'
 import { ManagedBooking } from './ManagedBooking'
@@ -159,6 +160,7 @@ export function MyBookingPage() {
       </Typography>
       <ManagedBooking booking={booking} timeZone={timeZone} />
       {booking.status === 'CANCELLED' && <CancelledNote slug={slug} />}
+      <ContactLinks contacts={business.data} />
       {booking.canChange &&
         (moving ? (
           <MoveBooking
@@ -189,6 +191,17 @@ export function MyBookingPage() {
             </ActionBar>
           </>
         ))}
+      <Button
+        variant="ghost"
+        colorScheme="grey"
+        nativeButton={false}
+        role="link"
+        render={
+          <Link to="/book/$businessSlug" params={{ businessSlug: slug }} />
+        }
+      >
+        {t('booking.allMine')}
+      </Button>
     </main>
   )
 }

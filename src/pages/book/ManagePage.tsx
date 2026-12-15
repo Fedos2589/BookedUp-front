@@ -20,6 +20,7 @@ import styles from './BookingPage.module.scss'
 import { bookingWhen } from './bookingWhen'
 import { CancelBooking } from './CancelBooking'
 import { CancelledNote } from './CancelledNote'
+import { ContactLinks } from './ContactLinks'
 import { LoadFailed } from './LoadFailed'
 import { ManagedBooking } from './ManagedBooking'
 import { MoveBooking } from './MoveBooking'
@@ -99,6 +100,7 @@ export function ManagePage() {
       </Typography>
       <ManagedBooking booking={booking} timeZone={business.timeZone} />
       {booking.status === 'CANCELLED' && <CancelledNote slug={business.slug} />}
+      <ContactLinks contacts={channels.data} />
       {managed.data.canChange &&
         (moving ? (
           <MoveBooking

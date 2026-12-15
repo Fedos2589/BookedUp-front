@@ -144,6 +144,7 @@ test("a business with no masters still has the step heading and the client's boo
   })
   expect(document.activeElement).toBe(heading)
   expect(await screen.findByRole('link', { name: /Anna/ })).toBeTruthy()
+  expect(screen.getByText('Booked')).toBeTruthy()
   expect(screen.queryByRole('combobox', { name: 'Master' })).toBeNull()
 })
 

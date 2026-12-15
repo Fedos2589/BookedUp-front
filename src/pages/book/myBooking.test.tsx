@@ -76,6 +76,14 @@ const api = (routes: Parameters<typeof stubApi>[0] = {}) =>
     ...routes,
   })
 
+test('the booking page leads back to all my bookings', async () => {
+  api()
+  renderApp('/book/judo/my/b1')
+
+  const back = await screen.findByRole('link', { name: 'All my bookings' })
+  expect(back.getAttribute('href')).toBe('/book/judo')
+})
+
 test('moves my booking, and the list is asked for again', async () => {
   const fake = api({ [MOVE]: [200, mine('b1')] })
   renderApp('/book/judo/my/b1')

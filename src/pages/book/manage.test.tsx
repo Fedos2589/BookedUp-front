@@ -64,6 +64,17 @@ test('shows the booking in the business time zone', async () => {
   expect(screen.queryByRole('link', { name: /Open booking/ })).toBeNull()
 })
 
+test('the business contacts are under the booking', async () => {
+  fakeApi({
+    [MANAGED]: [200, managed()],
+    [BUSINESS]: [200, { ...judo, phone: '+79994067567' }],
+  })
+  renderApp('/book/judo/manage/secret-token')
+
+  const call = await screen.findByRole('link', { name: /Call/ })
+  expect(call.getAttribute('href')).toBe('tel:+79994067567')
+})
+
 test('an unknown link says it does not work', async () => {
   fakeApi({ [MANAGED]: [404, { statusCode: 404, message: 'Not found' }] })
   renderApp('/book/judo/manage/secret-token')

@@ -89,7 +89,7 @@ AM/PM real → kit task K4 (a 24-hour `TimePicker`, planned then); tab real → 
 
 **Check:** `npm test`. Commit `fix(book): a cancel and a move say they worked`.
 
-### - [ ] A3: the booking's own page — plain status, a way back, the business's contacts
+### - [x] A3: the booking's own page — plain status, a way back, the business's contacts
 
 `manage:01.1, 01.4, 04.1, 03.2`.
 

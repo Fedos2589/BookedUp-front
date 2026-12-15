@@ -55,6 +55,7 @@
     "cancelBooking": "Cancel booking",
     "cancelTitle": "Cancel the booking for {{when}}?",
     "cancelConfirm": "Yes, cancel",
+    "allMine": "All my bookings",
     "moved": "Booking moved to {{when}}",
     "cancelledNote": "The booking is cancelled. The master is told.",
     "bookAgain": "Book again",
