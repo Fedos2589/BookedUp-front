@@ -426,6 +426,26 @@ locales.
 
 **Check:** `npm test`. Commit `fix(settings): say what can't be changed`.
 
+### - [ ] D3: ghost buttons and menu rows say what they do without the word (audit first)
+
+Found at the walkthrough on a phone: a bare ghost word («Отменить день», «Вернуть») doesn't read as a
+button. **Not «an icon on every button»** — first an audit, then icons only where it helps.
+
+**Files:** none until the audit is written: the audit goes to `docs/usability/ghost-icons.md`.
+
+- List every `variant="ghost"` button and every `RowMenu` / `Popover` row in `src/`
+  (`grep -rn 'variant="ghost"' src`), with the screen it is on and what it does.
+- For each: keep the word alone (a «Close», «Back», «Cancel» pair next to a main button — the position
+  explains it), or add a Remix icon (an action that is the only thing in its place: «Отменить день»,
+  «Вернуть», «Добавить …», «Позвонить»). Write the icon next to the verdict.
+- `RowMenu` already has icons (`icon` is required in `RowMenuItem`): check the other popovers
+  (`LanguageSelect`) against the same rule.
+- One icon per meaning across the app (a trash for delete, a calendar for dates, …): put the choices in
+  one table at the top of the audit.
+
+**Check:** the audit exists and the owner has crossed out what they don't want. Then one task per screen group
+goes here, each: icons added, `npm test`, a look at 390 px.
+
 ---
 
 ## Backlog — not planned now (with the reason)
