@@ -5,8 +5,8 @@ Run: 2026-12-14, phone only (390×844, ru-RU). Spec: `walkthrough/manage.spec.ts
 
 How it was run: QA seed, `yoga-plus-qa`. A booking is made first (as in `book.md`), then the
 done screen's card → the manage link → move → the business page as the signed-in client → «Мои записи»
-→ cancel → the private link of the cancelled booking. The spec trims the times request by a day
-(finding 00.1 of `book.md`, fix F0 of the plan); without it nothing here opens.
+→ cancel → the private link of the cancelled booking. Until fix F0 the spec trimmed the times request by a day
+(finding 00.1 of `book.md`); without it nothing here opened.
 **Not shot:** a link that «expired» — the back has no expiry, a dead link is an unknown or
 malformed token (09, 10).
 

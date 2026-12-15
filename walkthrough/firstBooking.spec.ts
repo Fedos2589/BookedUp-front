@@ -2,7 +2,6 @@ import { expect, test } from '@playwright/test'
 import type { Page } from '@playwright/test'
 import { signIn } from './ownerSession.ts'
 import { shoot } from './shoot.ts'
-import { trimSlotsWindow } from './trimSlotsWindow.ts'
 
 // Flow 1, part 2: the QA owner sets up time off, a group with dates and a one-off
 // session, then makes the first booking by hand in the calendar, opens it, moves it,
@@ -10,8 +9,6 @@ import { trimSlotsWindow } from './trimSlotsWindow.ts'
 // Runs leave a vacation, a cancelled day, a session and a booking behind: names carry
 // the run's stamp, nothing is deleted from the seed.
 const flow = 'first-booking'
-
-test.beforeEach(({ page }) => trimSlotsWindow(page))
 
 // A day `ahead` days from today as the date picker names its cell:
 // «понедельник, 21 декабря 2026» (the cell's accessible name starts with it).
