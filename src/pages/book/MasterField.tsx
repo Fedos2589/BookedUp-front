@@ -6,7 +6,7 @@ import type {
   PublicBookingControllerBusiness200,
   PublicBookingControllerSlots200Item,
 } from '@/api/generated.schemas'
-import { anyMasterOffered } from './anyMasterOffered'
+import { anyMasterOffered, onlyClasses } from './anyMasterOffered'
 import { ANY_MASTER } from './bookingSearch'
 import { hasFreeTime } from './hasFreeTime'
 
@@ -28,7 +28,11 @@ export function MasterField({ business, slots, staff, onChange }: Props) {
   ]
   const nameOf = (id: string) =>
     id === ANY_MASTER
-      ? t('booking.anyMaster')
+      ? t(
+          onlyClasses(business.masters)
+            ? 'booking.allClasses'
+            : 'booking.anyMaster',
+        )
       : (business.masters.find((m) => m.id === id)?.name ?? id)
   const noTime = (id: string) => id !== ANY_MASTER && !hasFreeTime(id, slots)
 

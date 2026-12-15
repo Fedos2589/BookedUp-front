@@ -361,6 +361,42 @@ test('?staff=any with no free hours opens with the default master, as "any" is n
   expect(((await masterField()) as HTMLInputElement).value).toBe('Cara')
 })
 
+const GROUPS_DIMA = '44444444-4444-4444-8444-444444444444'
+const classesBusiness = {
+  ...business,
+  masters: [
+    { id: GROUPS_CARA, name: 'Cara', scheduleMode: 'GROUPS' },
+    { id: GROUPS_DIMA, name: 'Dima', scheduleMode: 'GROUPS' },
+  ],
+}
+
+test('a business of classes opens on all its classes, each with its master', async () => {
+  fakeApi({
+    [BUSINESS]: [200, classesBusiness],
+    [SLOTS]: [
+      200,
+      [
+        slot(GROUPS_CARA, { groupId: 'g1', title: 'Pilates', capacity: 6 }),
+        slot(GROUPS_DIMA, {
+          groupId: 'g2',
+          title: 'Judo',
+          capacity: 6,
+          startsAt: '2026-11-24T11:00:00.000Z',
+          endsAt: '2026-11-24T12:00:00.000Z',
+        }),
+      ],
+    ],
+  })
+  renderApp('/book/judo')
+
+  expect(
+    await screen.findByRole('heading', { name: 'Pick a class' }),
+  ).toBeTruthy()
+  expect(((await masterField()) as HTMLInputElement).value).toBe('All classes')
+  expect(await screen.findByText('Pilates · Cara · 6 seats')).toBeTruthy()
+  expect(await screen.findByText('Judo · Dima · 6 seats')).toBeTruthy()
+})
+
 test("a class's hint is its title and the free seats in words", async () => {
   fakeApi({
     [BUSINESS]: [200, business],

@@ -12,7 +12,7 @@ import type {
 import { getPublicBookingControllerMyBookingsQueryKey } from '@/api/public-booking/public-booking'
 import { ApiError } from '@/apiFetch'
 import { PagePending } from '@/pages/PagePending'
-import { anyMasterOffered } from './anyMasterOffered'
+import { anyMasterOffered, onlyClasses } from './anyMasterOffered'
 import { ANY_MASTER } from './bookingSearch'
 import { defaultStaff } from './defaultStaff'
 import styles from './BookingPage.module.scss'
@@ -162,7 +162,11 @@ export function BookingPage() {
         />
       ) : staff ? (
         <TimeStep
-          title={t('booking.whenAndWho')}
+          title={t(
+            onlyClasses(business.data.masters)
+              ? 'booking.chooseClass'
+              : 'booking.whenAndWho',
+          )}
           before={
             <>
               <MyBookings

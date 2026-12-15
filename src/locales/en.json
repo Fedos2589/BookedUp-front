@@ -11,6 +11,8 @@
       "telegram": "Message on Telegram"
     },
     "anyMaster": "Any free master",
+    "allClasses": "All classes",
+    "chooseClass": "Pick a class",
     "noFreeTime": "No free time in the next 2 weeks",
     "noSuchPage": "No such page",
     "loadFailed": "Couldn't load the booking page.",
