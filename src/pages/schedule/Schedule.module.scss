@@ -205,6 +205,12 @@
   border-radius: var(--radius-md);
 }
 
+// A row of a short list (a cancelled day and its «restore»): one line, centred.
+.dateRow {
+  align-items: center;
+  justify-content: space-between;
+}
+
 .groupBody {
   flex: 1;
   min-width: 0;

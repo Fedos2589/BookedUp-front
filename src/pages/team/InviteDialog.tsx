@@ -5,7 +5,6 @@ import { useTranslation } from 'react-i18next'
 import { Input } from 'ted-ui/Input'
 import { Modal } from 'ted-ui/Modal'
 import { Radio } from 'ted-ui/Radio/Radio'
-import { RadioGroup } from 'ted-ui/RadioGroup/RadioGroup'
 import { Typography } from 'ted-ui/Typography'
 import { z } from 'zod'
 
@@ -14,6 +13,7 @@ import { useCurrentBusiness } from '@/business/currentBusiness'
 import { rolesManagedBy } from '@/business/roles'
 import { dateTimeIn } from '@/dates'
 import { fieldErrorText } from '@/forms/fieldError'
+import { RadioFieldset } from '@/forms/RadioFieldset'
 import { CopyLink } from '@/forms/CopyLink'
 import { useUnsavedInput } from '@/pwa/unsavedInput'
 import type { Staff } from './teamRows'
@@ -46,7 +46,6 @@ export function InviteDialog({
   const business = useCurrentBusiness()
   const roles = rolesManagedBy(business.role)
   const formId = useId()
-  const roleLabelId = useId()
   const form = useForm<InviteForm>({
     resolver: zodResolver(inviteSchema),
     // A master is who gets invited most; an admin may invite no one else.
@@ -142,30 +141,25 @@ export function InviteDialog({
           )}
         >
           {roles.length > 1 && (
-            <fieldset className={styles.fieldset}>
-              <Typography variant="t4" component="legend" id={roleLabelId}>
-                {t('team.invite.role')}
-              </Typography>
-              <Controller
-                control={form.control}
-                name="role"
-                render={({ field }) => (
-                  <RadioGroup
-                    aria-labelledby={roleLabelId}
-                    value={field.value}
-                    onValueChange={(value) => field.onChange(value)}
-                  >
-                    {roles.map((role) => (
-                      <Radio
-                        key={role}
-                        value={role}
-                        label={t(`team.role.${role}`)}
-                      />
-                    ))}
-                  </RadioGroup>
-                )}
-              />
-            </fieldset>
+            <Controller
+              control={form.control}
+              name="role"
+              render={({ field }) => (
+                <RadioFieldset
+                  legend={t('team.invite.role')}
+                  value={field.value}
+                  onValueChange={field.onChange}
+                >
+                  {roles.map((role) => (
+                    <Radio
+                      key={role}
+                      value={role}
+                      label={t(`team.role.${role}`)}
+                    />
+                  ))}
+                </RadioFieldset>
+              )}
+            />
           )}
           <Input
             label={t('team.invite.note')}

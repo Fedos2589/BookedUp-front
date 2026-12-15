@@ -102,6 +102,7 @@ export function ContactsSettings() {
       <PhoneNumberField
         label={t('settings.contacts.phone')}
         colorScheme="white"
+        size="medium"
         country={country}
         nationalNumber={phone}
         onCountryChange={(c) => {

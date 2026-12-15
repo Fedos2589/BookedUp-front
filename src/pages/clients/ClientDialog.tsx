@@ -8,7 +8,6 @@ import { Input } from 'ted-ui/Input'
 import { Modal } from 'ted-ui/Modal'
 import { PhoneNumberField } from 'ted-ui/PhoneNumberField/PhoneNumberField'
 import { Radio } from 'ted-ui/Radio/Radio'
-import { RadioGroup } from 'ted-ui/RadioGroup/RadioGroup'
 import { Typography } from 'ted-ui/Typography'
 
 import {
@@ -16,6 +15,7 @@ import {
   useClientsControllerUpdate,
 } from '@/api/clients/clients'
 import { useCurrentBusiness } from '@/business/currentBusiness'
+import { RadioFieldset } from '@/forms/RadioFieldset'
 import { fieldErrorText } from '@/forms/fieldError'
 import { conflictCode } from '@/pages/calendar/newBooking'
 import { useUnsavedInput } from '@/pwa/unsavedInput'
@@ -51,7 +51,6 @@ export function ClientDialog({
   const navigate = useNavigate()
   const queryClient = useQueryClient()
   const formId = useId()
-  const kindLabelId = useId()
   const form = useForm<ClientForm>({
     resolver: zodResolver(clientSchema),
     defaultValues: clientFormDefaults(client, i18n.language),
@@ -142,30 +141,26 @@ export function ClientDialog({
           {...form.register('name')}
         />
         {!client && (
-          <fieldset className={styles.fieldset}>
-            <Typography variant="t3" component="legend" id={kindLabelId}>
-              {t('clients.form.kind')}
-            </Typography>
-            <Controller
-              control={form.control}
-              name="kind"
-              render={({ field }) => (
-                <RadioGroup
-                  aria-labelledby={kindLabelId}
-                  value={field.value}
-                  onValueChange={(value) => field.onChange(value)}
-                >
-                  <Radio value="own" label={t('clients.form.own')} />
-                  <Radio value="dependent" label={t('clients.form.with')} />
-                </RadioGroup>
-              )}
-            />
-          </fieldset>
+          <Controller
+            control={form.control}
+            name="kind"
+            render={({ field }) => (
+              <RadioFieldset
+                legend={t('clients.form.kind')}
+                value={field.value}
+                onValueChange={field.onChange}
+              >
+                <Radio value="own" label={t('clients.form.own')} />
+                <Radio value="dependent" label={t('clients.form.with')} />
+              </RadioFieldset>
+            )}
+          />
         )}
         {kind === 'own' && (
           <PhoneNumberField
             label={t('clients.form.phone')}
             colorScheme="white"
+            size="medium"
             country={country}
             nationalNumber={phone}
             onCountryChange={(c) =>

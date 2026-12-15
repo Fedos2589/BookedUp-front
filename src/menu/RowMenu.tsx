@@ -1,4 +1,4 @@
-import { RiMoreLine } from '@remixicon/react'
+import { RiMoreLine, type RemixiconComponentType } from '@remixicon/react'
 import { type RefObject, useState } from 'react'
 import { Button } from 'ted-ui/Button'
 import { IconButton } from 'ted-ui/IconButton/IconButton'
@@ -9,6 +9,9 @@ import styles from './RowMenu.module.scss'
 export type RowMenuItem = {
   key: string
   label: string
+  // Shown before the label: the row reads at a glance, without the word. The
+  // menu sets its size, so the rows agree.
+  icon: RemixiconComponentType
   danger?: boolean
   onSelect: () => void
 }
@@ -56,11 +59,11 @@ export function RowMenu({
         aria-label={label}
         className={styles.popup}
       >
-        {items.map(({ key, label: text, danger, onSelect }) => (
+        {items.map(({ key, label: text, icon: Icon, danger, onSelect }) => (
           <Button
             key={key}
-            variant="ghost"
-            colorScheme={danger ? 'red' : 'grey'}
+            variant="nav"
+            colorScheme={danger ? 'red' : undefined}
             align="left"
             fullWidth
             onClick={() => {
@@ -69,6 +72,7 @@ export function RowMenu({
               onSelect()
             }}
           >
+            <Icon size={18} aria-hidden />
             {text}
           </Button>
         ))}
