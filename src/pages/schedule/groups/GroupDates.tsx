@@ -1,3 +1,4 @@
+import { RiArrowGoBackLine, RiCalendarCloseLine } from '@remixicon/react'
 import { useQueryClient } from '@tanstack/react-query'
 import { type ComponentProps, useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -18,7 +19,7 @@ import { CancelDateDialog } from './CancelDateDialog'
 import { conflictTitle } from './conflictTitle'
 
 // The cancelled sessions of a group, which can be restored, and a way to
-// cancel another.
+// cancel another (a step of this same dialog).
 export function GroupDates({
   staffId,
   group,
@@ -48,6 +49,20 @@ export function GroupDates({
   // The back sends the cancellations from today on, soonest first.
   const cancelled = group.cancellations
 
+  // The question of a cancel replaces the list instead of opening over it: one
+  // dialog at a time, and closing the question brings the list back.
+  if (cancelling && today) {
+    return (
+      <CancelDateDialog
+        staffId={staffId}
+        group={group}
+        today={today}
+        finalFocus={finalFocus}
+        onClose={() => setCancelling(false)}
+      />
+    )
+  }
+
   return (
     <Modal
       isVisible
@@ -74,7 +89,10 @@ export function GroupDates({
           {cancelled.map((date) => {
             const label = dayLabel(date, i18n.language)
             return (
-              <li key={date} className={styles.groupCard}>
+              <li
+                key={date}
+                className={`${styles.groupCard} ${styles.dateRow}`}
+              >
                 <Typography variant="t3" component="span">
                   {label}
                 </Typography>
@@ -96,6 +114,7 @@ export function GroupDates({
                     })
                   }
                 >
+                  <RiArrowGoBackLine size={16} aria-hidden />
                   {t('schedule.groups.restoreShort')}
                 </Button>
               </li>
@@ -113,6 +132,7 @@ export function GroupDates({
             setCancelling(true)
           }}
         >
+          <RiCalendarCloseLine size={16} aria-hidden />
           {t('schedule.groups.cancelDay')}
         </Button>
         {blocking !== undefined ? (
@@ -125,14 +145,6 @@ export function GroupDates({
               {t('schedule.groups.restoreFailed')}
             </Typography>
           )
-        )}
-        {cancelling && today && (
-          <CancelDateDialog
-            staffId={staffId}
-            group={group}
-            today={today}
-            onClose={() => setCancelling(false)}
-          />
         )}
       </div>
     </Modal>

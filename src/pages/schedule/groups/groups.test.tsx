@@ -361,6 +361,24 @@ test('group dates: any day the group meets can be cancelled, and the chosen one 
   )
 })
 
+test('group dates: cancelling a day replaces the list, no dialog sits over another; «Keep it» brings the list back', async () => {
+  today()
+  withGroups()
+  renderApp('/schedule')
+
+  await openDates()
+  fireEvent.click(await screen.findByRole('button', { name: 'Cancel a day' }))
+
+  await screen.findByLabelText('Day to cancel')
+  expect(screen.queryByText(/cancelled days/)).toBeNull()
+
+  fireEvent.click(screen.getByRole('button', { name: 'Keep it' }))
+  expect(
+    await screen.findByRole('button', { name: 'Cancel a day' }),
+  ).toBeTruthy()
+  expect(screen.queryByText('Cancel a session')).toBeNull()
+})
+
 test('group dates: cancelling a day over live bookings says how many and links to that day', async () => {
   today()
   withGroups({

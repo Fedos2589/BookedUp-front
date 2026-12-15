@@ -1,5 +1,5 @@
 import { useQueryClient } from '@tanstack/react-query'
-import { useId, useRef, useState } from 'react'
+import { type ComponentProps, useId, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { DatePicker } from 'ted-ui/DatePicker'
 import { Modal } from 'ted-ui/Modal'
@@ -23,11 +23,13 @@ export function CancelDateDialog({
   staffId,
   group,
   today,
+  finalFocus,
   onClose,
 }: {
   staffId: string
   group: GroupsControllerList200Item
   today: string
+  finalFocus?: ComponentProps<typeof Modal>['finalFocus']
   onClose: () => void
 }) {
   const { t } = useTranslation()
@@ -53,6 +55,7 @@ export function CancelDateDialog({
     <Modal
       isVisible
       title={t('schedule.groups.cancelTitle')}
+      finalFocus={finalFocus}
       onClose={onClose}
       buttons={[
         {

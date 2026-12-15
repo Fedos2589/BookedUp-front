@@ -75,6 +75,12 @@
   border-bottom: 1px solid var(--color-grey-200);
 }
 
+// Seven weekday chips in one row on a 360px phone: the kit's touch gap (12px)
+// would push the last one down, 8px fits.
+.weekdays {
+  gap: var(--spacing-8);
+}
+
 // The day's name and «I work», one cell; the same width on every day so the
 // times line up. On a phone it takes the whole row and the times go under it.
 .dayHead {
@@ -203,6 +209,12 @@
     var(--spacing-16);
   background: var(--color-grey-100);
   border-radius: var(--radius-md);
+}
+
+// A row of a short list (a cancelled day and its «restore»): one line, centred.
+.dateRow {
+  align-items: center;
+  justify-content: space-between;
 }
 
 .groupBody {
