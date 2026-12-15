@@ -76,6 +76,18 @@ test('two masters free at 10:00 are one button for "any"', () => {
   expect(slots[0]).toMatchObject({ time: '10:00', staffId: '' })
 })
 
+test('masters whose times start together but last differently are still one button for "any"', () => {
+  const at = '2026-11-24T09:00:00.000Z'
+  const shorter = slot(BORIS, at, { endsAt: '2026-11-24T09:45:00.000Z' })
+  const { slots } = day(
+    view([slot(ANNA, at), shorter], ANY_MASTER),
+    '2026-11-24',
+  )
+  // The back books "any" at exactly this start and end: the first one's.
+  expect(slots).toHaveLength(1)
+  expect(slots[0].id).toBe(`|${at}|2026-11-24T09:45:00.000Z||`)
+})
+
 test('a master\'s own times keep their master in the key; "any" leaves it empty', () => {
   const at = '2026-11-24T09:00:00.000Z'
   const own = day(view([slot(ANNA, at)], ANNA), '2026-11-24').slots[0]
@@ -99,7 +111,7 @@ test('"any" shows a meeting on its own, with its title and master', () => {
   expect(slots).toHaveLength(2)
   expect(slots.find((s) => s.title === 'Football')).toMatchObject({
     master: 'Cara',
-    free: { left: 3, of: 10 },
+    free: { left: 3 },
     full: false,
   })
 })
@@ -115,7 +127,7 @@ test("a master's own full meeting is shown, disabled", () => {
   })
   const { slots } = day(view([full], CARA), '2026-11-24')
   expect(slots).toHaveLength(1)
-  expect(slots[0]).toMatchObject({ full: true, free: { left: 0, of: 2 } })
+  expect(slots[0]).toMatchObject({ full: true, free: { left: 0 } })
 })
 
 test('a full hours slot is not offered for "any"', () => {

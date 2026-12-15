@@ -361,6 +361,26 @@ test('?staff=any with no free hours opens with the default master, as "any" is n
   expect(((await masterField()) as HTMLInputElement).value).toBe('Cara')
 })
 
+test("a class's hint is its title and the free seats in words", async () => {
+  fakeApi({
+    [BUSINESS]: [200, business],
+    [SLOTS]: [
+      200,
+      [
+        slot(GROUPS_CARA, {
+          groupId: 'g',
+          title: 'Pilates',
+          capacity: 6,
+          booked: 5,
+        }),
+      ],
+    ],
+  })
+  renderApp(`/book/judo?staff=${GROUPS_CARA}`)
+
+  expect(await screen.findByText('Pilates · 1 seat')).toBeTruthy()
+})
+
 const BOOK = 'POST /api/public/businesses/judo/bookings'
 const booked = (staffId: string) =>
   [

@@ -175,7 +175,7 @@ change (link without a login) — not done here.
 
 **Check:** `npm test`. Commit `fix(book): a confirmed phone says so`.
 
-### - [ ] A8: the times of «any master» are not doubled; seats in plain words
+### - [x] A8: the times of «any master» are not doubled; seats in plain words
 
 `book:01.2, 01.3, 07.3` (text part).
 

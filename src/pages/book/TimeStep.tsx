@@ -78,7 +78,10 @@ export function TimeStep({
     [
       s.title,
       s.master,
-      s.free && (s.full ? t('booking.full') : t('booking.freeOf', s.free)),
+      s.free &&
+        (s.full
+          ? t('booking.full')
+          : t('booking.seats', { count: s.free.left })),
     ]
       .filter(Boolean)
       .join(' · ') || undefined
