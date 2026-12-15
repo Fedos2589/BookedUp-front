@@ -84,6 +84,16 @@ test('the booking page leads back to all my bookings', async () => {
   expect(back.getAttribute('href')).toBe('/book/judo')
 })
 
+test('a booking that cannot change still leads back to all my bookings', async () => {
+  api({ [MINE]: [200, { bookings: [mine('b1', { canChange: false })] }] })
+  renderApp('/book/judo/my/b1')
+
+  expect(
+    await screen.findByRole('link', { name: 'All my bookings' }),
+  ).toBeTruthy()
+  expect(screen.queryByRole('button', { name: 'Change time' })).toBeNull()
+})
+
 test('moves my booking, and the list is asked for again', async () => {
   const fake = api({ [MOVE]: [200, mine('b1')] })
   renderApp('/book/judo/my/b1')
@@ -125,6 +135,11 @@ test('cancels my booking and shows it cancelled', async () => {
   fireEvent.click(await screen.findByRole('button', { name: 'Yes, cancel' }))
 
   expect(await screen.findByText('Cancelled')).toBeTruthy()
+  expect(document.activeElement).toBe(
+    screen.getByRole('heading', { name: 'Your booking' }),
+  )
+  // «Book again» already leads to the business page; no second link to it.
+  expect(screen.queryByRole('link', { name: 'All my bookings' })).toBeNull()
   await waitFor(() =>
     expect(screen.queryByRole('button', { name: 'Cancel booking' })).toBeNull(),
   )

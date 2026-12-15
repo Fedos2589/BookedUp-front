@@ -4,7 +4,6 @@ import { useEffect, useEffectEvent, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ActionBar } from 'ted-ui/ActionBar'
 import { Button } from 'ted-ui/Button'
-import { toast } from 'ted-ui/Toast/Toast'
 import { Typography } from 'ted-ui/Typography'
 
 import {
@@ -18,7 +17,6 @@ import { ApiError } from '@/apiFetch'
 import { PagePending } from '@/pages/PagePending'
 import styles from './BookingPage.module.scss'
 import { refusalOf } from './bookRefusal'
-import { bookingWhen } from './bookingWhen'
 import { CancelBooking } from './CancelBooking'
 import { CancelledNote } from './CancelledNote'
 import { ContactLinks } from './ContactLinks'
@@ -26,6 +24,7 @@ import { ConfirmPhone } from './ConfirmPhone'
 import { LoadFailed } from './LoadFailed'
 import { ManagedBooking } from './ManagedBooking'
 import { MoveBooking } from './MoveBooking'
+import { movedToast } from './movedToast'
 import { NoSuchPage } from './NoSuchPage'
 import { OnlineBookingOff } from './OnlineBookingOff'
 import { useBusinessManifest } from './useBusinessManifest'
@@ -58,7 +57,11 @@ export function MyBookingPage() {
     if (refusalOf(error).kind === 'signIn') void session.refresh()
   }
   const cancel = usePublicBookingControllerCancelMine({
-    mutation: { onSettled: invalidate, onError: lostSession },
+    mutation: {
+      onSuccess: () => heading.current?.focus(),
+      onSettled: invalidate,
+      onError: lostSession,
+    },
   })
   const move = usePublicBookingControllerMoveMine({
     mutation: {
@@ -66,12 +69,7 @@ export function MyBookingPage() {
         setMoving(false)
         heading.current?.focus()
         const zone = business.data?.timeZone
-        if (zone)
-          toast(
-            t('booking.moved', {
-              when: bookingWhen(data.startsAt, zone, i18n.language),
-            }),
-          )
+        if (zone) movedToast(t, data.startsAt, zone, i18n.language)
       },
       onSettled: invalidate,
       onError: lostSession,
@@ -149,6 +147,20 @@ export function MyBookingPage() {
   }
 
   const { timeZone } = business.data
+  // The way back sits in the page's action bar; a cancelled booking has «Book
+  // again» for it, and a booking that can change has it in the bar above.
+  const allMine = (
+    <Button
+      variant="ghost"
+      colorScheme="grey"
+      fullWidth
+      nativeButton={false}
+      role="link"
+      render={<Link to="/book/$businessSlug" params={{ businessSlug: slug }} />}
+    >
+      {t('booking.allMine')}
+    </Button>
+  )
 
   return (
     <main className={styles.page}>
@@ -188,20 +200,13 @@ export function MyBookingPage() {
                 startsAt={booking.startsAt}
                 timeZone={timeZone}
               />
+              {allMine}
             </ActionBar>
           </>
         ))}
-      <Button
-        variant="ghost"
-        colorScheme="grey"
-        nativeButton={false}
-        role="link"
-        render={
-          <Link to="/book/$businessSlug" params={{ businessSlug: slug }} />
-        }
-      >
-        {t('booking.allMine')}
-      </Button>
+      {!booking.canChange && booking.status !== 'CANCELLED' && (
+        <ActionBar flush>{allMine}</ActionBar>
+      )}
     </main>
   )
 }

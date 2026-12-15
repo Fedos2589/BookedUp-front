@@ -54,7 +54,11 @@ export function CancelBooking({
       <ConfirmDialog
         isVisible={asking}
         colorScheme="red"
-        title={t('booking.cancelTitle', { when })}
+        title={
+          when
+            ? t('booking.cancelTitle', { when })
+            : t('booking.cancelTitleBare')
+        }
         confirmLabel={t('booking.cancelConfirm')}
         cancelLabel={t('booking.cancelKeep')}
         loading={isPending}

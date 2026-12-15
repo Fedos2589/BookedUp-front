@@ -119,6 +119,23 @@ test('the cancel question names the booking and keeps it by default', async () =
   expect(screen.getByRole('button', { name: 'Keep it' })).toBeTruthy()
 })
 
+test('a time zone this browser does not know still gives a whole question', async () => {
+  fakeApi({
+    [MANAGED]: [
+      200,
+      {
+        ...managed(),
+        business: { name: 'Judo Kids', slug: 'judo', timeZone: 'Mars/Base' },
+      },
+    ],
+  })
+  renderApp('/book/judo/manage/secret-token')
+
+  await openCancel()
+
+  expect(screen.getByText('Cancel this booking?')).toBeTruthy()
+})
+
 test('shows the cancelled status without the cancel button afterwards', async () => {
   const api = fakeApi({
     [MANAGED]: [200, managed()],
@@ -149,6 +166,11 @@ test('a cancelled booking says so and leads to booking again', async () => {
   expect(
     screen.getByRole('link', { name: 'Book again' }).getAttribute('href'),
   ).toBe('/book/judo')
+  // Focus goes to the heading, not to <body>, once the cancel button is gone.
+  expect(document.activeElement).toBe(
+    screen.getByRole('heading', { name: 'Your booking' }),
+  )
+  expect(screen.queryByRole('link', { name: 'All my bookings' })).toBeNull()
 })
 
 test('a booking that cannot change has no cancel button', async () => {

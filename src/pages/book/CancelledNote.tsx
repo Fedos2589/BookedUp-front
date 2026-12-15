@@ -9,7 +9,7 @@ export function CancelledNote({ slug }: { slug: string }) {
   const { t } = useTranslation()
   return (
     <>
-      <Typography variant="t2" component="p" role="status">
+      <Typography variant="t2" component="p">
         {t('booking.cancelledNote')}
       </Typography>
       <ActionBar flush>

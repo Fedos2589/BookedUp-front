@@ -4,7 +4,6 @@ import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ActionBar } from 'ted-ui/ActionBar'
 import { Button } from 'ted-ui/Button'
-import { toast } from 'ted-ui/Toast/Toast'
 import { Typography } from 'ted-ui/Typography'
 
 import {
@@ -17,13 +16,13 @@ import {
 import { ApiError } from '@/apiFetch'
 import { PagePending } from '@/pages/PagePending'
 import styles from './BookingPage.module.scss'
-import { bookingWhen } from './bookingWhen'
 import { CancelBooking } from './CancelBooking'
 import { CancelledNote } from './CancelledNote'
 import { ContactLinks } from './ContactLinks'
 import { LoadFailed } from './LoadFailed'
 import { ManagedBooking } from './ManagedBooking'
 import { MoveBooking } from './MoveBooking'
+import { movedToast } from './movedToast'
 import { NotifyMe } from '@/pages/book/notify/NotifyMe'
 import { useBusinessManifest } from './useBusinessManifest'
 
@@ -45,7 +44,10 @@ export function ManagePage() {
       queryKey: getPublicBookingControllerManagedQueryKey(token),
     })
   const cancel = usePublicBookingControllerCancel({
-    mutation: { onSettled: invalidate },
+    mutation: {
+      onSuccess: () => heading.current?.focus(),
+      onSettled: invalidate,
+    },
   })
   const move = usePublicBookingControllerMove({
     mutation: {
@@ -53,12 +55,7 @@ export function ManagePage() {
         setMoving(false)
         heading.current?.focus()
         const zone = managed.data?.business.timeZone
-        if (zone)
-          toast(
-            t('booking.moved', {
-              when: bookingWhen(data.startsAt, zone, i18n.language),
-            }),
-          )
+        if (zone) movedToast(t, data.startsAt, zone, i18n.language)
       },
       onSettled: invalidate,
     },
