@@ -178,6 +178,7 @@ test('an unknown business is "No such page", with no way into the cabinet', asyn
   renderApp('/book/nope')
 
   expect(await screen.findByText('No such page')).toBeTruthy()
+  expect(screen.getByText(/for typos/)).toBeTruthy()
   expect(screen.queryByRole('link', { name: /sign in/i })).toBeNull()
 })
 

@@ -80,6 +80,12 @@ test('an unknown link says it does not work', async () => {
   renderApp('/book/judo/manage/secret-token')
 
   expect(await screen.findByText("This link doesn't work")).toBeTruthy()
+  expect(screen.getByText(/cut off when it was forwarded/)).toBeTruthy()
+  expect(
+    screen
+      .getByRole('link', { name: 'Open the booking page' })
+      .getAttribute('href'),
+  ).toBe('/book/judo')
 })
 
 const CANCEL = 'POST /api/public/bookings/secret-token/cancel'

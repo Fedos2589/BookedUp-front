@@ -12,6 +12,9 @@ export function NoSuchPage() {
       <Typography variant="h3" component="h1">
         {t('booking.noSuchPage')}
       </Typography>
+      <Typography variant="t2" color="grey-500" component="p">
+        {t('booking.noSuchPageHint')}
+      </Typography>
     </main>
   )
 }

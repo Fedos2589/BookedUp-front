@@ -105,7 +105,7 @@ AM/PM real → kit task K4 (a 24-hour `TimePicker`, planned then); tab real → 
 
 **Check:** `npm test`. Commit `fix(book): the booking page says it is booked and how to reach the business`.
 
-### - [ ] A4: dead links say why and where to go
+### - [x] A4: dead links say why and where to go
 
 `manage:07.1` (blocks), `book:09.1`.
 

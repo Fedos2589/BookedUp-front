@@ -1,5 +1,5 @@
 import { useQueryClient } from '@tanstack/react-query'
-import { getRouteApi } from '@tanstack/react-router'
+import { getRouteApi, Link } from '@tanstack/react-router'
 import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ActionBar } from 'ted-ui/ActionBar'
@@ -31,7 +31,7 @@ const route = getRouteApi('/book/$businessSlug/manage/$token')
 
 // The client's private link: what they booked. No sign-in; the token is the key.
 export function ManagePage() {
-  const { token } = route.useParams()
+  const { token, businessSlug } = route.useParams()
   const { t, i18n } = useTranslation()
   const heading = useRef<HTMLHeadingElement>(null)
   const managed = usePublicBookingControllerManaged(token)
@@ -80,6 +80,22 @@ export function ManagePage() {
         <Typography variant="h3" component="h1">
           {t('booking.badLink')}
         </Typography>
+        <Typography variant="t2" color="grey-500" component="p">
+          {t('booking.badLinkHint')}
+        </Typography>
+        <ActionBar flush>
+          <Button
+            variant="solid"
+            colorScheme="blue"
+            size="large"
+            fullWidth
+            nativeButton={false}
+            role="link"
+            render={<Link to="/book/$businessSlug" params={{ businessSlug }} />}
+          >
+            {t('booking.openBookingPage')}
+          </Button>
+        </ActionBar>
       </main>
     )
   }
