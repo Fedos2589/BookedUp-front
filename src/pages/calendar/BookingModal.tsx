@@ -214,21 +214,20 @@ export function BookingModal({
           name={booking.clientName}
           subtitle={formatPhone(booking.clientPhone)}
         />
-        <Button
-          variant="ghost"
-          colorScheme="black"
-          size="small"
-          href={`tel:${booking.clientPhone}`}
-        >
-          <RiPhoneLine size={16} aria-hidden />
-          {t('calendar.booking.call')}
-        </Button>
         {booking.note && (
           <Typography variant="t3" color="grey-500">
             {t('calendar.booking.note')}: {booking.note}
           </Typography>
         )}
         <div className={styles.actions}>
+          <Button
+            variant="ghost"
+            colorScheme="black"
+            href={`tel:${booking.clientPhone}`}
+          >
+            <RiPhoneLine size={16} aria-hidden />
+            {t('calendar.booking.call')}
+          </Button>
           {canMove(booking.status) && (
             <Button
               variant="ghost"
