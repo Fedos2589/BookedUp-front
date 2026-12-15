@@ -1,7 +1,6 @@
 import { execFileSync } from 'node:child_process'
 import { expect, type Page, test } from '@playwright/test'
 import { shoot } from './shoot.ts'
-import { trimSlotsWindow } from './trimSlotsWindow.ts'
 
 // Flow 4, part 1: a client books on a phone. Phone only (the epic's decision).
 // Needs the back with the QA seed (`npm run qa -- seed` in BookedUp-back).
@@ -13,8 +12,6 @@ const flow = 'book'
 const BACK = '../BookedUp-back'
 
 test.skip(({ isMobile }) => !isMobile, 'client flow: phone only')
-
-test.beforeEach(({ page }) => trimSlotsWindow(page))
 
 const freshPhone = () => `+7999${String(Date.now()).slice(-7)}`
 

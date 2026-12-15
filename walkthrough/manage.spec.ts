@@ -1,7 +1,6 @@
 import { execFileSync } from 'node:child_process'
 import { expect, test } from '@playwright/test'
 import { shoot } from './shoot.ts'
-import { trimSlotsWindow } from './trimSlotsWindow.ts'
 
 // Flow 4, part 2: a client moves and cancels a booking. Phone only.
 // Needs the back with the QA seed. A booking is made first (the few lines of
@@ -11,8 +10,6 @@ const flow = 'manage'
 const slug = 'yoga-plus-qa'
 
 test.skip(({ isMobile }) => !isMobile, 'client flow: phone only')
-
-test.beforeEach(({ page }) => trimSlotsWindow(page))
 
 test('book, open the link, move, cancel', async ({ page }, testInfo) => {
   const phone = `+7999${String(Date.now()).slice(-7)}`

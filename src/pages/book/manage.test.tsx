@@ -128,7 +128,7 @@ test('a refused cancel (already started) falls back to read-only', async () => {
 
 const ANNA = '11111111-1111-4111-8111-111111111111'
 const SLOTS =
-  'GET /api/public/businesses/judo/slots?from=2026-11-23&to=2026-12-06'
+  'GET /api/public/businesses/judo/slots?from=2026-11-23&to=2026-12-05'
 const MOVE = 'PATCH /api/public/bookings/secret-token'
 
 const business = {

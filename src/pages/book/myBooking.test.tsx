@@ -20,7 +20,7 @@ const SESSION = 'GET /api/public/client-session'
 const BUSINESS = 'GET /api/public/businesses/judo'
 const MINE = 'GET /api/public/businesses/judo/my-bookings'
 const SLOTS =
-  'GET /api/public/businesses/judo/slots?from=2026-11-23&to=2026-12-06'
+  'GET /api/public/businesses/judo/slots?from=2026-11-23&to=2026-12-05'
 const MOVE = 'PATCH /api/public/businesses/judo/my-bookings/b1'
 const CANCEL = 'POST /api/public/businesses/judo/my-bookings/b1/cancel'
 const ANNA = '11111111-1111-4111-8111-111111111111'

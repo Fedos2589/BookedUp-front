@@ -30,7 +30,7 @@ const PHONE_SHOWN = '+66 81 234 5678'
 const fakeApi = (routes: Parameters<typeof stubApi>[0]) =>
   stubApi({ [SESSION]: [200, { phone: PHONE }], ...routes })
 const SLOTS =
-  'GET /api/public/businesses/judo/slots?from=2026-11-23&to=2026-12-06'
+  'GET /api/public/businesses/judo/slots?from=2026-11-23&to=2026-12-05'
 
 // The master field: opened from the keyboard, then an option by its name.
 const masterField = () => screen.findByRole('combobox', { name: 'Master' })
@@ -249,7 +249,7 @@ test("step 2 names the business zone when it is not the browser's", async () => 
   fakeApi({
     [BUSINESS]: [200, { ...business, timeZone: 'Pacific/Kiritimati' }],
     // 23 Nov 10:00 UTC is already the 24th there.
-    'GET /api/public/businesses/judo/slots?from=2026-11-24&to=2026-12-07': [
+    'GET /api/public/businesses/judo/slots?from=2026-11-24&to=2026-12-06': [
       200,
       [],
     ],
@@ -1100,5 +1100,23 @@ test('focus follows the client from the button they pressed', async () => {
     expect(document.activeElement).toBe(
       screen.getByRole('button', { name: 'Confirm phone in Telegram' }),
     ),
+  )
+})
+
+test("the times window is no longer than the back's limit of 31 days", async () => {
+  // The back answers 400 to a window over 31 days (to ≤ from + 30); a visitor may
+  // book up to today + maxDaysAhead, the last day is left out of the window.
+  const api = fakeApi({
+    [BUSINESS]: [200, { ...business, maxDaysAhead: 31 }],
+    'GET /api/public/businesses/judo/slots?from=2026-11-23&to=2026-12-23': [
+      200,
+      [slot(HOURS_ANNA)],
+    ],
+  })
+  renderApp(`/book/judo?staff=${HOURS_ANNA}`)
+
+  await masterField()
+  expect(api.calls.map((c) => c.route)).toContain(
+    'GET /api/public/businesses/judo/slots?from=2026-11-23&to=2026-12-23',
   )
 })
