@@ -38,38 +38,42 @@ test('sign up, first cabinet screen, settings, hours', async ({
   await page.waitForLoadState('networkidle')
   await shoot(page, testInfo, flow, 'cabinet-first')
 
-  // The account is made in English whatever the page said (finding in onboarding.md):
-  // the cabinet speaks English from here on, and so does the spec.
+  // The account is made in the page's language, so the cabinet stays Russian.
   await page.goto('/settings')
   await expect(
-    page.getByRole('heading', { name: 'Business settings' }),
+    page.getByRole('heading', { name: 'Настройки бизнеса' }),
   ).toBeVisible()
   await shoot(page, testInfo, flow, 'settings')
 
   await page.goto('/schedule')
-  await expect(page.getByRole('heading', { name: 'Schedule' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'График' })).toBeVisible()
   await page.waitForLoadState('networkidle')
   await shoot(page, testInfo, flow, 'schedule-new')
 
-  // What the page says to do: «Add one on the Team page».
+  // What the page says to do: add a master on the Team page.
   await page.goto('/team')
-  await expect(page.getByRole('heading', { name: 'Team' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Команда' })).toBeVisible()
   await page.waitForLoadState('networkidle')
   await shoot(page, testInfo, flow, 'team-new')
-  await page.getByRole('button', { name: /master too/ }).click()
-  await expect(page.getByRole('button', { name: /master too/ })).toHaveCount(0)
+  await page.getByRole('button', { name: /Я тоже мастер/ }).click()
+  await expect(page.getByRole('button', { name: /Я тоже мастер/ })).toHaveCount(
+    0,
+  )
   await page.waitForLoadState('networkidle')
   await shoot(page, testInfo, flow, 'team-self-master')
 
   await page.goto('/schedule')
-  await expect(page.getByRole('group', { name: 'Monday' })).toBeVisible()
+  await expect(page.getByRole('group', { name: 'Понедельник' })).toBeVisible()
   await page.waitForLoadState('networkidle')
   await shoot(page, testInfo, flow, 'schedule-master')
 
   // Hours: a weekday is switched on and saved.
-  await page.getByRole('group', { name: 'Monday' }).getByRole('switch').click()
+  await page
+    .getByRole('group', { name: 'Понедельник' })
+    .getByRole('switch')
+    .click()
   await shoot(page, testInfo, flow, 'schedule-monday-on')
-  const save = page.getByRole('button', { name: 'Save' }).first()
+  const save = page.getByRole('button', { name: 'Сохранить' }).first()
   await save.click()
   await expect(save).toBeDisabled()
   await shoot(page, testInfo, flow, 'schedule-saved')
