@@ -1122,3 +1122,74 @@ test("the times window is no longer than the back's limit of 31 days", async () 
     'GET /api/public/businesses/judo/slots?from=2026-11-23&to=2026-12-23',
   )
 })
+
+test('before the phone is confirmed the step says why it is needed and offers a call', async () => {
+  fakeApi({
+    [SESSION]: [200, { phone: null }],
+    [BUSINESS]: [200, { ...business, phone: '+66812345678' }],
+    [SLOTS]: [200, [slot(HOURS_ANNA)]],
+  })
+  await toContacts(HOURS_ANNA)
+
+  expect(await screen.findByText(/We need your phone to book you/)).toBeTruthy()
+  expect(screen.getByText('No Telegram? Call:')).toBeTruthy()
+  expect(screen.getByRole('link', { name: /Call/ })).toBeTruthy()
+})
+
+test('with a confirmed phone there is no phone hint, and no call offer', async () => {
+  fakeApi({
+    [BUSINESS]: [200, { ...business, phone: '+66812345678' }],
+    [SLOTS]: [200, [slot(HOURS_ANNA)]],
+  })
+  await toContacts(HOURS_ANNA)
+
+  await screen.findByText(PHONE_SHOWN)
+  expect(screen.queryByText(/We need your phone/)).toBeNull()
+  expect(screen.queryByText('No Telegram? Call:')).toBeNull()
+})
+
+test('a business with no phone or Telegram offers no call', async () => {
+  fakeApi({
+    [SESSION]: [200, { phone: null }],
+    [BUSINESS]: [200, business],
+    [SLOTS]: [200, [slot(HOURS_ANNA)]],
+  })
+  await toContacts(HOURS_ANNA)
+
+  await screen.findByText(/We need your phone to book you/)
+  expect(screen.queryByText('No Telegram? Call:')).toBeNull()
+})
+
+test('«Back» on the contacts step returns to the time step with the time kept', async () => {
+  fakeApi({
+    [BUSINESS]: [200, business],
+    [SLOTS]: [200, [slot(HOURS_ANNA)]],
+  })
+  await toContacts(HOURS_ANNA)
+  await screen.findByRole('heading', { name: 'Your details' })
+
+  fireEvent.click(screen.getByRole('button', { name: 'Back' }))
+
+  expect(
+    await screen.findByRole('heading', { name: 'When and with whom' }),
+  ).toBeTruthy()
+  const time = await screen.findByRole('radio', { name: '10:00' })
+  expect(time.getAttribute('aria-checked')).toBe('true')
+})
+
+test('«Back» on a contacts step opened by its address leaves it too', async () => {
+  fakeApi({
+    [BUSINESS]: [200, business],
+    [SLOTS]: [200, [slot(HOURS_ANNA)]],
+  })
+  const key = `${HOURS_ANNA}|2026-11-24T09:00:00.000Z|2026-11-24T10:00:00.000Z||`
+  renderApp(
+    `/book/judo?staff=${HOURS_ANNA}&day=2026-11-24&slot=${encodeURIComponent(key)}&contacts=true`,
+  )
+
+  fireEvent.click(await screen.findByRole('button', { name: 'Back' }))
+
+  expect(
+    await screen.findByRole('heading', { name: 'When and with whom' }),
+  ).toBeTruthy()
+})

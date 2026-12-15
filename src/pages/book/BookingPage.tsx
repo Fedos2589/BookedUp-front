@@ -109,6 +109,12 @@ export function BookingPage() {
   if (wanted) setChosen(wanted)
   const contacts =
     search.contacts && chosen?.id === search.slot ? chosen : undefined
+  // Back to the time step the client came from; opened by its address there
+  // is nothing behind, so the step replaces this one.
+  const leaveContacts = () => {
+    if (router.history.canGoBack()) router.history.back()
+    else void navigate({ search: { staff: search.staff }, replace: true })
+  }
 
   return (
     <main
@@ -128,14 +134,11 @@ export function BookingPage() {
           master={
             business.data.masters.find((m) => m.id === contacts.staffId)?.name
           }
+          onBack={leaveContacts}
           onTaken={() => {
             setTaken(true)
             void slots.refetch()
-            // Back to the time step the client came from; opened by its address
-            // there is nothing behind, so the step replaces this one.
-            if (router.history.canGoBack()) router.history.back()
-            else
-              void navigate({ search: { staff: search.staff }, replace: true })
+            leaveContacts()
           }}
           onBooked={(result) => {
             setBooked(result)

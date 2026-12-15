@@ -77,6 +77,8 @@
       "failed": "Couldn't confirm the phone. Try again.",
       "waiting": "Waiting for confirmation…"
     },
+    "phoneWhy": "We need your phone to book you. Confirm it in Telegram — once; then press “Book”.",
+    "noTelegramCall": "No Telegram? Call:",
     "confirmPhone": "Confirm phone in Telegram",
     "confirmPhoneTitle": "Confirm your phone",
     "notYourNumber": "Not your number?",
