@@ -10,6 +10,7 @@ import { Typography } from 'ted-ui/Typography'
 import { useInvitationLinkControllerSignUp } from '@/api/invitations/invitations'
 import { fieldErrorText } from '@/forms/fieldError'
 import { PasswordInput } from '@/forms/PasswordInput'
+import { currentLanguage } from '@/language'
 import authStyles from '@/pages/auth/AuthLayout.module.scss'
 import { AuthSwitch } from '@/pages/auth/AuthSwitch'
 import { useUnsavedInput } from '@/pwa/unsavedInput'
@@ -20,7 +21,7 @@ import { useOpenCabinet } from './useOpenCabinet'
 // A guest: makes an account and joins in one request. A registered email is
 // sent to sign in, which comes back here.
 export function SignUpToJoin({ token }: { token: string }) {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const openCabinet = useOpenCabinet()
   const form = useForm<JoinForm>({
     resolver: zodResolver(joinSchema),
@@ -58,7 +59,12 @@ export function SignUpToJoin({ token }: { token: string }) {
       <form
         className={authStyles.form}
         noValidate
-        onSubmit={form.handleSubmit((data) => signUp.mutate({ token, data }))}
+        onSubmit={form.handleSubmit((data) =>
+          signUp.mutate({
+            token,
+            data: { ...data, locale: currentLanguage(i18n.language) },
+          }),
+        )}
       >
         <Input
           label={t('auth.name')}

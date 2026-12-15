@@ -10,6 +10,7 @@ import {
 import { afterEach, expect, test, vi } from 'vitest'
 
 import { account, deferredAnswer, fakeApi } from '@/test/fakeApi'
+import i18n from '@/i18n'
 import { renderApp } from '@/test/renderApp'
 
 afterEach(() => {
@@ -144,8 +145,46 @@ test('a guest signs up through the link and lands in the business', async () => 
       name: 'Boris',
       email: 'boris@example.com',
       password: 'long enough pass',
+      locale: 'en',
     },
   })
+})
+
+test('a guest who joins on the Russian page asks for a Russian account', async () => {
+  await i18n.changeLanguage('ru')
+  try {
+    const api = fakeApi({
+      'GET /api/me': [401],
+      [PREVIEW]: [200, preview],
+      [`POST /api/invitations/${TOKEN}/sign-up`]: () => {
+        api.set('GET /api/me', [200, borisInJudoKids])
+        return [
+          201,
+          { user: boris.user, business: borisInJudoKids.businesses[0] },
+        ]
+      },
+    })
+    renderApp(`/invite/${TOKEN}`)
+    await screen.findByRole('heading', { name: 'Вступить в «Judo Kids»' })
+    fill('Ваше имя', 'Борис')
+    fill('Email', 'boris@example.com')
+    fill('Пароль', 'long enough pass')
+    fireEvent.click(
+      screen.getByRole('button', { name: 'Создать аккаунт и вступить' }),
+    )
+
+    await waitFor(() =>
+      expect(
+        api.calls.some(
+          (call) =>
+            call.route === `POST /api/invitations/${TOKEN}/sign-up` &&
+            (call.body as { locale?: string }).locale === 'ru',
+        ),
+      ).toBe(true),
+    )
+  } finally {
+    await i18n.changeLanguage('en')
+  }
 })
 
 test('a short password is caught before any request', async () => {

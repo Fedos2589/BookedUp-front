@@ -5,6 +5,7 @@ import { afterEach, expect, test, vi } from 'vitest'
 import { account, fakeApi } from '@/test/fakeApi'
 import { renderApp } from '@/test/renderApp'
 import { zoneNameIn } from '@/dates'
+import i18n from '@/i18n'
 import { browserTimeZone } from './timeZones'
 
 afterEach(() => {
@@ -63,6 +64,7 @@ test('an owner signs up in two steps and lands in the cabinet', async () => {
       name: 'Anna',
       email: 'anna@example.com',
       password: 'long enough',
+      locale: 'en',
       business: {
         name: 'Judo Kids',
         slug: 'judo-kids',
@@ -70,6 +72,36 @@ test('an owner signs up in two steps and lands in the cabinet', async () => {
       },
     },
   })
+})
+
+test('a sign-up made on the Russian page asks for a Russian account', async () => {
+  await i18n.changeLanguage('ru')
+  try {
+    const api = fakeApi({ 'GET /api/me': [401] })
+    api.set('POST /api/auth/sign-up', [201, signUpAnswer])
+    renderApp('/sign-up')
+    await screen.findByRole('heading', { name: 'Создайте аккаунт' })
+    fill('Ваше имя', 'Анна')
+    fill('Email', 'anna@example.com')
+    fill('Пароль', 'long enough')
+    click('Продолжить')
+    await screen.findByRole('heading', { name: 'Ваш бизнес' })
+    fill('Название бизнеса', 'Judo Kids')
+    api.set('GET /api/me', [200, account])
+    click('Создать аккаунт')
+
+    await waitFor(() =>
+      expect(
+        api.calls.some(
+          (call) =>
+            call.route === 'POST /api/auth/sign-up' &&
+            (call.body as { locale?: string }).locale === 'ru',
+        ),
+      ).toBe(true),
+    )
+  } finally {
+    await i18n.changeLanguage('en')
+  }
 })
 
 test('an address typed by hand is not replaced when the name changes', async () => {

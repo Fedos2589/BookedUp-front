@@ -19,6 +19,7 @@ import { Typography } from 'ted-ui/Typography'
 import { useSignUpControllerSignUp } from '@/api/auth/auth'
 import { zoneNameIn } from '@/dates'
 import { fieldErrorText } from '@/forms/fieldError'
+import { currentLanguage } from '@/language'
 import { PasswordInput } from '@/forms/PasswordInput'
 import { authErrorText } from '@/pages/auth/authErrorText'
 import { useUnsavedInput } from '@/pwa/unsavedInput'
@@ -150,6 +151,7 @@ export function SignUpPage() {
         name: values.name,
         email: values.email,
         password: values.password,
+        locale: currentLanguage(i18n.language),
         business: {
           name: values.businessName,
           slug: values.slug,
