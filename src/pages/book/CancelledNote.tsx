@@ -1,8 +1,7 @@
-import { Link } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
-import { ActionBar } from 'ted-ui/ActionBar'
-import { Button } from 'ted-ui/Button'
 import { Typography } from 'ted-ui/Typography'
+
+import { ToBookingPage } from './ToBookingPage'
 
 // Under a cancelled booking: what happened, and the way to book again.
 export function CancelledNote({ slug }: { slug: string }) {
@@ -12,21 +11,7 @@ export function CancelledNote({ slug }: { slug: string }) {
       <Typography variant="t2" component="p">
         {t('booking.cancelledNote')}
       </Typography>
-      <ActionBar flush>
-        <Button
-          variant="solid"
-          colorScheme="blue"
-          size="large"
-          fullWidth
-          nativeButton={false}
-          role="link"
-          render={
-            <Link to="/book/$businessSlug" params={{ businessSlug: slug }} />
-          }
-        >
-          {t('booking.bookAgain')}
-        </Button>
-      </ActionBar>
+      <ToBookingPage slug={slug} label={t('booking.bookAgain')} />
     </>
   )
 }

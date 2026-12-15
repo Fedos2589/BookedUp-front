@@ -27,6 +27,7 @@ import { MoveBooking } from './MoveBooking'
 import { movedToast } from './movedToast'
 import { NoSuchPage } from './NoSuchPage'
 import { OnlineBookingOff } from './OnlineBookingOff'
+import { ToBookingPage } from './ToBookingPage'
 import { useBusinessManifest } from './useBusinessManifest'
 import { useClientSession } from './useClientSession'
 
@@ -132,16 +133,7 @@ export function MyBookingPage() {
         <Typography variant="h3" component="h1">
           {t('booking.notMine')}
         </Typography>
-        <ActionBar flush>
-          <Button
-            href={`/book/${slug}`}
-            variant="solid"
-            colorScheme="blue"
-            fullWidth
-          >
-            {t('booking.toBooking')}
-          </Button>
-        </ActionBar>
+        <ToBookingPage slug={slug} label={t('booking.toBooking')} />
       </main>
     )
   }

@@ -1,5 +1,5 @@
 import { useQueryClient } from '@tanstack/react-query'
-import { getRouteApi, Link } from '@tanstack/react-router'
+import { getRouteApi } from '@tanstack/react-router'
 import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ActionBar } from 'ted-ui/ActionBar'
@@ -24,6 +24,7 @@ import { ManagedBooking } from './ManagedBooking'
 import { MoveBooking } from './MoveBooking'
 import { movedToast } from './movedToast'
 import { NotifyMe } from '@/pages/book/notify/NotifyMe'
+import { ToBookingPage } from './ToBookingPage'
 import { useBusinessManifest } from './useBusinessManifest'
 
 const route = getRouteApi('/book/$businessSlug/manage/$token')
@@ -80,19 +81,10 @@ export function ManagePage() {
         <Typography variant="t2" color="grey-500" component="p">
           {t('booking.badLinkHint')}
         </Typography>
-        <ActionBar flush>
-          <Button
-            variant="solid"
-            colorScheme="blue"
-            size="large"
-            fullWidth
-            nativeButton={false}
-            role="link"
-            render={<Link to="/book/$businessSlug" params={{ businessSlug }} />}
-          >
-            {t('booking.openBookingPage')}
-          </Button>
-        </ActionBar>
+        <ToBookingPage
+          slug={businessSlug}
+          label={t('booking.openBookingPage')}
+        />
       </main>
     )
   }
