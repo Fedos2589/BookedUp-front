@@ -939,6 +939,28 @@ test('without a session the phone is confirmed in Telegram, then one tap books; 
   )
 })
 
+test('«Cancel» while waiting for Telegram returns to the form with the name kept', async () => {
+  fakeApi({
+    [SESSION]: [200, { phone: null }],
+    [BUSINESS]: [200, business],
+    [SLOTS]: [200, [slot(HOURS_ANNA)]],
+    [LOGIN]: [201, { url: 'https://t.me/bot?start=abc' }],
+    [LOGIN_STATUS]: [200, { status: 'pending' }],
+  })
+  await toContacts(HOURS_ANNA)
+  await screen.findByRole('heading', { name: 'Your details' })
+  typeInto('Name', 'Ira')
+
+  fireEvent.click(await confirmButton())
+  fireEvent.click(await screen.findByRole('button', { name: 'Cancel' }))
+
+  expect(
+    await screen.findByRole('button', { name: 'Confirm phone in Telegram' }),
+  ).toBeTruthy()
+  expect(screen.queryByText('Waiting for confirmation…')).toBeNull()
+  expect((screen.getByLabelText('Name') as HTMLInputElement).value).toBe('Ira')
+})
+
 test('"Not your number?" signs the client out and asks to confirm again', async () => {
   const api: ReturnType<typeof fakeApi> = fakeApi({
     [BUSINESS]: [200, business],

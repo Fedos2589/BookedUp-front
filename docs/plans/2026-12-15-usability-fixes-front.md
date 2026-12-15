@@ -136,7 +136,7 @@ Read: skill `front-pwa` (ActionBar).
 **Check:** `npm test`; at 390 px no horizontal scroll (`npm run test:e2e` if the step's layout changed).
 Commit `fix(book): the contacts step says why it asks for a phone`.
 
-### - [ ] A6: waiting for Telegram — steps, the code explained, a way back, nothing jumps
+### - [x] A6: waiting for Telegram — steps, the code explained, a way back, nothing jumps
 
 `book:04.1, 04.2` (blocks), `04.3, 04.4, 04.5`, `manage:08.1, 08.2`.
 
@@ -157,6 +157,10 @@ locales.
 - Test first: steps and code text visible; «Отмена» returns to the form, name kept.
 
 **Check:** `npm test`. Commit `fix(book): waiting for Telegram says what to do and can be left`.
+
+**Done, except** `manage:08.1` (code on the tap): the bot link comes in the same answer as the code, and the `href` must
+be there before the tap (iOS blocks `window.open` after an answer), so the login still starts on opening. Needs a back
+change (link without a login) — not done here.
 
 ### - [ ] A7: the phone is confirmed — say it; «not my number» asks first
 

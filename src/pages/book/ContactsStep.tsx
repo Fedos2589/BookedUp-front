@@ -187,7 +187,11 @@ export function ContactsStep({
         </Typography>
       )}
       {!signedIn && confirming && (
-        <ConfirmPhone onConfirmed={confirmed} contacts={businessContacts} />
+        <ConfirmPhone
+          onConfirmed={confirmed}
+          contacts={businessContacts}
+          onCancel={() => setConfirming(false)}
+        />
       )}
       {!signedIn && !confirming && !session.isLoading && (
         <Typography variant="t3" color="grey-500" component="p">

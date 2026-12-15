@@ -101,6 +101,9 @@ export function MyBookingPage() {
             <Typography variant="h3" component="h2">
               {t('booking.confirmPhoneTitle')}
             </Typography>
+            <Typography variant="t3" color="grey-500" component="p">
+              {t('booking.confirmPhoneReason')}
+            </Typography>
             <ConfirmPhone
               contacts={business.data}
               onConfirmed={async () => {

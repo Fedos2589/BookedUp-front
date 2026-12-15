@@ -167,6 +167,9 @@ test('without a session the phone is confirmed first and nothing is asked about 
   renderApp('/book/judo/my/b1')
 
   expect(
+    await screen.findByText('Confirm your phone to see your booking'),
+  ).toBeTruthy()
+  expect(
     await screen.findByRole('heading', { name: 'Confirm your phone' }),
   ).toBeTruthy()
   expect(
