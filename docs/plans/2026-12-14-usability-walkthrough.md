@@ -147,7 +147,7 @@ Warm-up on a short flow, to shake out the tool before the long ones.
 **Check:** spec passes on both projects; findings complete. Commit
 `docs(usability): owner onboarding walkthrough`.
 
-### - [ ] U5: owner — schedule and the first booking (flow 1, part 2)
+### - [x] U5: owner — schedule and the first booking (flow 1, part 2)
 
 **Files:** `walkthrough/firstBooking.spec.ts`, `docs/usability/first-booking.md`.
 
@@ -157,7 +157,7 @@ Warm-up on a short flow, to shake out the tool before the long ones.
 **Check:** spec passes on both projects; findings complete. Commit
 `docs(usability): schedule and first booking walkthrough`.
 
-### - [ ] U6: team — invite and accept (flow 2)
+### - [x] U6: team — invite and accept (flow 2)
 
 **Files:** `walkthrough/team.spec.ts`, `docs/usability/team.md`.
 
@@ -168,7 +168,7 @@ Warm-up on a short flow, to shake out the tool before the long ones.
 **Check:** spec passes (phone + desk for the owner part, phone for the invitee); findings complete.
 Commit `docs(usability): team walkthrough`.
 
-### - [ ] U7: daily work and notifications (flow 3 + rest of flow 5)
+### - [x] U7: daily work and notifications (flow 3 + rest of flow 5)
 
 **Files:** `walkthrough/daily.spec.ts`, `docs/usability/daily.md`.
 
