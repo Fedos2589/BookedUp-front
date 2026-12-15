@@ -73,6 +73,11 @@ test('the business contacts are under the booking', async () => {
 
   const call = await screen.findByRole('link', { name: /Call/ })
   expect(call.getAttribute('href')).toBe('tel:+79994067567')
+  // One main action per page: «Change time» is the only solid blue button.
+  const solidBlue = Array.from(document.querySelectorAll('a, button')).filter(
+    (el) => /solid/.test(el.className) && /blue/.test(el.className),
+  )
+  expect(solidBlue.map((el) => el.textContent)).toEqual(['Change time'])
 })
 
 test('an unknown link says it does not work', async () => {

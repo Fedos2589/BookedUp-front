@@ -18,7 +18,7 @@ export function OnlineBookingOff({ contacts }: { contacts?: Contacts }) {
         hasContacts(contacts) ? 'booking.offTextContacts' : 'booking.offText',
       )}
     >
-      <ContactLinks contacts={contacts} />
+      <ContactLinks contacts={contacts} primary />
     </EmptyState>
   )
 }
