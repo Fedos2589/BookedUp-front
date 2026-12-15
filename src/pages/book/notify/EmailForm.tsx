@@ -74,7 +74,7 @@ export function EmailForm({
         errorText={fieldErrorText(t, errors.email)}
         {...form.register('email')}
       />
-      <div className={styles.emailActions}>
+      <div className={styles.actions}>
         <Button
           type="submit"
           variant="solid"
