@@ -82,19 +82,19 @@ export function GroupCard({
           {
             key: 'edit',
             label: t('schedule.groups.editShort'),
-            icon: <RiEditLine size={18} aria-hidden />,
+            icon: RiEditLine,
             onSelect: onEdit,
           },
           {
             key: 'dates',
             label: t('schedule.groups.datesShort'),
-            icon: <RiCalendarLine size={18} aria-hidden />,
+            icon: RiCalendarLine,
             onSelect: onDates,
           },
           {
             key: 'delete',
             label: t('schedule.groups.deleteShort'),
-            icon: <RiDeleteBinLine size={18} aria-hidden />,
+            icon: RiDeleteBinLine,
             danger: true,
             onSelect: onDelete,
           },

@@ -96,7 +96,7 @@ export function OneOffSessions({ staffId }: { staffId: string }) {
                 {
                   key: 'delete',
                   label: t('schedule.groups.deleteShort'),
-                  icon: <RiDeleteBinLine size={18} aria-hidden />,
+                  icon: RiDeleteBinLine,
                   danger: true,
                   onSelect: () => {
                     remove.reset()
