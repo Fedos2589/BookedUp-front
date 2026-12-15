@@ -87,6 +87,10 @@
     "confirmPhoneReason": "Подтвердите телефон, чтобы увидеть свою запись",
     "confirmPhoneTitle": "Подтвердите телефон",
     "notYourNumber": "Не ваш номер?",
+    "phoneConfirmed": "Телефон подтверждён",
+    "signOutTitle": "Выйти из этого номера?",
+    "signOutText": "Подтверждать придётся заново.",
+    "signOut": "Выйти",
     "bookedOn": "Запись на номер {{phone}}",
     "signOutFailed": "Не удалось сбросить номер. Попробуйте ещё раз."
   },

@@ -87,6 +87,10 @@
     "confirmPhoneReason": "Confirm your phone to see your booking",
     "confirmPhoneTitle": "Confirm your phone",
     "notYourNumber": "Not your number?",
+    "phoneConfirmed": "Phone confirmed",
+    "signOutTitle": "Sign out of this number?",
+    "signOutText": "You will have to confirm again.",
+    "signOut": "Sign out",
     "bookedOn": "Booked on {{phone}}",
     "signOutFailed": "Couldn't sign out. Try again."
   },

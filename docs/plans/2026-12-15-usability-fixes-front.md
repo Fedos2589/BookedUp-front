@@ -162,7 +162,7 @@ locales.
 be there before the tap (iOS blocks `window.open` after an answer), so the login still starts on opening. Needs a back
 change (link without a login) — not done here.
 
-### - [ ] A7: the phone is confirmed — say it; «not my number» asks first
+### - [x] A7: the phone is confirmed — say it; «not my number» asks first
 
 `book:05.1, 05.2`.
 
