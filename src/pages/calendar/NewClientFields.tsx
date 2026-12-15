@@ -1,13 +1,13 @@
 import type { CountryCode } from 'libphonenumber-js'
-import { useId, useState } from 'react'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from 'ted-ui/Button'
 import { Input } from 'ted-ui/Input'
 import { PhoneNumberField } from 'ted-ui/PhoneNumberField/PhoneNumberField'
 import { Radio } from 'ted-ui/Radio/Radio'
-import { RadioGroup } from 'ted-ui/RadioGroup/RadioGroup'
 import { Typography } from 'ted-ui/Typography'
 
+import { RadioFieldset } from '@/forms/RadioFieldset'
 import { clientPhone } from './newBooking'
 import styles from './Calendar.module.scss'
 
@@ -44,7 +44,6 @@ export function NewClientFields({
   onChoice: (choice: string) => void
 }) {
   const { t } = useTranslation()
-  const legendId = useId()
   const known = !!account && account.length > 0
   // A number half typed is not an error yet: it is called one once left.
   const [left, setLeft] = useState(false)
@@ -57,6 +56,7 @@ export function NewClientFields({
         <PhoneNumberField
           label={t('calendar.new.phone')}
           colorScheme="white"
+          size="medium"
           country={country}
           nationalNumber={phone}
           onCountryChange={onCountry}
@@ -81,21 +81,16 @@ export function NewClientFields({
         </div>
       )}
       {known && (
-        <fieldset className={styles.pickerGroup}>
-          <Typography variant="t3" component="legend" id={legendId}>
-            {t('calendar.picker.account')}
-          </Typography>
-          <RadioGroup
-            aria-labelledby={legendId}
-            value={choice ?? ''}
-            onValueChange={(value) => onChoice(String(value))}
-          >
-            {account.map((person) => (
-              <Radio key={person.id} value={person.id} label={person.name} />
-            ))}
-            <Radio value="new" label={t('calendar.picker.newPerson')} />
-          </RadioGroup>
-        </fieldset>
+        <RadioFieldset
+          legend={t('calendar.picker.account')}
+          value={choice ?? ''}
+          onValueChange={onChoice}
+        >
+          {account.map((person) => (
+            <Radio key={person.id} value={person.id} label={person.name} />
+          ))}
+          <Radio value="new" label={t('calendar.picker.newPerson')} />
+        </RadioFieldset>
       )}
       {asksName && (
         <Input
