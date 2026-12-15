@@ -1,3 +1,4 @@
+import { RiDeleteBinLine } from '@remixicon/react'
 import { useQueryClient } from '@tanstack/react-query'
 import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -95,6 +96,7 @@ export function OneOffSessions({ staffId }: { staffId: string }) {
                 {
                   key: 'delete',
                   label: t('schedule.groups.deleteShort'),
+                  icon: <RiDeleteBinLine size={18} aria-hidden />,
                   danger: true,
                   onSelect: () => {
                     remove.reset()

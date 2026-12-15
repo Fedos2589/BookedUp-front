@@ -1,3 +1,4 @@
+import { RiUserSettingsLine, RiUserUnfollowLine } from '@remixicon/react'
 import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from 'ted-ui/Button'
@@ -202,6 +203,7 @@ export function TeamList({
                           .map((role) => ({
                             key: role,
                             label: t(`team.members.makeRole.${role}`),
+                            icon: <RiUserSettingsLine size={18} aria-hidden />,
                             onSelect: () => {
                               resetErrors()
                               changeRole.mutate({
@@ -214,6 +216,7 @@ export function TeamList({
                         {
                           key: 'remove',
                           label: t('team.members.remove'),
+                          icon: <RiUserUnfollowLine size={18} aria-hidden />,
                           danger: true,
                           onSelect: () => {
                             resetErrors()

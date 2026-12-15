@@ -1,3 +1,4 @@
+import { RiCalendarLine, RiDeleteBinLine, RiEditLine } from '@remixicon/react'
 import { type RefObject, useLayoutEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from 'ted-ui/Button'
@@ -81,16 +82,19 @@ export function GroupCard({
           {
             key: 'edit',
             label: t('schedule.groups.editShort'),
+            icon: <RiEditLine size={18} aria-hidden />,
             onSelect: onEdit,
           },
           {
             key: 'dates',
             label: t('schedule.groups.datesShort'),
+            icon: <RiCalendarLine size={18} aria-hidden />,
             onSelect: onDates,
           },
           {
             key: 'delete',
             label: t('schedule.groups.deleteShort'),
+            icon: <RiDeleteBinLine size={18} aria-hidden />,
             danger: true,
             onSelect: onDelete,
           },
