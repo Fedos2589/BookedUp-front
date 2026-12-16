@@ -8,7 +8,7 @@ import {
 } from '@testing-library/react'
 import { afterEach, expect, test, vi } from 'vitest'
 
-import { account, fakeApi } from '@/test/fakeApi'
+import { account, deferredAnswer, fakeApi } from '@/test/fakeApi'
 import { renderApp } from '@/test/renderApp'
 
 afterEach(() => {
@@ -372,4 +372,79 @@ test('a master with no hours of their own gets one card to the schedule', async 
       .getByRole('link', { name: 'Turn on working days' })
       .getAttribute('href'),
   ).toBe('/schedule')
+})
+
+test('step «send the link» leads to the settings, where the link is', async () => {
+  serve({
+    'GET /api/me': [200, account],
+    [staffUrl]: [200, []],
+    [listUrl]: [200, []],
+    [slotsUrl]: [200, []],
+  })
+  open()
+
+  const send = await screen.findByRole('link', {
+    name: 'Send the link to clients',
+  })
+  expect(send.getAttribute('href')).toBe('/settings')
+})
+
+test('nobody books online: the steps are not shown, the link card stays', async () => {
+  serve({
+    'GET /api/me': [200, account],
+    [staffUrl]: [200, [vera]],
+    [listUrl]: [200, []],
+    [publicUrl]: [200, { ...publicBusiness, clientSignIn: false }],
+  })
+  open()
+
+  await screen.findByRole('heading', { name: 'Your booking page' })
+  expect(stepsList()).toBeNull()
+})
+
+test('nobody books online: a master with hours is not told to turn them on', async () => {
+  serve({
+    'GET /api/me': [200, asMaster],
+    [staffUrl]: [200, [vera]],
+    [listUrl]: [200, []],
+    [publicUrl]: [200, { ...publicBusiness, clientSignIn: false }],
+  })
+  open()
+
+  await screen.findByRole('heading', { name: 'No bookings today' })
+  expect(
+    screen.queryByText(
+      'Clients can’t book until you turn on your working days',
+    ),
+  ).toBeNull()
+})
+
+test('every time taken is still a business with hours', async () => {
+  serve({
+    'GET /api/me': [200, account],
+    [staffUrl]: [200, [vera]],
+    [listUrl]: [200, []],
+    [slotsUrl]: [200, [{ ...freeSlot(vera.id), full: true }]],
+  })
+  open()
+
+  await screen.findByRole('heading', { name: 'Your booking page' })
+  expect(stepsList()).toBeNull()
+})
+
+test('while the business is loading, no steps flash', async () => {
+  const later = deferredAnswer()
+  serve({
+    'GET /api/me': [200, account],
+    [staffUrl]: [200, [vera]],
+    [listUrl]: [200, []],
+    [publicUrl]: later.answer,
+    [slotsUrl]: [200, []],
+  })
+  open()
+
+  await screen.findByRole('heading', { name: 'No bookings today' })
+  expect(stepsList()).toBeNull()
+  later.send([200, publicBusiness])
+  await screen.findByRole('list', { name: 'Before clients can book' })
 })

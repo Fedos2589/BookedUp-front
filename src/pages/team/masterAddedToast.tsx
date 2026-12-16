@@ -3,9 +3,13 @@ import { Button } from 'ted-ui/Button'
 import { toast } from 'ted-ui/Toast/Toast'
 
 // A master exists, but clients can't book until the hours are on: say so, and
-// link to them. The toast lives outside the router, so the link navigates by
-// the function it is given; it stays an <a href> for the browser.
-export function masterAddedToast(t: TFunction, goToSchedule: () => void) {
+// link to that master's hours. The toast lives outside the router, so the link
+// navigates by the function it is given; it stays an <a href> for the browser.
+export function masterAddedToast(
+  t: TFunction,
+  staffId: string,
+  goToSchedule: () => void,
+) {
   toast(
     <span>
       {t('team.masterAdded')}{' '}
@@ -13,7 +17,7 @@ export function masterAddedToast(t: TFunction, goToSchedule: () => void) {
         variant="ghost"
         colorScheme="white"
         size="small"
-        href="/schedule"
+        href={`/schedule?staffId=${staffId}`}
         onClick={(event) => {
           event.preventDefault()
           goToSchedule()

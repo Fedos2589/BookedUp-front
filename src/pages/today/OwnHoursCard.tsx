@@ -12,7 +12,7 @@ export function OwnHoursCard() {
     <section className={styles.card}>
       <Typography variant="t1">{t('today.setup.ownHours')}</Typography>
       <Button
-        variant="solid"
+        variant="ghost"
         colorScheme="blue"
         nativeButton={false}
         render={<Link to="/schedule" />}

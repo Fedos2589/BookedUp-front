@@ -12,6 +12,7 @@ import {
   getStaffScheduleControllerWeeklyQueryKey,
   useStaffScheduleControllerReplaceWeekly,
 } from '@/api/schedule/schedule'
+import { getPublicBookingControllerSlotsQueryKey } from '@/api/public-booking/public-booking'
 import { useCurrentBusiness } from '@/business/currentBusiness'
 import { useUnsavedInput } from '@/pwa/unsavedInput'
 import styles from '@/pages/schedule/Schedule.module.scss'
@@ -38,7 +39,7 @@ export function WeekForm({
   windows: readonly WindowDto[]
 }) {
   const { t } = useTranslation()
-  const { id: businessId } = useCurrentBusiness()
+  const { id: businessId, slug } = useCurrentBusiness()
   const queryClient = useQueryClient()
   const form = useForm<Week>({
     resolver: zodResolver(weekSchema),
@@ -64,6 +65,10 @@ export function WeekForm({
           )
           form.reset(fromWindows(answer.windows))
           toast(t('schedule.hours.saved'))
+          // «Today» reads the booking page's times: they changed.
+          void queryClient.invalidateQueries({
+            queryKey: getPublicBookingControllerSlotsQueryKey(slug),
+          })
         },
       },
     )
@@ -94,11 +99,17 @@ export function WeekForm({
               type="button"
               variant="solid"
               colorScheme="outline"
-              onClick={() =>
+              onClick={() => {
                 form.setValue('days', workingWeek(form.getValues()).days, {
                   shouldDirty: true,
                 })
-              }
+                // This button goes away now; focus moves to the first time.
+                requestAnimationFrame(() =>
+                  formRef.current
+                    ?.querySelector<HTMLElement>('input[type="time"]')
+                    ?.focus(),
+                )
+              }}
             >
               {t('schedule.hours.fillWeek')}
             </Button>

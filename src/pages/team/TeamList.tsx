@@ -64,8 +64,16 @@ export function TeamList({
   const addSchedule = useStaffControllerCreate({
     mutation: {
       onSettled: reload,
-      onSuccess: () =>
-        masterAddedToast(t, () => void navigate({ to: '/schedule' })),
+      onSuccess: (created) =>
+        masterAddedToast(
+          t,
+          created.id,
+          () =>
+            void navigate({
+              to: '/schedule',
+              search: { staffId: created.id },
+            }),
+        ),
     },
   })
   const revoke = useInvitationsControllerRevoke({

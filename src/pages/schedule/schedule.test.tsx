@@ -122,6 +122,37 @@ test('the owner without a schedule is led to the team to add a master', async ()
   expect(add.getAttribute('href')).toBe('/team')
 })
 
+test('the address can name the master whose schedule opens', async () => {
+  fakeApi({
+    'GET /api/me': [200, account],
+    [`GET ${api('/members')}`]: [200, members],
+    [`GET ${api('/staff')}`]: [200, [vera, petr]],
+    [`GET ${api(weeklyRoute(petr.id))}`]: [200, { windows: [] }],
+  })
+  renderApp(`/schedule?staffId=${petr.id}`)
+
+  expect(
+    await screen.findByRole('combobox', { name: 'Master' }),
+  ).toHaveProperty('value', 'Petr')
+})
+
+test('the one-tap week hands focus to the first time', async () => {
+  fakeApi({
+    'GET /api/me': [200, asMaster],
+    [`GET ${api('/staff')}`]: [200, [vera]],
+    [`GET ${api(weeklyRoute(vera.id))}`]: [200, { windows: [] }],
+  })
+  renderApp('/schedule')
+
+  fireEvent.click(
+    await screen.findByRole('button', { name: 'Mon–Fri, 9:00–18:00' }),
+  )
+
+  await waitFor(() =>
+    expect(document.activeElement).toBe(screen.getByLabelText('Monday: from')),
+  )
+})
+
 test('a failed mode change does not follow to another master', async () => {
   fakeApi({
     'GET /api/me': [200, account],

@@ -1,3 +1,4 @@
+import { useId } from 'react'
 import { useTranslation } from 'react-i18next'
 import { RiCheckLine } from '@remixicon/react'
 import { Link } from '@tanstack/react-router'
@@ -6,8 +7,7 @@ import { Typography } from 'ted-ui/Typography'
 
 import styles from './SetupSteps.module.scss'
 
-// What is left before clients can book, in the order to do it. The last step
-// (send the link) is only a pointer: the link itself comes back with the free time.
+// What is left before clients can book, in the order to do it.
 export function SetupSteps({
   hasMaster,
   hasPhone,
@@ -16,17 +16,20 @@ export function SetupSteps({
   hasPhone: boolean
 }) {
   const { t } = useTranslation()
+  const titleId = useId()
   const steps = [
     { key: 'master', to: '/team', done: hasMaster },
     { key: 'days', to: '/schedule', done: false },
     { key: 'phone', to: '/settings', done: hasPhone },
+    // The link itself is on the settings page; it comes back here with the time.
+    { key: 'send', to: '/settings', done: false },
   ] as const
   return (
     <section className={styles.card}>
-      <Typography variant="h5" component="h2" id="setup-title">
+      <Typography variant="h5" component="h2" id={titleId}>
         {t('today.setup.title')}
       </Typography>
-      <ol className={styles.list} aria-labelledby="setup-title">
+      <ol className={styles.list} aria-labelledby={titleId}>
         {steps.map(({ key, to, done }) => (
           <li key={key} className={styles.step}>
             {done && (
@@ -46,11 +49,6 @@ export function SetupSteps({
             </Button>
           </li>
         ))}
-        <li className={styles.step}>
-          <Typography variant="t2" color="grey-400">
-            {t('today.setup.send')}
-          </Typography>
-        </li>
       </ol>
     </section>
   )

@@ -163,13 +163,13 @@ const menuItem = async (person: string, name: string) => {
 }
 
 // After a master is added the way on is named: a toast with a link to the hours.
-const expectsHoursNext = async () => {
+const expectsHoursNext = async (staffId: string) => {
   expect(await screen.findByText('Done. Now turn on working days')).toBeTruthy()
   expect(
     screen
       .getByRole('link', { name: 'Turn on working days' })
       .getAttribute('href'),
-  ).toBe('/schedule')
+  ).toBe(`/schedule?staffId=${staffId}`)
 }
 
 const buttonsIn = (row: HTMLElement) =>
@@ -499,7 +499,7 @@ test('a master without an account is added by name', async () => {
 
   expect(await screen.findByText('Ivan')).toBeTruthy()
   await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
-  await expectsHoursNext()
+  await expectsHoursNext('00000000-0000-4000-8000-000000000024')
   expect(fake.calls.filter((call) => call.route.startsWith('POST'))).toEqual([
     { route: `POST ${api('/staff')}`, body: { name: 'Ivan' } },
   ])
@@ -583,7 +583,7 @@ test('a member without a schedule gets one under their name', async () => {
   await waitFor(() =>
     expect(rowOf('Boris').textContent).toMatch(/Takes clients/),
   )
-  await expectsHoursNext()
+  await expectsHoursNext('00000000-0000-4000-8000-000000000025')
   expect(fake.calls).toContainEqual({
     route: `POST ${api('/staff')}`,
     body: { name: 'Boris', userId: admin.userId },

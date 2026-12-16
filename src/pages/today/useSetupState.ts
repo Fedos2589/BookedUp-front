@@ -10,26 +10,29 @@ export type SetupState =
   | { kind: 'steps'; hasMaster: boolean; hasPhone: boolean }
   | { kind: 'ownHours' }
 
-const free = (slots: Slot[], staffId?: string) =>
-  slots.some((s) => !s.full && (staffId === undefined || s.staffId === staffId))
+// A time that exists means hours are on, even when every place of it is taken.
+const has = (slots: Slot[], staffId?: string) =>
+  slots.some((s) => staffId === undefined || s.staffId === staffId)
 
 // Where the business stands before clients can book: the owner's list of what is
-// left (no free time in the booking window), a master's own empty hours, or
-// nothing to say. The free time is the one the public page offers.
+// left (no time in the booking window), a master's own empty hours, or nothing
+// to say. The times are the ones the public page offers; when they can't tell
+// (nobody books online, or a read failed) the answer is «ready», not «not set up».
 export function useSetupState(
   business: { slug: string; phone: string | null },
-  staff: Staff[] | undefined,
+  staff: { data?: Staff[]; isError: boolean },
   userId: string,
   manages: boolean,
 ): SetupState {
-  const { slots } = useBookingData(business.slug)
-  if (!staff || slots.isLoading) return { kind: 'unknown' }
-  // A failed read must not tell the owner the business is not ready.
-  if (slots.isError) return { kind: 'ready' }
+  const { business: pub, slots } = useBookingData(business.slug)
+  if (pub.isError || slots.isError || staff.isError) return { kind: 'ready' }
+  if (!staff.data || pub.isPending || slots.isLoading)
+    return { kind: 'unknown' }
+  if (!pub.data.clientSignIn) return { kind: 'ready' }
   const times = slots.data ?? []
-  const active = staff.filter((s) => !s.archived)
+  const active = staff.data.filter((s) => !s.archived)
   if (manages) {
-    return free(times)
+    return has(times)
       ? { kind: 'ready' }
       : {
           kind: 'steps',
@@ -38,5 +41,5 @@ export function useSetupState(
         }
   }
   const own = active.find((s) => s.userId === userId)
-  return own && !free(times, own.id) ? { kind: 'ownHours' } : { kind: 'ready' }
+  return own && !has(times, own.id) ? { kind: 'ownHours' } : { kind: 'ready' }
 }

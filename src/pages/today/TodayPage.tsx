@@ -33,7 +33,7 @@ export function TodayPage() {
   // The calendar has no dialog without a master to book with.
   const canBook =
     mastersOf(staff.data ?? [], business.role, account.user.id).length > 0
-  const setup = useSetupState(business, staff.data, account.user.id, manages)
+  const setup = useSetupState(business, staff, account.user.id, manages)
 
   return (
     <main className={styles.page}>

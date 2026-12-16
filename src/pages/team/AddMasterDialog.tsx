@@ -90,9 +90,17 @@ export function AddMasterDialog({
           add.mutate(
             { businessId: business.id, data },
             {
-              onSuccess: () => {
+              onSuccess: (created) => {
                 close()
-                masterAddedToast(t, () => void navigate({ to: '/schedule' }))
+                masterAddedToast(
+                  t,
+                  created.id,
+                  () =>
+                    void navigate({
+                      to: '/schedule',
+                      search: { staffId: created.id },
+                    }),
+                )
               },
             },
           ),

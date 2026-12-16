@@ -10,6 +10,7 @@ import {
 import { redirectIfSignedIn, requireAccount } from '@/auth/session'
 import { bookingSearchOf } from '@/pages/book/bookingSearch'
 import { calendarSearchOf } from '@/pages/calendar/calendarSearch'
+import { scheduleSearchOf } from '@/pages/schedule/scheduleSearch'
 import { clientsSearchOf } from '@/pages/clients/clientsSearch'
 import { emailOf } from '@/pages/auth/emailSearch'
 import { resetTokenOf } from '@/pages/auth/resetToken'
@@ -86,6 +87,7 @@ const teamRoute = createRoute({
 const scheduleRoute = createRoute({
   getParentRoute: () => cabinetRoute,
   path: '/schedule',
+  validateSearch: scheduleSearchOf,
   component: lazyRouteComponent(
     () => import('@/pages/schedule/SchedulePage'),
     'SchedulePage',
