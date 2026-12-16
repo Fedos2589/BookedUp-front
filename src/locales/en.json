@@ -103,6 +103,8 @@
   "notify": {
     "title": "Get a reminder",
     "telegram": "Telegram",
+    "telegramHint": "The bot opens: tap «Start»",
+    "saved": "Saved",
     "openTelegram": "Open Telegram",
     "whatsapp": "WhatsApp to {{phone}}",
     "whatsappPlain": "WhatsApp",
@@ -141,7 +143,7 @@
       "title": "Reset your password",
       "intro": "Enter the email of your account and we'll send a link to set a new password.",
       "submit": "Send link",
-      "sent": "If an account with {{email}} exists, we sent a link to it. It works for one hour. No letter? Check spam, or try again in a minute.",
+      "sent": "Open the letter from BookedUp at <b>{{email}}</b>. If there is no such account, nothing was sent. The link works for one hour. No letter? Check spam, or try again in a minute.",
       "sendAgain": "Send again",
       "sendAgainIn": "Send again ({{seconds}} s)",
       "backToSignIn": "Back to sign-in"
@@ -214,7 +216,7 @@
     "channels": "Where to reach me",
     "about": "What to tell me about",
     "allOnline": "Every online booking of this business",
-    "allOnlineHint": "Otherwise only your own bookings",
+    "allOnlineHint": "Otherwise only bookings with you that clients made themselves",
     "otherDevices_one": "Also on {{count}} other device",
     "otherDevices_other": "Also on {{count}} other devices"
   },
@@ -395,6 +397,7 @@
     "signedInAs": "Signed in as {{email}}",
     "conflict": "Couldn't join: you may already be in this team, or the schedule offered to you is taken. Ask for a new invitation.",
     "gone": "This invitation no longer works. Ask for a new one.",
+    "openCabinet": "Open the cabinet",
     "goneTitle": "This invitation no longer works",
     "goneText": "It was used, cancelled or has expired. Ask the person who invited you for a new link.",
     "loadFailed": "Couldn't load the invitation"

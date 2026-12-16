@@ -1,7 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useQueryClient } from '@tanstack/react-query'
 import { getRouteApi, Link, useNavigate } from '@tanstack/react-router'
-import type { TFunction } from 'i18next'
 import { useForm, useWatch } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { ActionBar } from 'ted-ui/ActionBar'
@@ -32,11 +31,9 @@ type SignInForm = z.infer<typeof signInSchema>
 
 const route = getRouteApi('/sign-in')
 
-function signInErrorText(t: TFunction, error: unknown) {
-  if (error instanceof ApiError && error.status === 401)
-    return t('auth.signIn.invalidCredentials')
-  return authErrorText(t, error)
-}
+// The back does not say which of the two is wrong: both fields are marked.
+const isWrongLogin = (error: unknown) =>
+  error instanceof ApiError && error.status === 401
 
 export function SignInPage() {
   const { t } = useTranslation()
@@ -49,6 +46,11 @@ export function SignInPage() {
   })
   const signIn = useSessionControllerSignIn({
     mutation: {
+      // Both fields are marked: the next try starts with the password.
+      onError: (error) => {
+        if (isWrongLogin(error))
+          form.setFocus('password', { shouldSelect: true })
+      },
       // The answer is what GET /me would give: cache it, the cabinet needs no refetch.
       onSuccess: async (account) => {
         queryClient.setQueryData(meQueryKey(), account)
@@ -60,6 +62,7 @@ export function SignInPage() {
   })
   const typedEmail = useWatch({ control: form.control, name: 'email' })
   const { errors } = form.formState
+  const wrongLogin = signIn.isError && isWrongLogin(signIn.error)
   // Typed input holds back a new app version's reload (src/pwa).
   useUnsavedInput(form.formState.isDirty)
 
@@ -73,14 +76,18 @@ export function SignInPage() {
       <form
         className={authStyles.form}
         noValidate
-        onSubmit={form.handleSubmit((data) => signIn.mutate({ data }))}
+        onSubmit={form.handleSubmit(
+          (data) => signIn.mutate({ data }),
+          // A form that does not pass is a new problem: the old 401 is not about it.
+          () => signIn.reset(),
+        )}
       >
         <Input
           label={t('auth.email')}
           type="email"
           autoComplete="email"
           fullWidth
-          error={!!errors.email}
+          error={!!errors.email || wrongLogin}
           errorText={fieldErrorText(t, errors.email)}
           {...form.register('email')}
         />
@@ -88,8 +95,11 @@ export function SignInPage() {
           label={t('auth.password')}
           autoComplete="current-password"
           fullWidth
-          error={!!errors.password}
-          errorText={fieldErrorText(t, errors.password)}
+          error={!!errors.password || wrongLogin}
+          errorText={
+            fieldErrorText(t, errors.password) ??
+            (wrongLogin ? t('auth.signIn.invalidCredentials') : undefined)
+          }
           {...form.register('password')}
         />
         <div className={authStyles.forgot}>
@@ -109,9 +119,9 @@ export function SignInPage() {
             {t('auth.signIn.forgot')}
           </Button>
         </div>
-        {signIn.isError && (
+        {signIn.isError && !wrongLogin && (
           <Typography variant="t4" color="red-300" role="alert">
-            {signInErrorText(t, signIn.error)}
+            {authErrorText(t, signIn.error)}
           </Typography>
         )}
         <ActionBar className={authStyles.actions}>

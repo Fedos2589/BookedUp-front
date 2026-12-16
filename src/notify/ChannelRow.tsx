@@ -1,4 +1,4 @@
-import type { ReactNode, Ref } from 'react'
+import { type ReactNode, type Ref, useId } from 'react'
 import { Switch } from 'ted-ui/Switch'
 import { Typography } from 'ted-ui/Typography'
 
@@ -36,6 +36,7 @@ export function ChannelRow({
   switchRef,
   children,
 }: Props) {
+  const noteId = useId()
   return (
     <li className={styles.row}>
       <div className={styles.head}>
@@ -47,6 +48,7 @@ export function ChannelRow({
           label={label}
           ref={switchRef}
           hint={on && address ? address : undefined}
+          aria-describedby={note ? noteId : undefined}
           checked={on}
           pending={pending}
           onCheckedChange={(next) => (next ? onTurnOn() : onTurnOff())}
@@ -54,7 +56,7 @@ export function ChannelRow({
       </div>
       {!on && children}
       {note && (
-        <Typography variant="t4" color="grey-500">
+        <Typography variant="t4" color="grey-500" id={noteId}>
           {note}
         </Typography>
       )}

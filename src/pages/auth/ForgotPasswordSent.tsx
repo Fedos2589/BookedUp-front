@@ -1,5 +1,5 @@
 import { Link } from '@tanstack/react-router'
-import { useTranslation } from 'react-i18next'
+import { Trans, useTranslation } from 'react-i18next'
 import { ActionBar } from 'ted-ui/ActionBar'
 import { Button } from 'ted-ui/Button'
 import { Typography } from 'ted-ui/Typography'
@@ -29,7 +29,11 @@ export function ForgotPasswordSent({
   return (
     <div className={authStyles.form}>
       <Typography variant="t2" role="status">
-        {t('auth.forgot.sent', { email })}
+        <Trans
+          i18nKey="auth.forgot.sent"
+          values={{ email }}
+          components={{ b: <strong /> }}
+        />
       </Typography>
       {errorText && (
         <Typography variant="t4" color="red-300" role="alert">
@@ -39,7 +43,7 @@ export function ForgotPasswordSent({
       <ActionBar className={authStyles.actions}>
         <Button
           type="button"
-          variant="solid"
+          variant="ghost"
           colorScheme="blue"
           fullWidth
           disabled={left > 0}

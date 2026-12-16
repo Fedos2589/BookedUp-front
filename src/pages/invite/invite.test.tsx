@@ -355,6 +355,30 @@ test('a used, revoked or expired link says it no longer works', async () => {
   ).toBeNull()
 })
 
+test('a dead link leads a guest to sign in', async () => {
+  fakeApi({ 'GET /api/me': [401], [PREVIEW]: [404] })
+  renderApp(`/invite/${TOKEN}`)
+
+  expect(await screen.findByRole('link', { name: 'Sign in' })).toBeTruthy()
+})
+
+test('a dead link leads someone signed in to the cabinet', async () => {
+  fakeApi({ 'GET /api/me': [200, account], [PREVIEW]: [404] })
+  renderApp(`/invite/${TOKEN}`)
+
+  expect(
+    await screen.findByRole('link', { name: 'Open the cabinet' }),
+  ).toBeTruthy()
+})
+
+test('the password field says the minimum from the start', async () => {
+  fakeApi({ 'GET /api/me': [401], [PREVIEW]: [200, preview] })
+  renderApp(`/invite/${TOKEN}`)
+  await screen.findByRole('heading', { name: 'Join Judo Kids' })
+
+  expect(screen.getByText('At least 8 characters')).toBeTruthy()
+})
+
 test('a failed preview offers to try again', async () => {
   const api = fakeApi({ 'GET /api/me': [401], [PREVIEW]: [500] })
   renderApp(`/invite/${TOKEN}`)

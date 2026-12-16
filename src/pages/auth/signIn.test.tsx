@@ -56,6 +56,33 @@ test('a wrong password is reported and the form stays', async () => {
 
   expect(await screen.findByText('Invalid email or password')).toBeTruthy()
   expect(router.state.location.pathname).toBe('/sign-in')
+  // Both fields are marked, the way out sits right under the error.
+  expect(screen.getByLabelText('Email').getAttribute('aria-invalid')).toBe(
+    'true',
+  )
+  expect(screen.getByLabelText('Password').getAttribute('aria-invalid')).toBe(
+    'true',
+  )
+  expect(screen.getByRole('link', { name: 'Forgot password?' })).toBeTruthy()
+})
+
+test('a wrong password puts the focus on the password; an empty one after it says «required»', async () => {
+  fakeApi({ 'GET /api/me': [401], 'POST /api/auth/sign-in': [401] })
+  renderApp('/sign-in')
+  await screen.findByRole('heading', { name: 'Sign in' })
+  fill('Email', 'anna@example.com')
+  fill('Password', 'wrong')
+  fireEvent.click(screen.getByRole('button', { name: 'Sign in' }))
+  await screen.findByText('Invalid email or password')
+
+  await waitFor(() =>
+    expect(document.activeElement).toBe(screen.getByLabelText('Password')),
+  )
+  fill('Password', '')
+  fireEvent.click(screen.getByRole('button', { name: 'Sign in' }))
+
+  expect(await screen.findByText('Required')).toBeTruthy()
+  expect(screen.queryByText('Invalid email or password')).toBeNull()
 })
 
 test('an invalid email is caught before any request', async () => {

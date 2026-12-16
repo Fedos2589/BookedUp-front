@@ -2,6 +2,7 @@ import { useQueryClient } from '@tanstack/react-query'
 import { useId } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Switch } from 'ted-ui/Switch'
+import { toast } from 'ted-ui/Toast/Toast'
 import { Typography } from 'ted-ui/Typography'
 
 import {
@@ -22,6 +23,7 @@ export function AllOnline() {
   const current = useMyBusinessNotificationsControllerGet(business.id)
   const save = useMyBusinessNotificationsControllerSet({
     mutation: {
+      onSuccess: () => toast(t('notify.saved')),
       onSettled: () =>
         queryClient.invalidateQueries({
           queryKey: getMyBusinessNotificationsControllerGetQueryKey(

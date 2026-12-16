@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod'
-import { getRouteApi } from '@tanstack/react-router'
+import { getRouteApi, Link } from '@tanstack/react-router'
 import { useEffect, useRef, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
@@ -16,6 +16,7 @@ import { AuthLayout } from './AuthLayout'
 import authStyles from './AuthLayout.module.scss'
 import { emailSchema } from './authEmail'
 import { authErrorText } from './authErrorText'
+import { AuthSwitch } from './AuthSwitch'
 import { ForgotPasswordSent } from './ForgotPasswordSent'
 
 const forgotSchema = z.object({ email: emailSchema })
@@ -97,6 +98,9 @@ export function ForgotPasswordPage() {
               {t('auth.forgot.submit')}
             </Button>
           </ActionBar>
+          <AuthSwitch link={<Link to="/sign-in" />}>
+            {t('auth.forgot.backToSignIn')}
+          </AuthSwitch>
         </form>
       )}
     </AuthLayout>

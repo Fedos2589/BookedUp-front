@@ -1,6 +1,7 @@
 import { useQueryClient } from '@tanstack/react-query'
 import { RiMailLine } from '@remixicon/react'
 import { useTranslation } from 'react-i18next'
+import { toast } from 'ted-ui/Toast/Toast'
 import { Typography } from 'ted-ui/Typography'
 
 import type { MyNotificationsControllerGet200 } from '@/api/generated.schemas'
@@ -28,7 +29,7 @@ export function MyChannels({ mine, address }: Props) {
       queryKey: getMyNotificationsControllerGetQueryKey(),
     })
   const setEmail = useMyNotificationsControllerSet({
-    mutation: { onSettled: reload },
+    mutation: { onSuccess: () => toast(t('notify.saved')), onSettled: reload },
   })
   const email = setEmail.isPending ? setEmail.variables.data.email : mine.email
   const { available } = mine

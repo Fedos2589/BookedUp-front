@@ -109,7 +109,30 @@ test('«What to tell me about» is its own block with the hint', async () => {
       name: 'What to tell me about',
     }),
   ).toBeTruthy()
-  expect(screen.getByText('Otherwise only your own bookings')).toBeTruthy()
+  expect(
+    screen.getByText(
+      'Otherwise only bookings with you that clients made themselves',
+    ),
+  ).toBeTruthy()
+})
+
+test('Telegram says what happens after the switch', async () => {
+  page()
+  renderApp('/notifications')
+
+  expect(await screen.findByText('The bot opens: tap «Start»')).toBeTruthy()
+})
+
+test('a saved switch says «Saved»', async () => {
+  const api = page()
+  api.set('PUT /api/me/notifications', [200, { ...mine, email: false }])
+  renderApp('/notifications')
+
+  fireEvent.click(
+    await screen.findByRole('switch', { name: 'Email', checked: true }),
+  )
+
+  expect(await screen.findByText('Saved')).toBeTruthy()
 })
 
 test('turning email off sends { email: false }', async () => {
@@ -274,6 +297,7 @@ test('owner and admin: «All online bookings» saves at once', async () => {
       allOnline: true,
     }),
   )
+  expect(await screen.findByText('Saved')).toBeTruthy()
 })
 
 test('push: a failed turn-off says so, and the next try clears it', async () => {
