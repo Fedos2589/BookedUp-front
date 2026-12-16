@@ -31,9 +31,14 @@ test('hours masters with time: any', () => {
   expect(defaultStaff(masters, [slot('a'), slot('b')])).toBe(ANY_MASTER)
 })
 
-test('only group masters: the first one with time', () => {
+test('two group masters with a class: all classes', () => {
   const masters = [master('c', 'GROUPS'), master('d', 'GROUPS')]
-  expect(defaultStaff(masters, [slot('d', { groupId: 'g' })])).toBe('d')
+  expect(defaultStaff(masters, [slot('d', { groupId: 'g' })])).toBe(ANY_MASTER)
+})
+
+test('one group master among hours masters: that master when only they have time', () => {
+  const masters = [master('a', 'HOURS'), master('c', 'GROUPS')]
+  expect(defaultStaff(masters, [slot('c', { groupId: 'g' })])).toBe('c')
 })
 
 test('nobody has time: the first master', () => {

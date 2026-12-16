@@ -12,12 +12,14 @@ import type {
 import { getPublicBookingControllerMyBookingsQueryKey } from '@/api/public-booking/public-booking'
 import { ApiError } from '@/apiFetch'
 import { PagePending } from '@/pages/PagePending'
-import { anyMasterOffered } from './anyMasterOffered'
+import { anyMasterOffered, onlyClasses } from './anyMasterOffered'
 import { ANY_MASTER } from './bookingSearch'
 import { defaultStaff } from './defaultStaff'
 import styles from './BookingPage.module.scss'
 import { DoneStep } from './DoneStep'
 import { LoadFailed } from './LoadFailed'
+import { ContactLinks } from './ContactLinks'
+import { hasContacts } from './contacts'
 import { ContactsStep } from './ContactsStep'
 import { MasterField } from './MasterField'
 import { MyBookings } from './MyBookings'
@@ -162,7 +164,11 @@ export function BookingPage() {
         />
       ) : staff ? (
         <TimeStep
-          title={t('booking.whenAndWho')}
+          title={t(
+            onlyClasses(business.data.masters)
+              ? 'booking.chooseClass'
+              : 'booking.whenAndWho',
+          )}
           before={
             <>
               <MyBookings
@@ -186,6 +192,17 @@ export function BookingPage() {
                 />
               )}
             </>
+          }
+          emptyNote={
+            hasContacts(business.data) &&
+            slots.data.every((s) => s.full) && (
+              <>
+                <Typography variant="t3" color="grey-500">
+                  {t('booking.callToBook')}
+                </Typography>
+                <ContactLinks contacts={business.data} />
+              </>
+            )
           }
           taken={taken}
           business={business.data}

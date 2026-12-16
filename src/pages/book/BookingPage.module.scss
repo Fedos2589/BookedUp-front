@@ -50,6 +50,20 @@
   max-width: 480px;
 }
 
+.nowrap {
+  white-space: nowrap;
+}
+
+.doneOpen {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+}
+
+.doneHint {
+  text-align: center;
+}
+
 .doneHead {
   display: flex;
   align-items: center;

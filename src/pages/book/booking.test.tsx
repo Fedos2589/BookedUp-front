@@ -361,6 +361,42 @@ test('?staff=any with no free hours opens with the default master, as "any" is n
   expect(((await masterField()) as HTMLInputElement).value).toBe('Cara')
 })
 
+const GROUPS_DIMA = '44444444-4444-4444-8444-444444444444'
+const classesBusiness = {
+  ...business,
+  masters: [
+    { id: GROUPS_CARA, name: 'Cara', scheduleMode: 'GROUPS' },
+    { id: GROUPS_DIMA, name: 'Dima', scheduleMode: 'GROUPS' },
+  ],
+}
+
+test('a business of classes opens on all its classes, each with its master', async () => {
+  fakeApi({
+    [BUSINESS]: [200, classesBusiness],
+    [SLOTS]: [
+      200,
+      [
+        slot(GROUPS_CARA, { groupId: 'g1', title: 'Pilates', capacity: 6 }),
+        slot(GROUPS_DIMA, {
+          groupId: 'g2',
+          title: 'Judo',
+          capacity: 6,
+          startsAt: '2026-11-24T11:00:00.000Z',
+          endsAt: '2026-11-24T12:00:00.000Z',
+        }),
+      ],
+    ],
+  })
+  renderApp('/book/judo')
+
+  expect(
+    await screen.findByRole('heading', { name: 'Pick a class' }),
+  ).toBeTruthy()
+  expect(((await masterField()) as HTMLInputElement).value).toBe('All classes')
+  expect(await screen.findByText('Pilates · Cara · 6 seats')).toBeTruthy()
+  expect(await screen.findByText('Judo · Dima · 6 seats')).toBeTruthy()
+})
+
 test("a class's hint is its title and the free seats in words", async () => {
   fakeApi({
     [BUSINESS]: [200, business],
@@ -605,9 +641,12 @@ test('any other failure says it could not book', async () => {
   expect(await screen.findByText("Couldn't book. Try again.")).toBeTruthy()
 })
 
-test('step 4: the booking as a card linking to its page, and the link to copy', async () => {
+test('step 4: the booking card, a button to its page with what it is for, and the link to copy', async () => {
   fakeApi({
-    [BUSINESS]: [200, business],
+    [BUSINESS]: [
+      200,
+      { ...business, phone: '+66811112222', telegramUsername: 'judo_kids' },
+    ],
     [SLOTS]: [200, [slot(HOURS_ANNA)]],
     [BOOK]: booked(HOURS_ANNA),
   })
@@ -618,13 +657,18 @@ test('step 4: the booking as a card linking to its page, and the link to copy', 
 
   const heading = await screen.findByRole('heading', { name: 'You are booked' })
   expect(document.activeElement).toBe(heading)
-  const card = screen.getByRole('link', { name: /Open booking/ })
-  expect(card.getAttribute('href')).toBe('https://x.test/manage/abc')
-  expect(card.textContent).toMatch(/10:00–11:00/)
-  expect(card.textContent).toMatch(/Anna/)
+  const open = screen.getByRole('link', { name: /Open booking/ })
+  expect(open.getAttribute('href')).toBe('https://x.test/manage/abc')
+  expect(open.textContent).not.toMatch(/10:00/)
+  expect(screen.getByText(/10:00–11:00/)).toBeTruthy()
+  expect(screen.getByText(/Anna/)).toBeTruthy()
+  expect(screen.getByText('Move or cancel the booking here.')).toBeTruthy()
+  expect(screen.getByRole('link', { name: /Call/ }).getAttribute('href')).toBe(
+    'tel:+66811112222',
+  )
+  expect(screen.getByRole('link', { name: 'Message on Telegram' })).toBeTruthy()
   expect(screen.queryByText(/Judo Kids/, { selector: 'p, span' })).toBeNull()
   expect(screen.queryByRole('textbox')).toBeNull()
-  expect(screen.getByText(/Use the link to move or cancel/)).toBeTruthy()
 
   fireEvent.click(screen.getByRole('button', { name: 'Copy link' }))
   await waitFor(() =>
@@ -1059,7 +1103,45 @@ test('the done screen says which phone was booked', async () => {
   await toContacts(HOURS_ANNA)
   await fillAndBook()
 
-  expect(await screen.findByText(`Booked on ${PHONE_SHOWN}`)).toBeTruthy()
+  const footer = await screen.findByText('Booked on')
+  expect(footer.textContent).toBe(`Booked on ${PHONE_SHOWN}`)
+  // The number never breaks across lines.
+  expect(footer.querySelector('span')?.className).toMatch(/nowrap/)
+})
+
+test('no free time in the whole window: it says to call, with the ways to', async () => {
+  fakeApi({
+    [BUSINESS]: [200, { ...business, phone: '+66811112222' }],
+    [SLOTS]: [200, []],
+  })
+  renderApp('/book/judo')
+
+  expect(await screen.findByText('Call to book:')).toBeTruthy()
+  expect(screen.getByRole('link', { name: /Call/ }).getAttribute('href')).toBe(
+    'tel:+66811112222',
+  )
+})
+
+test('a master with no time while another has some: nothing about calling', async () => {
+  fakeApi({
+    [BUSINESS]: [200, { ...business, phone: '+66811112222' }],
+    [SLOTS]: [200, [slot(HOURS_ANNA)]],
+  })
+  renderApp(`/book/judo?staff=${HOURS_BORIS}`)
+
+  await masterField()
+  expect(screen.queryByText('Call to book:')).toBeNull()
+})
+
+test('free time somewhere in the window: nothing about calling', async () => {
+  fakeApi({
+    [BUSINESS]: [200, { ...business, phone: '+66811112222' }],
+    [SLOTS]: [200, [slot(HOURS_ANNA)]],
+  })
+  renderApp('/book/judo')
+
+  await masterField()
+  expect(screen.queryByText('Call to book:')).toBeNull()
 })
 
 test('after "Not your number?" the next confirmation starts a fresh login, not the old answer', async () => {

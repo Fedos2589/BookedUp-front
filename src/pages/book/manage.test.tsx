@@ -289,6 +289,20 @@ test('moves the booking to another time of the same master', async () => {
   })
 })
 
+test('a move with no free time does not ask to call: the contacts are already on the page', async () => {
+  fakeApi({
+    ...movable(),
+    [BUSINESS]: [200, { ...business, phone: '+79994067567' }],
+    [SLOTS]: [200, []],
+  })
+  renderApp('/book/judo/manage/secret-token')
+
+  fireEvent.click(await screen.findByRole('button', { name: 'Change time' }))
+  await screen.findByText('No free time this day')
+  expect(screen.queryByText('Call to book:')).toBeNull()
+  expect(screen.getAllByRole('link', { name: /Call/ })).toHaveLength(1)
+})
+
 test('a time taken meanwhile is said so and stays on the choice', async () => {
   fakeApi({
     ...movable(),

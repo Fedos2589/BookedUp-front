@@ -194,7 +194,7 @@ master» (find from `BookingPage.tsx`), locales.
 end), so the front merges identical start+end again. If masters of one business have slots of different length, one
 button per start needs a back change: «any» searched by start, the end taken from the chosen master's slot.
 
-### - [ ] A9: a business of classes opens on all its classes
+### - [x] A9: a business of classes opens on all its classes
 
 `book:07.2` (blocks), `07.1`.
 
@@ -210,7 +210,7 @@ button per start needs a back change: «any» searched by start, the end taken f
 
 **Check:** `npm test`. Commit `fix(book): a business of classes shows all classes`.
 
-### - [ ] A10: the done screen — one clear way on, the business's contacts
+### - [x] A10: the done screen — one clear way on, the business's contacts
 
 `book:06.1, 06.3, 06.5, 06.2` (contacts part), `10.1` (contacts part).
 
@@ -225,7 +225,7 @@ button per start needs a back change: «any» searched by start, the end taken f
 
 **Check:** `npm test`. Commit `fix(book): the done screen leads on`.
 
-### - [ ] X1: bump TedUI after K1–K3
+### - [x] X1: bump TedUI after K1–K3
 
 **Files:** `package.json`, `package-lock.json`, `.prettierrc` if the kit's changed. Read: skill
 `front-vite-ted-ui`.

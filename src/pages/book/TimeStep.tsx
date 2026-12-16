@@ -33,6 +33,9 @@ type Props = {
   title?: string
   // Under the heading, above the times: the client's bookings, the master field.
   before?: ReactNode
+  // Under the times: the page says what to do when nothing is free. Not here:
+  // a move shares this step and has the contacts on its page already.
+  emptyNote?: ReactNode
   // A second way out beside the button («Back»): in one row on desktop,
   // under it on a phone.
   secondary?: ReactNode
@@ -55,6 +58,7 @@ export function TimeStep({
   failure,
   title,
   before,
+  emptyNote,
   secondary,
 }: Props) {
   const { t, i18n } = useTranslation()
@@ -131,6 +135,7 @@ export function TimeStep({
         value={slot ?? null}
         onChange={(id) => onChange({ day: current.date, slot: id })}
       />
+      {emptyNote}
       {zoneName && business.timeZone !== browserZone && (
         <Typography variant="t4" color="grey-500">
           {t('booking.zoneNote', { zone: zoneName })}
