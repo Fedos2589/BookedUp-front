@@ -336,7 +336,10 @@ locales.
 
 ## Part C — daily work
 
-### - [ ] C1: a client's card books this client
+### - [x] C1: a client's card books this client
+
+> Split in two: the history links (`04.4`) went in a second commit — `/calendar?date=…&staffId=…&booking=…` opens
+> the booking's dialog.
 
 `daily:04.1` (blocks), `04.4, 04.2`.
 
@@ -350,7 +353,7 @@ locales.
 
 **Check:** `npm test`. Commit `feat(clients): book a client from their card`.
 
-### - [ ] C2: the booking card — move is a button, the status is clear, a cancel leaves a trace
+### - [x] C2: the booking card — move is a button, the status is clear, a cancel leaves a trace
 
 `first-booking:08.1, 08.2, 08.3, 10.1, 10.2, 10.3, 07.4, 07.1`.
 
@@ -366,7 +369,13 @@ locales.
 
 **Check:** `npm test`. Commit `fix(calendar): the booking card's actions are clear`.
 
-### - [ ] C3: Today puts what is next first; the week shows it scrolls; an empty column says why
+### - [x] C3: Today puts what is next first; the week shows it scrolls; an empty column says why
+
+> **Split on execution:** C3a (Today: upcoming first, «Earlier (n)» folded, «Open» on the booking-link card) is
+> done. **C3b** (calendar) done too: «Not working» under a
+> master's column with no hours that day, the client's start time on a bar. **Not done:** the week on a phone cut
+> at the edge — the column width (`flex: 1 0 120px`) is the kit's, an app class would override it; it is a kit
+> task (K4: a narrower week column or a visible «more» edge).
 
 `daily:01.1, 01.3, 02.1, 02.3`, `first-booking:06.2` (time on the bar).
 

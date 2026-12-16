@@ -240,7 +240,8 @@
     }
   },
   "bookingLink": {
-    "title": "Your booking page"
+    "title": "Your booking page",
+    "open": "Open"
   },
   "cabinet": {
     "navigation": "Cabinet",
@@ -259,6 +260,7 @@
   },
   "clients": {
     "title": "Clients",
+    "book": "Book",
     "writeTelegram": "Write on Telegram",
     "add": "Add client",
     "search": "Search clients",
@@ -279,6 +281,7 @@
     "edit": "Edit",
     "stats": {
       "title": "Summary",
+      "visitsNote": "Visits are the bookings marked «Done».",
       "visits": "Visits",
       "noShows": "No-shows"
     },
@@ -398,6 +401,7 @@
   },
   "calendar": {
     "title": "Calendar",
+    "off": "Not working",
     "loadFailed": "Couldn't load the calendar",
     "today": "Today",
     "grid": "Bookings",
@@ -428,6 +432,9 @@
       "note": "Note",
       "cancel": "Cancel",
       "submit": "Book",
+      "noFreeDay": "No free time on this day. Pick another day.",
+      "created": "Booking created",
+      "chooseClient": "Choose a client first.",
       "noFree": "No free time in this range",
       "notFree": "This time was just taken. Pick another.",
       "saveFailed": "Couldn't save the booking. Try again."
@@ -464,7 +471,7 @@
         "CANCELLED": "Cancelled"
       },
       "move": {
-        "CONFIRMED": "Confirm",
+        "CONFIRMED": "Client confirmed",
         "DONE": "Mark as done",
         "NO_SHOW": "Mark as no-show",
         "CANCELLED": "Cancel booking"
@@ -474,6 +481,8 @@
       "moveAction": "Move",
       "cancelTitle": "Cancel this booking?",
       "cancelConfirm": "Cancel booking",
+      "cancelledToast": "Booking cancelled. The client gets a message if they have notifications on.",
+      "cancelNote": "The client gets a message if they have notifications on.",
       "keep": "Keep",
       "changed": "This booking has changed. Here it is as it is now.",
       "failed": "Couldn't change the booking. Try again."
@@ -637,6 +646,7 @@
   "today": {
     "title": "Today, {{day}}",
     "empty": "No bookings today",
+    "earlier": "Earlier ({{count}})",
     "master": "Master: {{name}}",
     "ended": "Ended",
     "status": {

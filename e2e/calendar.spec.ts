@@ -113,7 +113,12 @@ test('a started booking’s dialog fits a phone: one main action in the footer',
   await expect(done).toBeVisible()
   const footerTop = (await done.boundingBox())!.y
   expect((await close.boundingBox())!.y).toBeGreaterThanOrEqual(footerTop - 1)
-  for (const name of ['Move', 'Confirm', 'Mark as no-show', 'Cancel booking']) {
+  for (const name of [
+    'Move',
+    'Client confirmed',
+    'Mark as no-show',
+    'Cancel booking',
+  ]) {
     const button = dialog.getByRole('button', { name, exact: true })
     await expect(button).toBeVisible()
     const box = (await button.boundingBox())!
@@ -147,7 +152,12 @@ test('the day grid opens on the bookings of the day it shows', async ({
   const grid = page.locator('[class*="gridBox"]')
   const hourAtTop = async (label: string) => {
     const box = (await grid.boundingBox())!
-    const hour = (await grid.getByText(label, { exact: true }).boundingBox())!
+    // The axis comes first in the grid, so its label is the first match; a bar
+    // starting at that hour carries the same text.
+    const hour = (await grid
+      .getByText(label, { exact: true })
+      .first()
+      .boundingBox())!
     return hour.y >= box.y && hour.y < box.y + box.height / 3
   }
 

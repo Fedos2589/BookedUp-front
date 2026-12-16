@@ -20,25 +20,31 @@ import styles from './Calendar.module.scss'
 // while the inputs are incomplete.
 export function ClientPicker({
   error,
+  initial,
   onChange,
 }: {
   // The back's refusal of the chosen person, worded.
   error?: string
+  // Who is chosen when the picker opens.
+  initial?: Client
   onChange: (value: PickerValue | undefined) => void
 }) {
   const { t, i18n } = useTranslation()
   const [mode, setMode] = useState<'search' | 'new'>('search')
-  const [picked, setPicked] = useState<Client | null>(null)
+  const [picked, setPicked] = useState<Client | null>(initial ?? null)
   const [name, setName] = useState('')
   const [country, setCountry] = useState<CountryCode>(
     i18n.language === 'ru' ? 'RU' : 'US',
   )
   const [phone, setPhone] = useState('')
   const [choice, setChoice] = useState<string>()
-  const { query, setQuery, found } = useClientSearch()
+  const { query, setQuery, found } = useClientSearch(initial?.name)
   const { account, failed, retrying, retry } = useAccountOf(country, phone)
 
-  useUnsavedInput(!!picked || name !== '' || phone !== '')
+  // The client the dialog opened with is not input to lose.
+  useUnsavedInput(
+    (!!picked && picked.id !== initial?.id) || name !== '' || phone !== '',
+  )
   const value = pickerValue({
     mode,
     picked,

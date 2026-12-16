@@ -12,11 +12,17 @@ const SEARCH_MAX_LENGTH = 100
 // The text of a client search field and the clients the back found for it
 // (name or phone digits): asked 300 ms after the last key, the previous list
 // stays on screen meanwhile.
-export function useClientSearch() {
+export function useClientSearch(initialQuery = '') {
   const business = useCurrentBusiness()
-  const [query, setQuery] = useState('')
+  const [query, setTyped] = useState(initialQuery)
+  // The text a field starts with is shown, not searched for.
+  const [typed, setHasTyped] = useState(false)
+  const setQuery = (next: string) => {
+    setHasTyped(true)
+    setTyped(next)
+  }
   const q = useDebounced(
-    query.trim().slice(0, SEARCH_MAX_LENGTH),
+    typed ? query.trim().slice(0, SEARCH_MAX_LENGTH) : '',
     SEARCH_DELAY_MS,
   )
   const found = useClientsControllerList(

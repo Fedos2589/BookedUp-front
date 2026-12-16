@@ -122,6 +122,44 @@ test("the owner sees the booking-link card and today's bookings with their time,
   expect(links[0].getAttribute('href')).toBe(`/calendar?view=day&date=${day}`)
 })
 
+test('what is next comes first; the finished ones wait under «Earlier»', async () => {
+  const ended = booking('e', vera.id, '2026-11-17T03:00:00Z', 'Ended Client')
+  const next = booking('x', vera.id, '2026-11-17T13:00:00Z', 'Next Client')
+  const later = booking('l', vera.id, '2026-11-17T15:00:00Z', 'Later Client')
+  serve({
+    'GET /api/me': [200, account],
+    [staffUrl]: [200, [vera]],
+    [listUrl]: [200, [ended, next, later]],
+  })
+  open()
+
+  const names = () =>
+    screen
+      .getAllByRole('link', { name: /(Next|Later|Ended) Client/ })
+      .map((link) => /(Next|Later|Ended) Client/.exec(link.textContent!)![0])
+  await screen.findByRole('link', { name: /Next Client/ })
+  expect(names()).toEqual(['Next Client', 'Later Client'])
+  const earlier = screen.getByRole('button', { name: 'Earlier (1)' })
+  expect(earlier.getAttribute('aria-expanded')).toBe('false')
+
+  fireEvent.click(earlier)
+  expect(earlier.getAttribute('aria-expanded')).toBe('true')
+  expect(names()).toEqual(['Next Client', 'Later Client', 'Ended Client'])
+})
+
+test('the booking page can be opened as a client sees it', async () => {
+  serve({
+    'GET /api/me': [200, account],
+    [staffUrl]: [200, [vera]],
+    [listUrl]: [200, []],
+  })
+  open()
+
+  const link = await screen.findByRole('link', { name: 'Open' })
+  expect(link.getAttribute('href')).toBe('/book/judo-kids')
+  expect(link.getAttribute('target')).toBe('_blank')
+})
+
 test('a master sees only their own bookings and no booking-link card', async () => {
   serve({
     'GET /api/me': [200, asMaster],
@@ -221,6 +259,7 @@ test('each booking says where it stands: ended, now, next, or what the master se
 
   const textOf = async (name: RegExp) =>
     (await screen.findByRole('link', { name })).textContent
+  fireEvent.click(await screen.findByRole('button', { name: 'Earlier (2)' }))
   expect(await textOf(/Ended Client/)).toContain('Ended')
   expect(await textOf(/Done Client/)).toContain('Done')
   expect(await textOf(/Now Client/)).toContain('Now')
@@ -265,6 +304,7 @@ test('a booking the master marked as missed or done is not «Now» or «Next»',
 
   const text = async (name: RegExp) =>
     (await screen.findByRole('link', { name })).textContent
+  fireEvent.click(await screen.findByRole('button', { name: 'Earlier (1)' }))
   expect(await text(/Missed Client/)).not.toMatch(/Now/)
   expect(await text(/Ahead Client/)).toContain('Next')
 })

@@ -117,8 +117,15 @@ test('the day view has a column per master and the bookings of the day, past mee
 
   const grid = await screen.findByRole('group', { name: 'Bookings' })
   expect(await within(grid).findByText(/Olga/)).toBeTruthy()
+  // Vera has the booking; Petr has no hours that day and says so.
   expect(within(grid).getByRole('group', { name: 'Vera' })).toBeTruthy()
-  expect(within(grid).getByRole('group', { name: 'Petr' })).toBeTruthy()
+  expect(
+    within(grid).getByRole('group', { name: 'Petr Not working' }),
+  ).toBeTruthy()
+  // The bar says when, not only whom (the kit's own time range is for screen readers).
+  expect(within(grid).getByText('Olga').closest('button')?.textContent).toMatch(
+    /10:00 Olga$/,
+  )
   expect(api.calls.map((c) => c.route)).toContain(
     `GET /api/businesses/${businessId}/slots?${query(day, day)}`,
   )
@@ -742,6 +749,7 @@ test('a client from the base is booked by id', async () => {
   const book = () =>
     within(dialog).getByRole('button', { name: 'Book' }) as HTMLButtonElement
   expect(book().disabled).toBe(true)
+  expect(within(dialog).getByText('Choose a client first.')).toBeTruthy()
 
   await pickFromBase(dialog, /Vova/)
   fireEvent.change(within(dialog).getByLabelText('Note'), {
@@ -751,6 +759,7 @@ test('a client from the base is booked by id', async () => {
   fireEvent.click(book())
 
   await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+  expect(await screen.findByText('Booking created')).toBeTruthy()
   expect(api.calls.find((c) => c.route.startsWith('POST'))?.body).toEqual({
     staffId: staff[0].id,
     startsAt: free.startsAt,
@@ -758,6 +767,153 @@ test('a client from the base is booked by id', async () => {
     clientId: veraKid.id,
     note: 'Second visit',
   })
+})
+
+test('an address with a booking opens that booking and gives the id up', async () => {
+  fakeApi({
+    'GET /api/me': [200, account],
+    ...clientRoutes,
+    [`GET /api/businesses/${businessId}/staff`]: [200, staff],
+    [listUrl]: [200, [booking]],
+    [slotsUrl]: [200, []],
+  })
+  const { router } = renderApp(
+    `/calendar?date=${day}&staffId=${staff[0].id}&booking=${booking.id}`,
+  )
+
+  const dialog = await screen.findByRole('dialog')
+  expect(within(dialog).getByText(/Olga/)).toBeTruthy()
+  await waitFor(() =>
+    expect(router.state.location.search).not.toHaveProperty('booking'),
+  )
+  expect(screen.getByRole('dialog')).toBeTruthy()
+})
+
+test('an address with a client opens the New booking dialog with this client chosen', async () => {
+  beforeFree()
+  const api = fakeApi({
+    'GET /api/me': [200, account],
+    ...clientRoutes,
+    [`${clientsUrl}?q=Vera&limit=20`]: found(vera, veraKid),
+    [`${clientsUrl}/${vera.id}`]: [
+      200,
+      { ...vera, dependents: [], visitCount: 0, telegram: null },
+    ],
+    [`GET /api/businesses/${businessId}/staff`]: [200, staff],
+    [listUrl]: [200, []],
+    [slotsUrl]: [200, [free]],
+    [`POST /api/businesses/${businessId}/appointments`]: [201, booking],
+  })
+  const { router } = renderApp(
+    `/calendar?date=${day}&newBooking=true&clientId=${vera.id}`,
+  )
+
+  const dialog = await screen.findByRole('dialog')
+  await waitFor(() =>
+    expect(
+      (
+        within(dialog).getByRole('combobox', {
+          name: 'Client',
+        }) as HTMLInputElement
+      ).value,
+    ).toBe('Vera'),
+  )
+  fireEvent.click(within(dialog).getByRole('button', { name: 'Book' }))
+  await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+  expect(api.calls.find((c) => c.route.startsWith('POST'))?.body).toMatchObject(
+    { clientId: vera.id },
+  )
+  expect(router.state.location.search).not.toHaveProperty('clientId')
+})
+
+test('with a client in the address but no free time the page says so', async () => {
+  beforeFree()
+  fakeApi({
+    'GET /api/me': [200, account],
+    ...clientRoutes,
+    [`${clientsUrl}/${vera.id}`]: [
+      200,
+      { ...vera, dependents: [], visitCount: 0, telegram: null },
+    ],
+    [`GET /api/businesses/${businessId}/staff`]: [200, staff],
+    [listUrl]: [200, []],
+    [slotsUrl]: [200, []],
+  })
+  renderApp(`/calendar?date=${day}&newBooking=true&clientId=${vera.id}`)
+
+  expect(
+    await screen.findByText('No free time on this day. Pick another day.'),
+  ).toBeTruthy()
+  expect(screen.queryByRole('dialog')).toBeNull()
+})
+
+test('the client from the card stays chosen when the dialog is closed and opened again', async () => {
+  beforeFree()
+  fakeApi({
+    'GET /api/me': [200, account],
+    ...clientRoutes,
+    [`${clientsUrl}?q=Vera&limit=20`]: found(vera, veraKid),
+    [`${clientsUrl}/${vera.id}`]: [
+      200,
+      { ...vera, dependents: [], visitCount: 0, telegram: null },
+    ],
+    [`GET /api/businesses/${businessId}/staff`]: [200, staff],
+    [listUrl]: [200, []],
+    [slotsUrl]: [200, [free]],
+  })
+  renderApp(`/calendar?date=${day}&newBooking=true&clientId=${vera.id}`)
+  const dialog = await screen.findByRole('dialog')
+  fireEvent.click(within(dialog).getByRole('button', { name: 'Cancel' }))
+  await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+
+  fireEvent.click(await newBookingButton())
+  const again = await screen.findByRole('dialog')
+  await waitFor(() =>
+    expect(
+      (
+        within(again).getByRole('combobox', {
+          name: 'Client',
+        }) as HTMLInputElement
+      ).value,
+    ).toBe('Vera'),
+  )
+  expect(within(again).queryByText('Choose a client first.')).toBeNull()
+})
+
+test('the hint to choose a client is not shown while the chosen client loads', async () => {
+  beforeFree()
+  fakeApi({
+    'GET /api/me': [200, account],
+    ...clientRoutes,
+    [`${clientsUrl}/${vera.id}`]: () =>
+      new Promise(() => {}) as unknown as [number, unknown],
+    [`GET /api/businesses/${businessId}/staff`]: [200, staff],
+    [listUrl]: [200, []],
+    [slotsUrl]: [200, [free]],
+  })
+  renderApp(`/calendar?date=${day}&newBooking=true&clientId=${vera.id}`)
+
+  const dialog = await screen.findByRole('dialog')
+  expect(within(dialog).queryByText('Choose a client first.')).toBeNull()
+})
+
+test('a seat of a group opened by its booking id shows the meeting, not a booking to move', async () => {
+  beforeFree()
+  fakeApi({
+    'GET /api/me': [200, account],
+    ...clientRoutes,
+    [`GET /api/businesses/${businessId}/staff`]: [200, staff],
+    [meetingUrls.list]: [
+      200,
+      [seatOf('00000000-0000-4000-8000-0000000000a1', 'Anna')],
+    ],
+    [meetingUrls.slots]: [200, [judo]],
+  })
+  renderApp(
+    `/calendar?date=${day}&staffId=${staff[0].id}&booking=00000000-0000-4000-8000-0000000000a1`,
+  )
+  expect(await screen.findByText('Free 2 of 3')).toBeTruthy()
+  expect(screen.queryByRole('button', { name: 'Move' })).toBeNull()
 })
 
 test('a new person on a known phone is booked with the holder as guardian', async () => {
@@ -908,7 +1064,9 @@ test('a booking is confirmed from its dialog and shows the new status', async ()
   expect(
     within(dialog).queryByRole('button', { name: 'Mark as done' }),
   ).toBeNull()
-  fireEvent.click(within(dialog).getByRole('button', { name: 'Confirm' }))
+  fireEvent.click(
+    within(dialog).getByRole('button', { name: 'Client confirmed' }),
+  )
 
   await waitFor(() =>
     expect(within(dialog).getByRole('status').textContent).toBe('Confirmed'),
@@ -971,11 +1129,17 @@ test('a booking is cancelled after asking, also a past one, and leaves the grid'
   )
   const sure = await screen.findByRole('alertdialog')
   expect(cancelled).toBe(false)
+  expect(
+    within(sure).getByText(
+      'The client gets a message if they have notifications on.',
+    ),
+  ).toBeTruthy()
   fireEvent.click(within(sure).getByRole('button', { name: 'Cancel booking' }))
 
   await waitFor(() => expect(within(grid).queryByText(/Olga/)).toBeNull())
   expect(screen.queryByRole('alertdialog')).toBeNull()
   expect(screen.queryByRole('dialog')).toBeNull()
+  expect(await screen.findByText(/Booking cancelled/)).toBeTruthy()
 })
 
 test('a status change the back refuses says so and keeps the dialog', async () => {
@@ -996,7 +1160,9 @@ test('a status change the back refuses says so and keeps the dialog', async () =
   const grid = await screen.findByRole('group', { name: 'Bookings' })
   fireEvent.click(await within(grid).findByText(/Olga/))
   const dialog = await screen.findByRole('dialog')
-  fireEvent.click(within(dialog).getByRole('button', { name: 'Confirm' }))
+  fireEvent.click(
+    within(dialog).getByRole('button', { name: 'Client confirmed' }),
+  )
 
   expect(
     await within(dialog).findByText(

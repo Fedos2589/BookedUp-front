@@ -1,4 +1,9 @@
-import { RiCheckLine, RiFileCopyLine, RiShareLine } from '@remixicon/react'
+import {
+  RiCheckLine,
+  RiExternalLinkLine,
+  RiFileCopyLine,
+  RiShareLine,
+} from '@remixicon/react'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from 'ted-ui/Button'
@@ -16,11 +21,14 @@ export function ShareLink({
   url,
   label,
   compact,
+  openHref,
 }: {
   url: string
   label: string
   // Quiet text buttons in a row, for a page where the link is not the point.
   compact?: boolean
+  // With it: an «Open» link beside «Copy», to see the page as a client does.
+  openHref?: string
 }) {
   const { t } = useTranslation()
   const [copied, setCopied] = useState<boolean>()
@@ -67,6 +75,19 @@ export function ShareLink({
             </>
           )}
         </Button>
+        {openHref && (
+          <Button
+            variant={compact ? 'ghost' : 'solid'}
+            colorScheme={compact ? 'blue' : 'outline'}
+            fullWidth={!compact}
+            href={openHref}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <RiExternalLinkLine size={16} aria-hidden />
+            {t('bookingLink.open')}
+          </Button>
+        )}
         {typeof navigator.share === 'function' && (
           <Button
             type="button"

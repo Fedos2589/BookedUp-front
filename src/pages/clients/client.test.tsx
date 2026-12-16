@@ -112,8 +112,51 @@ test("a holder's card shows phone, counters, note, dependents and the history in
   const rows = history.querySelectorAll(':scope > li')
   expect(rows).toHaveLength(2)
   expect(rows[0].textContent).toMatch(/Nov 15.*10:30.*Master: Olga.*Done/)
-  expect(within(rows[0] as HTMLElement).queryByRole('link')).toBeNull()
+  // A row leads to the booking in the calendar, on its day and master's column.
+  expect(
+    within(rows[0] as HTMLElement)
+      .getByRole('link')
+      .getAttribute('href'),
+  ).toBe(
+    `/calendar?date=2026-11-15&staffId=${staffId}&booking=${booking(5).id}`,
+  )
   expect(rows[1].textContent).toMatch(/Nov 14.*10:30.*Master: Olga.*No-show/)
+})
+
+test('the card books this client and says which visits are counted', async () => {
+  fakeApi({
+    'GET /api/me': me(),
+    [`GET ${base}/staff`]: staff(),
+    [cardUrl(annaId)]: [200, anna],
+    [historyUrl(annaId, 'limit=20')]: [200, { items: [], total: 0 }],
+  })
+  renderApp(`/clients/${annaId}`)
+
+  await screen.findByRole('heading', { name: 'Anna Petrova', level: 1 })
+  const book = screen.getByRole('link', { name: 'Book' })
+  expect(book.getAttribute('href')).toBe(
+    `/calendar?newBooking=true&clientId=${annaId}`,
+  )
+  expect(
+    screen.getByText('Visits are the bookings marked «Done».'),
+  ).toBeTruthy()
+})
+
+test('a cancelled booking in the history is not a link: the calendar does not list it', async () => {
+  fakeApi({
+    'GET /api/me': me(),
+    [`GET ${base}/staff`]: staff(),
+    [cardUrl(annaId)]: [200, anna],
+    [historyUrl(annaId, 'limit=20')]: [
+      200,
+      { items: [booking(5, 'CANCELLED')], total: 1 },
+    ],
+  })
+  renderApp(`/clients/${annaId}`)
+
+  const history = await screen.findByRole('list', { name: 'History' })
+  expect(within(history).queryByRole('link')).toBeNull()
+  expect(history.textContent).toContain('Cancelled')
 })
 
 test("a dependent's card links to the guardian instead of a phone", async () => {
