@@ -1,3 +1,4 @@
+import { Link } from '@tanstack/react-router'
 import { Fragment, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from 'ted-ui/Button'
@@ -74,9 +75,21 @@ export function SchedulePage() {
         </div>
       )}
       {!loading && !failed && !current && (
-        <Typography variant="t3" component="p">
-          {t(manages ? 'schedule.noSchedule' : 'schedule.noScheduleAskOwner')}
-        </Typography>
+        <>
+          <Typography variant="t3" component="p">
+            {t(manages ? 'schedule.noSchedule' : 'schedule.noScheduleAskOwner')}
+          </Typography>
+          {manages && (
+            <Button
+              variant="solid"
+              colorScheme="blue"
+              nativeButton={false}
+              render={<Link to="/team" />}
+            >
+              {t('schedule.addMaster')}
+            </Button>
+          )}
+        </>
       )}
       {current && (
         <>

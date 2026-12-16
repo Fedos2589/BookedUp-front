@@ -110,6 +110,18 @@ test('a master without a schedule is told there is none', async () => {
   expect(screen.queryByText(/Team page/)).toBeNull()
 })
 
+test('the owner without a schedule is led to the team to add a master', async () => {
+  fakeApi({
+    'GET /api/me': [200, account],
+    [`GET ${api('/staff')}`]: [200, []],
+    [`GET ${api('/members')}`]: [200, []],
+  })
+  renderApp('/schedule')
+
+  const add = await screen.findByRole('link', { name: 'Add a master' })
+  expect(add.getAttribute('href')).toBe('/team')
+})
+
 test('a failed mode change does not follow to another master', async () => {
   fakeApi({
     'GET /api/me': [200, account],

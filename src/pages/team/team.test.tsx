@@ -162,6 +162,16 @@ const menuItem = async (person: string, name: string) => {
   return screen.findByRole('button', { name })
 }
 
+// After a master is added the way on is named: a toast with a link to the hours.
+const expectsHoursNext = async () => {
+  expect(await screen.findByText('Done. Now turn on working days')).toBeTruthy()
+  expect(
+    screen
+      .getByRole('link', { name: 'Turn on working days' })
+      .getAttribute('href'),
+  ).toBe('/schedule')
+}
+
 const buttonsIn = (row: HTMLElement) =>
   [...row.querySelectorAll('button')].map((button) => button.textContent)
 
@@ -177,7 +187,7 @@ test('the owner moves a member to the other role', async () => {
   await screen.findByRole('list', { name: 'Team' })
 
   // Nobody moves or removes the owner; her own schedule she may add.
-  expect(buttonsIn(rowOf('Anna'))).toEqual(['I’m a master too'])
+  expect(buttonsIn(rowOf('Anna'))).toEqual(['Take clients myself'])
   expect(buttonsIn(rowOf('Vera'))).toHaveLength(1)
   await menuItem('Vera', 'Make admin')
   expect(screen.getByRole('button', { name: 'Remove' })).toBeTruthy()
@@ -203,7 +213,7 @@ test('an admin can remove a master, and touch nobody else', async () => {
 
   expect(buttonsIn(rowOf('Anna'))).toEqual([])
   // Their own schedule, yes; their own role, no.
-  expect(buttonsIn(rowOf('Boris'))).toEqual(['I’m a master too'])
+  expect(buttonsIn(rowOf('Boris'))).toEqual(['Take clients myself'])
   // Admin → master only: there is no other role to move a master to.
   await menuItem('Vera', 'Remove')
   expect(screen.queryByRole('button', { name: 'Make admin' })).toBeNull()
@@ -489,6 +499,7 @@ test('a master without an account is added by name', async () => {
 
   expect(await screen.findByText('Ivan')).toBeTruthy()
   await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+  await expectsHoursNext()
   expect(fake.calls.filter((call) => call.route.startsWith('POST'))).toEqual([
     { route: `POST ${api('/staff')}`, body: { name: 'Ivan' } },
   ])
@@ -536,7 +547,7 @@ test('the owner without a schedule is offered to be a master too, with what it m
   await screen.findByRole('list', { name: 'Team' })
 
   expect(rowOf('Anna').textContent).toMatch(
-    /Clients will be able to book with you/,
+    /Until you’re a master, clients can’t book with you/,
   )
   expect(rowOf('Boris').textContent).not.toMatch(/book with you/)
 })
@@ -572,6 +583,7 @@ test('a member without a schedule gets one under their name', async () => {
   await waitFor(() =>
     expect(rowOf('Boris').textContent).toMatch(/Takes clients/),
   )
+  await expectsHoursNext()
   expect(fake.calls).toContainEqual({
     route: `POST ${api('/staff')}`,
     body: { name: 'Boris', userId: admin.userId },
@@ -665,7 +677,7 @@ test('while a member is being changed, the other changes wait', async () => {
   fireEvent.click(await menuItem('Boris', 'Make master'))
   const others = [
     menuOf('Vera'),
-    within(rowOf('Anna')).getByRole('button', { name: 'I’m a master too' }),
+    within(rowOf('Anna')).getByRole('button', { name: 'Take clients myself' }),
   ]
   await waitFor(() =>
     others.forEach((button) =>

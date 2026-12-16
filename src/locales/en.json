@@ -362,8 +362,10 @@
       "noAccount": "Add a master without sign-in — book clients to them",
       "masterTitle": "Master without sign-in"
     },
-    "selfMaster": "I’m a master too",
-    "selfMasterHint": "Clients will be able to book with you"
+    "selfMaster": "Take clients myself",
+    "selfMasterHint": "Until you’re a master, clients can’t book with you",
+    "masterAdded": "Done. Now turn on working days",
+    "masterAddedGo": "Turn on working days"
   },
   "invite": {
     "title": "Join {{business}}",
@@ -480,7 +482,7 @@
     "bookingsInTheWay_other": "{{count}} bookings in the way — cancel or move them first",
     "openCalendar": "Open the calendar",
     "loadFailed": "Couldn't load the schedule",
-    "noSchedule": "There is no schedule to edit yet. Add one on the Team page.",
+    "noSchedule": "There is no schedule to edit yet.",
     "noScheduleAskOwner": "You have no schedule yet. Ask the owner or an admin to add one.",
     "master": "Master",
     "mode": {
@@ -606,7 +608,8 @@
       "deleteFailed": "Couldn't delete the session. Try again.",
       "saveFailed": "Couldn't save the session. Try again.",
       "zoneUnknown": "This browser doesn't know your business's time zone. Update the browser and try again."
-    }
+    },
+    "addMaster": "Add a master"
   },
   "today": {
     "title": "Today, {{day}}",

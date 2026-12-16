@@ -255,7 +255,7 @@ phone, a sheet's cross and a booking's reminder switch take a tap at their edge.
 
 **Check:** `npm test`. Commit `feat(today): the steps left before clients can book`.
 
-### - [ ] B2: «Я тоже мастер» is the step, not a footnote; adding a master leads to hours
+### - [x] B2: «Я тоже мастер» is the step, not a footnote; adding a master leads to hours
 
 `onboarding:05.1, 06.1` (blocks), `06.3`, `team:03.1`.
 

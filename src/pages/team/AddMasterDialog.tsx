@@ -1,6 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { type ComponentProps, useId } from 'react'
 import { useForm } from 'react-hook-form'
+import { useNavigate } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
 import { Input } from 'ted-ui/Input'
 import { Modal } from 'ted-ui/Modal'
@@ -12,6 +13,7 @@ import { useCurrentBusiness } from '@/business/currentBusiness'
 import { fieldErrorText } from '@/forms/fieldError'
 import { useUnsavedInput } from '@/pwa/unsavedInput'
 import styles from './Team.module.scss'
+import { masterAddedToast } from './masterAddedToast'
 import { changeErrorText, useReloadTeam } from './teamChanges'
 
 // The back's rules for a name (staff.schema.ts): trimmed, 1 to 100.
@@ -44,6 +46,7 @@ export function AddMasterDialog({
     resolver: zodResolver(addSchema),
     defaultValues: { name: '' },
   })
+  const navigate = useNavigate()
   const add = useStaffControllerCreate({
     mutation: { onSettled: useReloadTeam() },
   })
@@ -84,7 +87,15 @@ export function AddMasterDialog({
         className={styles.form}
         noValidate
         onSubmit={form.handleSubmit((data) =>
-          add.mutate({ businessId: business.id, data }, { onSuccess: close }),
+          add.mutate(
+            { businessId: business.id, data },
+            {
+              onSuccess: () => {
+                close()
+                masterAddedToast(t, () => void navigate({ to: '/schedule' }))
+              },
+            },
+          ),
         )}
       >
         <Input
