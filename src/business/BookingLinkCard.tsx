@@ -28,6 +28,7 @@ export function BookingLinkCard({
         url={`${location.origin}${path}`}
         label={t('bookingLink.title')}
         compact={compact}
+        openHref={path}
       />
     </section>
   )

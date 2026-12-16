@@ -14,6 +14,7 @@ import { useCurrentBusiness } from '@/business/currentBusiness'
 import { roleCan } from '@/business/roles'
 import { timeIn } from '@/dates'
 import { useNow } from '@/useNow'
+import { EarlierBookings } from './EarlierBookings'
 import { BookingMarks } from './BookingMarks'
 import { bookingsOfToday } from './bookingsOfToday'
 import { ownBookings } from './ownBookings'
@@ -94,35 +95,46 @@ export function TodayBookings({ today }: { today: string }) {
       : standing === 'ended'
         ? t('today.ended')
         : undefined
+  const row = (a: (typeof bookings)[number], i: number) => (
+    <li key={a.id}>
+      <BookingCard
+        // Word joiners around the dash: the range does not break there.
+        title={`${timeOf(a.startsAt)}\u2060–\u2060${timeOf(a.endsAt)}`}
+        subtitle={
+          <>
+            <Typography variant="t3" component="span" color="bw-black">
+              {a.clientName}
+            </Typography>
+            {[
+              namesMaster &&
+                masterName(a.staffId) &&
+                t('today.master', { name: masterName(a.staffId) }),
+              markOf(a, where[i]),
+            ]
+              .filter(Boolean)
+              .map((part) => ` · ${part}`)}
+          </>
+        }
+        status={<BookingMarks standing={where[i]} />}
+        render={<Link to="/calendar" search={{ view: 'day', date: today }} />}
+      />
+    </li>
+  )
+  // What is still to come first (the earliest on top); the finished ones are
+  // folded away, unless there is nothing else to show.
+  const ahead = bookings.flatMap((a, i) =>
+    where[i] === 'ended' ? [] : [row(a, i)],
+  )
+  const over = bookings.flatMap((a, i) =>
+    where[i] === 'ended' ? [row(a, i)] : [],
+  )
+  if (ahead.length === 0) return <ul className={styles.list}>{over}</ul>
   return (
-    <ul className={styles.list}>
-      {bookings.map((a, i) => (
-        <li key={a.id}>
-          <BookingCard
-            // Word joiners around the dash: the range does not break there.
-            title={`${timeOf(a.startsAt)}\u2060–\u2060${timeOf(a.endsAt)}`}
-            subtitle={
-              <>
-                <Typography variant="t3" component="span" color="bw-black">
-                  {a.clientName}
-                </Typography>
-                {[
-                  namesMaster &&
-                    masterName(a.staffId) &&
-                    t('today.master', { name: masterName(a.staffId) }),
-                  markOf(a, where[i]),
-                ]
-                  .filter(Boolean)
-                  .map((part) => ` · ${part}`)}
-              </>
-            }
-            status={<BookingMarks standing={where[i]} />}
-            render={
-              <Link to="/calendar" search={{ view: 'day', date: today }} />
-            }
-          />
-        </li>
-      ))}
-    </ul>
+    <>
+      <ul className={styles.list}>{ahead}</ul>
+      {over.length > 0 && (
+        <EarlierBookings count={over.length}>{over}</EarlierBookings>
+      )}
+    </>
   )
 }

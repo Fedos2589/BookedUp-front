@@ -369,7 +369,11 @@ locales.
 
 **Check:** `npm test`. Commit `fix(calendar): the booking card's actions are clear`.
 
-### - [ ] C3: Today puts what is next first; the week shows it scrolls; an empty column says why
+### - [~] C3: Today puts what is next first; the week shows it scrolls; an empty column says why
+
+> **Split on execution:** C3a (Today: upcoming first, «Earlier (n)» folded, «Open» on the booking-link card) is
+> done. **C3b is left:** the calendar — «Не работает» in a column with no hours, the week on a phone cut at the
+> edge, the time on a bar (`toColumns.ts`, `CalendarGrid.tsx`).
 
 `daily:01.1, 01.3, 02.1, 02.3`, `first-booking:06.2` (time on the bar).
 

@@ -239,7 +239,8 @@
     }
   },
   "bookingLink": {
-    "title": "Your booking page"
+    "title": "Your booking page",
+    "open": "Open"
   },
   "cabinet": {
     "navigation": "Cabinet",
@@ -623,6 +624,7 @@
   "today": {
     "title": "Today, {{day}}",
     "empty": "No bookings today",
+    "earlier": "Earlier ({{count}})",
     "master": "Master: {{name}}",
     "ended": "Ended",
     "status": {
