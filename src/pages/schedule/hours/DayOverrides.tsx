@@ -1,3 +1,4 @@
+import { RiDeleteBinLine, RiPencilLine } from '@remixicon/react'
 import { useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -89,16 +90,18 @@ export function DayOverrides({ staffId }: { staffId: string }) {
                 aria-label={t('schedule.overrides.edit', { date: label })}
                 onClick={() => setDialog(override)}
               >
+                <RiPencilLine size={16} aria-hidden />
                 {t('schedule.overrides.editShort')}
               </Button>
               <Button
                 type="button"
                 variant="ghost"
-                colorScheme="black"
+                colorScheme="red"
                 size="small"
                 aria-label={t('schedule.overrides.delete', { date: label })}
                 onClick={() => setRemoving({ date: override.date, label })}
               >
+                <RiDeleteBinLine size={16} aria-hidden />
                 {t('schedule.overrides.deleteShort')}
               </Button>
             </li>

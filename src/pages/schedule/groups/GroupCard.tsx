@@ -2,7 +2,7 @@ import {
   RiCalendarCloseLine,
   RiCalendarLine,
   RiDeleteBinLine,
-  RiEditLine,
+  RiPencilLine,
 } from '@remixicon/react'
 import { type RefObject, useLayoutEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -89,7 +89,7 @@ export function GroupCard({
           {
             key: 'edit',
             label: t('schedule.groups.editShort'),
-            icon: RiEditLine,
+            icon: RiPencilLine,
             onSelect: onEdit,
           },
           {

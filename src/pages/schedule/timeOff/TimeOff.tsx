@@ -1,3 +1,4 @@
+import { RiDeleteBinLine } from '@remixicon/react'
 import { useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -86,11 +87,12 @@ export function TimeOff({ staffId }: { staffId: string }) {
               <Button
                 type="button"
                 variant="ghost"
-                colorScheme="black"
+                colorScheme="red"
                 size="small"
                 aria-label={t('schedule.timeOff.delete', { range: text })}
                 onClick={() => setRemoving({ id: record.id, text })}
               >
+                <RiDeleteBinLine size={16} aria-hidden />
                 {t('schedule.timeOff.deleteShort')}
               </Button>
             </li>

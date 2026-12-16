@@ -1,3 +1,4 @@
+import { RiRestartLine } from '@remixicon/react'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useQueryClient } from '@tanstack/react-query'
 import { useRef } from 'react'
@@ -148,6 +149,7 @@ export function WeekForm({
             disabled={!dirty || save.isPending}
             onClick={cancel}
           >
+            <RiRestartLine size={16} aria-hidden />
             {t('schedule.hours.reset')}
           </Button>
         </ActionBar>

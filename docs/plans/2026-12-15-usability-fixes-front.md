@@ -443,7 +443,7 @@ locales.
 
 **Check:** `npm test`. Commit `fix(settings): say what can't be changed`.
 
-### - [ ] D3: ghost buttons and menu rows say what they do without the word (audit first)
+### - [x] D3: ghost buttons and menu rows say what they do without the word (audit first)
 
 Found at the walkthrough on a phone: a bare ghost word («Отменить день», «Вернуть») doesn't read as a
 button. **Not «an icon on every button»** — first an audit, then icons only where it helps.

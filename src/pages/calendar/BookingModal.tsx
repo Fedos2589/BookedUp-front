@@ -1,4 +1,8 @@
-import { RiPhoneLine } from '@remixicon/react'
+import {
+  RiCalendarCloseLine,
+  RiCalendarEventLine,
+  RiPhoneLine,
+} from '@remixicon/react'
 import { type RefObject, useId, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from 'ted-ui/Button'
@@ -161,7 +165,12 @@ export function BookingModal({
       ? {
           variant: 'ghost' as const,
           colorScheme: 'red' as const,
-          children: t('calendar.booking.move.CANCELLED'),
+          children: (
+            <>
+              <RiCalendarCloseLine size={16} aria-hidden />
+              {t('calendar.booking.move.CANCELLED')}
+            </>
+          ),
           disabled: busy,
           onClick: () => setStep('cancel'),
         }
@@ -240,23 +249,22 @@ export function BookingModal({
           </Button>
           {canMove(booking.status) && (
             <Button
-              variant="solid"
-              colorScheme="outline"
+              variant="ghost"
+              colorScheme="black"
               disabled={busy}
               onClick={() => setStep('move')}
             >
+              <RiCalendarEventLine size={16} aria-hidden />
               {t('calendar.booking.moveAction')}
             </Button>
           )}
           {others.map((status) => (
             <Button key={status} {...statusButton(status)} variant="ghost" />
           ))}
-        </div>
-        {moves.includes('CANCELLED') && (
-          <div className={styles.actions}>
+          {moves.includes('CANCELLED') && (
             <Button {...statusButton('CANCELLED')} />
-          </div>
-        )}
+          )}
+        </div>
         {failure}
       </div>
     </Modal>

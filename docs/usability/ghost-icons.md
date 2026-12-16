@@ -1,7 +1,7 @@
 # Ghost buttons and menu rows — which get an icon (audit for D3)
 
 Made 2026-12-16 from `grep -rn 'variant="ghost"' src` (50 buttons) and the three popover menus
-(`RowMenu` ×3 users, `LanguageSelect`). **Nothing is changed in the code yet.**
+(`RowMenu` ×3 users, `LanguageSelect`). **Applied 2026-12-16** (all candidates except #10, which stays a word); after the owner's look: the edit icon is a pencil without an underline (`RiPencilLine`), delete is red, «Перенести» in the booking card became a ghost button with `RiCalendarEventLine`, and the booking card's three actions share one row.
 
 **For the owner:** cross out a line (`~~…~~`) you don't want. What stays becomes one task per screen group.
 
