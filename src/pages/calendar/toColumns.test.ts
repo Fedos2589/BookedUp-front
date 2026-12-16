@@ -13,6 +13,8 @@ const labels = {
   seats: (title: string | null, free: number, capacity: number) =>
     `${title ?? ''} ${free} of ${capacity}`,
   ended: (text: string) => `${text} (ended)`,
+  booking: (time: string, name: string) => `${time} ${name}`,
+  column: (label: string, off: boolean) => (off ? `${label} (off)` : label),
 }
 const now = new Date('2026-11-17T11:30:00Z') // inside the 18:00–19:00 meeting
 const staff = (id: string, name: string): StaffControllerList200Item => ({
@@ -75,7 +77,7 @@ test('the day view: a column per master with the bookings of that master', () =>
       id: 'a1',
       startMinute: 600,
       endMinute: 660,
-      children: 'Olga',
+      children: '10:00 Olga',
       colorScheme: 'blue',
     },
   ])
@@ -92,10 +94,31 @@ test('the week view: a column per day of one master', () => {
     now,
     labels,
   })
-  expect(columns.map((c) => [c.id, c.label])).toEqual(
-    dates.map((d) => [d, `day ${d}`]),
-  )
+  // The days with nothing at all say they are off.
+  expect(columns.map((c) => [c.id, c.label])).toEqual([
+    ['2026-11-16', 'day 2026-11-16 (off)'],
+    ['2026-11-17', 'day 2026-11-17'],
+    ['2026-11-18', 'day 2026-11-18 (off)'],
+  ])
   expect(columns.map((c) => c.items.length)).toEqual([0, 1, 0])
+})
+
+test('a column is «off» only with no hours at all: free hours or a booking make it a working one', () => {
+  const free = meeting({ groupId: null, title: null, capacity: 1, booked: 0 })
+  const columns = toColumns({
+    range: {
+      view: 'day',
+      date: '2026-11-17',
+      staff: [vera, petr, staff('kate', 'Kate')],
+    },
+    appointments: [booking({ staffId: 'petr' })],
+    slots: [free],
+    timeZone,
+    now,
+    labels,
+  })
+  // Vera has a free hour, Petr a booking (and no free hour left), Kate nothing.
+  expect(columns.map((c) => c.label)).toEqual(['Vera', 'Petr', 'Kate (off)'])
 })
 
 test('a booking at 23:30 UTC lands on the next local day, by the business clock', () => {

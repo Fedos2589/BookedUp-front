@@ -158,6 +158,22 @@ export function CalendarGrid({
     now,
     labels: {
       ended: (text) => t('calendar.ended', { text }),
+      booking: (time, name) => (
+        <>
+          <span aria-hidden>{time}</span> {name}
+        </>
+      ),
+      column: (label, off) =>
+        off ? (
+          <span className={styles.columnLabel}>
+            {label}
+            <Typography variant="t4" component="span" color="grey-400">
+              {t('calendar.off')}
+            </Typography>
+          </span>
+        ) : (
+          label
+        ),
       day: (d) => dayLabel(d, i18n.language),
       seats: (title, free, capacity) =>
         t('calendar.seats', {

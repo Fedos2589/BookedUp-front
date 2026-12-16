@@ -152,7 +152,9 @@ test('the day grid opens on the bookings of the day it shows', async ({
   const grid = page.locator('[class*="gridBox"]')
   const hourAtTop = async (label: string) => {
     const box = (await grid.boundingBox())!
-    const hour = (await grid.getByText(label, { exact: true }).boundingBox())!
+    const hour = (await grid
+      .locator('[class*="hourLabel"]', { hasText: label })
+      .boundingBox())!
     return hour.y >= box.y && hour.y < box.y + box.height / 3
   }
 

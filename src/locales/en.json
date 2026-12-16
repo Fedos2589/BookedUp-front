@@ -390,6 +390,7 @@
   },
   "calendar": {
     "title": "Calendar",
+    "off": "Not working",
     "loadFailed": "Couldn't load the calendar",
     "today": "Today",
     "grid": "Bookings",

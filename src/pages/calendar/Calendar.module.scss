@@ -123,3 +123,10 @@
 .pickerSwitch {
   align-self: flex-start;
 }
+
+// A column header with a note under the name (the master does not work).
+.columnLabel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}

@@ -117,8 +117,15 @@ test('the day view has a column per master and the bookings of the day, past mee
 
   const grid = await screen.findByRole('group', { name: 'Bookings' })
   expect(await within(grid).findByText(/Olga/)).toBeTruthy()
+  // Vera has the booking; Petr has no hours that day and says so.
   expect(within(grid).getByRole('group', { name: 'Vera' })).toBeTruthy()
-  expect(within(grid).getByRole('group', { name: 'Petr' })).toBeTruthy()
+  expect(
+    within(grid).getByRole('group', { name: 'Petr Not working' }),
+  ).toBeTruthy()
+  // The bar says when, not only whom (the kit's own time range is for screen readers).
+  expect(within(grid).getByText('Olga').closest('button')?.textContent).toMatch(
+    /10:00 Olga$/,
+  )
   expect(api.calls.map((c) => c.route)).toContain(
     `GET /api/businesses/${businessId}/slots?${query(day, day)}`,
   )

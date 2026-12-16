@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import type {
   ScheduleGridColumn,
   ScheduleGridItem,
@@ -9,7 +10,7 @@ import type {
   SlotsControllerSlots200Item,
   StaffControllerList200Item,
 } from '@/api/generated.schemas'
-import { localMoment } from '@/dates'
+import { localMoment, timeIn } from '@/dates'
 import { meetingItemId } from './meetingOf'
 
 export type CalendarLabels = {
@@ -17,6 +18,10 @@ export type CalendarLabels = {
   seats: (title: string | null, free: number, capacity: number) => string
   // A meeting that is over says so in its accessible text, not by pale alone.
   ended: (text: string) => string
+  // A booking's text on its bar: the start (the axis is hard to read off) and the client.
+  booking: (time: string, name: string) => ReactNode
+  // A column's header; `off` when the master has no hours that day at all.
+  column: (label: string, off: boolean) => ReactNode
 }
 
 const colorOf: Record<
@@ -52,6 +57,8 @@ function itemsByColumn(
   labels: CalendarLabels,
 ) {
   const byColumn = new Map<string, ScheduleGridItem[]>()
+  // The columns with hours: a booking, a meeting or a free hour in them.
+  const working = new Set<string>()
   const add = (
     staffId: string,
     startsAt: string,
@@ -61,6 +68,7 @@ function itemsByColumn(
     const place = placeOf(startsAt, endsAt, timeZone)
     if (!place) return
     const key = `${staffId}|${place.date}`
+    working.add(key)
     byColumn.set(key, [...(byColumn.get(key) ?? []), item(place)])
   }
   for (const a of appointments) {
@@ -70,7 +78,10 @@ function itemsByColumn(
       id: a.id,
       startMinute: place.startMinute,
       endMinute: place.endMinute,
-      children: a.clientName,
+      children: labels.booking(
+        timeIn(new Date(a.startsAt), timeZone) ?? '',
+        a.clientName,
+      ),
       colorScheme: colorOf[a.status],
     }))
   }
@@ -93,7 +104,12 @@ function itemsByColumn(
       faded: over,
     }))
   }
-  return byColumn
+  // Free hours are not items, but they say the master works that day.
+  for (const s of slots) {
+    const place = placeOf(s.startsAt, s.endsAt, timeZone)
+    if (place) working.add(`${s.staffId}|${place.date}`)
+  }
+  return { byColumn, working }
 }
 
 // What the grid shows: a day of several masters, or the days of one master.
@@ -119,7 +135,13 @@ export function toColumns({
   now: Date
   labels: CalendarLabels
 }): ScheduleGridColumn[] {
-  const items = itemsByColumn(appointments, slots, timeZone, now, labels)
+  const { byColumn: items, working } = itemsByColumn(
+    appointments,
+    slots,
+    timeZone,
+    now,
+    labels,
+  )
   const column = (
     id: string,
     label: string,
@@ -127,7 +149,7 @@ export function toColumns({
     date: string,
   ) => ({
     id,
-    label,
+    label: labels.column(label, !working.has(`${staffId}|${date}`)),
     items: items.get(`${staffId}|${date}`) ?? [],
   })
   return range.view === 'day'
