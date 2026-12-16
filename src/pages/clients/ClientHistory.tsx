@@ -1,3 +1,4 @@
+import { Link } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
 import { Button } from 'ted-ui/Button'
 import { Tag } from 'ted-ui/Tag'
@@ -8,7 +9,7 @@ import { useStaffControllerList } from '@/api/staff/staff'
 import { BookingCard } from '@/booking/BookingCard'
 import { STATUS_TONE } from '@/booking/statusTone'
 import { useCurrentBusiness } from '@/business/currentBusiness'
-import { dateTimeIn } from '@/dates'
+import { dateIn, dateTimeIn } from '@/dates'
 import styles from './Clients.module.scss'
 import { rowsOf } from './paging'
 import { useClientHistory } from './useClientHistory'
@@ -56,6 +57,16 @@ export function ClientHistory({ clientId }: { clientId: string }) {
         {items.map((booking) => (
           <li key={booking.id}>
             <BookingCard
+              render={
+                <Link
+                  to="/calendar"
+                  search={{
+                    date: dateIn(new Date(booking.startsAt), business.timeZone),
+                    staffId: booking.staffId,
+                    booking: booking.id,
+                  }}
+                />
+              }
               title={
                 dateTimeIn(
                   new Date(booking.startsAt),

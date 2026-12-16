@@ -760,6 +760,26 @@ test('a client from the base is booked by id', async () => {
   })
 })
 
+test('an address with a booking opens that booking and gives the id up', async () => {
+  fakeApi({
+    'GET /api/me': [200, account],
+    ...clientRoutes,
+    [`GET /api/businesses/${businessId}/staff`]: [200, staff],
+    [listUrl]: [200, [booking]],
+    [slotsUrl]: [200, []],
+  })
+  const { router } = renderApp(
+    `/calendar?date=${day}&staffId=${staff[0].id}&booking=${booking.id}`,
+  )
+
+  const dialog = await screen.findByRole('dialog')
+  expect(within(dialog).getByText(/Olga/)).toBeTruthy()
+  await waitFor(() =>
+    expect(router.state.location.search).not.toHaveProperty('booking'),
+  )
+  expect(screen.getByRole('dialog')).toBeTruthy()
+})
+
 test('an address with a client opens the New booking dialog with this client chosen', async () => {
   beforeFree()
   const api = fakeApi({

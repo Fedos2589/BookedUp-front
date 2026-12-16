@@ -112,7 +112,14 @@ test("a holder's card shows phone, counters, note, dependents and the history in
   const rows = history.querySelectorAll(':scope > li')
   expect(rows).toHaveLength(2)
   expect(rows[0].textContent).toMatch(/Nov 15.*10:30.*Master: Olga.*Done/)
-  expect(within(rows[0] as HTMLElement).queryByRole('link')).toBeNull()
+  // A row leads to the booking in the calendar, on its day and master's column.
+  expect(
+    within(rows[0] as HTMLElement)
+      .getByRole('link')
+      .getAttribute('href'),
+  ).toBe(
+    `/calendar?date=2026-11-15&staffId=${staffId}&booking=${booking(5).id}`,
+  )
   expect(rows[1].textContent).toMatch(/Nov 14.*10:30.*Master: Olga.*No-show/)
 })
 

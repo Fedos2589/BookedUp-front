@@ -77,6 +77,7 @@ export function CalendarPage() {
           master={master}
           openNewBooking={search.newBooking}
           presetClientId={search.clientId}
+          openBooking={search.booking}
         />
       )}
     </main>

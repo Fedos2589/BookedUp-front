@@ -29,6 +29,11 @@ test('a client in the address is kept only as an id', () => {
   expect(calendarSearchOf({ clientId: 'vera' })).toEqual({})
 })
 
+test('a booking in the address is kept only as an id', () => {
+  expect(calendarSearchOf({ booking: staffId })).toEqual({ booking: staffId })
+  expect(calendarSearchOf({ booking: 'x' })).toEqual({})
+})
+
 test('junk falls back to the defaults', () => {
   expect(
     calendarSearchOf({ view: 'month', date: '2026-02-30', staffId: 42 }),
