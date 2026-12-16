@@ -336,7 +336,11 @@ locales.
 
 ## Part C — daily work
 
-### - [ ] C1: a client's card books this client
+### - [~] C1: a client's card books this client
+
+> **Done:** «Записать» (`/calendar?newBooking=true&clientId=…`) and the «Visits» note. **Not done — split out:**
+> history rows linking to the booking (`04.4`): the calendar has no `booking` in its address, so nothing opens
+> a booking by URL. Needs its own task (a `booking` search param opening `BookingModal`).
 
 `daily:04.1` (blocks), `04.4, 04.2`.
 

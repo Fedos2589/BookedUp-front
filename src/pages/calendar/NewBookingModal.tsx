@@ -1,9 +1,11 @@
 import { type RefObject, useId, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Modal } from 'ted-ui/Modal'
+import { Spinner } from 'ted-ui/Spinner/Spinner'
 import { Typography } from 'ted-ui/Typography'
 
 import { useAppointmentsControllerCreate } from '@/api/appointments/appointments'
+import { useClientsControllerCard } from '@/api/clients/clients'
 import type {
   SlotsControllerSlots200Item,
   StaffControllerList200Item,
@@ -30,6 +32,7 @@ export function NewBookingModal({
   slots,
   masters,
   initial,
+  presetClientId,
   finalFocus,
   onChanged,
   onClose,
@@ -39,6 +42,8 @@ export function NewBookingModal({
   slots: Slot[]
   masters: StaffControllerList200Item[]
   initial?: Slot
+  // The client the dialog starts with (from the address).
+  presetClientId?: string
   finalFocus: RefObject<HTMLElement | null>
   onChanged: () => void
   onClose: () => void
@@ -51,6 +56,11 @@ export function NewBookingModal({
   const [chosen, setChosen] = useState(first && slotKey(first))
   const slot = chosenSlot(slots, chosen)
   const booking = useBookingClient()
+  // The picker takes its start once, so it waits for the card (a missing one
+  // just leaves it empty).
+  const preset = useClientsControllerCard(businessId, presetClientId ?? '', {
+    query: { enabled: !!presetClientId },
+  })
   const create = useAppointmentsControllerCreate({
     mutation: { onSettled: onChanged },
   })
@@ -107,7 +117,15 @@ export function NewBookingModal({
           timeZone={timeZone}
           onChange={(next) => setChosen(slotKey(next))}
         />
-        <BookingClientFields state={booking} refused={create.error} />
+        {presetClientId && preset.isPending ? (
+          <Spinner size="medium" aria-label={t('common.loading')} />
+        ) : (
+          <BookingClientFields
+            state={booking}
+            refused={create.error}
+            initial={preset.data}
+          />
+        )}
         {create.isError && !clientRefusalKey(create.error) && (
           <Typography variant="t4" color="red-300" role="alert">
             {conflictCode(create.error) === 'notFree'

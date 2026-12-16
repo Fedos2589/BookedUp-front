@@ -47,6 +47,7 @@ export function CalendarGrid({
   masters,
   master,
   openNewBooking,
+  presetClientId,
 }: {
   businessId: string
   timeZone: string
@@ -56,6 +57,7 @@ export function CalendarGrid({
   masters: StaffControllerList200Item[]
   master: StaffControllerList200Item
   openNewBooking?: boolean
+  presetClientId?: string
 }) {
   const { t, i18n } = useTranslation()
   const now = useNow()
@@ -68,13 +70,15 @@ export function CalendarGrid({
   // Opened by the address's flag: waits for the grid to load, and only opens
   // if there is a free window (an empty dialog could not be saved).
   const [autoOpen, setAutoOpen] = useState(!!openNewBooking)
+  // Kept from the address, which gives it up with the flag.
+  const [presetId] = useState(presetClientId)
   // The grid item whose dialog is open: a meeting's seats, or one booking.
   const [openItem, setOpenItem] = useState<string>()
   // The flag only opens the dialog once: out of the address, so that a reload,
   // «Back» or a shared link do not open it again.
   const navigate = useNavigate({ from: '/calendar' })
   const dropFlag = useEffectEvent(() => {
-    if (openNewBooking)
+    if (openNewBooking || presetClientId)
       void navigate({
         search: ({ view, date, staffId }) => ({ view, date, staffId }),
         replace: true,
@@ -243,6 +247,7 @@ export function CalendarGrid({
           slots={free}
           masters={masters}
           initial={dialog.slot}
+          presetClientId={booking ? undefined : presetId}
           finalFocus={newButton}
           onChanged={data.refetch}
           onClose={() => {

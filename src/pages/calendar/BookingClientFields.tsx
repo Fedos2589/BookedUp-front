@@ -1,3 +1,4 @@
+import type { ComponentProps } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Input } from 'ted-ui/Input'
 
@@ -10,9 +11,11 @@ import type { useBookingClient } from './useBookingClient'
 export function BookingClientFields({
   state,
   refused,
+  initial,
 }: {
   state: ReturnType<typeof useBookingClient>
   refused: unknown
+  initial?: ComponentProps<typeof ClientPicker>['initial']
 }) {
   const { t } = useTranslation()
   const key = clientRefusalKey(refused)
@@ -22,6 +25,7 @@ export function BookingClientFields({
       <ClientPicker
         key={state.pickerKey}
         error={key && t(key)}
+        initial={initial}
         onChange={state.setClient}
       />
       <Input

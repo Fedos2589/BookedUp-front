@@ -116,6 +116,25 @@ test("a holder's card shows phone, counters, note, dependents and the history in
   expect(rows[1].textContent).toMatch(/Nov 14.*10:30.*Master: Olga.*No-show/)
 })
 
+test('the card books this client and says which visits are counted', async () => {
+  fakeApi({
+    'GET /api/me': me(),
+    [`GET ${base}/staff`]: staff(),
+    [cardUrl(annaId)]: [200, anna],
+    [historyUrl(annaId, 'limit=20')]: [200, { items: [], total: 0 }],
+  })
+  renderApp(`/clients/${annaId}`)
+
+  await screen.findByRole('heading', { name: 'Anna Petrova', level: 1 })
+  const book = screen.getByRole('link', { name: 'Book' })
+  expect(book.getAttribute('href')).toBe(
+    `/calendar?newBooking=true&clientId=${annaId}`,
+  )
+  expect(
+    screen.getByText('Visits are the bookings marked «Done».'),
+  ).toBeTruthy()
+})
+
 test("a dependent's card links to the guardian instead of a phone", async () => {
   fakeApi({
     'GET /api/me': me(),

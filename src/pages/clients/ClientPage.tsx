@@ -1,4 +1,9 @@
-import { RiPencilLine, RiPhoneLine, RiTelegramLine } from '@remixicon/react'
+import {
+  RiCalendarEventLine,
+  RiPencilLine,
+  RiPhoneLine,
+  RiTelegramLine,
+} from '@remixicon/react'
 import { getRouteApi, Link } from '@tanstack/react-router'
 import { useRef, useState } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
@@ -92,6 +97,21 @@ export function ClientPage() {
         </Typography>
       ) : null}
       <div className={styles.contacts}>
+        <Button
+          variant="solid"
+          colorScheme="blue"
+          size="small"
+          nativeButton={false}
+          render={
+            <Link
+              to="/calendar"
+              search={{ newBooking: true, clientId: client.id }}
+            />
+          }
+        >
+          <RiCalendarEventLine size={16} aria-hidden />
+          {t('clients.book')}
+        </Button>
         {!client.guardian && client.phone && (
           <Button
             variant="solid"
@@ -155,6 +175,9 @@ export function ClientPage() {
         </section>
       )}
       <ClientStats visits={client.visitCount} noShows={client.noShowCount} />
+      <Typography variant="t4" color="grey-400">
+        {t('clients.stats.visitsNote')}
+      </Typography>
       {client.note && <Typography variant="t3">{client.note}</Typography>}
       <Typography variant="h5" component="h2">
         {t('clients.history.title')}

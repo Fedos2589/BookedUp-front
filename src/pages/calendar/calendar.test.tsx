@@ -760,6 +760,43 @@ test('a client from the base is booked by id', async () => {
   })
 })
 
+test('an address with a client opens the New booking dialog with this client chosen', async () => {
+  beforeFree()
+  const api = fakeApi({
+    'GET /api/me': [200, account],
+    ...clientRoutes,
+    [`${clientsUrl}?q=Vera&limit=20`]: found(vera, veraKid),
+    [`${clientsUrl}/${vera.id}`]: [
+      200,
+      { ...vera, dependents: [], visitCount: 0, telegram: null },
+    ],
+    [`GET /api/businesses/${businessId}/staff`]: [200, staff],
+    [listUrl]: [200, []],
+    [slotsUrl]: [200, [free]],
+    [`POST /api/businesses/${businessId}/appointments`]: [201, booking],
+  })
+  const { router } = renderApp(
+    `/calendar?date=${day}&newBooking=true&clientId=${vera.id}`,
+  )
+
+  const dialog = await screen.findByRole('dialog')
+  await waitFor(() =>
+    expect(
+      (
+        within(dialog).getByRole('combobox', {
+          name: 'Client',
+        }) as HTMLInputElement
+      ).value,
+    ).toBe('Vera'),
+  )
+  fireEvent.click(within(dialog).getByRole('button', { name: 'Book' }))
+  await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+  expect(api.calls.find((c) => c.route.startsWith('POST'))?.body).toMatchObject(
+    { clientId: vera.id },
+  )
+  expect(router.state.location.search).not.toHaveProperty('clientId')
+})
+
 test('a new person on a known phone is booked with the holder as guardian', async () => {
   beforeFree()
   const api = fakeApi({
