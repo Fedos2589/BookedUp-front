@@ -270,7 +270,7 @@ phone, a sheet's cross and a booking's reminder switch take a tap at their edge.
 
 **Check:** `npm test`. Commit `fix(team): becoming a master is a clear step`.
 
-### - [ ] B3: weekly hours — fill Mon–Fri in one tap, say what saving did
+### - [x] B3: weekly hours — fill Mon–Fri in one tap, say what saving did
 
 `onboarding:07.1, 07.4`, `first-booking:01.3`.
 

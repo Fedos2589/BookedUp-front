@@ -224,6 +224,62 @@ test('weekly hours: change a day, save, and the saved week replaces the form', a
   )
 })
 
+test('a week with every day off offers Monday to Friday in one tap, saved only on «Save»', async () => {
+  const { calls } = fakeApi({
+    'GET /api/me': [200, asMaster],
+    [`GET ${api('/staff')}`]: [200, [vera]],
+    [`GET ${api(weeklyRoute(vera.id))}`]: [200, { windows: [] }],
+    [`PUT ${api(weeklyRoute(vera.id))}`]: [
+      200,
+      {
+        windows: [1, 2, 3, 4, 5].map((weekday) => ({
+          ...monday,
+          weekday,
+          durationMinutes: 540,
+        })),
+      },
+    ],
+  })
+  renderApp('/schedule')
+
+  fireEvent.click(
+    await screen.findByRole('button', { name: 'Mon–Fri, 9:00–18:00' }),
+  )
+  expect(calls.some((c) => c.route.startsWith('PUT'))).toBe(false)
+  expect(
+    ((await screen.findByLabelText('Friday: from')) as HTMLInputElement).value,
+  ).toBe('09:00')
+  // Once there are working days the shortcut is gone.
+  expect(
+    screen.queryByRole('button', { name: 'Mon–Fri, 9:00–18:00' }),
+  ).toBeNull()
+
+  fireEvent.click(screen.getByRole('button', { name: 'Save' }))
+  expect(await screen.findByText('Hours saved')).toBeTruthy()
+  const put = calls.find((c) => c.route.startsWith('PUT'))
+  expect(put).toBeTruthy()
+  expect((put!.body as { windows: unknown[] }).windows).toHaveLength(5)
+})
+
+test('the weekly form discards its changes with «Reset changes»', async () => {
+  fakeApi({
+    'GET /api/me': [200, asMaster],
+    [`GET ${api('/staff')}`]: [200, [vera]],
+    [`GET ${api(weeklyRoute(vera.id))}`]: [200, { windows: [monday] }],
+  })
+  renderApp('/schedule')
+
+  const from = await screen.findByLabelText('Monday: from')
+  fireEvent.change(from, { target: { value: '10:00' } })
+  fireEvent.click(screen.getByRole('button', { name: 'Reset changes' }))
+
+  await waitFor(() =>
+    expect(
+      (screen.getByLabelText('Monday: from') as HTMLInputElement).value,
+    ).toBe('09:00'),
+  )
+})
+
 test('weekly hours: an end at 00:00 is saved as midnight, and a bad interval blocks the save', async () => {
   const { calls } = fakeApi({
     'GET /api/me': [200, asMaster],

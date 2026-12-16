@@ -504,7 +504,10 @@
       "slotStep": "Booking step",
       "minutes": "{{count}} min",
       "loadFailed": "Couldn't load the weekly hours",
-      "saveFailed": "Couldn't save the hours. Try again."
+      "saveFailed": "Couldn't save the hours. Try again.",
+      "fillWeek": "Mon–Fri, 9:00–18:00",
+      "saved": "Hours saved",
+      "reset": "Reset changes"
     },
     "weekdayShort": {
       "mon": "Mon",
