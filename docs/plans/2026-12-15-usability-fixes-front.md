@@ -225,7 +225,7 @@ button per start needs a back change: «any» searched by start, the end taken f
 
 **Check:** `npm test`. Commit `fix(book): the done screen leads on`.
 
-### - [ ] X1: bump TedUI after K1–K3
+### - [x] X1: bump TedUI after K1–K3
 
 **Files:** `package.json`, `package-lock.json`, `.prettierrc` if the kit's changed. Read: skill
 `front-vite-ted-ui`.
