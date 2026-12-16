@@ -79,12 +79,19 @@ export function DoneStep({ booked, business }: Props) {
           />
         }
       />
-      <Button variant="solid" colorScheme="outline" fullWidth href={manageLink}>
-        {t('booking.openBooking')}
-      </Button>
-      <Typography variant="t3" color="grey-500" className={styles.doneHint}>
-        {t('booking.saveLink')}
-      </Typography>
+      <div className={styles.doneOpen}>
+        <Button
+          variant="solid"
+          colorScheme="outline"
+          fullWidth
+          href={manageLink}
+        >
+          {t('booking.openBooking')}
+        </Button>
+        <Typography variant="t3" color="grey-500" className={styles.doneHint}>
+          {t('booking.saveLink')}
+        </Typography>
+      </div>
       <ShareLink url={manageLink} label={t('booking.linkLabel')} compact />
       <NotifyMe
         slug={business.slug}

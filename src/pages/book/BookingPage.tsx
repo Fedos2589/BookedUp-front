@@ -18,6 +18,8 @@ import { defaultStaff } from './defaultStaff'
 import styles from './BookingPage.module.scss'
 import { DoneStep } from './DoneStep'
 import { LoadFailed } from './LoadFailed'
+import { ContactLinks } from './ContactLinks'
+import { hasContacts } from './contacts'
 import { ContactsStep } from './ContactsStep'
 import { MasterField } from './MasterField'
 import { MyBookings } from './MyBookings'
@@ -190,6 +192,17 @@ export function BookingPage() {
                 />
               )}
             </>
+          }
+          emptyNote={
+            hasContacts(business.data) &&
+            slots.data.every((s) => s.full) && (
+              <>
+                <Typography variant="t3" color="grey-500">
+                  {t('booking.callToBook')}
+                </Typography>
+                <ContactLinks contacts={business.data} />
+              </>
+            )
           }
           taken={taken}
           business={business.data}

@@ -1122,6 +1122,17 @@ test('no free time in the whole window: it says to call, with the ways to', asyn
   )
 })
 
+test('a master with no time while another has some: nothing about calling', async () => {
+  fakeApi({
+    [BUSINESS]: [200, { ...business, phone: '+66811112222' }],
+    [SLOTS]: [200, [slot(HOURS_ANNA)]],
+  })
+  renderApp(`/book/judo?staff=${HOURS_BORIS}`)
+
+  await masterField()
+  expect(screen.queryByText('Call to book:')).toBeNull()
+})
+
 test('free time somewhere in the window: nothing about calling', async () => {
   fakeApi({
     [BUSINESS]: [200, { ...business, phone: '+66811112222' }],

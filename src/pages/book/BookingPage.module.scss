@@ -54,9 +54,14 @@
   white-space: nowrap;
 }
 
+.doneOpen {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+}
+
 .doneHint {
   text-align: center;
-  margin-top: calc(var(--spacing-8) * -1);
 }
 
 .doneHead {
