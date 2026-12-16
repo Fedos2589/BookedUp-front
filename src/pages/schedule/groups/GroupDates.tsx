@@ -24,18 +24,21 @@ import { useCancelDate } from './useCancelDate'
 export function GroupDates({
   staffId,
   group,
+  startCancelling = false,
   finalFocus,
   onClose,
 }: {
   staffId: string
   group: GroupsControllerList200Item
+  // Opened from «Cancel a lesson»: the question comes first, the list after it.
+  startCancelling?: boolean
   finalFocus?: ComponentProps<typeof Modal>['finalFocus']
   onClose: () => void
 }) {
   const { t, i18n } = useTranslation()
   const { id: businessId, timeZone } = useCurrentBusiness()
   const queryClient = useQueryClient()
-  const [cancelling, setCancelling] = useState(false)
+  const [cancelling, setCancelling] = useState(startCancelling)
   const cancelDay = useRef<HTMLButtonElement>(null)
   const question = useCancelDate({
     staffId,
@@ -114,7 +117,7 @@ export function GroupDates({
       }
     >
       {asking ? (
-        <CancelDateFields state={question} today={today} />
+        <CancelDateFields state={question} group={group} today={today} />
       ) : (
         <div className={styles.hours}>
           {cancelled.length === 0 && (

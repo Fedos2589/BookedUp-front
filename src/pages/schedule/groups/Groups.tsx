@@ -30,10 +30,10 @@ export function Groups({ staffId }: { staffId: string }) {
   // The group being changed, or `true` for a new one.
   const [editing, setEditing] = useState<GroupsControllerList200Item | true>()
   // The group whose cancelled days are open; read from the list, so it stays current.
-  const [datesOf, setDatesOf] = useState<string>()
+  const [datesOf, setDatesOf] = useState<{ id: string; cancelling: boolean }>()
   // The «⋯» that opened a dialog, for the dialog to give focus back to.
   const menuButton = useRef<HTMLElement | null>(null)
-  const dating = list.data?.find((g) => g.id === datesOf)
+  const dating = list.data?.find((g) => g.id === datesOf?.id)
   const [removing, setRemoving] = useState<{ id: string; title: string }>()
   const remove = useGroupsControllerRemove({
     mutation: {
@@ -83,7 +83,8 @@ export function Groups({ staffId }: { staffId: string }) {
               remove.reset()
               setEditing(group)
             }}
-            onDates={() => setDatesOf(group.id)}
+            onCancel={() => setDatesOf({ id: group.id, cancelling: true })}
+            onDates={() => setDatesOf({ id: group.id, cancelling: false })}
             onDelete={() => {
               remove.reset()
               setRemoving({ id: group.id, title: group.title })
@@ -120,6 +121,7 @@ export function Groups({ staffId }: { staffId: string }) {
         <GroupDates
           staffId={staffId}
           group={dating}
+          startCancelling={datesOf?.cancelling}
           finalFocus={menuButton}
           onClose={() => setDatesOf(undefined)}
         />

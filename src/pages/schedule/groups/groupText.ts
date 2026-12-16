@@ -4,8 +4,12 @@ import { clockOfMinute, dateIn, dayLabel, timeIn, weekdayLabel } from '@/dates'
 export function whenText(
   group: { weekdays: number[]; startMinute: number; durationMinutes: number },
   language: string,
+  everyDay: string,
 ) {
-  const days = group.weekdays.map((d) => weekdayLabel(d, language)).join(', ')
+  const days =
+    group.weekdays.length === 7
+      ? everyDay
+      : group.weekdays.map((d) => weekdayLabel(d, language)).join(', ')
   const start = clockOfMinute(group.startMinute)
   const end = clockOfMinute(group.startMinute + group.durationMinutes)
   return `${days} · ${start}–${end}`

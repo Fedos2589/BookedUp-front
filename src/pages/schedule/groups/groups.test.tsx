@@ -328,10 +328,12 @@ function today() {
 }
 const cancellationRoute = (date: string) =>
   api(`${groupsRoute}/${football.id}/cancellations/${date}`)
-const openDates = () => chooseFromMenu('Dates')
+const openDates = () => chooseFromMenu('Cancelled lessons')
 
 const cancelDay = async (date: string) => {
-  fireEvent.click(await screen.findByRole('button', { name: 'Cancel a day' }))
+  fireEvent.click(
+    await screen.findByRole('button', { name: 'Cancel a lesson' }),
+  )
   fireEvent.keyDown(await screen.findByLabelText('Day to cancel'), {
     key: 'Enter',
   })
@@ -368,14 +370,16 @@ test('group dates: cancelling a day is a step of the same dialog; «Keep it» go
 
   await openDates()
   const dialog = await screen.findByRole('dialog')
-  fireEvent.click(await screen.findByRole('button', { name: 'Cancel a day' }))
+  fireEvent.click(
+    await screen.findByRole('button', { name: 'Cancel a lesson' }),
+  )
 
   await screen.findByLabelText('Day to cancel')
   expect(screen.queryByText(/cancelled days/)).toBeNull()
   expect(screen.getByRole('dialog')).toBe(dialog)
 
   fireEvent.click(screen.getByRole('button', { name: 'Keep it' }))
-  const again = await screen.findByRole('button', { name: 'Cancel a day' })
+  const again = await screen.findByRole('button', { name: 'Cancel a lesson' })
   expect(screen.queryByText('Cancel a session')).toBeNull()
   expect(screen.getByRole('dialog')).toBe(dialog)
   await waitFor(() => expect(document.activeElement).toBe(again))
@@ -463,7 +467,9 @@ test('group dates: a day the group does not meet, or has cancelled, is refused b
 
   await openDates()
   await cancelDay('2026-11-18')
-  expect(await screen.findByText(/doesn.t meet on this day/)).toBeTruthy()
+  expect(
+    await screen.findByText(/doesn.t meet on this day. It meets on Tue, Thu/),
+  ).toBeTruthy()
   await waitFor(() =>
     expect(document.activeElement).toBe(screen.getByLabelText('Day to cancel')),
   )
@@ -715,4 +721,49 @@ test('one-off sessions: a session that is already over is refused before the req
     expect(document.activeElement).toBe(screen.getByLabelText('Ends at')),
   )
   expect(calls.some((c) => c.route.startsWith('POST'))).toBe(false)
+})
+
+test('group dates: «Cancel a lesson» in the menu opens the cancel form at once, and the weekday follows the date', async () => {
+  today()
+  const { calls, set } = withGroups({
+    [`PUT ${cancellationRoute('2026-11-19')}`]: () => {
+      set(`GET ${api(groupsRoute)}`, [
+        200,
+        [{ ...football, cancellations: ['2026-11-19'] }],
+      ])
+      return [200, { ...football, cancellations: ['2026-11-19'] }]
+    },
+  })
+  renderApp('/schedule')
+
+  await chooseFromMenu('Cancel a lesson')
+  fireEvent.keyDown(await screen.findByLabelText('Day to cancel'), {
+    key: 'Enter',
+  })
+  await pickDay('2026-11-19')
+  expect(await screen.findByText('Thu, Nov 19')).toBeTruthy()
+  fireEvent.click(screen.getByRole('button', { name: 'Cancel the session' }))
+
+  await waitFor(() =>
+    expect(calls.map((c) => c.route)).toContain(
+      `PUT ${cancellationRoute('2026-11-19')}`,
+    ),
+  )
+  // Done: the dialog goes on to the list, where the lesson now stands.
+  expect(
+    await screen.findByRole('button', { name: 'Restore Thu, Nov 19' }),
+  ).toBeTruthy()
+})
+
+test('groups: a group that meets every day says so', async () => {
+  clampCutsText(false)
+  withGroups({
+    [`GET ${api(groupsRoute)}`]: [
+      200,
+      [{ ...football, weekdays: [1, 2, 3, 4, 5, 6, 7] }],
+    ],
+  })
+  renderApp('/schedule')
+
+  expect(await screen.findByText(/^Every day · 15:00–16:00/)).toBeTruthy()
 })

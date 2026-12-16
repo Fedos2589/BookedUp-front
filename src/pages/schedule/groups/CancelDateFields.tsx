@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { DatePicker } from 'ted-ui/DatePicker'
 import { Typography } from 'ted-ui/Typography'
 
+import { dayLabel, weekdayLabel } from '@/dates'
 import { BookingsInTheWay } from '@/pages/schedule/BookingsInTheWay'
 import type { useCancelDate } from './useCancelDate'
 
@@ -9,12 +10,14 @@ import type { useCancelDate } from './useCancelDate'
 // Its buttons are the dialog's footer, so the submit one points here by `formId`.
 export function CancelDateFields({
   state,
+  group,
   today,
 }: {
   state: ReturnType<typeof useCancelDate>
+  group: { weekdays: number[] }
   today: string
 }) {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const { formId, formRef, date, problem, cancel, inTheWay, pick, submit } =
     state
 
@@ -32,9 +35,21 @@ export function CancelDateFields({
         value={date}
         minDate={today}
         error={!!problem}
-        errorText={problem && t(`schedule.groups.${problem}`)}
+        errorText={
+          problem &&
+          t(`schedule.groups.${problem}`, {
+            days: group.weekdays
+              .map((d) => weekdayLabel(d, i18n.language))
+              .join(', '),
+          })
+        }
         onChange={pick}
       />
+      {date && !problem && (
+        <Typography variant="t4" component="p" color="grey-500">
+          {dayLabel(date, i18n.language)}
+        </Typography>
+      )}
       {cancel.isError &&
         (inTheWay !== undefined ? (
           <BookingsInTheWay count={inTheWay} date={date} />

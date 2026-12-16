@@ -1,4 +1,9 @@
-import { RiCalendarLine, RiDeleteBinLine, RiEditLine } from '@remixicon/react'
+import {
+  RiCalendarCloseLine,
+  RiCalendarLine,
+  RiDeleteBinLine,
+  RiEditLine,
+} from '@remixicon/react'
 import { type RefObject, useLayoutEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from 'ted-ui/Button'
@@ -12,12 +17,14 @@ import { whenText } from './groupText'
 export function GroupCard({
   group,
   onEdit,
+  onCancel,
   onDates,
   onDelete,
   menuButton,
 }: {
   group: GroupsControllerList200Item
   onEdit: () => void
+  onCancel: () => void
   onDates: () => void
   onDelete: () => void
   // Set to this card's «⋯» when an item is chosen: where a dialog gives focus back.
@@ -47,7 +54,7 @@ export function GroupCard({
           {group.title}
         </Typography>
         <Typography variant="t3" color="grey-500" component="span">
-          {whenText(group, i18n.language)} ·{' '}
+          {whenText(group, i18n.language, t('schedule.groups.everyDay'))} ·{' '}
           {t('schedule.groups.seats', { count: group.capacity })}
         </Typography>
         {group.description && (
@@ -84,6 +91,12 @@ export function GroupCard({
             label: t('schedule.groups.editShort'),
             icon: RiEditLine,
             onSelect: onEdit,
+          },
+          {
+            key: 'cancel',
+            label: t('schedule.groups.cancelDay'),
+            icon: RiCalendarCloseLine,
+            onSelect: onCancel,
           },
           {
             key: 'dates',
