@@ -410,7 +410,7 @@ locales.
 
 ## Part D — sign-in and small things
 
-### - [ ] D1: sign-in, reset, invitation — fields marked, a way back, the next step named
+### - [x] D1: sign-in, reset, invitation — fields marked, a way back, the next step named
 
 `auth:02.1, 02.2, 05.1, 06.1, 06.2`, `onboarding:01.1`, `team:05.2, 07.1` (blocks), `07.2`.
 

@@ -56,6 +56,14 @@ test('a wrong password is reported and the form stays', async () => {
 
   expect(await screen.findByText('Invalid email or password')).toBeTruthy()
   expect(router.state.location.pathname).toBe('/sign-in')
+  // Both fields are marked, the way out sits right under the error.
+  expect(screen.getByLabelText('Email').getAttribute('aria-invalid')).toBe(
+    'true',
+  )
+  expect(screen.getByLabelText('Password').getAttribute('aria-invalid')).toBe(
+    'true',
+  )
+  expect(screen.getByRole('link', { name: 'Forgot password?' })).toBeTruthy()
 })
 
 test('an invalid email is caught before any request', async () => {

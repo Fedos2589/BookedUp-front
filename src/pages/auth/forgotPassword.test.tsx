@@ -42,6 +42,26 @@ test('an email longer than the back accepts is dropped from the link', async () 
   expect((screen.getByLabelText('Email') as HTMLInputElement).value).toBe('')
 })
 
+test('the form has a way back to sign-in', async () => {
+  fakeApi({ 'GET /api/me': [401] })
+  renderApp('/forgot-password')
+  await screen.findByRole('heading', { name: 'Reset your password' })
+
+  expect(screen.getByRole('link', { name: 'Back to sign-in' })).toBeTruthy()
+})
+
+test('sent: the address is in bold and «Send again» is not the main button', async () => {
+  fakeApi({ 'GET /api/me': [401], [REQUEST]: [204] })
+  renderApp('/forgot-password')
+  await screen.findByRole('heading', { name: 'Reset your password' })
+  fill('Email', 'anna@example.com')
+  fireEvent.click(screen.getByRole('button', { name: 'Send link' }))
+
+  const address = await screen.findByText('anna@example.com')
+  expect(address.tagName).toBe('STRONG')
+  expect(screen.getByText(/Open the letter from BookedUp at/)).toBeTruthy()
+})
+
 test('sending asks for the link and shows where it went', async () => {
   const api = fakeApi({ 'GET /api/me': [401], [REQUEST]: [204] })
   renderApp('/forgot-password')

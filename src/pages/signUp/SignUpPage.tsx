@@ -207,6 +207,7 @@ export function SignUpPage() {
             <PasswordInput
               label={t('auth.password')}
               autoComplete="new-password"
+              helperText={t('validation.passwordMin')}
               fullWidth
               error={!!errors.password}
               errorText={fieldErrorText(t, errors.password)}

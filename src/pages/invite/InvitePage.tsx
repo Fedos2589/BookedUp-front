@@ -34,7 +34,7 @@ export function InvitePage({ token }: { token: string }) {
     return <PagePending />
   if (preview.isError)
     return isGone(preview.error) ? (
-      <InvitationGone />
+      <InvitationGone signedIn={!!me.data} />
     ) : (
       <AuthLayout title={t('invite.loadFailed')}>
         <Button
