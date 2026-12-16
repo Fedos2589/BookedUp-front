@@ -39,7 +39,8 @@
     "failed": "Couldn't book. Try again.",
     "doneTitle": "You are booked",
     "linkLabel": "Your booking link",
-    "saveLink": "Use the link to move or cancel the booking.",
+    "saveLink": "Move or cancel the booking here.",
+    "callToBook": "Call to book:",
     "openBooking": "Open booking",
     "copyLink": "Copy link",
     "share": "Share",
@@ -96,7 +97,7 @@
     "signOutTitle": "Sign out of this number?",
     "signOutText": "You will have to confirm again.",
     "signOut": "Sign out",
-    "bookedOn": "Booked on {{phone}}",
+    "bookedOn": "Booked on <phone>{{phone}}</phone>",
     "signOutFailed": "Couldn't sign out. Try again."
   },
   "notify": {

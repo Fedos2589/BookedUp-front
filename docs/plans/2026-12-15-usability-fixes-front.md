@@ -210,7 +210,7 @@ button per start needs a back change: «any» searched by start, the end taken f
 
 **Check:** `npm test`. Commit `fix(book): a business of classes shows all classes`.
 
-### - [ ] A10: the done screen — one clear way on, the business's contacts
+### - [x] A10: the done screen — one clear way on, the business's contacts
 
 `book:06.1, 06.3, 06.5, 06.2` (contacts part), `10.1` (contacts part).
 

@@ -11,6 +11,8 @@ import type {
 } from '@/api/generated.schemas'
 import { zoneNameIn } from '@/dates'
 import { useStepHeading } from './useStepHeading'
+import { ContactLinks } from './ContactLinks'
+import { hasContacts } from './contacts'
 import { slotsForPicker, type PickerSlot } from './slotsForPicker'
 
 type Props = {
@@ -131,6 +133,14 @@ export function TimeStep({
         value={slot ?? null}
         onChange={(id) => onChange({ day: current.date, slot: id })}
       />
+      {days.every((d) => d.slots.length === 0) && hasContacts(business) && (
+        <>
+          <Typography variant="t3" color="grey-500">
+            {t('booking.callToBook')}
+          </Typography>
+          <ContactLinks contacts={business} />
+        </>
+      )}
       {zoneName && business.timeZone !== browserZone && (
         <Typography variant="t4" color="grey-500">
           {t('booking.zoneNote', { zone: zoneName })}

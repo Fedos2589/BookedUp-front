@@ -1,5 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
-import { useTranslation } from 'react-i18next'
+import { Trans, useTranslation } from 'react-i18next'
+import { Button } from 'ted-ui/Button'
 import { FeaturedIcon } from 'ted-ui/FeaturedIcon/FeaturedIcon'
 import { Typography } from 'ted-ui/Typography'
 import { RiCheckLine } from '@remixicon/react'
@@ -16,6 +17,7 @@ import { BookingCardLarge } from '@/booking/BookingCardLarge'
 import { ShareLink } from '@/share/ShareLink'
 import { NotifyMe } from '@/pages/book/notify/NotifyMe'
 import { formatPhone } from '@/phone/formatPhone'
+import { ContactLinks } from './ContactLinks'
 import { useStepHeading } from './useStepHeading'
 
 type Props = {
@@ -69,13 +71,21 @@ export function DoneStep({ booked, business }: Props) {
         day={weekdayDateIn(start, timeZone, i18n.language, 'long') ?? ''}
         time={time}
         who={booking.title ?? booking.staffName}
-        footer={t('booking.bookedOn', { phone: formatPhone(booked.phone) })}
-        href={manageLink}
+        footer={
+          <Trans
+            i18nKey="booking.bookedOn"
+            values={{ phone: formatPhone(booked.phone) }}
+            components={{ phone: <span className={styles.nowrap} /> }}
+          />
+        }
       />
-      <Typography variant="t3" color="grey-500">
+      <Button variant="solid" colorScheme="outline" fullWidth href={manageLink}>
+        {t('booking.openBooking')}
+      </Button>
+      <Typography variant="t3" color="grey-500" className={styles.doneHint}>
         {t('booking.saveLink')}
       </Typography>
-      <ShareLink url={manageLink} label={t('booking.linkLabel')} />
+      <ShareLink url={manageLink} label={t('booking.linkLabel')} compact />
       <NotifyMe
         slug={business.slug}
         token={token}
@@ -83,6 +93,7 @@ export function DoneStep({ booked, business }: Props) {
         notifications={managed.data?.notifications ?? NOTHING_ON}
         pushKey={business.pushKey}
       />
+      <ContactLinks contacts={business} />
     </div>
   )
 }
