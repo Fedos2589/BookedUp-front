@@ -48,7 +48,7 @@ export function contactsDefaults(
   business: {
     phone: string | null
     telegram: string | null
-    timeZone?: string
+    timeZone: string
   },
   language: string,
 ): ContactsForm {
@@ -59,8 +59,7 @@ export function contactsDefaults(
   return {
     // A number with no country (+800, +882…) is shown whole, with its +: the
     // field reads it as international whatever the country is.
-    country:
-      parsed?.country ?? countryOfZone(business.timeZone ?? '') ?? fallback,
+    country: parsed?.country ?? countryOfZone(business.timeZone) ?? fallback,
     phone: parsed
       ? parsed.country
         ? parsed.nationalNumber

@@ -18,7 +18,7 @@ Made 2026-12-16 from `grep -rn 'variant="ghost"' src` (50 buttons) and the three
 | Meaning                 | Icon (`@remixicon/react`)                      | Already used               |
 | ----------------------- | ---------------------------------------------- | -------------------------- |
 | delete                  | `RiDeleteBinLine`                              | RowMenu (one-offs, groups) |
-| edit / change           | `RiEditLine`                                   | RowMenu (groups)           |
+| edit / change           | `RiPencilLine`                                 | RowMenu (groups)           |
 | cancel a day / a lesson | `RiCalendarCloseLine`                          | GroupDates, RowMenu        |
 | restore / undo          | `RiArrowGoBackLine`                            | GroupDates                 |
 | add / new               | `RiAddLine`                                    | ClientPicker               |
@@ -61,7 +61,7 @@ Made 2026-12-16 from `grep -rn 'variant="ghost"' src` (50 buttons) and the three
 
 | #   | Where                                                                          | Button                                       | Verdict   | Icon                                          |
 | --- | ------------------------------------------------------------------------------ | -------------------------------------------- | --------- | --------------------------------------------- |
-| 1   | `schedule/hours/DayOverrides.tsx:86`                                           | Change (a day's hours)                       | add       | `RiEditLine`                                  |
+| 1   | `schedule/hours/DayOverrides.tsx:86`                                           | Change (a day's hours)                       | add       | `RiPencilLine`                                |
 | 2   | `schedule/hours/DayOverrides.tsx:96`                                           | Delete (a day's hours)                       | add       | `RiDeleteBinLine`                             |
 | 3   | `schedule/timeOff/TimeOff.tsx:88`                                              | Delete (time off)                            | add       | `RiDeleteBinLine`                             |
 | 4   | `schedule/hours/WeekForm.tsx:146`                                              | Reset changes                                | add       | `RiRestartLine`                               |
