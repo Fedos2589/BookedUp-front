@@ -239,7 +239,7 @@ phone, a sheet's cross and a booking's reminder switch take a tap at their edge.
 
 ## Part B — a new owner or master gets to «clients can book» (needs F1 merged)
 
-### - [ ] B1: Today shows what is left before clients can book
+### - [x] B1: Today shows what is left before clients can book
 
 `onboarding:03.2, 03.3, 08.3` (blocks), `daily:01.4, 06.2`, `auth:03.1`, `team:06.2`.
 

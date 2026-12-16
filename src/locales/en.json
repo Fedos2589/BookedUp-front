@@ -620,6 +620,15 @@
     },
     "now": "Now",
     "next": "Next",
-    "loadFailed": "Couldn’t load today’s bookings."
+    "loadFailed": "Couldn’t load today’s bookings.",
+    "setup": {
+      "title": "Before clients can book",
+      "done": "Done",
+      "master": "Add a master (you can be one)",
+      "days": "Turn on working days",
+      "phone": "Add a phone for clients (optional)",
+      "send": "Send the link to clients",
+      "ownHours": "Clients can’t book until you turn on your working days"
+    }
   }
 }

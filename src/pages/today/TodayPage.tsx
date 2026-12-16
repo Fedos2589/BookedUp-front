@@ -12,7 +12,10 @@ import { mastersOf } from '@/pages/calendar/calendarMasters'
 import styles from '@/pages/cabinet/Cabinet.module.scss'
 import { dateIn, weekdayDateIn } from '@/dates'
 import { useNow } from '@/useNow'
+import { OwnHoursCard } from './OwnHoursCard'
+import { SetupSteps } from './SetupSteps'
 import { TodayBookings } from './TodayBookings'
+import { useSetupState } from './useSetupState'
 
 // The cabinet's home: today's bookings on the business's clock, and for those
 // who manage the business, the address to give clients.
@@ -30,6 +33,7 @@ export function TodayPage() {
   // The calendar has no dialog without a master to book with.
   const canBook =
     mastersOf(staff.data ?? [], business.role, account.user.id).length > 0
+  const setup = useSetupState(business, staff.data, account.user.id, manages)
 
   return (
     <main className={styles.page}>
@@ -56,7 +60,11 @@ export function TodayPage() {
           {t('calendar.new.button')}
         </Button>
       )}
-      {manages && <BookingLinkCard slug={business.slug} compact />}
+      {setup.kind === 'steps' && <SetupSteps {...setup} />}
+      {setup.kind === 'ownHours' && <OwnHoursCard />}
+      {manages && setup.kind === 'ready' && (
+        <BookingLinkCard slug={business.slug} compact />
+      )}
     </main>
   )
 }
