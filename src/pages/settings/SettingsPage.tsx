@@ -37,9 +37,12 @@ export function SettingsPage() {
           <Typography variant="t3" component="dt" color="grey-500">
             {t('settings.name')}
           </Typography>
-          <Typography variant="t2" component="dd" className={styles.value}>
-            {business.name}
-          </Typography>
+          <dd className={styles.value}>
+            <Typography variant="t2">{business.name}</Typography>
+            <Typography variant="t3" color="grey-500">
+              {t('settings.cannotChange')}
+            </Typography>
+          </dd>
         </div>
         <div className={styles.field}>
           <Typography variant="t3" component="dt" color="grey-500">
@@ -55,6 +58,9 @@ export function SettingsPage() {
                 {t('settings.localTime', { time: localTime })}
               </Typography>
             )}
+            <Typography variant="t3" color="grey-500">
+              {t('settings.cannotChange')}
+            </Typography>
           </dd>
         </div>
       </dl>

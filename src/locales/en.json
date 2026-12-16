@@ -160,7 +160,7 @@
       "submit": "Create account",
       "businessName": "Business name",
       "slug": "Booking page address",
-      "slugHelper": "Clients will book at {{url}}",
+      "slugHelper": "This is your page for clients: {{url}}. It can’t be changed later",
       "timeZone": "Time zone",
       "timeZoneHelper": "Bookings are shown in this time zone",
       "hasAccount": "Already have an account?",
@@ -225,9 +225,10 @@
     "name": "Name",
     "timeZone": "Time zone",
     "localTime": "It’s {{time}} there now",
+    "cannotChange": "Can’t be changed yet — write to support",
     "contacts": {
       "title": "Contacts for clients",
-      "hint": "Clients see them when online booking isn’t available",
+      "hint": "Clients see them if they can’t book online or want to call",
       "phone": "Phone",
       "telegram": "Telegram",
       "saved": "Saved"

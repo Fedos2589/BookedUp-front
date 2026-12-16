@@ -428,7 +428,7 @@ locales.
 
 **Check:** `npm test`. Commit `fix(auth): errors and dead ends lead on`.
 
-### - [ ] D2: settings — what cannot be changed says so; the phone's country follows the zone
+### - [x] D2: settings — what cannot be changed says so; the phone's country follows the zone
 
 `onboarding:04.1, 04.3, 04.4, 02.1`.
 

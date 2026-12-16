@@ -108,3 +108,13 @@ test('the time zone is named in the account language', async () => {
   expect(await screen.findByText(/^Москва/)).toBeTruthy()
   expect(screen.queryByText('Europe/Moscow')).toBeNull()
 })
+
+test('the name and the time zone say they cannot be changed', async () => {
+  fakeApi({ 'GET /api/me': [200, account] })
+  renderApp('/settings')
+  await screen.findByRole('heading', { name: 'Business settings' })
+
+  expect(
+    screen.getAllByText('Can’t be changed yet — write to support'),
+  ).toHaveLength(2)
+})
