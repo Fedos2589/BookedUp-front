@@ -489,6 +489,13 @@
       "label": "Schedule type",
       "HOURS": "One-to-one",
       "GROUPS": "Groups",
+      "hint": {
+        "HOURS": "One-to-one: one client per time slot (a haircut, a massage).",
+        "GROUPS": "Groups: classes on a timetable, with seats (yoga, football)."
+      },
+      "confirmTitle": "Change the schedule type?",
+      "confirmText": "Clients will book in a different way from now on.",
+      "confirm": "Change",
       "failed": "Couldn't change the type. Try again."
     },
     "hours": {
@@ -502,6 +509,7 @@
       "removeIntervalHint": "Remove this interval",
       "removeInterval": "{{day}}: remove interval",
       "slotStep": "Booking step",
+      "slotStepHint": "How often a booking can start: {{example}}",
       "minutes": "{{count}} min",
       "loadFailed": "Couldn't load the weekly hours",
       "saveFailed": "Couldn't save the hours. Try again.",

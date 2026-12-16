@@ -1000,3 +1000,69 @@ test('weekly hours: a step longer than an interval is reported after save and go
     ).toHaveLength(0),
   )
 })
+
+test('the booking step says what it means, with times built from the step', async () => {
+  fakeApi({
+    'GET /api/me': [200, asMaster],
+    [`GET ${api('/staff')}`]: [200, [vera]],
+    [`GET ${api(weeklyRoute(vera.id))}`]: [200, { windows: [monday] }],
+  })
+  renderApp('/schedule')
+
+  expect(
+    await screen.findByText(
+      'How often a booking can start: 9:00, 9:30, 10:00…',
+    ),
+  ).toBeTruthy()
+  fireEvent.click(screen.getByRole('button', { name: '45 min' }))
+  expect(
+    await screen.findByText(
+      'How often a booking can start: 9:00, 9:45, 10:30…',
+    ),
+  ).toBeTruthy()
+})
+
+test('the two schedule types are explained next to the switch', async () => {
+  fakeApi({
+    'GET /api/me': [200, asMaster],
+    [`GET ${api('/staff')}`]: [200, [vera]],
+    [`GET ${api(weeklyRoute(vera.id))}`]: [200, { windows: [] }],
+  })
+  renderApp('/schedule')
+
+  expect(await screen.findByText(/one client per time slot/)).toBeTruthy()
+  expect(screen.getByText(/classes on a timetable, with seats/)).toBeTruthy()
+})
+
+test('switching the type asks first when the master already has hours', async () => {
+  const { calls } = fakeApi({
+    'GET /api/me': [200, asMaster],
+    [`GET ${api('/staff')}`]: [200, [vera]],
+    [`GET ${api(weeklyRoute(vera.id))}`]: [200, { windows: [monday] }],
+    [`PUT ${api(`/staff/${vera.id}/schedule-mode`)}`]: [
+      200,
+      { mode: 'GROUPS' },
+    ],
+  })
+  renderApp('/schedule')
+  await screen.findByLabelText('Monday: from')
+  const puts = () => calls.filter((c) => c.route.startsWith('PUT'))
+
+  fireEvent.click(screen.getByRole('tab', { name: 'Groups' }))
+  const dialog = await screen.findByRole('alertdialog')
+  expect(within(dialog).getByText(/book in a different way/)).toBeTruthy()
+  expect(puts()).toHaveLength(0)
+
+  fireEvent.click(within(dialog).getByRole('button', { name: 'Cancel' }))
+  await waitFor(() => expect(screen.queryByRole('alertdialog')).toBeNull())
+  expect(puts()).toHaveLength(0)
+
+  fireEvent.click(screen.getByRole('tab', { name: 'Groups' }))
+  fireEvent.click(
+    within(await screen.findByRole('alertdialog')).getByRole('button', {
+      name: 'Change',
+    }),
+  )
+  await waitFor(() => expect(puts()).toHaveLength(1))
+  expect(puts()[0].body).toEqual({ mode: 'GROUPS' })
+})

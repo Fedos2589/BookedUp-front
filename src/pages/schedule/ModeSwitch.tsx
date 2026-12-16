@@ -1,5 +1,7 @@
 import { useQueryClient } from '@tanstack/react-query'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { ConfirmDialog } from 'ted-ui/ConfirmDialog'
 import { TabsRounded } from 'ted-ui/TabsRounded'
 import { Typography } from 'ted-ui/Typography'
 
@@ -11,6 +13,7 @@ import { useStaffScheduleControllerSetMode } from '@/api/schedule/schedule'
 import { getStaffControllerListQueryKey } from '@/api/staff/staff'
 import { useCurrentBusiness } from '@/business/currentBusiness'
 import styles from './Schedule.module.scss'
+import { useHasSchedule } from './useHasSchedule'
 
 // One-to-one hours or groups: what the master's schedule is made of. The list
 // answer is the truth, so the tab follows it and not the click.
@@ -36,6 +39,11 @@ export function ModeSwitch({ staff }: { staff: StaffControllerList200Item }) {
         }),
     },
   })
+  // The mode the master asked for while there is something in the current one.
+  const [asking, setAsking] = useState<StaffScheduleControllerSetModeBodyMode>()
+  const hasSchedule = useHasSchedule(staff)
+  const change = (mode: StaffScheduleControllerSetModeBodyMode) =>
+    setMode.mutate({ businessId, staffId: staff.id, data: { mode } })
   const modes: StaffScheduleControllerSetModeBodyMode[] = ['HOURS', 'GROUPS']
 
   return (
@@ -48,11 +56,31 @@ export function ModeSwitch({ staff }: { staff: StaffControllerList200Item }) {
           disabled: setMode.isPending,
         }))}
         value={staff.scheduleMode}
-        onChange={(mode) =>
-          mode !== staff.scheduleMode &&
-          setMode.mutate({ businessId, staffId: staff.id, data: { mode } })
-        }
+        onChange={(mode) => {
+          if (mode === staff.scheduleMode) return
+          if (hasSchedule) setAsking(mode)
+          else change(mode)
+        }}
       />
+      {modes.map((mode) => (
+        <Typography key={mode} variant="t4" component="p" color="grey-500">
+          {t(`schedule.mode.hint.${mode}`)}
+        </Typography>
+      ))}
+      {asking && (
+        <ConfirmDialog
+          isVisible
+          title={t('schedule.mode.confirmTitle')}
+          confirmLabel={t('schedule.mode.confirm')}
+          onClose={() => setAsking(undefined)}
+          onConfirm={() => {
+            change(asking)
+            setAsking(undefined)
+          }}
+        >
+          {t('schedule.mode.confirmText')}
+        </ConfirmDialog>
+      )}
       {setMode.isError && (
         <Typography variant="t4" color="red-300" role="alert">
           {t('schedule.mode.failed')}

@@ -284,7 +284,7 @@ phone, a sheet's cross and a booking's reminder switch take a tap at their edge.
 
 **Check:** `npm test`. Commit `feat(schedule): fill the working week in one tap`.
 
-### - [ ] B4: schedule words — the step and the mode explained
+### - [x] B4: schedule words — the step and the mode explained
 
 `onboarding:07.2, 07.3, 06.2`, `first-booking:01.2, 03.3`.
 

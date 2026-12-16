@@ -5,6 +5,7 @@ import { TagSelect } from 'ted-ui/TagSelect'
 import { Typography } from 'ted-ui/Typography'
 
 import styles from '@/pages/schedule/Schedule.module.scss'
+import { slotExample } from './slotExample'
 import type { Week } from './weekModel'
 
 const STEPS = [10, 15, 20, 30, 45, 60]
@@ -39,6 +40,11 @@ export function SlotStep() {
               value={[field.value]}
               onChange={([step]) => step !== undefined && field.onChange(step)}
             />
+            <Typography variant="t4" component="p" color="grey-500">
+              {t('schedule.hours.slotStepHint', {
+                example: slotExample(field.value),
+              })}
+            </Typography>
           </div>
         )
       }}
