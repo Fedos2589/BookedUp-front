@@ -47,6 +47,7 @@ export function TeamRow({
         .join(' · '),
       row.scheduleName &&
         t('team.invite.forSchedule', { name: row.scheduleName }),
+      t('team.invitations.lost'),
     )
   }
 

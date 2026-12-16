@@ -104,7 +104,7 @@ test('the owner opens the team from the navigation and sees its members', async 
   expect([...rows].map((row) => row.textContent)).toEqual([
     expect.stringMatching(/Anna.*Owner.*anna@example\.com/),
     expect.stringMatching(/Boris.*Admin.*boris@example\.com/),
-    expect.stringMatching(/Petr.*Master.*No sign-in/),
+    expect.stringMatching(/Petr.*Master.*No account/),
     expect.stringMatching(/Vera.*Master.*vera@example\.com/),
   ])
 })
@@ -287,9 +287,18 @@ const openInvite = async () => {
   await screen.findByRole('list', { name: 'Team' })
   fireEvent.click(screen.getByRole('button', { name: 'Add to the team' }))
   fireEvent.click(
-    await screen.findByRole('button', { name: /^Invite with a link/ }),
+    await screen.findByRole('button', { name: /^Invite a person/ }),
   )
   await screen.findByRole('dialog', { name: 'Invite to the team' })
+}
+
+// «Done» before the link left the page asks «Close?»: the answer is the footer's
+// «Close», the one after the dialog's own cross.
+const closeUnseenLink = async (dialog: HTMLElement) => {
+  await within(dialog).findByText(/won.t be shown again/)
+  fireEvent.click(
+    within(dialog).getAllByRole('button', { name: 'Close' }).at(-1)!,
+  )
 }
 
 const withInvitations = (me = account, invitations = [invitation]) => ({
@@ -332,12 +341,6 @@ test('the owner invites an admin and copies the link', async () => {
 
   const linkField = await within(dialog).findByLabelText('Invitation link')
   expect((linkField as HTMLInputElement).value).toBe(link)
-  // The copy button sits in the field itself.
-  expect(
-    linkField.parentElement
-      ?.querySelector('button')
-      ?.getAttribute('aria-label'),
-  ).toBe('Copy link')
   expect(fake.calls).toContainEqual({
     route: `POST ${api('/invitations')}`,
     body: { role: 'ADMIN', note: 'Gleb' },
@@ -457,7 +460,7 @@ test('masters without an account: neither the linked nor the archived ones', asy
   renderApp('/team')
 
   await screen.findByRole('list', { name: 'Team' })
-  expect(rowOf('Petr').textContent).toMatch(/No sign-in/)
+  expect(rowOf('Petr').textContent).toMatch(/No account/)
   // Vera's schedule is linked to her account, Gone's is archived: neither
   // is a row of its own.
   expect(screen.getAllByText('Vera')).toHaveLength(1)
@@ -483,11 +486,11 @@ test('a master without an account is added by name', async () => {
   fireEvent.click(screen.getByRole('button', { name: 'Add to the team' }))
   fireEvent.click(
     await screen.findByRole('button', {
-      name: /^Add a master without sign-in/,
+      name: /^Add a master without an account/,
     }),
   )
   const dialog = await screen.findByRole('dialog', {
-    name: 'Master without sign-in',
+    name: 'Master without an account',
   })
   const name = within(dialog).getByLabelText('Name')
   fireEvent.click(within(dialog).getByRole('button', { name: 'Add' }))
@@ -534,10 +537,11 @@ test('inviting a master without an account links the invitation to their schedul
 
   // The plain «Invite» afterwards is for no schedule.
   fireEvent.click(within(dialog).getByRole('button', { name: 'Done' }))
+  await closeUnseenLink(dialog)
   await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
   await openInvite()
   expect(
-    within(await screen.findByRole('dialog')).queryByText(/schedule/),
+    within(await screen.findByRole('dialog')).queryByText(/’s schedule/),
   ).toBeNull()
 })
 
@@ -661,6 +665,7 @@ test('a link on screen holds back an app update, like typed input', async () => 
   expect(hasUnsavedInput()).toBe(true)
 
   fireEvent.click(within(dialog).getByRole('button', { name: 'Done' }))
+  await closeUnseenLink(dialog)
   await waitFor(() => expect(hasUnsavedInput()).toBe(false))
 })
 
@@ -753,4 +758,77 @@ test('an invitation to a schedule names it', async () => {
 
   const list = await screen.findByRole('list', { name: 'Team' })
   await waitFor(() => expect(list.textContent).toMatch(/For Petr’s schedule/))
+})
+
+test('the invite link is closed only after a copy, a share, or a yes to «Close?»', async () => {
+  const link = 'http://localhost:5173/invite/tok3n'
+  fakeApi({
+    ...withInvitations(account, []),
+    [`POST ${api('/invitations')}`]: [201, { invitation, link }],
+  })
+  vi.stubGlobal('navigator', { ...navigator, clipboard: undefined })
+  renderApp('/team')
+
+  await openInvite()
+  const dialog = await screen.findByRole('dialog', {
+    name: 'Invite to the team',
+  })
+  fireEvent.click(within(dialog).getByRole('button', { name: 'Create link' }))
+  await within(dialog).findByLabelText('Invitation link')
+  // No Web Share API here: only the copy.
+  expect(within(dialog).queryByRole('button', { name: 'Send' })).toBeNull()
+
+  fireEvent.click(within(dialog).getByRole('button', { name: 'Done' }))
+  expect(await within(dialog).findByText(/won.t be shown again/)).toBeTruthy()
+  fireEvent.click(within(dialog).getByRole('button', { name: 'Show the link' }))
+  expect(await within(dialog).findByLabelText('Invitation link')).toBeTruthy()
+})
+
+test('the invite link can be shared where the phone can, and then Done closes at once', async () => {
+  const link = 'http://localhost:5173/invite/tok3n'
+  fakeApi({
+    ...withInvitations(account, []),
+    [`POST ${api('/invitations')}`]: [201, { invitation, link }],
+  })
+  const share = vi.fn(async () => {})
+  vi.stubGlobal('navigator', { ...navigator, share })
+  renderApp('/team')
+
+  await openInvite()
+  const dialog = await screen.findByRole('dialog', {
+    name: 'Invite to the team',
+  })
+  fireEvent.click(within(dialog).getByRole('button', { name: 'Create link' }))
+  fireEvent.click(await within(dialog).findByRole('button', { name: 'Send' }))
+  await waitFor(() => expect(share).toHaveBeenCalledWith({ url: link }))
+
+  fireEvent.click(within(dialog).getByRole('button', { name: 'Done' }))
+  await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+})
+
+test('the choices of «Add to the team» say what each one needs', async () => {
+  fakeApi(team())
+  renderApp('/team')
+
+  await screen.findByRole('list', { name: 'Team' })
+  fireEvent.click(screen.getByRole('button', { name: 'Add to the team' }))
+  expect(
+    await screen.findByText('They need an account of their own'),
+  ).toBeTruthy()
+  expect(screen.getByText('You book clients to them yourself')).toBeTruthy()
+})
+
+test('each role of an invitation says what it can do, and a lost link says what to do', async () => {
+  fakeApi(withInvitations())
+  renderApp('/team')
+
+  expect(await screen.findByText(/Lost the link\? Revoke it/)).toBeTruthy()
+  await openInvite()
+  const dialog = await screen.findByRole('dialog', {
+    name: 'Invite to the team',
+  })
+  expect(within(dialog).getByText(/All bookings, the settings/)).toBeTruthy()
+  expect(
+    within(dialog).getByText('Their own bookings and their own schedule'),
+  ).toBeTruthy()
 })

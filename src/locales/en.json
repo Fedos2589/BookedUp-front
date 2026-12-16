@@ -203,6 +203,7 @@
     "cancel": "Cancel",
     "delete": "Delete",
     "close": "Close",
+    "send": "Send",
     "copyLink": "Copy link",
     "copied": "Copied",
     "copyFailed": "Couldn’t copy. Select the link and copy it."
@@ -335,7 +336,8 @@
       "invitedBy": "Invited by {{name}}",
       "until": "Valid until {{date}}",
       "revoke": "Revoke",
-      "unnamed": "No name"
+      "unnamed": "No name",
+      "lost": "Lost the link? Revoke it and create a new one"
     },
     "invite": {
       "title": "Invite to the team",
@@ -346,6 +348,12 @@
       "sendUntil": "Send this link to the person you invite. It works once, until {{date}}, and is shown only now.",
       "send": "Send this link to the person you invite. It works once and is shown only now.",
       "done": "Done",
+      "closeAsk": "The link won’t be shown again. Close?",
+      "showLink": "Show the link",
+      "roleHint": {
+        "ADMIN": "All bookings, the settings and the masters of the team",
+        "MASTER": "Their own bookings and their own schedule"
+      },
       "forSchedule": "For {{name}}’s schedule"
     },
     "staff": {
@@ -354,13 +362,15 @@
     },
     "state": {
       "invited": "Invited",
-      "noAccount": "No sign-in"
+      "noAccount": "No account"
     },
     "add": {
       "title": "Add to the team",
-      "invite": "Invite with a link — they will sign in themselves",
-      "noAccount": "Add a master without sign-in — book clients to them",
-      "masterTitle": "Master without sign-in"
+      "inviteTitle": "Invite a person",
+      "inviteHint": "They need an account of their own",
+      "noAccountTitle": "Add a master without an account",
+      "noAccountHint": "You book clients to them yourself",
+      "masterTitle": "Master without an account"
     },
     "selfMaster": "Take clients myself",
     "selfMasterHint": "Until you’re a master, clients can’t book with you",

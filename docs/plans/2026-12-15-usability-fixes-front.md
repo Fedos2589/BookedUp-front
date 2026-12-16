@@ -315,7 +315,7 @@ locales.
 
 **Check:** `npm test`. Commit `fix(groups): cancelling one lesson is one menu item`.
 
-### - [ ] B6: team words — no «без входа», what an admin can do, the one-time link
+### - [x] B6: team words — no «без входа», what an admin can do, the one-time link
 
 `team:01.1, 02.1, 02.2, 04.1, 04.4, 01.4` (slows), `04.3, 04.6`.
 
