@@ -52,6 +52,10 @@ export function InviteDialog({
     defaultValues: { role: 'MASTER', note: '' },
   })
   const [link, setLink] = useState<{ url: string; expiresAt: string }>()
+  // The link has left the page (copied or shared), or the person said to close
+  // without it: Done may close at once. `asking`: the question is on screen.
+  const [sent, setSent] = useState(false)
+  const [asking, setAsking] = useState(false)
   // The team reloads after any answer; the link goes only to the dialog that
   // asked for it (see the submit below).
   const create = useInvitationsControllerCreate({
@@ -66,6 +70,8 @@ export function InviteDialog({
     form.reset()
     create.reset()
     setLink(undefined)
+    setSent(false)
+    setAsking(false)
   }
   const until =
     link &&
@@ -76,19 +82,12 @@ export function InviteDialog({
       isVisible={open}
       title={t('team.invite.title')}
       subtitle={staff && t('team.invite.forSchedule', { name: staff.name })}
-      onClose={close}
+      // The cross, Escape and a tap beside the dialog ask like «Done» does.
+      onClose={link && !sent && !asking ? () => setAsking(true) : close}
       finalFocus={finalFocus}
       buttons={
-        link
+        !link
           ? [
-              {
-                variant: 'solid',
-                colorScheme: 'blue',
-                children: t('team.invite.done'),
-                onClick: close,
-              },
-            ]
-          : [
               {
                 variant: 'ghost',
                 colorScheme: 'grey',
@@ -104,16 +103,47 @@ export function InviteDialog({
                 children: t('team.invite.create'),
               },
             ]
+          : asking
+            ? [
+                {
+                  variant: 'ghost',
+                  colorScheme: 'grey',
+                  children: t('team.invite.showLink'),
+                  onClick: () => setAsking(false),
+                },
+                {
+                  variant: 'solid',
+                  colorScheme: 'blue',
+                  children: t('team.invite.closeWithout'),
+                  onClick: close,
+                },
+              ]
+            : [
+                {
+                  variant: 'solid',
+                  colorScheme: 'blue',
+                  children: t('team.invite.done'),
+                  onClick: sent ? close : () => setAsking(true),
+                },
+              ]
       }
     >
-      {link ? (
+      {link && asking ? (
+        <Typography variant="t3" component="p">
+          {t('team.invite.closeAsk')}
+        </Typography>
+      ) : link ? (
         <div className={styles.form}>
           <Typography variant="t3" component="p">
             {until
               ? t('team.invite.sendUntil', { date: until })
               : t('team.invite.send')}
           </Typography>
-          <CopyLink url={link.url} label={t('team.invite.link')} />
+          <CopyLink
+            url={link.url}
+            label={t('team.invite.link')}
+            onSent={() => setSent(true)}
+          />
         </div>
       ) : (
         <form
@@ -151,11 +181,22 @@ export function InviteDialog({
                   onValueChange={field.onChange}
                 >
                   {roles.map((role) => (
-                    <Radio
-                      key={role}
-                      value={role}
-                      label={t(`team.role.${role}`)}
-                    />
+                    <div key={role}>
+                      <Radio
+                        value={role}
+                        label={t(`team.role.${role}`)}
+                        aria-describedby={`${formId}-${role}`}
+                      />
+                      <Typography
+                        variant="t4"
+                        component="p"
+                        color="grey-500"
+                        id={`${formId}-${role}`}
+                        className={styles.roleHint}
+                      >
+                        {t(`team.invite.roleHint.${role}`)}
+                      </Typography>
+                    </div>
                   ))}
                 </RadioFieldset>
               )}

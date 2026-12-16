@@ -284,7 +284,7 @@ phone, a sheet's cross and a booking's reminder switch take a tap at their edge.
 
 **Check:** `npm test`. Commit `feat(schedule): fill the working week in one tap`.
 
-### - [ ] B4: schedule words — the step and the mode explained
+### - [x] B4: schedule words — the step and the mode explained
 
 `onboarding:07.2, 07.3, 06.2`, `first-booking:01.2, 03.3`.
 
@@ -298,7 +298,7 @@ phone, a sheet's cross and a booking's reminder switch take a tap at their edge.
 
 **Check:** `npm test`. Commit `fix(schedule): the step and the mode in plain words`.
 
-### - [ ] B5: cancelling one lesson is found where one looks for it
+### - [x] B5: cancelling one lesson is found where one looks for it
 
 `first-booking:03.2, 05.1` (blocks), `03.1`, `05.4`, `02.1, 05.2` (sheet over sheet).
 
@@ -315,7 +315,7 @@ locales.
 
 **Check:** `npm test`. Commit `fix(groups): cancelling one lesson is one menu item`.
 
-### - [ ] B6: team words — no «без входа», what an admin can do, the one-time link
+### - [x] B6: team words — no «без входа», what an admin can do, the one-time link
 
 `team:01.1, 02.1, 02.2, 04.1, 04.4, 01.4` (slows), `04.3, 04.6`.
 

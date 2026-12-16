@@ -81,3 +81,14 @@
   flex-direction: column;
   gap: var(--spacing-8);
 }
+
+.choice {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+  text-align: left;
+}
+
+.roleHint {
+  margin-left: var(--spacing-32);
+}

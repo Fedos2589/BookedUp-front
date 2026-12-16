@@ -24,18 +24,21 @@ import { useCancelDate } from './useCancelDate'
 export function GroupDates({
   staffId,
   group,
+  startCancelling = false,
   finalFocus,
   onClose,
 }: {
   staffId: string
   group: GroupsControllerList200Item
+  // Opened from «Cancel a lesson»: the question comes first, the list after it.
+  startCancelling?: boolean
   finalFocus?: ComponentProps<typeof Modal>['finalFocus']
   onClose: () => void
 }) {
   const { t, i18n } = useTranslation()
   const { id: businessId, timeZone } = useCurrentBusiness()
   const queryClient = useQueryClient()
-  const [cancelling, setCancelling] = useState(false)
+  const [cancelling, setCancelling] = useState(startCancelling)
   const cancelDay = useRef<HTMLButtonElement>(null)
   const question = useCancelDate({
     staffId,
@@ -61,7 +64,9 @@ export function GroupDates({
   const asking = cancelling && !!today
   const stop = () => {
     question.reset()
-    setCancelling(false)
+    // Opened from «Cancel a lesson»: the list was not asked for, leaving closes.
+    if (startCancelling) onClose()
+    else setCancelling(false)
   }
   // The button that was pressed is gone with its step: focus goes to what the new
   // step starts with, not to the page behind the dialog.
@@ -114,7 +119,7 @@ export function GroupDates({
       }
     >
       {asking ? (
-        <CancelDateFields state={question} today={today} />
+        <CancelDateFields state={question} group={group} today={today} />
       ) : (
         <div className={styles.hours}>
           {cancelled.length === 0 && (

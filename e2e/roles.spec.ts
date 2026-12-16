@@ -73,7 +73,7 @@ test('an owner’s calendar has a column per master', async ({ page }) => {
 // The roles the invitation dialog offers, from «Add to the team».
 async function rolesOfferedByInvite(page: Page) {
   await page.getByRole('button', { name: 'Add to the team' }).click()
-  await page.getByRole('button', { name: /^Invite with a link/ }).click()
+  await page.getByRole('button', { name: /^Invite a person/ }).click()
   await expect(
     page.getByRole('dialog', { name: 'Invite to the team' }),
   ).toBeVisible()

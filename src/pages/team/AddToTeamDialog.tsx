@@ -2,6 +2,7 @@ import type { ComponentProps } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from 'ted-ui/Button'
 import { Modal } from 'ted-ui/Modal'
+import { Typography } from 'ted-ui/Typography'
 
 import styles from './Team.module.scss'
 
@@ -35,17 +36,33 @@ export function AddToTeamDialog({
           variant="solid"
           colorScheme="outline"
           fullWidth
+          align="left"
           onClick={onInvite}
         >
-          {t('team.add.invite')}
+          <span className={styles.choice}>
+            <Typography variant="h6" component="span">
+              {t('team.add.inviteTitle')}
+            </Typography>
+            <Typography variant="t4" component="span" color="grey-500">
+              {t('team.add.inviteHint')}
+            </Typography>
+          </span>
         </Button>
         <Button
           variant="solid"
           colorScheme="outline"
           fullWidth
+          align="left"
           onClick={onAddMaster}
         >
-          {t('team.add.noAccount')}
+          <span className={styles.choice}>
+            <Typography variant="h6" component="span">
+              {t('team.add.noAccountTitle')}
+            </Typography>
+            <Typography variant="t4" component="span" color="grey-500">
+              {t('team.add.noAccountHint')}
+            </Typography>
+          </span>
         </Button>
       </div>
     </Modal>
