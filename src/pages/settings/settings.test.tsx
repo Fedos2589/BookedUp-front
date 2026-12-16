@@ -114,7 +114,11 @@ test('the name and the time zone say they cannot be changed', async () => {
   renderApp('/settings')
   await screen.findByRole('heading', { name: 'Business settings' })
 
-  expect(
-    screen.getAllByText('Can’t be changed yet — write to support'),
-  ).toHaveLength(2)
+  const links = screen.getAllByRole('link', {
+    name: 'gromovted+bookedup@gmail.com',
+  })
+  expect(links).toHaveLength(2)
+  expect(links[0].getAttribute('href')).toBe(
+    'mailto:gromovted+bookedup@gmail.com',
+  )
 })

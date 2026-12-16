@@ -225,7 +225,7 @@
     "name": "Name",
     "timeZone": "Time zone",
     "localTime": "It’s {{time}} there now",
-    "cannotChange": "Can’t be changed yet — write to support",
+    "cannotChange": "Can’t be changed yet — write to <support>{{email}}</support>",
     "contacts": {
       "title": "Contacts for clients",
       "hint": "Clients see them if they can’t book online or want to call",
