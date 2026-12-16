@@ -21,6 +21,13 @@ function save(password: string) {
   fireEvent.click(screen.getByRole('button', { name: 'Save' }))
 }
 
+test('the new password says its minimum from the start', async () => {
+  fakeApi({ 'GET /api/me': [401] })
+  renderApp(`/reset-password?token=${TOKEN}`)
+
+  expect(await screen.findByText('At least 8 characters')).toBeTruthy()
+})
+
 test('a token of the wrong shape shows the invalid screen without a request', async () => {
   const api = fakeApi({ 'GET /api/me': [401] })
   renderApp('/reset-password?token=short')

@@ -65,6 +65,7 @@ export function ResetPasswordPage() {
         <PasswordInput
           label={t('auth.reset.newPassword')}
           autoComplete="new-password"
+          helperText={t('validation.passwordMin')}
           fullWidth
           error={!!errors.password || status === 400}
           errorText={

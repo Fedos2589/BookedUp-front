@@ -46,6 +46,11 @@ export function SignInPage() {
   })
   const signIn = useSessionControllerSignIn({
     mutation: {
+      // Both fields are marked: the next try starts with the password.
+      onError: (error) => {
+        if (isWrongLogin(error))
+          form.setFocus('password', { shouldSelect: true })
+      },
       // The answer is what GET /me would give: cache it, the cabinet needs no refetch.
       onSuccess: async (account) => {
         queryClient.setQueryData(meQueryKey(), account)
@@ -71,7 +76,11 @@ export function SignInPage() {
       <form
         className={authStyles.form}
         noValidate
-        onSubmit={form.handleSubmit((data) => signIn.mutate({ data }))}
+        onSubmit={form.handleSubmit(
+          (data) => signIn.mutate({ data }),
+          // A form that does not pass is a new problem: the old 401 is not about it.
+          () => signIn.reset(),
+        )}
       >
         <Input
           label={t('auth.email')}
@@ -88,9 +97,8 @@ export function SignInPage() {
           fullWidth
           error={!!errors.password || wrongLogin}
           errorText={
-            wrongLogin
-              ? t('auth.signIn.invalidCredentials')
-              : fieldErrorText(t, errors.password)
+            fieldErrorText(t, errors.password) ??
+            (wrongLogin ? t('auth.signIn.invalidCredentials') : undefined)
           }
           {...form.register('password')}
         />

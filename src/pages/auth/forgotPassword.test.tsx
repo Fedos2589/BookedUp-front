@@ -50,7 +50,7 @@ test('the form has a way back to sign-in', async () => {
   expect(screen.getByRole('link', { name: 'Back to sign-in' })).toBeTruthy()
 })
 
-test('sent: the address is in bold and «Send again» is not the main button', async () => {
+test('sent: the address is in bold and the address is the main thing', async () => {
   fakeApi({ 'GET /api/me': [401], [REQUEST]: [204] })
   renderApp('/forgot-password')
   await screen.findByRole('heading', { name: 'Reset your password' })

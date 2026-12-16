@@ -107,7 +107,7 @@
   "notify": {
     "title": "Напоминание о записи",
     "telegram": "Telegram",
-    "telegramHint": "Откроется бот — нажмите «Старт»",
+    "telegramHint": "Откроется бот — нажмите «Запустить»",
     "saved": "Сохранено",
     "openTelegram": "Открыть Telegram",
     "whatsapp": "WhatsApp на {{phone}}",
