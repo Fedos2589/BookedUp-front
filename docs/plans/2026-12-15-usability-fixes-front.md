@@ -393,7 +393,7 @@ locales.
 
 **Check:** `npm test`. Commit `fix(daily): what is next comes first`.
 
-### - [ ] C4: notifications page says what Telegram does and that a switch saved
+### - [x] C4: notifications page says what Telegram does and that a switch saved
 
 `daily:07.1, 07.2, 07.4`.
 

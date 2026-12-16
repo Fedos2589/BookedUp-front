@@ -2,6 +2,7 @@ import { RiTelegramLine } from '@remixicon/react'
 import { useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from 'ted-ui/Button'
+import { toast } from 'ted-ui/Toast/Toast'
 import { Typography } from 'ted-ui/Typography'
 
 import {
@@ -23,7 +24,13 @@ export function TelegramRow({ connected, onChanged }: Props) {
   const switchRef = useRef<HTMLButtonElement>(null)
   const off = useMyNotificationsControllerTelegramOff({
     // The old link's token is spent: never offer it again.
-    mutation: { onSuccess: () => link.reset(), onSettled: onChanged },
+    mutation: {
+      onSuccess: () => {
+        link.reset()
+        toast(t('notify.saved'))
+      },
+      onSettled: onChanged,
+    },
   })
 
   return (
@@ -32,6 +39,7 @@ export function TelegramRow({ connected, onChanged }: Props) {
         icon={<RiTelegramLine size={20} />}
         label={t('notify.telegram')}
         on={connected}
+        note={connected ? undefined : t('notify.telegramHint')}
         switchRef={switchRef}
         // The link is offered and the bot has not confirmed yet: waiting.
         pending={link.isPending || off.isPending || (!connected && !!link.data)}

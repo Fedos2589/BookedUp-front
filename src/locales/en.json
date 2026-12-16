@@ -103,6 +103,8 @@
   "notify": {
     "title": "Get a reminder",
     "telegram": "Telegram",
+    "telegramHint": "The bot opens: tap «Start»",
+    "saved": "Saved",
     "openTelegram": "Open Telegram",
     "whatsapp": "WhatsApp to {{phone}}",
     "whatsappPlain": "WhatsApp",
@@ -214,7 +216,7 @@
     "channels": "Where to reach me",
     "about": "What to tell me about",
     "allOnline": "Every online booking of this business",
-    "allOnlineHint": "Otherwise only your own bookings",
+    "allOnlineHint": "Otherwise only bookings with you that clients made themselves",
     "otherDevices_one": "Also on {{count}} other device",
     "otherDevices_other": "Also on {{count}} other devices"
   },
