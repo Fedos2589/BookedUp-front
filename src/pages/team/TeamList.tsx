@@ -3,6 +3,7 @@ import {
   RiUserStarLine,
   RiUserUnfollowLine,
 } from '@remixicon/react'
+import { useNavigate } from '@tanstack/react-router'
 import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from 'ted-ui/Button'
@@ -28,6 +29,7 @@ import { useCurrentBusiness } from '@/business/currentBusiness'
 import { roleManages, rolesManagedBy } from '@/business/roles'
 import { RowMenu } from '@/menu/RowMenu'
 import styles from './Team.module.scss'
+import { masterAddedToast } from './masterAddedToast'
 import { changeErrorText, useReloadTeam } from './teamChanges'
 import { TeamRow } from './TeamRow'
 import { type Member, type Staff, teamRows } from './teamRows'
@@ -58,8 +60,21 @@ export function TeamList({
   const remove = useMembersControllerRemove({
     mutation: { onSettled: reload },
   })
+  const navigate = useNavigate()
   const addSchedule = useStaffControllerCreate({
-    mutation: { onSettled: reload },
+    mutation: {
+      onSettled: reload,
+      onSuccess: (created) =>
+        masterAddedToast(
+          t,
+          created.id,
+          () =>
+            void navigate({
+              to: '/schedule',
+              search: { staffId: created.id },
+            }),
+        ),
+    },
   })
   const revoke = useInvitationsControllerRevoke({
     mutation: { onSettled: reload },
@@ -167,7 +182,7 @@ export function TeamList({
                   {mayAddSchedule(row.member) && (
                     <Button
                       variant="solid"
-                      colorScheme="outline"
+                      colorScheme={isMe(row.member) ? 'blue' : 'outline'}
                       size="small"
                       disabled={busy}
                       loading={

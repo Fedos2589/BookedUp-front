@@ -55,7 +55,10 @@ test('the routes’ search parsers may sit in the entry chunk', () => {
     ...chunks,
     'assets/index.js': chunk({
       ...chunks['assets/index.js'],
-      modules: ['src/pages/calendar/calendarSearch.ts'],
+      modules: [
+        'src/pages/calendar/calendarSearch.ts',
+        'src/pages/schedule/scheduleSearch.ts',
+      ],
     }),
   }
   expect(foreignPages(parsers)).toEqual([])

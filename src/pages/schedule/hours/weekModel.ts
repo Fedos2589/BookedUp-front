@@ -18,6 +18,14 @@ export type Week = { days: Day[]; slotMinutes: number }
 export const DEFAULT_INTERVAL: Interval = { start: 540, end: 1080, title: null }
 const NEW_INTERVAL_LENGTH = 120
 
+// The usual week to start from: Monday to Friday, the default interval.
+export const workingWeek = (week: Week): Week => ({
+  ...week,
+  days: week.days.map((day, i) =>
+    i < 5 ? { working: true, intervals: [{ ...DEFAULT_INTERVAL }] } : day,
+  ),
+})
+
 // The end stays what the form shows (the clock), so moving the start gives the
 // same interval as typing that end after it: night when it falls before.
 export const moveStart = (interval: Interval, start: number): Interval => ({

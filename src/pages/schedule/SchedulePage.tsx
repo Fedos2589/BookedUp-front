@@ -1,3 +1,4 @@
+import { getRouteApi, Link } from '@tanstack/react-router'
 import { Fragment, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from 'ted-ui/Button'
@@ -19,6 +20,8 @@ import { DayOverrides } from '@/pages/schedule/hours/DayOverrides'
 import { WeeklyHours } from '@/pages/schedule/hours/WeeklyHours'
 import { TimeOff } from '@/pages/schedule/timeOff/TimeOff'
 
+const route = getRouteApi('/cabinet/schedule')
+
 // A master's schedule: someone sees their own, whoever manages others also
 // picks among them (editableStaff). Under the mode switch goes the mode's
 // section (hours: F4–F6, groups: G1–G3).
@@ -33,7 +36,8 @@ export function SchedulePage() {
   const members = useMembersControllerList(business.id, {
     query: { enabled: manages },
   })
-  const [pickedId, setPickedId] = useState<string>()
+  const { staffId } = route.useSearch()
+  const [pickedId, setPickedId] = useState<string | undefined>(staffId)
 
   // A reload that fails keeps the data it had: the page stays, not an error.
   const failed =
@@ -74,9 +78,21 @@ export function SchedulePage() {
         </div>
       )}
       {!loading && !failed && !current && (
-        <Typography variant="t3" component="p">
-          {t(manages ? 'schedule.noSchedule' : 'schedule.noScheduleAskOwner')}
-        </Typography>
+        <>
+          <Typography variant="t3" component="p">
+            {t(manages ? 'schedule.noSchedule' : 'schedule.noScheduleAskOwner')}
+          </Typography>
+          {manages && (
+            <Button
+              variant="solid"
+              colorScheme="blue"
+              nativeButton={false}
+              render={<Link to="/team" />}
+            >
+              {t('schedule.addMaster')}
+            </Button>
+          )}
+        </>
       )}
       {current && (
         <>

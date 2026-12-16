@@ -1,16 +1,18 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useQueryClient } from '@tanstack/react-query'
 import { useRef } from 'react'
-import { FormProvider, useForm } from 'react-hook-form'
+import { FormProvider, useForm, useWatch } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { ActionBar } from 'ted-ui/ActionBar'
 import { Button } from 'ted-ui/Button'
+import { toast } from 'ted-ui/Toast/Toast'
 import { Typography } from 'ted-ui/Typography'
 
 import {
   getStaffScheduleControllerWeeklyQueryKey,
   useStaffScheduleControllerReplaceWeekly,
 } from '@/api/schedule/schedule'
+import { getPublicBookingControllerSlotsQueryKey } from '@/api/public-booking/public-booking'
 import { useCurrentBusiness } from '@/business/currentBusiness'
 import { useUnsavedInput } from '@/pwa/unsavedInput'
 import styles from '@/pages/schedule/Schedule.module.scss'
@@ -18,7 +20,13 @@ import { DayRow } from './DayRow'
 import { focusFirstInvalid } from '@/forms/focusFirstInvalid'
 import { SlotStep } from './SlotStep'
 import { useRevalidateAll } from './useRevalidateAll'
-import { fromWindows, toWindows, type Week, type WindowDto } from './weekModel'
+import {
+  fromWindows,
+  toWindows,
+  workingWeek,
+  type Week,
+  type WindowDto,
+} from './weekModel'
 import { weekSchema } from './weekSchema'
 
 const WEEKDAYS = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'] as const
@@ -31,7 +39,7 @@ export function WeekForm({
   windows: readonly WindowDto[]
 }) {
   const { t } = useTranslation()
-  const { id: businessId } = useCurrentBusiness()
+  const { id: businessId, slug } = useCurrentBusiness()
   const queryClient = useQueryClient()
   const form = useForm<Week>({
     resolver: zodResolver(weekSchema),
@@ -41,6 +49,8 @@ export function WeekForm({
   useRevalidateAll(form)
   const formRef = useRef<HTMLFormElement>(null)
 
+  const days = useWatch({ control: form.control, name: 'days' })
+  const allOff = days.every((day) => !day.working)
   const dirty = form.formState.isDirty
   useUnsavedInput(dirty)
 
@@ -54,6 +64,11 @@ export function WeekForm({
             answer,
           )
           form.reset(fromWindows(answer.windows))
+          toast(t('schedule.hours.saved'))
+          // «Today» reads the booking page's times: they changed.
+          void queryClient.invalidateQueries({
+            queryKey: getPublicBookingControllerSlotsQueryKey(slug),
+          })
         },
       },
     )
@@ -79,6 +94,26 @@ export function WeekForm({
         </Typography>
         {/* Typed while the request runs would be wiped by its answer. */}
         <fieldset disabled={save.isPending} className={styles.group}>
+          {allOff && (
+            <Button
+              type="button"
+              variant="solid"
+              colorScheme="outline"
+              onClick={() => {
+                form.setValue('days', workingWeek(form.getValues()).days, {
+                  shouldDirty: true,
+                })
+                // This button goes away now; focus moves to the first time.
+                requestAnimationFrame(() =>
+                  formRef.current
+                    ?.querySelector<HTMLElement>('input[type="time"]')
+                    ?.focus(),
+                )
+              }}
+            >
+              {t('schedule.hours.fillWeek')}
+            </Button>
+          )}
           <SlotStep />
           {WEEKDAYS.map((day, index) => (
             <DayRow
@@ -113,7 +148,7 @@ export function WeekForm({
             disabled={!dirty || save.isPending}
             onClick={cancel}
           >
-            {t('common.cancel')}
+            {t('schedule.hours.reset')}
           </Button>
         </ActionBar>
       </form>

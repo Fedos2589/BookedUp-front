@@ -5,6 +5,7 @@ import {
   moveStart,
   nextInterval,
   toWindows,
+  workingWeek,
   type Week,
   type WindowDto,
 } from './weekModel'
@@ -115,4 +116,22 @@ test('a start after the end on the clock turns the interval into a night one, as
     end: 1080 + 1440,
     title: null,
   })
+})
+
+test('the working week is Monday to Friday, 9:00–18:00, and keeps the slot step', () => {
+  const week = workingWeek({ ...emptyWeek(), slotMinutes: 45 })
+  expect(week.days.map((d) => d.working)).toEqual([
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    false,
+  ])
+  expect(week.days[0].intervals).toEqual([
+    { start: 540, end: 1080, title: null },
+  ])
+  expect(week.days[5].intervals).toEqual([])
+  expect(week.slotMinutes).toBe(45)
 })

@@ -1,8 +1,14 @@
 // @vitest-environment happy-dom
-import { cleanup, fireEvent, screen, waitFor } from '@testing-library/react'
+import {
+  cleanup,
+  fireEvent,
+  screen,
+  waitFor,
+  within,
+} from '@testing-library/react'
 import { afterEach, expect, test, vi } from 'vitest'
 
-import { account, fakeApi } from '@/test/fakeApi'
+import { account, deferredAnswer, fakeApi } from '@/test/fakeApi'
 import { renderApp } from '@/test/renderApp'
 
 afterEach(() => {
@@ -15,6 +21,31 @@ const businessId = account.businesses[0].id
 const day = '2026-11-17' // 19:00 in Bangkok at the time set below
 const staffUrl = `GET /api/businesses/${businessId}/staff`
 const listUrl = `GET /api/businesses/${businessId}/appointments?from=${day}&to=${day}&includePast=true`
+
+const publicUrl = 'GET /api/public/businesses/judo-kids'
+const slotsUrl = `GET /api/public/businesses/judo-kids/slots?from=${day}&to=2026-11-30`
+const publicBusiness = {
+  name: 'Judo Kids',
+  slug: 'judo-kids',
+  timeZone: 'Asia/Bangkok',
+  channels: { telegram: true, whatsapp: false, push: false, email: false },
+  pushKey: null,
+  maxDaysAhead: 14,
+  clientSignIn: true,
+  masters: [],
+}
+const freeSlot = (staffId: string) => ({
+  staffId,
+  startsAt: '2026-11-18T03:00:00.000Z',
+  endsAt: '2026-11-18T04:00:00.000Z',
+  title: null,
+  description: null,
+  capacity: 1,
+  booked: 0,
+  full: false,
+  groupId: null,
+  oneOffSessionId: null,
+})
 
 const vera = {
   id: '00000000-0000-4000-8000-000000000021',
@@ -50,6 +81,14 @@ const booking = (
 const veras = booking('b1', vera.id, '2026-11-17T03:00:00Z', 'Olga') // 10:00
 const petrs = booking('b2', petr.id, '2026-11-17T05:00:00Z', 'Ivan') // 12:00
 
+// A business that clients can already book: the routes every test starts from.
+const serve = (routes: Parameters<typeof fakeApi>[0]) =>
+  fakeApi({
+    [publicUrl]: [200, publicBusiness],
+    [slotsUrl]: [200, [freeSlot(vera.id), freeSlot(petr.id)]],
+    ...routes,
+  })
+
 const asMaster = {
   ...account,
   businesses: [{ ...account.businesses[0], role: 'MASTER' }],
@@ -62,7 +101,7 @@ const open = () => {
 }
 
 test("the owner sees the booking-link card and today's bookings with their time, client and master", async () => {
-  fakeApi({
+  serve({
     'GET /api/me': [200, account],
     [staffUrl]: [200, [vera, petr]],
     [listUrl]: [200, [petrs, veras]],
@@ -73,7 +112,7 @@ test("the owner sees the booking-link card and today's bookings with their time,
     await screen.findByRole('heading', { name: 'Today, Tue, November 17' }),
   ).toBeTruthy()
   expect(
-    screen.getByRole('heading', { name: 'Your booking page' }),
+    await screen.findByRole('heading', { name: 'Your booking page' }),
   ).toBeTruthy()
   const links = await screen.findAllByRole('link', { name: /Olga|Ivan/ })
   expect(links.map((l) => l.textContent)).toEqual([
@@ -84,7 +123,7 @@ test("the owner sees the booking-link card and today's bookings with their time,
 })
 
 test('a master sees only their own bookings and no booking-link card', async () => {
-  fakeApi({
+  serve({
     'GET /api/me': [200, asMaster],
     [staffUrl]: [200, [vera, petr]],
     [listUrl]: [200, [veras, petrs]],
@@ -104,7 +143,7 @@ test('a day without bookings says so; the owner has the link below, a master has
     [staffUrl]: [200, [vera]] as [number, unknown],
     [listUrl]: [200, [{ ...veras, status: 'CANCELLED' }]] as [number, unknown],
   })
-  fakeApi(routes(account))
+  serve(routes(account))
   open()
 
   const empty = await screen.findByRole('heading', {
@@ -114,17 +153,17 @@ test('a day without bookings says so; the owner has the link below, a master has
   // One way to the link — the card below — not a second button that only
   // scrolls to it; and one blue button on the page, «New booking».
   expect(screen.queryByRole('button', { name: 'Share the link' })).toBeNull()
-  expect(screen.getByRole('button', { name: 'Copy link' })).toBeTruthy()
+  expect(await screen.findByRole('button', { name: 'Copy link' })).toBeTruthy()
 
   cleanup()
-  fakeApi(routes(asMaster))
+  serve(routes(asMaster))
   open()
   await screen.findByRole('heading', { name: 'No bookings today' })
   expect(screen.queryByRole('button', { name: 'Copy link' })).toBeNull()
 })
 
 test('a failed list of masters says so and can be asked again', async () => {
-  const api = fakeApi({
+  const api = serve({
     'GET /api/me': [200, account],
     [staffUrl]: [500],
     [listUrl]: [200, [veras]],
@@ -138,7 +177,7 @@ test('a failed list of masters says so and can be asked again', async () => {
 })
 
 test('the booking-link card comes after the bookings, and «New booking» leads to the calendar', async () => {
-  fakeApi({
+  serve({
     'GET /api/me': [200, account],
     [staffUrl]: [200, [vera]],
     [listUrl]: [200, [veras]],
@@ -173,7 +212,7 @@ test('each booking says where it stands: ended, now, next, or what the master se
     status: 'CONFIRMED',
   }
   const later = booking('l', vera.id, at(15), 'Later Client')
-  fakeApi({
+  serve({
     'GET /api/me': [200, account],
     [staffUrl]: [200, [vera]],
     [listUrl]: [200, [ended, done, now, next, later]],
@@ -196,14 +235,14 @@ test('the master is named as the master; not where it would say nothing new', as
     [listUrl]: [200, [veras]] as [number, unknown],
   })
   // A master sees only their own bookings: no «Master: …» on each.
-  fakeApi(routes(asMaster, [vera, petr]))
+  serve(routes(asMaster, [vera, petr]))
   open()
   const own = await screen.findByRole('link', { name: /Olga/ })
   expect(own.textContent).not.toContain('Master:')
 
   // One master in the business: the same.
   cleanup()
-  fakeApi(routes(account, [vera]))
+  serve(routes(account, [vera]))
   open()
   expect(
     (await screen.findByRole('link', { name: /Olga/ })).textContent,
@@ -217,7 +256,7 @@ test('a booking the master marked as missed or done is not «Now» or «Next»',
     status: 'NO_SHOW',
   }
   const ahead = booking('a', vera.id, '2026-11-17T13:00:00Z', 'Ahead Client')
-  fakeApi({
+  serve({
     'GET /api/me': [200, account],
     [staffUrl]: [200, [vera]],
     [listUrl]: [200, [missed, ahead]],
@@ -231,7 +270,7 @@ test('a booking the master marked as missed or done is not «Now» or «Next»',
 })
 
 test('«New booking» is not offered where there is no master to book with', async () => {
-  fakeApi({
+  serve({
     'GET /api/me': [200, account],
     [staffUrl]: [200, []],
     [listUrl]: [200, []],
@@ -240,4 +279,172 @@ test('«New booking» is not offered where there is no master to book with', asy
 
   await screen.findByText(/No bookings/)
   expect(screen.queryByRole('link', { name: 'New booking' })).toBeNull()
+})
+
+const stepsList = () =>
+  screen.queryByRole('list', { name: 'Before clients can book' })
+
+test('a new business with no master: step 1 is open, the others wait', async () => {
+  serve({
+    'GET /api/me': [200, account],
+    [staffUrl]: [200, []],
+    [listUrl]: [200, []],
+    [slotsUrl]: [200, []],
+  })
+  open()
+
+  const list = await screen.findByRole('list', {
+    name: 'Before clients can book',
+  })
+  const items = Array.from(list.querySelectorAll('li')).map(
+    (li) => li.textContent,
+  )
+  expect(items[0]).toContain('Add a master (you can be one)')
+  expect(
+    within(list.querySelectorAll('li')[0] as HTMLElement).queryByRole('img', {
+      name: 'Done',
+    }),
+  ).toBeNull()
+  expect(
+    screen
+      .getByRole('link', { name: 'Add a master (you can be one)' })
+      .getAttribute('href'),
+  ).toBe('/team')
+  expect(
+    screen.queryByRole('heading', { name: 'Your booking page' }),
+  ).toBeNull()
+})
+
+test('a master without hours: step 1 is ticked, step 2 leads to the schedule', async () => {
+  serve({
+    'GET /api/me': [200, account],
+    [staffUrl]: [200, [vera]],
+    [listUrl]: [200, []],
+    [slotsUrl]: [200, []],
+  })
+  open()
+
+  const list = await screen.findByRole('list', {
+    name: 'Before clients can book',
+  })
+  const items = Array.from(list.querySelectorAll('li'))
+  expect(
+    within(items[0] as HTMLElement).getByRole('img', { name: 'Done' }),
+  ).toBeTruthy()
+  expect(
+    within(items[1] as HTMLElement).queryByRole('img', { name: 'Done' }),
+  ).toBeNull()
+  expect(
+    screen
+      .getByRole('link', { name: 'Turn on working days' })
+      .getAttribute('href'),
+  ).toBe('/schedule')
+})
+
+test('free time exists: no steps, the booking link is back', async () => {
+  serve({
+    'GET /api/me': [200, account],
+    [staffUrl]: [200, [vera]],
+    [listUrl]: [200, []],
+  })
+  open()
+
+  await screen.findByRole('heading', { name: 'Your booking page' })
+  expect(stepsList()).toBeNull()
+})
+
+test('a master with no hours of their own gets one card to the schedule', async () => {
+  serve({
+    'GET /api/me': [200, asMaster],
+    [staffUrl]: [200, [vera, petr]],
+    [listUrl]: [200, []],
+    [slotsUrl]: [200, [freeSlot(petr.id)]], // someone else's time is not theirs
+  })
+  open()
+
+  expect(
+    await screen.findByText(
+      'Clients can’t book until you turn on your working days',
+    ),
+  ).toBeTruthy()
+  expect(
+    screen
+      .getByRole('link', { name: 'Turn on working days' })
+      .getAttribute('href'),
+  ).toBe('/schedule')
+})
+
+test('step «send the link» leads to the settings, where the link is', async () => {
+  serve({
+    'GET /api/me': [200, account],
+    [staffUrl]: [200, []],
+    [listUrl]: [200, []],
+    [slotsUrl]: [200, []],
+  })
+  open()
+
+  const send = await screen.findByRole('link', {
+    name: 'Send the link to clients',
+  })
+  expect(send.getAttribute('href')).toBe('/settings')
+})
+
+test('nobody books online: the steps are not shown, the link card stays', async () => {
+  serve({
+    'GET /api/me': [200, account],
+    [staffUrl]: [200, [vera]],
+    [listUrl]: [200, []],
+    [publicUrl]: [200, { ...publicBusiness, clientSignIn: false }],
+  })
+  open()
+
+  await screen.findByRole('heading', { name: 'Your booking page' })
+  expect(stepsList()).toBeNull()
+})
+
+test('nobody books online: a master with hours is not told to turn them on', async () => {
+  serve({
+    'GET /api/me': [200, asMaster],
+    [staffUrl]: [200, [vera]],
+    [listUrl]: [200, []],
+    [publicUrl]: [200, { ...publicBusiness, clientSignIn: false }],
+  })
+  open()
+
+  await screen.findByRole('heading', { name: 'No bookings today' })
+  expect(
+    screen.queryByText(
+      'Clients can’t book until you turn on your working days',
+    ),
+  ).toBeNull()
+})
+
+test('every time taken is still a business with hours', async () => {
+  serve({
+    'GET /api/me': [200, account],
+    [staffUrl]: [200, [vera]],
+    [listUrl]: [200, []],
+    [slotsUrl]: [200, [{ ...freeSlot(vera.id), full: true }]],
+  })
+  open()
+
+  await screen.findByRole('heading', { name: 'Your booking page' })
+  expect(stepsList()).toBeNull()
+})
+
+test('while the business is loading, no steps flash', async () => {
+  const later = deferredAnswer()
+  serve({
+    'GET /api/me': [200, account],
+    [staffUrl]: [200, [vera]],
+    [listUrl]: [200, []],
+    [publicUrl]: later.answer,
+    [slotsUrl]: [200, []],
+  })
+  open()
+
+  await screen.findByRole('heading', { name: 'No bookings today' })
+  expect(stepsList()).toBeNull()
+  later.send([200, publicBusiness])
+  await screen.findByRole('list', { name: 'Before clients can book' })
 })

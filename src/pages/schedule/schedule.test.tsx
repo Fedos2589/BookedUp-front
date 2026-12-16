@@ -110,6 +110,49 @@ test('a master without a schedule is told there is none', async () => {
   expect(screen.queryByText(/Team page/)).toBeNull()
 })
 
+test('the owner without a schedule is led to the team to add a master', async () => {
+  fakeApi({
+    'GET /api/me': [200, account],
+    [`GET ${api('/staff')}`]: [200, []],
+    [`GET ${api('/members')}`]: [200, []],
+  })
+  renderApp('/schedule')
+
+  const add = await screen.findByRole('link', { name: 'Add a master' })
+  expect(add.getAttribute('href')).toBe('/team')
+})
+
+test('the address can name the master whose schedule opens', async () => {
+  fakeApi({
+    'GET /api/me': [200, account],
+    [`GET ${api('/members')}`]: [200, members],
+    [`GET ${api('/staff')}`]: [200, [vera, petr]],
+    [`GET ${api(weeklyRoute(petr.id))}`]: [200, { windows: [] }],
+  })
+  renderApp(`/schedule?staffId=${petr.id}`)
+
+  expect(
+    await screen.findByRole('combobox', { name: 'Master' }),
+  ).toHaveProperty('value', 'Petr')
+})
+
+test('the one-tap week hands focus to the first time', async () => {
+  fakeApi({
+    'GET /api/me': [200, asMaster],
+    [`GET ${api('/staff')}`]: [200, [vera]],
+    [`GET ${api(weeklyRoute(vera.id))}`]: [200, { windows: [] }],
+  })
+  renderApp('/schedule')
+
+  fireEvent.click(
+    await screen.findByRole('button', { name: 'Mon–Fri, 9:00–18:00' }),
+  )
+
+  await waitFor(() =>
+    expect(document.activeElement).toBe(screen.getByLabelText('Monday: from')),
+  )
+})
+
 test('a failed mode change does not follow to another master', async () => {
   fakeApi({
     'GET /api/me': [200, account],
@@ -209,6 +252,62 @@ test('weekly hours: change a day, save, and the saved week replaces the form', a
       (screen.getByRole('button', { name: 'Save' }) as HTMLButtonElement)
         .disabled,
     ).toBe(true),
+  )
+})
+
+test('a week with every day off offers Monday to Friday in one tap, saved only on «Save»', async () => {
+  const { calls } = fakeApi({
+    'GET /api/me': [200, asMaster],
+    [`GET ${api('/staff')}`]: [200, [vera]],
+    [`GET ${api(weeklyRoute(vera.id))}`]: [200, { windows: [] }],
+    [`PUT ${api(weeklyRoute(vera.id))}`]: [
+      200,
+      {
+        windows: [1, 2, 3, 4, 5].map((weekday) => ({
+          ...monday,
+          weekday,
+          durationMinutes: 540,
+        })),
+      },
+    ],
+  })
+  renderApp('/schedule')
+
+  fireEvent.click(
+    await screen.findByRole('button', { name: 'Mon–Fri, 9:00–18:00' }),
+  )
+  expect(calls.some((c) => c.route.startsWith('PUT'))).toBe(false)
+  expect(
+    ((await screen.findByLabelText('Friday: from')) as HTMLInputElement).value,
+  ).toBe('09:00')
+  // Once there are working days the shortcut is gone.
+  expect(
+    screen.queryByRole('button', { name: 'Mon–Fri, 9:00–18:00' }),
+  ).toBeNull()
+
+  fireEvent.click(screen.getByRole('button', { name: 'Save' }))
+  expect(await screen.findByText('Hours saved')).toBeTruthy()
+  const put = calls.find((c) => c.route.startsWith('PUT'))
+  expect(put).toBeTruthy()
+  expect((put!.body as { windows: unknown[] }).windows).toHaveLength(5)
+})
+
+test('the weekly form discards its changes with «Reset changes»', async () => {
+  fakeApi({
+    'GET /api/me': [200, asMaster],
+    [`GET ${api('/staff')}`]: [200, [vera]],
+    [`GET ${api(weeklyRoute(vera.id))}`]: [200, { windows: [monday] }],
+  })
+  renderApp('/schedule')
+
+  const from = await screen.findByLabelText('Monday: from')
+  fireEvent.change(from, { target: { value: '10:00' } })
+  fireEvent.click(screen.getByRole('button', { name: 'Reset changes' }))
+
+  await waitFor(() =>
+    expect(
+      (screen.getByLabelText('Monday: from') as HTMLInputElement).value,
+    ).toBe('09:00'),
   )
 })
 
