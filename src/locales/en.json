@@ -349,6 +349,7 @@
       "send": "Send this link to the person you invite. It works once and is shown only now.",
       "done": "Done",
       "closeAsk": "The link won’t be shown again. Close?",
+      "closeWithout": "Close without the link",
       "showLink": "Show the link",
       "roleHint": {
         "ADMIN": "All bookings, the settings and the masters of the team",

@@ -292,12 +292,11 @@ const openInvite = async () => {
   await screen.findByRole('dialog', { name: 'Invite to the team' })
 }
 
-// «Done» before the link left the page asks «Close?»: the answer is the footer's
-// «Close», the one after the dialog's own cross.
+// «Done» or the dialog's cross before the link left the page asks «Close?».
 const closeUnseenLink = async (dialog: HTMLElement) => {
   await within(dialog).findByText(/won.t be shown again/)
   fireEvent.click(
-    within(dialog).getAllByRole('button', { name: 'Close' }).at(-1)!,
+    within(dialog).getByRole('button', { name: 'Close without the link' }),
   )
 }
 
@@ -831,4 +830,26 @@ test('each role of an invitation says what it can do, and a lost link says what 
   expect(
     within(dialog).getByText('Their own bookings and their own schedule'),
   ).toBeTruthy()
+})
+
+test('the cross of the dialog does not drop an unseen link either', async () => {
+  const link = 'http://localhost:5173/invite/tok3n'
+  fakeApi({
+    ...withInvitations(account, []),
+    [`POST ${api('/invitations')}`]: [201, { invitation, link }],
+  })
+  renderApp('/team')
+
+  await openInvite()
+  const dialog = await screen.findByRole('dialog', {
+    name: 'Invite to the team',
+  })
+  fireEvent.click(within(dialog).getByRole('button', { name: 'Create link' }))
+  await within(dialog).findByLabelText('Invitation link')
+
+  fireEvent.click(within(dialog).getByRole('button', { name: 'Close' }))
+  expect(await within(dialog).findByText(/won.t be shown again/)).toBeTruthy()
+  // Asked once: the same cross now closes.
+  fireEvent.click(within(dialog).getByRole('button', { name: 'Close' }))
+  await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
 })

@@ -767,3 +767,14 @@ test('groups: a group that meets every day says so', async () => {
 
   expect(await screen.findByText(/^Every day · 15:00–16:00/)).toBeTruthy()
 })
+
+test('group dates: «Keep it» on a question that was opened from the menu closes the dialog', async () => {
+  today()
+  withGroups()
+  renderApp('/schedule')
+
+  await chooseFromMenu('Cancel a lesson')
+  fireEvent.click(await screen.findByRole('button', { name: 'Keep it' }))
+
+  await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+})

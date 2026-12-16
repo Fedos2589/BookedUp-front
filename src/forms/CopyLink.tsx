@@ -33,13 +33,14 @@ export function CopyLink({
       setCopied(false)
     }
   }
-  // A closed share sheet rejects: nothing was sent, nothing to say.
+  // A closed share sheet rejects with an AbortError: nothing was sent, nothing
+  // to say. Any other refusal says so, as a failed copy does.
   const share = async () => {
     try {
       await navigator.share({ url })
       onSent?.()
-    } catch {
-      /* the person closed the sheet */
+    } catch (error) {
+      if ((error as { name?: string }).name !== 'AbortError') setCopied(false)
     }
   }
 

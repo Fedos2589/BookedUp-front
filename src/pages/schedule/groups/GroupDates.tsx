@@ -64,7 +64,9 @@ export function GroupDates({
   const asking = cancelling && !!today
   const stop = () => {
     question.reset()
-    setCancelling(false)
+    // Opened from «Cancel a lesson»: the list was not asked for, leaving closes.
+    if (startCancelling) onClose()
+    else setCancelling(false)
   }
   // The button that was pressed is gone with its step: focus goes to what the new
   // step starts with, not to the page behind the dialog.

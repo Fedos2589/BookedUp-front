@@ -82,7 +82,8 @@ export function InviteDialog({
       isVisible={open}
       title={t('team.invite.title')}
       subtitle={staff && t('team.invite.forSchedule', { name: staff.name })}
-      onClose={close}
+      // The cross, Escape and a tap beside the dialog ask like «Done» does.
+      onClose={link && !sent && !asking ? () => setAsking(true) : close}
       finalFocus={finalFocus}
       buttons={
         !link
@@ -113,7 +114,7 @@ export function InviteDialog({
                 {
                   variant: 'solid',
                   colorScheme: 'blue',
-                  children: t('common.close'),
+                  children: t('team.invite.closeWithout'),
                   onClick: close,
                 },
               ]
