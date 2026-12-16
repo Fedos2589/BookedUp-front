@@ -826,6 +826,96 @@ test('an address with a client opens the New booking dialog with this client cho
   expect(router.state.location.search).not.toHaveProperty('clientId')
 })
 
+test('with a client in the address but no free time the page says so', async () => {
+  beforeFree()
+  fakeApi({
+    'GET /api/me': [200, account],
+    ...clientRoutes,
+    [`${clientsUrl}/${vera.id}`]: [
+      200,
+      { ...vera, dependents: [], visitCount: 0, telegram: null },
+    ],
+    [`GET /api/businesses/${businessId}/staff`]: [200, staff],
+    [listUrl]: [200, []],
+    [slotsUrl]: [200, []],
+  })
+  renderApp(`/calendar?date=${day}&newBooking=true&clientId=${vera.id}`)
+
+  expect(
+    await screen.findByText('No free time on this day. Pick another day.'),
+  ).toBeTruthy()
+  expect(screen.queryByRole('dialog')).toBeNull()
+})
+
+test('the client from the card stays chosen when the dialog is closed and opened again', async () => {
+  beforeFree()
+  fakeApi({
+    'GET /api/me': [200, account],
+    ...clientRoutes,
+    [`${clientsUrl}?q=Vera&limit=20`]: found(vera, veraKid),
+    [`${clientsUrl}/${vera.id}`]: [
+      200,
+      { ...vera, dependents: [], visitCount: 0, telegram: null },
+    ],
+    [`GET /api/businesses/${businessId}/staff`]: [200, staff],
+    [listUrl]: [200, []],
+    [slotsUrl]: [200, [free]],
+  })
+  renderApp(`/calendar?date=${day}&newBooking=true&clientId=${vera.id}`)
+  const dialog = await screen.findByRole('dialog')
+  fireEvent.click(within(dialog).getByRole('button', { name: 'Cancel' }))
+  await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+
+  fireEvent.click(await newBookingButton())
+  const again = await screen.findByRole('dialog')
+  await waitFor(() =>
+    expect(
+      (
+        within(again).getByRole('combobox', {
+          name: 'Client',
+        }) as HTMLInputElement
+      ).value,
+    ).toBe('Vera'),
+  )
+  expect(within(again).queryByText('Choose a client first.')).toBeNull()
+})
+
+test('the hint to choose a client is not shown while the chosen client loads', async () => {
+  beforeFree()
+  fakeApi({
+    'GET /api/me': [200, account],
+    ...clientRoutes,
+    [`${clientsUrl}/${vera.id}`]: () =>
+      new Promise(() => {}) as unknown as [number, unknown],
+    [`GET /api/businesses/${businessId}/staff`]: [200, staff],
+    [listUrl]: [200, []],
+    [slotsUrl]: [200, [free]],
+  })
+  renderApp(`/calendar?date=${day}&newBooking=true&clientId=${vera.id}`)
+
+  const dialog = await screen.findByRole('dialog')
+  expect(within(dialog).queryByText('Choose a client first.')).toBeNull()
+})
+
+test('a seat of a group opened by its booking id shows the meeting, not a booking to move', async () => {
+  beforeFree()
+  fakeApi({
+    'GET /api/me': [200, account],
+    ...clientRoutes,
+    [`GET /api/businesses/${businessId}/staff`]: [200, staff],
+    [meetingUrls.list]: [
+      200,
+      [seatOf('00000000-0000-4000-8000-0000000000a1', 'Anna')],
+    ],
+    [meetingUrls.slots]: [200, [judo]],
+  })
+  renderApp(
+    `/calendar?date=${day}&staffId=${staff[0].id}&booking=00000000-0000-4000-8000-0000000000a1`,
+  )
+  expect(await screen.findByText('Free 2 of 3')).toBeTruthy()
+  expect(screen.queryByRole('button', { name: 'Move' })).toBeNull()
+})
+
 test('a new person on a known phone is booked with the holder as guardian', async () => {
   beforeFree()
   const api = fakeApi({

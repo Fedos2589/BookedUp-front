@@ -14,9 +14,15 @@ const SEARCH_MAX_LENGTH = 100
 // stays on screen meanwhile.
 export function useClientSearch(initialQuery = '') {
   const business = useCurrentBusiness()
-  const [query, setQuery] = useState(initialQuery)
+  const [query, setTyped] = useState(initialQuery)
+  // The text a field starts with is shown, not searched for.
+  const [typed, setHasTyped] = useState(false)
+  const setQuery = (next: string) => {
+    setHasTyped(true)
+    setTyped(next)
+  }
   const q = useDebounced(
-    query.trim().slice(0, SEARCH_MAX_LENGTH),
+    typed ? query.trim().slice(0, SEARCH_MAX_LENGTH) : '',
     SEARCH_DELAY_MS,
   )
   const found = useClientsControllerList(

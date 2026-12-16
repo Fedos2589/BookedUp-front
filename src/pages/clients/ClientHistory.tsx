@@ -58,14 +58,19 @@ export function ClientHistory({ clientId }: { clientId: string }) {
           <li key={booking.id}>
             <BookingCard
               render={
-                <Link
-                  to="/calendar"
-                  search={{
-                    date: dateIn(new Date(booking.startsAt), business.timeZone),
-                    staffId: booking.staffId,
-                    booking: booking.id,
-                  }}
-                />
+                booking.status === 'CANCELLED' ? undefined : (
+                  <Link
+                    to="/calendar"
+                    search={{
+                      date: dateIn(
+                        new Date(booking.startsAt),
+                        business.timeZone,
+                      ),
+                      staffId: booking.staffId,
+                      booking: booking.id,
+                    }}
+                  />
+                )
               }
               title={
                 dateTimeIn(

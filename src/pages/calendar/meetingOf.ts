@@ -8,6 +8,13 @@ import { dateIn } from '@/dates'
 export const meetingItemId = (s: Slot) =>
   `${s.groupId ?? s.oneOffSessionId}@${s.startsAt}`
 
+// The item of the meeting a booking is a seat of; undefined for a booking of
+// the hours.
+export const seatMeetingItemId = (a: Appointment) =>
+  a.groupId || a.oneOffSessionId
+    ? `${a.groupId ?? a.oneOffSessionId}@${a.startsAt}`
+    : undefined
+
 // A meeting as its grid item names it: its slot, and the seats booked in it.
 // A cancelled booking holds no seat. Undefined for an item that is a booking,
 // or a meeting that is no longer in the loaded range.

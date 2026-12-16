@@ -142,9 +142,7 @@ export function BookingModal({
             children: t('calendar.booking.cancelConfirm'),
             onClick: () =>
               moveTo('CANCELLED', () => {
-                toast(
-                  `${t('calendar.booking.cancelled')} ${t('calendar.booking.cancelNote')}`,
-                )
+                toast(t('calendar.booking.cancelledToast'))
                 onClose()
               }),
           },

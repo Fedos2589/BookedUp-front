@@ -34,6 +34,7 @@ export function NewBookingModal({
   masters,
   initial,
   presetClientId,
+  onBooked,
   finalFocus,
   onChanged,
   onClose,
@@ -45,12 +46,15 @@ export function NewBookingModal({
   initial?: Slot
   // The client the dialog starts with (from the address).
   presetClientId?: string
+  // The booking was made: the preset client has had their turn.
+  onBooked?: () => void
   finalFocus: RefObject<HTMLElement | null>
   onChanged: () => void
   onClose: () => void
 }) {
   const { t } = useTranslation()
   const formId = useId()
+  const hintId = useId()
   // Chosen by key, found in the current list: a slot taken meanwhile leaves the
   // list and is no longer chosen, instead of being sent again.
   const first = initial ?? slots[0]
@@ -65,6 +69,9 @@ export function NewBookingModal({
   const create = useAppointmentsControllerCreate({
     mutation: { onSettled: onChanged },
   })
+
+  // The hint is for a client not chosen yet, not for one still being fetched.
+  const needsClient = !booking.client && !(presetClientId && preset.isPending)
 
   return (
     <Modal
@@ -86,6 +93,7 @@ export function NewBookingModal({
           form: formId,
           loading: create.isPending,
           disabled: !slot || !booking.client,
+          'aria-describedby': needsClient ? hintId : undefined,
           children: t('calendar.new.submit'),
         },
       ]}
@@ -110,6 +118,7 @@ export function NewBookingModal({
             {
               onSuccess: () => {
                 toast(t('calendar.new.created'))
+                onBooked?.()
                 onClose()
               },
               onError: booking.onRefused,
@@ -133,8 +142,8 @@ export function NewBookingModal({
             initial={preset.data}
           />
         )}
-        {!booking.client && (
-          <Typography variant="t4" color="grey-500">
+        {needsClient && (
+          <Typography id={hintId} variant="t4" color="grey-500">
             {t('calendar.new.chooseClient')}
           </Typography>
         )}

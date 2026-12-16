@@ -41,7 +41,10 @@ export function ClientPicker({
   const { query, setQuery, found } = useClientSearch(initial?.name)
   const { account, failed, retrying, retry } = useAccountOf(country, phone)
 
-  useUnsavedInput(!!picked || name !== '' || phone !== '')
+  // The client the dialog opened with is not input to lose.
+  useUnsavedInput(
+    (!!picked && picked.id !== initial?.id) || name !== '' || phone !== '',
+  )
   const value = pickerValue({
     mode,
     picked,

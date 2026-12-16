@@ -23,7 +23,7 @@ import { type CalendarView, weekDates } from './calendarSearch'
 import { CalendarHeader } from './CalendarHeader'
 import { BookingModal } from './BookingModal'
 import { NewBookingModal } from './NewBookingModal'
-import { joinMode, meetingOf } from './meetingOf'
+import { joinMode, meetingOf, seatMeetingItemId } from './meetingOf'
 import { freeSlotsOf, slotAt } from './newBooking'
 import { GridBox } from './GridBox'
 import { SessionModal } from './SessionModal'
@@ -73,7 +73,10 @@ export function CalendarGrid({
   // if there is a free window (an empty dialog could not be saved).
   const [autoOpen, setAutoOpen] = useState(!!openNewBooking)
   // Kept from the address, which gives it up with the flag.
-  const [presetId] = useState(presetClientId)
+  const [presetId, setPresetId] = useState(presetClientId)
+  // The day the address asked for: the dialog it opens belongs to that day only,
+  // not to the next one the user pages to.
+  const [askedDate] = useState(date)
   // The grid item whose dialog is open: a meeting's seats, or one booking.
   const [openItem, setOpenItem] = useState<string | undefined>(openBooking)
   // The flag only opens the dialog once: out of the address, so that a reload,
@@ -189,9 +192,10 @@ export function CalendarGrid({
   )
 
   // What can be booked: ahead of now, and of a master with a column on screen.
+  const waiting = autoOpen && date === askedDate
   const free = freeSlotsOf(data.slots, oneMaster ? [master] : masters, now)
   const dialog: { slot?: Slot } | undefined =
-    booking ?? (autoOpen && free.length > 0 ? {} : undefined)
+    booking ?? (waiting && free.length > 0 ? {} : undefined)
   // A column is a master (day view) or a date (week view).
   const bookAt = (columnId: string, minute: number) => {
     const slot = slotAt(
@@ -205,17 +209,24 @@ export function CalendarGrid({
   }
 
   // Looked up in the loaded data, so a reload shows its seats as they are now.
-  const meeting = openItem && meetingOf(openItem, data.slots, data.appointments)
+  const asked = openItem
+    ? data.appointments.find((a) => a.id === openItem)
+    : undefined
+  // A seat is not on the grid by itself: its link opens its meeting.
+  const shown = asked ? (seatMeetingItemId(asked) ?? openItem) : openItem
+  const meeting = shown && meetingOf(shown, data.slots, data.appointments)
   // Or, when the item is a booking of the hours, that booking as loaded now —
   // a cancelled one is gone from the list, and its dialog with it.
-  const opened =
-    openItem && !meeting
-      ? data.appointments.find((a) => a.id === openItem)
-      : undefined
+  const opened = shown && !meeting ? asked : undefined
 
   return (
     <>
       {toolbar(newBooking(free.length === 0))}
+      {waiting && free.length === 0 && (
+        <Typography variant="t3" color="grey-500" role="status">
+          {t('calendar.new.noFreeDay')}
+        </Typography>
+      )}
       <GridBox
         key={
           view === 'week'
@@ -265,7 +276,8 @@ export function CalendarGrid({
           slots={free}
           masters={masters}
           initial={dialog.slot}
-          presetClientId={booking ? undefined : presetId}
+          presetClientId={presetId}
+          onBooked={() => setPresetId(undefined)}
           finalFocus={newButton}
           onChanged={data.refetch}
           onClose={() => {

@@ -142,6 +142,23 @@ test('the card books this client and says which visits are counted', async () =>
   ).toBeTruthy()
 })
 
+test('a cancelled booking in the history is not a link: the calendar does not list it', async () => {
+  fakeApi({
+    'GET /api/me': me(),
+    [`GET ${base}/staff`]: staff(),
+    [cardUrl(annaId)]: [200, anna],
+    [historyUrl(annaId, 'limit=20')]: [
+      200,
+      { items: [booking(5, 'CANCELLED')], total: 1 },
+    ],
+  })
+  renderApp(`/clients/${annaId}`)
+
+  const history = await screen.findByRole('list', { name: 'History' })
+  expect(within(history).queryByRole('link')).toBeNull()
+  expect(history.textContent).toContain('Cancelled')
+})
+
 test("a dependent's card links to the guardian instead of a phone", async () => {
   fakeApi({
     'GET /api/me': me(),
