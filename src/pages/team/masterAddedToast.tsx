@@ -1,3 +1,4 @@
+import { RiSettings3Line } from '@remixicon/react'
 import type { TFunction } from 'i18next'
 import { Button } from 'ted-ui/Button'
 import { toast } from 'ted-ui/Toast/Toast'
@@ -23,6 +24,7 @@ export function masterAddedToast(
           goToSchedule()
         }}
       >
+        <RiSettings3Line size={16} aria-hidden />
         {t('team.masterAddedGo')}
       </Button>
     </span>,

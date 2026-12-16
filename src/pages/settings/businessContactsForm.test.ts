@@ -64,20 +64,43 @@ test('half a phone number is refused', () => {
   })
 })
 
+const ZONE = 'Europe/Moscow'
+
 test('the form starts from the saved contacts, the username with its @', () => {
   expect(
-    contactsDefaults({ phone: '+79123456789', telegram: 'name_1' }, 'en'),
+    contactsDefaults(
+      { phone: '+79123456789', telegram: 'name_1', timeZone: ZONE },
+      'en',
+    ),
   ).toEqual({ country: 'RU', phone: '9123456789', telegram: '@name_1' })
-  expect(contactsDefaults({ phone: null, telegram: null }, 'ru')).toEqual({
+  expect(
+    contactsDefaults({ phone: null, telegram: null, timeZone: ZONE }, 'ru'),
+  ).toEqual({
     country: 'RU',
     phone: '',
     telegram: '',
   })
 })
 
+test('with no saved phone the country follows the business\u2019s time zone', () => {
+  const none = { phone: null, telegram: null }
+  expect(
+    contactsDefaults({ ...none, timeZone: 'Asia/Bangkok' }, 'en').country,
+  ).toBe('TH')
+  expect(
+    contactsDefaults({ ...none, timeZone: 'Antarctica/Troll' }, 'ru').country,
+  ).toBe('RU')
+  expect(
+    contactsDefaults(
+      { phone: '+79123456789', telegram: null, timeZone: 'Asia/Bangkok' },
+      'en',
+    ).country,
+  ).toBe('RU')
+})
+
 test('a number with no country is shown whole, not cut by a guessed country', () => {
   const form = contactsDefaults(
-    { phone: '+883510012345678', telegram: null },
+    { phone: '+883510012345678', telegram: null, timeZone: ZONE },
     'ru',
   )
   expect(clientPhone(form.country, form.phone)).toBe('+883510012345678')

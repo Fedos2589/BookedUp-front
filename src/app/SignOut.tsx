@@ -1,3 +1,4 @@
+import { RiLogoutBoxRLine } from '@remixicon/react'
 import { useQueryClient } from '@tanstack/react-query'
 import { useNavigate } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
@@ -30,6 +31,7 @@ export function SignOut({ centered }: { centered?: boolean }) {
         loading={signOut.isPending}
         onClick={signOut.leave}
       >
+        <RiLogoutBoxRLine size={16} aria-hidden />
         {t('cabinet.signOut')}
       </Button>
       {signOut.isError && (

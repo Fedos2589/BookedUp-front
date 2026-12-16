@@ -3,6 +3,7 @@ import { z } from 'zod'
 
 import type { BusinessControllerSetContactsBody } from '@/api/generated.schemas'
 import { clientPhone } from '@/pages/calendar/newBooking'
+import { countryOfZone } from './zoneCountry'
 
 // The back's pattern for a Telegram username (5–32 characters, no @).
 const USERNAME = /^[A-Za-z][A-Za-z0-9_]{3,30}[A-Za-z0-9]$/
@@ -40,10 +41,15 @@ export const contactsSchema = z
 
 export type ContactsForm = z.infer<typeof contactsSchema>
 
-// The form's start: the saved phone split into country and number (the country
-// of the language when there is none), the username with its @.
+// The form's start: the saved phone split into country and number (without
+// one, the country of the business's time zone, else of the language), the
+// username with its @.
 export function contactsDefaults(
-  business: { phone: string | null; telegram: string | null },
+  business: {
+    phone: string | null
+    telegram: string | null
+    timeZone: string
+  },
   language: string,
 ): ContactsForm {
   const parsed = business.phone
@@ -53,7 +59,7 @@ export function contactsDefaults(
   return {
     // A number with no country (+800, +882…) is shown whole, with its +: the
     // field reads it as international whatever the country is.
-    country: parsed?.country ?? fallback,
+    country: parsed?.country ?? countryOfZone(business.timeZone) ?? fallback,
     phone: parsed
       ? parsed.country
         ? parsed.nationalNumber

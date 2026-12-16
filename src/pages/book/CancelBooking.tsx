@@ -1,3 +1,4 @@
+import { RiCalendarCloseLine } from '@remixicon/react'
 import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from 'ted-ui/Button'
@@ -43,6 +44,7 @@ export function CancelBooking({
           fullWidth
           onClick={() => setAsking(true)}
         >
+          <RiCalendarCloseLine size={16} aria-hidden />
           {t('booking.cancelBooking')}
         </Button>
         {error !== undefined && (

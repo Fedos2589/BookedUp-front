@@ -108,3 +108,17 @@ test('the time zone is named in the account language', async () => {
   expect(await screen.findByText(/^Москва/)).toBeTruthy()
   expect(screen.queryByText('Europe/Moscow')).toBeNull()
 })
+
+test('the name and the time zone say they cannot be changed', async () => {
+  fakeApi({ 'GET /api/me': [200, account] })
+  renderApp('/settings')
+  await screen.findByRole('heading', { name: 'Business settings' })
+
+  const links = screen.getAllByRole('link', {
+    name: 'gromovted+bookedup@gmail.com',
+  })
+  expect(links).toHaveLength(2)
+  expect(links[0].getAttribute('href')).toBe(
+    'mailto:gromovted+bookedup@gmail.com',
+  )
+})

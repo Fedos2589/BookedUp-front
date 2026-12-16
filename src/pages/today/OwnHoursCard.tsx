@@ -1,3 +1,4 @@
+import { RiSettings3Line } from '@remixicon/react'
 import { useTranslation } from 'react-i18next'
 import { Link } from '@tanstack/react-router'
 import { Button } from 'ted-ui/Button'
@@ -17,6 +18,7 @@ export function OwnHoursCard() {
         nativeButton={false}
         render={<Link to="/schedule" />}
       >
+        <RiSettings3Line size={16} aria-hidden />
         {t('today.setup.days')}
       </Button>
     </section>
