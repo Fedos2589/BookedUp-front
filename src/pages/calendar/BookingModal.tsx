@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { Button } from 'ted-ui/Button'
 import { Modal } from 'ted-ui/Modal'
 import { Tag } from 'ted-ui/Tag'
+import { toast } from 'ted-ui/Toast/Toast'
 import { Typography } from 'ted-ui/Typography'
 
 import { useAppointmentsControllerChangeStatus } from '@/api/appointments/appointments'
@@ -139,10 +140,19 @@ export function BookingModal({
             colorScheme: 'red',
             loading: change.isPending,
             children: t('calendar.booking.cancelConfirm'),
-            onClick: () => moveTo('CANCELLED', onClose),
+            onClick: () =>
+              moveTo('CANCELLED', () => {
+                toast(
+                  `${t('calendar.booking.cancelled')} ${t('calendar.booking.cancelNote')}`,
+                )
+                onClose()
+              }),
           },
         ]}
       >
+        <Typography variant="t3" color="grey-500">
+          {t('calendar.booking.cancelNote')}
+        </Typography>
         {failure}
       </Modal>
     )
@@ -172,7 +182,9 @@ export function BookingModal({
     : moves.includes('CONFIRMED')
       ? 'CONFIRMED'
       : undefined
-  const others = moves.filter((status) => status !== main)
+  const others = moves.filter(
+    (status) => status !== main && status !== 'CANCELLED',
+  )
   const starts = new Date(booking.startsAt)
 
   return (
@@ -230,8 +242,8 @@ export function BookingModal({
           </Button>
           {canMove(booking.status) && (
             <Button
-              variant="ghost"
-              colorScheme="black"
+              variant="solid"
+              colorScheme="outline"
               disabled={busy}
               onClick={() => setStep('move')}
             >
@@ -242,6 +254,11 @@ export function BookingModal({
             <Button key={status} {...statusButton(status)} variant="ghost" />
           ))}
         </div>
+        {moves.includes('CANCELLED') && (
+          <div className={styles.actions}>
+            <Button {...statusButton('CANCELLED')} />
+          </div>
+        )}
         {failure}
       </div>
     </Modal>

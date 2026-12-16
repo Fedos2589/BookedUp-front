@@ -419,6 +419,8 @@
       "note": "Note",
       "cancel": "Cancel",
       "submit": "Book",
+      "created": "Booking created",
+      "chooseClient": "Choose a client first.",
       "noFree": "No free time in this range",
       "notFree": "This time was just taken. Pick another.",
       "saveFailed": "Couldn't save the booking. Try again."
@@ -455,7 +457,7 @@
         "CANCELLED": "Cancelled"
       },
       "move": {
-        "CONFIRMED": "Confirm",
+        "CONFIRMED": "Client confirmed",
         "DONE": "Mark as done",
         "NO_SHOW": "Mark as no-show",
         "CANCELLED": "Cancel booking"
@@ -465,6 +467,8 @@
       "moveAction": "Move",
       "cancelTitle": "Cancel this booking?",
       "cancelConfirm": "Cancel booking",
+      "cancelled": "Booking cancelled.",
+      "cancelNote": "The client gets a message if they have notifications on.",
       "keep": "Keep",
       "changed": "This booking has changed. Here it is as it is now.",
       "failed": "Couldn't change the booking. Try again."

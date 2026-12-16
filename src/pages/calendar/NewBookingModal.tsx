@@ -1,6 +1,7 @@
 import { type RefObject, useId, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Modal } from 'ted-ui/Modal'
+import { toast } from 'ted-ui/Toast/Toast'
 import { Spinner } from 'ted-ui/Spinner/Spinner'
 import { Typography } from 'ted-ui/Typography'
 
@@ -106,7 +107,13 @@ export function NewBookingModal({
                 ...booking.client,
               },
             },
-            { onSuccess: onClose, onError: booking.onRefused },
+            {
+              onSuccess: () => {
+                toast(t('calendar.new.created'))
+                onClose()
+              },
+              onError: booking.onRefused,
+            },
           )
         }}
       >
@@ -125,6 +132,11 @@ export function NewBookingModal({
             refused={create.error}
             initial={preset.data}
           />
+        )}
+        {!booking.client && (
+          <Typography variant="t4" color="grey-500">
+            {t('calendar.new.chooseClient')}
+          </Typography>
         )}
         {create.isError && !clientRefusalKey(create.error) && (
           <Typography variant="t4" color="red-300" role="alert">

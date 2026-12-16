@@ -742,6 +742,7 @@ test('a client from the base is booked by id', async () => {
   const book = () =>
     within(dialog).getByRole('button', { name: 'Book' }) as HTMLButtonElement
   expect(book().disabled).toBe(true)
+  expect(within(dialog).getByText('Choose a client first.')).toBeTruthy()
 
   await pickFromBase(dialog, /Vova/)
   fireEvent.change(within(dialog).getByLabelText('Note'), {
@@ -751,6 +752,7 @@ test('a client from the base is booked by id', async () => {
   fireEvent.click(book())
 
   await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+  expect(await screen.findByText('Booking created')).toBeTruthy()
   expect(api.calls.find((c) => c.route.startsWith('POST'))?.body).toEqual({
     staffId: staff[0].id,
     startsAt: free.startsAt,
@@ -965,7 +967,9 @@ test('a booking is confirmed from its dialog and shows the new status', async ()
   expect(
     within(dialog).queryByRole('button', { name: 'Mark as done' }),
   ).toBeNull()
-  fireEvent.click(within(dialog).getByRole('button', { name: 'Confirm' }))
+  fireEvent.click(
+    within(dialog).getByRole('button', { name: 'Client confirmed' }),
+  )
 
   await waitFor(() =>
     expect(within(dialog).getByRole('status').textContent).toBe('Confirmed'),
@@ -1028,11 +1032,17 @@ test('a booking is cancelled after asking, also a past one, and leaves the grid'
   )
   const sure = await screen.findByRole('alertdialog')
   expect(cancelled).toBe(false)
+  expect(
+    within(sure).getByText(
+      'The client gets a message if they have notifications on.',
+    ),
+  ).toBeTruthy()
   fireEvent.click(within(sure).getByRole('button', { name: 'Cancel booking' }))
 
   await waitFor(() => expect(within(grid).queryByText(/Olga/)).toBeNull())
   expect(screen.queryByRole('alertdialog')).toBeNull()
   expect(screen.queryByRole('dialog')).toBeNull()
+  expect(await screen.findByText(/Booking cancelled/)).toBeTruthy()
 })
 
 test('a status change the back refuses says so and keeps the dialog', async () => {
@@ -1053,7 +1063,9 @@ test('a status change the back refuses says so and keeps the dialog', async () =
   const grid = await screen.findByRole('group', { name: 'Bookings' })
   fireEvent.click(await within(grid).findByText(/Olga/))
   const dialog = await screen.findByRole('dialog')
-  fireEvent.click(within(dialog).getByRole('button', { name: 'Confirm' }))
+  fireEvent.click(
+    within(dialog).getByRole('button', { name: 'Client confirmed' }),
+  )
 
   expect(
     await within(dialog).findByText(

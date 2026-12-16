@@ -353,7 +353,7 @@ locales.
 
 **Check:** `npm test`. Commit `feat(clients): book a client from their card`.
 
-### - [ ] C2: the booking card — move is a button, the status is clear, a cancel leaves a trace
+### - [x] C2: the booking card — move is a button, the status is clear, a cancel leaves a trace
 
 `first-booking:08.1, 08.2, 08.3, 10.1, 10.2, 10.3, 07.4, 07.1`.
 

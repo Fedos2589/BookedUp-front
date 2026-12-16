@@ -113,7 +113,12 @@ test('a started booking’s dialog fits a phone: one main action in the footer',
   await expect(done).toBeVisible()
   const footerTop = (await done.boundingBox())!.y
   expect((await close.boundingBox())!.y).toBeGreaterThanOrEqual(footerTop - 1)
-  for (const name of ['Move', 'Confirm', 'Mark as no-show', 'Cancel booking']) {
+  for (const name of [
+    'Move',
+    'Client confirmed',
+    'Mark as no-show',
+    'Cancel booking',
+  ]) {
     const button = dialog.getByRole('button', { name, exact: true })
     await expect(button).toBeVisible()
     const box = (await button.boundingBox())!
