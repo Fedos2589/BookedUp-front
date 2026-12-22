@@ -41,7 +41,13 @@ export default defineConfig(({ mode }) => {
               css: [...(chunk.viteMetadata?.importedCss ?? [])],
               modules: chunk.moduleIds
                 .map((id) => relative(root, id.split('?')[0]))
-                .filter((id) => id.startsWith('src/')),
+                // The app's own modules, and `marked`: the legal pages' renderer,
+                // which check:chunks keeps off the booking page.
+                .filter(
+                  (id) =>
+                    id.startsWith('src/') ||
+                    id.startsWith('node_modules/marked/'),
+                ),
             }
           }
           mkdirSync('node_modules/.cache', { recursive: true })

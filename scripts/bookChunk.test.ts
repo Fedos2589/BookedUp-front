@@ -87,6 +87,21 @@ test('a cabinet page merged into a shared chunk is named', () => {
   ])
 })
 
+test('the legal texts’ renderer is named, the legal metadata is not', () => {
+  const merged: Chunks = {
+    ...chunks,
+    'assets/shared.js': chunk({
+      modules: [
+        'node_modules/marked/lib/marked.esm.js',
+        'src/legal/documents.ts',
+      ],
+    }),
+  }
+  expect(foreignPages(merged)).toEqual([
+    'node_modules/marked/lib/marked.esm.js',
+  ])
+})
+
 test('a build without the booking page fails loudly, not as a pass', () => {
   const { 'assets/BookingPage.js': _gone, ...rest } = chunks
   expect(() => bookChunkFiles(rest)).toThrow(/BookingPage/)

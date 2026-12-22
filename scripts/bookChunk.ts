@@ -60,14 +60,16 @@ export function bookChunkFiles(chunks: Chunks): string[] {
   ]
 }
 
-// Page modules outside the allowed ones that the booking page loads: each is
-// the cabinet's code on a client's phone.
+// Page modules outside the allowed ones that the booking page loads (the
+// cabinet's code on a client's phone), and the Markdown renderer of the legal
+// pages.
 export function foreignPages(chunks: Chunks): string[] {
   return loadedFiles(chunks)
     .flatMap((file) => chunks[file].modules)
     .filter(
       (id) =>
-        id.startsWith('src/pages/') &&
-        !ALLOWED_PAGES.some((allowed) => allowed.test(id)),
+        id.includes('/marked/') ||
+        (id.startsWith('src/pages/') &&
+          !ALLOWED_PAGES.some((allowed) => allowed.test(id))),
     )
 }
