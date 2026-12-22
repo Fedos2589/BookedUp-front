@@ -1,9 +1,11 @@
-import { screen } from '@testing-library/react'
-import { expect, test } from 'vitest'
+import { cleanup, screen } from '@testing-library/react'
+import { afterEach, expect, test } from 'vitest'
 
 import i18n from '@/i18n'
 import { fakeApi } from '@/test/fakeApi'
 import { renderApp } from '@/test/renderApp'
+
+afterEach(cleanup)
 
 const guest = () => fakeApi({ 'GET /api/me': [401, {}] })
 
