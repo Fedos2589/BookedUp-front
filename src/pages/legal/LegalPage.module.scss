@@ -1,0 +1,74 @@
+.page {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  flex: 1;
+  padding: var(--spacing-32) var(--spacing-16);
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-12);
+  width: 100%;
+  min-width: 0;
+  max-width: 720px;
+}
+
+// A ghost button stretched by the column would centre its text.
+.start {
+  align-self: flex-start;
+}
+
+// A long text from Markdown can't be written with Typography: its elements get
+// the sizes of the kit's variants here (h4 18/24, h5 16/22, t2 14/22).
+.prose {
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+
+  h2 {
+    font-size: 18px;
+    line-height: 24px;
+    font-weight: 600;
+    margin: var(--spacing-24) 0 var(--spacing-8);
+  }
+
+  h3 {
+    font-size: 16px;
+    line-height: 22px;
+    font-weight: 600;
+    margin: var(--spacing-16) 0 var(--spacing-8);
+  }
+
+  p,
+  ul,
+  ol {
+    margin: 0 0 var(--spacing-12);
+  }
+
+  ul,
+  ol {
+    padding-left: var(--spacing-24);
+  }
+
+  a {
+    color: var(--color-blue-300);
+  }
+
+  table {
+    display: block;
+    overflow-x: auto;
+    border-collapse: collapse;
+    margin-bottom: var(--spacing-12);
+  }
+
+  th,
+  td {
+    border: 1px solid var(--color-grey-400);
+    padding: var(--spacing-8);
+    text-align: left;
+    vertical-align: top;
+  }
+}

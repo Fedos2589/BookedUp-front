@@ -670,5 +670,18 @@
       "send": "Send the link to clients",
       "ownHours": "Clients can’t book until you turn on your working days"
     }
+  },
+  "legal": {
+    "docs": {
+      "terms": "Terms of Service",
+      "privacy": "Privacy Policy",
+      "refunds": "Refund Policy",
+      "dpa": "Data Processing Agreement",
+      "subprocessors": "Sub-processors"
+    },
+    "effective": "Effective {{date}}",
+    "englishOnly": "These documents are in English, and the English text applies",
+    "back": "Back",
+    "notFound": "No such document"
   }
 }

@@ -115,10 +115,8 @@ test('the name and the time zone say they cannot be changed', async () => {
   await screen.findByRole('heading', { name: 'Business settings' })
 
   const links = screen.getAllByRole('link', {
-    name: 'gromovted+bookedup@gmail.com',
+    name: 'support@bookedup.live',
   })
   expect(links).toHaveLength(2)
-  expect(links[0].getAttribute('href')).toBe(
-    'mailto:gromovted+bookedup@gmail.com',
-  )
+  expect(links[0].getAttribute('href')).toBe('mailto:support@bookedup.live')
 })
