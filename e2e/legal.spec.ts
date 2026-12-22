@@ -1,6 +1,6 @@
 import { expect, type Page, test } from '@playwright/test'
 
-import { json } from './support.ts'
+import { json, mockMe, type Role } from './support.ts'
 
 // What Paddle's reviewer does: from a public page's footer to each document,
 // on a phone. The footer must not push the booking step's button off screen.
@@ -70,12 +70,16 @@ test('the booking step keeps its button on screen above the footer', async ({
   await page.route('**/api/public/client-session', (route) =>
     route.fulfill(json({ phone: null })),
   )
-  // A free time tomorrow, so the step has something to continue with.
-  const startsAt = new Date(Date.now() + 86_400_000).toISOString()
+  // Enough free times tomorrow to make the step taller than the screen: only
+  // then is the button pinned over the content rather than just lying there.
+  const tomorrow = new Date(Date.now() + 86_400_000).toISOString().slice(0, 10)
+  const times = Array.from({ length: 48 }, (_, index) =>
+    new Date(Date.parse(`${tomorrow}T08:00Z`) + index * 600_000).toISOString(),
+  )
   await page.route('**/api/public/businesses/judo/slots?*', (route) =>
     route.fulfill(
-      json([
-        {
+      json(
+        times.map((startsAt) => ({
           staffId: '00000000-0000-4000-8000-000000000021',
           startsAt,
           endsAt: startsAt,
@@ -86,8 +90,8 @@ test('the booking step keeps its button on screen above the footer', async ({
           full: false,
           groupId: null,
           oneOffSessionId: null,
-        },
-      ]),
+        })),
+      ),
     ),
   )
   await page.goto('/book/judo')
@@ -98,8 +102,32 @@ test('the booking step keeps its button on screen above the footer', async ({
   await expect(page.getByRole('contentinfo')).toContainText(
     'Bookings are handled by Judo Kids',
   )
+  expect(
+    await page.evaluate('document.documentElement.scrollHeight'),
+  ).toBeGreaterThan(844)
   await expect(page.getByRole('button', { name: 'Continue' })).toBeInViewport({
     ratio: 1,
   })
   expect(await overflow(page)).toBe(390)
 })
+
+// An iPhone with the browser bars showing is shorter than the screen.
+for (const role of ['OWNER', 'MASTER'] satisfies Role[]) {
+  test(`the menu shows «Sign out» without scrolling to ${role}`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 664 })
+    await page.route(
+      (url) => url.pathname.startsWith('/api/'),
+      (route) => route.fulfill({ status: 500 }),
+    )
+    await mockMe(page, role)
+    await page.goto('/')
+
+    await page.getByRole('button', { name: 'Menu' }).click()
+
+    await expect(
+      page.getByRole('dialog').getByRole('button', { name: 'Sign out' }),
+    ).toBeInViewport({ ratio: 1 })
+  })
+}

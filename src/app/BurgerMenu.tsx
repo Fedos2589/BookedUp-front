@@ -54,11 +54,11 @@ export function BurgerMenu({
           className={styles.menu}
           onNavigate={close}
         />
-        <LegalLinks className={styles.legal} />
         <div className={styles.actions}>
           <LanguageSelect />
           <SignOut />
         </div>
+        <LegalLinks className={styles.legal} />
       </Modal>
     </>
   )

@@ -4,7 +4,8 @@
   gap: var(--spacing-4);
 }
 
-// The documents under the navigation, apart from it and smaller.
+// The documents come last, apart from the rest: on a short screen they go
+// under the edge, not «Sign out».
 .legal {
   display: flex;
   flex-direction: column;
