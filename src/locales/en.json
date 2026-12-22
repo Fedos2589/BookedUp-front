@@ -679,6 +679,8 @@
       "dpa": "Data Processing Agreement",
       "subprocessors": "Sub-processors"
     },
+    "documents": "Legal documents",
+    "onBehalf": "Bookings are handled by {{business}}; BookedUp processes the data on its behalf.",
     "effective": "Effective {{date}}",
     "englishOnly": "These documents are in English, and the English text applies",
     "back": "Back",

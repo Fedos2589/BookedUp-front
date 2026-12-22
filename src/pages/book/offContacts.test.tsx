@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { cleanup, render, screen } from '@testing-library/react'
+import { cleanup, render, screen, within } from '@testing-library/react'
 import { afterEach, expect, test, vi } from 'vitest'
 
 import { fakeApi } from '@/test/fakeApi'
@@ -61,7 +61,8 @@ test('with both: both links', async () => {
 test('with none: no links, the text as before', async () => {
   await offScreen({})
 
-  expect(screen.queryByRole('link')).toBeNull()
+  // The footer's links are not the business's contacts.
+  expect(within(screen.getByRole('main')).queryByRole('link')).toBeNull()
   expect(screen.getByText('Call the business to book.')).toBeTruthy()
 })
 

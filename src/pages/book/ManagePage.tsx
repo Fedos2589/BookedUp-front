@@ -16,6 +16,7 @@ import {
 import { ApiError } from '@/apiFetch'
 import { PagePending } from '@/pages/PagePending'
 import styles from './BookingPage.module.scss'
+import { BookScreen } from './BookScreen'
 import { CancelBooking } from './CancelBooking'
 import { CancelledNote } from './CancelledNote'
 import { ContactLinks } from './ContactLinks'
@@ -74,7 +75,7 @@ export function ManagePage() {
     (managed.error.status === 404 || managed.error.status === 400)
   ) {
     return (
-      <main className={styles.page}>
+      <BookScreen>
         <Typography variant="h3" component="h1">
           {t('booking.badLink')}
         </Typography>
@@ -85,7 +86,7 @@ export function ManagePage() {
           slug={businessSlug}
           label={t('booking.openBookingPage')}
         />
-      </main>
+      </BookScreen>
     )
   }
   if (managed.isError && !managed.data) {
@@ -96,7 +97,7 @@ export function ManagePage() {
   const { business, booking } = managed.data
 
   return (
-    <main className={styles.page}>
+    <BookScreen businessName={business.name}>
       <Typography variant="t2" color="grey-500" component="p">
         {business.name}
       </Typography>
@@ -145,6 +146,6 @@ export function ManagePage() {
             )}
           </>
         ))}
-    </main>
+    </BookScreen>
   )
 }
