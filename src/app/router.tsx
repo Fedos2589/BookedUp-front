@@ -232,6 +232,16 @@ const myBookingRoute = createRoute({
   ),
 })
 
+// Terms, privacy and the like: open to anyone, signed in or not.
+const legalRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/legal/$doc',
+  component: lazyRouteComponent(
+    () => import('@/pages/legal/LegalPage'),
+    'LegalPage',
+  ),
+})
+
 export const routeTree = rootRoute.addChildren([
   cabinetRoute.addChildren([
     todayRoute,
@@ -251,6 +261,7 @@ export const routeTree = rootRoute.addChildren([
   bookingRoute,
   manageRoute,
   myBookingRoute,
+  legalRoute,
 ])
 
 export function createAppRouter(

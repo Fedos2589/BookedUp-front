@@ -84,6 +84,16 @@ export const dayLabel = (date: string, language: string): string =>
     day: 'numeric',
   }).format(new Date(`${date}T00:00:00Z`))
 
+// A calendar day with its year ("December 22, 2026"), for dates that stay
+// true for long: when a legal document took effect.
+export const calendarDateLabel = (date: string, language: string): string =>
+  new Intl.DateTimeFormat(language, {
+    timeZone: 'UTC',
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  }).format(new Date(`${date}T00:00:00Z`))
+
 // A calendar day plus days, as a calendar day: stepped in UTC so no zone's
 // DST night shifts it.
 export const addDays = (date: string, days: number): string =>
