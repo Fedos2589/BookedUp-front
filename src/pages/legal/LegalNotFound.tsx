@@ -19,6 +19,7 @@ export function LegalNotFound() {
           <Button
             key={document.slug}
             variant="ghost"
+            className={styles.start}
             colorScheme="blue"
             render={<Link to="/legal/$doc" params={{ doc: document.slug }} />}
             nativeButton={false}

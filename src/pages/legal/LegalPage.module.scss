@@ -15,12 +15,13 @@
   max-width: 720px;
 }
 
-.back {
+// A ghost button stretched by the column would centre its text.
+.start {
   align-self: flex-start;
 }
 
 // A long text from Markdown can't be written with Typography: its elements get
-// the sizes of the kit's variants here (h2 24/32, h4 18/24, t2 14/22).
+// the sizes of the kit's variants here (h4 18/24, h5 16/22, t2 14/22).
 .prose {
   font-size: 14px;
   line-height: 22px;
