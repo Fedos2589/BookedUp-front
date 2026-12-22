@@ -3,14 +3,13 @@ import { useTranslation } from 'react-i18next'
 import { Button } from 'ted-ui/Button'
 import { Typography } from 'ted-ui/Typography'
 
-import { LEGAL_DOCUMENTS } from './documents'
 import styles from './LegalFooter.module.scss'
+import { LegalLinks } from './LegalLinks'
 import { SELLER } from './seller'
 
 // Who sells the service and the legal documents, under every public page. On a
-// booking page `businessName` also says whose clients' data it is. The links
-// open a new tab: in the same one the page would lose «You are booked» and
-// whatever was typed into a form.
+// booking page `businessName` also says whose clients' data it is (its link
+// opens a new tab for the same reason as LegalLinks).
 export function LegalFooter({ businessName }: { businessName?: string }) {
   const { t } = useTranslation()
   return (
@@ -39,28 +38,7 @@ export function LegalFooter({ businessName }: { businessName?: string }) {
           </Button>
         </div>
       )}
-      <nav className={styles.row} aria-label={t('legal.documents')}>
-        {LEGAL_DOCUMENTS.map((document) => (
-          <Button
-            key={document.slug}
-            variant="ghost"
-            colorScheme="grey"
-            size="small"
-            nativeButton={false}
-            role="link"
-            render={
-              <Link
-                to="/legal/$doc"
-                params={{ doc: document.slug }}
-                target="_blank"
-                rel="noopener"
-              />
-            }
-          >
-            {t(document.titleKey)}
-          </Button>
-        ))}
-      </nav>
+      <LegalLinks className={styles.row} />
       <Typography variant="t4" color="grey-500" component="p">
         {SELLER.name}. {SELLER.registry}. {SELLER.address}.
       </Typography>
