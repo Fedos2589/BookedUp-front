@@ -23,6 +23,7 @@ export function LegalPage() {
 
   return (
     <>
+      <title>{`${t(found.titleKey)} · BookedUp`}</title>
       <main className={styles.page}>
         <article className={styles.column}>
           {canGoBack && (

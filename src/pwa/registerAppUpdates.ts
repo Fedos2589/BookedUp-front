@@ -20,7 +20,9 @@ export function registerAppUpdates() {
   const policy = createUpdatePolicy({
     checkForUpdate: () => void registration?.update(),
     applyUpdate: () => void updateSW(true),
-    hasUnsavedInput,
+    // A document's tab must not reload the form it was opened from.
+    hasUnsavedInput: () =>
+      location.pathname.startsWith('/legal/') || hasUnsavedInput(),
   })
 
   document.addEventListener('visibilitychange', () =>

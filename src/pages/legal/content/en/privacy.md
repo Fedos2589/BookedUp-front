@@ -24,9 +24,13 @@ This policy says what personal data BookedUp handles, why, and what you can do a
 - name and phone number;
 - bookings and notes;
 - the Telegram chat ID and, if there is one, the Telegram username, if you use Telegram to sign in or get notifications;
+- the phone number and Telegram username you give as your business contacts;
+- the names of staff who take bookings;
 - the link between a guardian and a person they book for;
 - while you sign in on a booking page: your phone number, chat ID, language, a 4-digit code and a hash that identifies your browser, kept for a short time;
 - your sign-in session: a hash of its token, your phone number, chat ID, language and the time it was last used.
+
+Business contacts and staff names are shown to anyone who opens your booking page.
 
 **Server logs** (account holders and clients alike): for each request our server records your IP address, the details your browser sends about itself and the address requested. We use them to keep the service secure and to find errors.
 
@@ -56,7 +60,7 @@ We keep account data while the account exists, and a business's client data whil
 
 ## Your rights
 
-You can ask us for access to your data, to correct or delete it, to get a copy of it, or object to how we use it. Write to <support@bookedup.live>; we answer within 30 days. You can also complain to the Personal Data Protection Service of Georgia or, in the European Union, to the data protection authority of your country.
+You can ask us for access to your data, to correct or delete it, to get a copy of it, or object to how we use it. Write to <support@bookedup.live>; we answer within 10 working days. In special cases we may need up to 10 more working days; we will tell you right away if so. You can also complain to the State Audit Office of Georgia or, in the European Union, to the data protection authority of your country.
 
 ## Cookies
 
