@@ -76,3 +76,25 @@ test('a legal page carries the footer', async () => {
 
   expectSeller(await screen.findByRole('contentinfo'))
 })
+
+// The same tab would unmount the booking page, and «You are booked» with it.
+test('the footer opens the documents in a new tab', async () => {
+  fakeApi({
+    'GET /api/public/businesses/judo': [
+      200,
+      { name: 'Judo Kids', slug: 'judo', clientSignIn: false, masters: [] },
+    ],
+  })
+  renderApp('/book/judo')
+
+  const footer = await screen.findByRole('contentinfo')
+  await screen.findByText(/on its behalf/)
+  const documents = within(footer)
+    .getAllByRole('link')
+    .filter((link) => link.getAttribute('href')?.startsWith('/legal/'))
+  expect(documents).toHaveLength(LINKS.length + 1)
+  for (const link of documents) {
+    expect(link.getAttribute('target')).toBe('_blank')
+    expect(link.getAttribute('rel')).toBe('noopener')
+  }
+})

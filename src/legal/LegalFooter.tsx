@@ -8,7 +8,9 @@ import styles from './LegalFooter.module.scss'
 import { SELLER } from './seller'
 
 // Who sells the service and the legal documents, under every public page. On a
-// booking page `businessName` also says whose clients' data it is.
+// booking page `businessName` also says whose clients' data it is. The links
+// open a new tab: in the same one the page would lose «You are booked» and
+// whatever was typed into a form.
 export function LegalFooter({ businessName }: { businessName?: string }) {
   const { t } = useTranslation()
   return (
@@ -24,7 +26,14 @@ export function LegalFooter({ businessName }: { businessName?: string }) {
             size="small"
             nativeButton={false}
             role="link"
-            render={<Link to="/legal/$doc" params={{ doc: 'privacy' }} />}
+            render={
+              <Link
+                to="/legal/$doc"
+                params={{ doc: 'privacy' }}
+                target="_blank"
+                rel="noopener"
+              />
+            }
           >
             {t('legal.docs.privacy')}
           </Button>
@@ -39,7 +48,14 @@ export function LegalFooter({ businessName }: { businessName?: string }) {
             size="small"
             nativeButton={false}
             role="link"
-            render={<Link to="/legal/$doc" params={{ doc: document.slug }} />}
+            render={
+              <Link
+                to="/legal/$doc"
+                params={{ doc: document.slug }}
+                target="_blank"
+                rel="noopener"
+              />
+            }
           >
             {t(document.titleKey)}
           </Button>
