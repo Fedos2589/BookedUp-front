@@ -1,0 +1,105 @@
+import { expect, type Page, test } from '@playwright/test'
+
+import { json } from './support.ts'
+
+// What Paddle's reviewer does: from a public page's footer to each document,
+// on a phone. The footer must not push the booking step's button off screen.
+test.use({
+  locale: 'en-US',
+  isMobile: true,
+  hasTouch: true,
+  viewport: { width: 390, height: 844 },
+})
+
+const DOCUMENTS = [
+  ['Terms of Service', 'terms'],
+  ['Privacy Policy', 'privacy'],
+  ['Refund Policy', 'refunds'],
+  ['Data Processing Agreement', 'dpa'],
+  ['Sub-processors', 'subprocessors'],
+] as const
+
+const overflow = (page: Page) =>
+  page.evaluate('document.documentElement.scrollWidth')
+
+test('a guest opens every document from the sign-in footer', async ({
+  page,
+  context,
+}) => {
+  const errors: string[] = []
+  context.on('weberror', (error) => errors.push(error.error().message))
+  await context.route('**/api/me', (route) => route.fulfill({ status: 401 }))
+  await page.goto('/sign-in')
+
+  for (const [name, slug] of DOCUMENTS) {
+    // The footer opens a new tab: the sign-in form keeps what was typed.
+    const opened = context.waitForEvent('page')
+    await page.getByRole('contentinfo').getByRole('link', { name }).click()
+    const legal = await opened
+    await expect(legal).toHaveURL(new RegExp(`/legal/${slug}$`))
+    await expect(
+      legal.getByRole('heading', { level: 1, name, exact: true }),
+    ).toBeVisible()
+    expect(await overflow(legal)).toBe(390)
+    await legal.close()
+  }
+  expect(errors).toEqual([])
+})
+
+test('the booking step keeps its button on screen above the footer', async ({
+  page,
+}) => {
+  await page.route('**/api/public/businesses/judo', (route) =>
+    route.fulfill(
+      json({
+        name: 'Judo Kids',
+        slug: 'judo',
+        timeZone: 'Europe/Berlin',
+        maxDaysAhead: 13,
+        clientSignIn: true,
+        masters: [
+          {
+            id: '00000000-0000-4000-8000-000000000021',
+            name: 'Anna',
+            scheduleMode: 'HOURS',
+          },
+        ],
+      }),
+    ),
+  )
+  await page.route('**/api/public/client-session', (route) =>
+    route.fulfill(json({ phone: null })),
+  )
+  // A free time tomorrow, so the step has something to continue with.
+  const startsAt = new Date(Date.now() + 86_400_000).toISOString()
+  await page.route('**/api/public/businesses/judo/slots?*', (route) =>
+    route.fulfill(
+      json([
+        {
+          staffId: '00000000-0000-4000-8000-000000000021',
+          startsAt,
+          endsAt: startsAt,
+          title: null,
+          description: null,
+          capacity: 1,
+          booked: 0,
+          full: false,
+          groupId: null,
+          oneOffSessionId: null,
+        },
+      ]),
+    ),
+  )
+  await page.goto('/book/judo')
+
+  await expect(
+    page.getByRole('heading', { name: 'When and with whom' }),
+  ).toBeVisible()
+  await expect(page.getByRole('contentinfo')).toContainText(
+    'Bookings are handled by Judo Kids',
+  )
+  await expect(page.getByRole('button', { name: 'Continue' })).toBeInViewport({
+    ratio: 1,
+  })
+  expect(await overflow(page)).toBe(390)
+})
