@@ -1,11 +1,14 @@
-import { cleanup, screen } from '@testing-library/react'
+import { cleanup, fireEvent, screen } from '@testing-library/react'
 import { afterEach, expect, test } from 'vitest'
 
 import i18n from '@/i18n'
 import { fakeApi } from '@/test/fakeApi'
 import { renderApp } from '@/test/renderApp'
 
-afterEach(cleanup)
+afterEach(async () => {
+  cleanup()
+  await i18n.changeLanguage('en')
+})
 
 const guest = () => fakeApi({ 'GET /api/me': [401, {}] })
 
@@ -50,4 +53,28 @@ test('in Russian the page says the documents are in English', async () => {
   expect(
     await screen.findByText('Документы действуют на английском языке'),
   ).toBeTruthy()
+})
+
+test('a link in the text opens the document inside the app', async () => {
+  guest()
+  const { router } = renderApp('/legal/terms')
+
+  const link = await screen.findByRole('link', { name: 'Refund Policy' })
+  expect(fireEvent.click(link)).toBe(false)
+
+  expect(
+    await screen.findByRole('heading', { level: 1, name: 'Refund Policy' }),
+  ).toBeTruthy()
+  expect(router.state.location.pathname).toBe('/legal/refunds')
+  expect(screen.getByRole('button', { name: 'Back' })).toBeTruthy()
+})
+
+test('a click that opens a new tab is left to the browser', async () => {
+  guest()
+  renderApp('/legal/terms')
+
+  const link = await screen.findByRole('link', { name: 'Refund Policy' })
+
+  expect(fireEvent.click(link, { ctrlKey: true })).toBe(true)
+  expect(fireEvent.click(link, { metaKey: true })).toBe(true)
 })

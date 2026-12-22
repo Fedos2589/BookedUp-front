@@ -7,6 +7,7 @@ import { calendarDateLabel } from '@/dates'
 import { legalDocument } from '@/legal/documents'
 import { legalHtml } from './content'
 import { LegalNotFound } from './LegalNotFound'
+import { linkedDocument } from './linkedDocument'
 import styles from './LegalPage.module.scss'
 
 // One legal document, open to anyone. The texts are in English and English is
@@ -27,13 +28,13 @@ export function LegalPage() {
             variant="ghost"
             colorScheme="blue"
             size="small"
-            className={styles.back}
+            className={styles.start}
             onClick={() => router.history.back()}
           >
             {t('legal.back')}
           </Button>
         )}
-        <Typography variant="h3" component="h1">
+        <Typography variant="h2" component="h1">
           {t(found.titleKey)}
         </Typography>
         <Typography variant="t3" color="grey-500">
@@ -49,6 +50,14 @@ export function LegalPage() {
         <div
           className={styles.prose}
           lang="en"
+          // The links are plain <a> from Markdown: without this the browser
+          // loads the app anew and «Back» is lost.
+          onClick={(event) => {
+            const slug = linkedDocument(event)
+            if (!slug) return
+            event.preventDefault()
+            void router.navigate({ to: '/legal/$doc', params: { doc: slug } })
+          }}
           dangerouslySetInnerHTML={{ __html: legalHtml(found.slug) }}
         />
       </article>
