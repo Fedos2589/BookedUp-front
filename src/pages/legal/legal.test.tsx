@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, screen } from '@testing-library/react'
+import { cleanup, fireEvent, screen, within } from '@testing-library/react'
 import { afterEach, expect, test } from 'vitest'
 
 import i18n from '@/i18n'
@@ -9,6 +9,10 @@ afterEach(async () => {
   cleanup()
   await i18n.changeLanguage('en')
 })
+
+// The footer links the same documents: these are the ones in the text.
+const textLink = async (name: string) =>
+  within(await screen.findByRole('article')).getByRole('link', { name })
 
 const guest = () => fakeApi({ 'GET /api/me': [401, {}] })
 
@@ -59,7 +63,7 @@ test('a link in the text opens the document inside the app', async () => {
   guest()
   const { router } = renderApp('/legal/terms')
 
-  const link = await screen.findByRole('link', { name: 'Refund Policy' })
+  const link = await textLink('Refund Policy')
   expect(fireEvent.click(link)).toBe(false)
 
   expect(
@@ -73,7 +77,7 @@ test('a click that opens a new tab is left to the browser', async () => {
   guest()
   renderApp('/legal/terms')
 
-  const link = await screen.findByRole('link', { name: 'Refund Policy' })
+  const link = await textLink('Refund Policy')
 
   expect(fireEvent.click(link, { ctrlKey: true })).toBe(true)
   expect(fireEvent.click(link, { metaKey: true })).toBe(true)

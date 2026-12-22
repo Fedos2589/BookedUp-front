@@ -1,5 +1,11 @@
 // @vitest-environment happy-dom
-import { cleanup, fireEvent, screen, waitFor } from '@testing-library/react'
+import {
+  cleanup,
+  fireEvent,
+  screen,
+  waitFor,
+  within,
+} from '@testing-library/react'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 
 import { deferredAnswer, fakeApi as stubApi } from '@/test/fakeApi'
@@ -667,7 +673,12 @@ test('step 4: the booking card, a button to its page with what it is for, and th
     'tel:+66811112222',
   )
   expect(screen.getByRole('link', { name: 'Message on Telegram' })).toBeTruthy()
-  expect(screen.queryByText(/Judo Kids/, { selector: 'p, span' })).toBeNull()
+  // The footer names the business too; the step itself doesn't repeat it.
+  expect(
+    within(screen.getByRole('main')).queryByText(/Judo Kids/, {
+      selector: 'p, span',
+    }),
+  ).toBeNull()
   expect(screen.queryByRole('textbox')).toBeNull()
 
   fireEvent.click(screen.getByRole('button', { name: 'Copy link' }))

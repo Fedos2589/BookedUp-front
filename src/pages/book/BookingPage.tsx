@@ -16,6 +16,7 @@ import { anyMasterOffered, onlyClasses } from './anyMasterOffered'
 import { ANY_MASTER } from './bookingSearch'
 import { defaultStaff } from './defaultStaff'
 import styles from './BookingPage.module.scss'
+import { BookScreen } from './BookScreen'
 import { DoneStep } from './DoneStep'
 import { LoadFailed } from './LoadFailed'
 import { ContactLinks } from './ContactLinks'
@@ -71,12 +72,12 @@ export function BookingPage() {
   // No Telegram: nobody can book, so the times are not even asked for.
   if (business.data && !business.data.clientSignIn) {
     return (
-      <main className={styles.page}>
+      <BookScreen businessName={business.data.name}>
         <Typography variant="t2" color="grey-500" component="h1">
           {business.data.name}
         </Typography>
         <OnlineBookingOff contacts={business.data} />
-      </main>
+      </BookScreen>
     )
   }
   // A failed refetch keeps what is already on screen (the old data stays).
@@ -126,8 +127,9 @@ export function BookingPage() {
   }
 
   return (
-    <main
-      className={`${styles.page} ${booked && search.done ? styles.narrow : ''}`}
+    <BookScreen
+      businessName={business.data.name}
+      className={booked && search.done ? styles.narrow : ''}
     >
       <Typography variant="t2" color="grey-500" component="h1">
         {business.data.name}
@@ -237,6 +239,6 @@ export function BookingPage() {
         // own bookings (to move or cancel) are still theirs.
         <NoMasters slug={businessSlug} timeZone={business.data.timeZone} />
       )}
-    </main>
+    </BookScreen>
   )
 }

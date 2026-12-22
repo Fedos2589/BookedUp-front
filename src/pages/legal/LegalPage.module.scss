@@ -70,5 +70,7 @@
     padding: var(--spacing-8);
     text-align: left;
     vertical-align: top;
+    // `anywhere` would shrink a column to one letter; a wide table scrolls.
+    overflow-wrap: break-word;
   }
 }

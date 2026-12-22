@@ -5,6 +5,7 @@ import { Typography } from 'ted-ui/Typography'
 
 import { calendarDateLabel } from '@/dates'
 import { legalDocument } from '@/legal/documents'
+import { LegalFooter } from '@/legal/LegalFooter'
 import { legalHtml } from './content'
 import { LegalNotFound } from './LegalNotFound'
 import { linkedDocument } from './linkedDocument'
@@ -21,46 +22,49 @@ export function LegalPage() {
   if (!found) return <LegalNotFound />
 
   return (
-    <main className={styles.page}>
-      <article className={styles.column}>
-        {canGoBack && (
-          <Button
-            variant="ghost"
-            colorScheme="blue"
-            size="small"
-            className={styles.start}
-            onClick={() => router.history.back()}
-          >
-            {t('legal.back')}
-          </Button>
-        )}
-        <Typography variant="h2" component="h1">
-          {t(found.titleKey)}
-        </Typography>
-        <Typography variant="t3" color="grey-500">
-          {t('legal.effective', {
-            date: calendarDateLabel(found.version, i18n.language),
-          })}
-        </Typography>
-        {i18n.language !== 'en' && (
-          <Typography variant="t3" color="grey-500">
-            {t('legal.englishOnly')}
+    <>
+      <main className={styles.page}>
+        <article className={styles.column}>
+          {canGoBack && (
+            <Button
+              variant="ghost"
+              colorScheme="blue"
+              size="small"
+              className={styles.start}
+              onClick={() => router.history.back()}
+            >
+              {t('legal.back')}
+            </Button>
+          )}
+          <Typography variant="h2" component="h1">
+            {t(found.titleKey)}
           </Typography>
-        )}
-        <div
-          className={styles.prose}
-          lang="en"
-          // The links are plain <a> from Markdown: without this the browser
-          // loads the app anew and «Back» is lost.
-          onClick={(event) => {
-            const slug = linkedDocument(event)
-            if (!slug) return
-            event.preventDefault()
-            void router.navigate({ to: '/legal/$doc', params: { doc: slug } })
-          }}
-          dangerouslySetInnerHTML={{ __html: legalHtml(found.slug) }}
-        />
-      </article>
-    </main>
+          <Typography variant="t3" color="grey-500">
+            {t('legal.effective', {
+              date: calendarDateLabel(found.version, i18n.language),
+            })}
+          </Typography>
+          {i18n.language !== 'en' && (
+            <Typography variant="t3" color="grey-500">
+              {t('legal.englishOnly')}
+            </Typography>
+          )}
+          <div
+            className={styles.prose}
+            lang="en"
+            // The links are plain <a> from Markdown: without this the browser
+            // loads the app anew and «Back» is lost.
+            onClick={(event) => {
+              const slug = linkedDocument(event)
+              if (!slug) return
+              event.preventDefault()
+              void router.navigate({ to: '/legal/$doc', params: { doc: slug } })
+            }}
+            dangerouslySetInnerHTML={{ __html: legalHtml(found.slug) }}
+          />
+        </article>
+      </main>
+      <LegalFooter />
+    </>
   )
 }
