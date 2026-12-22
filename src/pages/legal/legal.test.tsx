@@ -15,7 +15,7 @@ test('a guest reads the Terms with the date they took effect', async () => {
     await screen.findByRole('heading', { level: 1, name: 'Terms of Service' }),
   ).toBeTruthy()
   expect(screen.getByText('Effective December 22, 2026')).toBeTruthy()
-  expect(screen.getByRole('heading', { level: 2 })).toBeTruthy()
+  expect(screen.getAllByRole('heading', { level: 2 })).not.toHaveLength(0)
   expect(screen.queryByText(/in English/)).toBeNull()
 })
 
