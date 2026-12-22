@@ -6,6 +6,7 @@ import { IconButton } from 'ted-ui/IconButton/IconButton'
 import { Modal } from 'ted-ui/Modal'
 
 import type { CabinetLink } from '@/business/cabinetLinks'
+import { LegalLinks } from '@/legal/LegalLinks'
 import styles from './BurgerMenu.module.scss'
 import { CabinetNav } from './CabinetNav'
 import { LanguageSelect } from './LanguageSelect'
@@ -53,6 +54,7 @@ export function BurgerMenu({
           className={styles.menu}
           onNavigate={close}
         />
+        <LegalLinks className={styles.legal} />
         <div className={styles.actions}>
           <LanguageSelect />
           <SignOut />

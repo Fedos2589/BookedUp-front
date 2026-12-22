@@ -1,4 +1,5 @@
 import { Navigate } from '@tanstack/react-router'
+import { useId } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Typography } from 'ted-ui/Typography'
 
@@ -6,6 +7,7 @@ import { BookingLinkCard } from '@/business/BookingLinkCard'
 import { useCurrentBusiness } from '@/business/currentBusiness'
 import { roleCan } from '@/business/roles'
 import { timeIn, zoneNameIn } from '@/dates'
+import { LegalLinks } from '@/legal/LegalLinks'
 import { useNow } from '@/useNow'
 import { CannotChange } from './CannotChange'
 import { ContactsSettings } from './ContactsSettings'
@@ -19,6 +21,7 @@ export function SettingsPage() {
   const { t, i18n } = useTranslation()
   const business = useCurrentBusiness()
   const now = useNow()
+  const legalId = useId()
 
   // The navigation has no link here for this role; an address typed by hand
   // lands on the dashboard.
@@ -63,6 +66,12 @@ export function SettingsPage() {
       </dl>
       <ContactsSettings />
       <ReminderTimes />
+      <section className={styles.section} aria-labelledby={legalId}>
+        <Typography variant="h5" component="h2" id={legalId}>
+          {t('legal.title')}
+        </Typography>
+        <LegalLinks className={styles.links} />
+      </section>
     </main>
   )
 }
