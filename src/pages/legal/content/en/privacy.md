@@ -16,16 +16,19 @@ This policy says what personal data BookedUp handles, why, and what you can do a
 - name and email address;
 - a hash of your password, not the password itself;
 - your language and notification channels;
+- the Telegram chat ID, if you turn on Telegram notifications;
 - your sign-in sessions: a random token and its expiry. We do not store your IP address or browser details with them.
 
 **Clients of a business:**
 
 - name and phone number;
 - bookings and notes;
-- the Telegram chat ID, if you use Telegram to sign in or get notifications;
+- the Telegram chat ID and, if there is one, the Telegram username, if you use Telegram to sign in or get notifications;
 - the link between a guardian and a person they book for;
 - while you sign in on a booking page: your phone number, chat ID, language, a 4-digit code and a hash that identifies your browser, kept for a short time;
 - your sign-in session: a hash of its token, your phone number, chat ID, language and the time it was last used.
+
+**Server logs** (account holders and clients alike): for each request our server records your IP address, the details your browser sends about itself and the address requested. We use them to keep the service secure and to find errors.
 
 ## Why we use it and on what basis
 
@@ -33,7 +36,7 @@ This policy says what personal data BookedUp handles, why, and what you can do a
 | ------------------------------------------------- | --------------------------------------------------- |
 | Creating your account and providing the service   | performing our contract with you                    |
 | Service messages and notifications about bookings | performing our contract with you                    |
-| Keeping the service secure and preventing abuse   | our legitimate interest in a safe service           |
+| Keeping the service secure and finding errors     | our legitimate interest in a safe service           |
 | Answering your requests                           | performing our contract and our legitimate interest |
 | Meeting our legal duties                          | legal obligation                                    |
 
@@ -49,7 +52,7 @@ Our data, including backups, is stored in the European Union. Telegram receives 
 
 ## Retention
 
-We keep account data while the account exists, and a business's client data while the business keeps it in its account. Sign-in codes and sessions expire. When data is deleted, copies remain in our encrypted backups until those backups are replaced, which takes up to about one year.
+We keep account data while the account exists, and a business's client data while the business keeps it in its account. Sign-in codes and sessions expire. Server logs are kept until they are overwritten by newer ones. When data is deleted, copies remain in our encrypted backups until those backups are replaced, which takes up to about one year.
 
 ## Your rights
 

@@ -9,7 +9,7 @@ The processor handles personal data for the controller in order to provide Booke
 ## Data and data subjects
 
 - **Data subjects:** the controller's clients, including people booked by a parent or guardian.
-- **Data:** name, phone number, bookings, notes, Telegram chat ID, the link between a guardian and a dependent, and the data needed to sign a client in on a booking page.
+- **Data:** name, phone number, bookings, notes, Telegram chat ID and Telegram username (if there is one), the link between a guardian and a dependent, and the data needed to sign a client in on a booking page.
 
 The service is not designed for special categories of data, such as health data. The controller should not put them into notes.
 
