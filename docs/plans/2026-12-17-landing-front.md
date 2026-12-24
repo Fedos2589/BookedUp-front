@@ -7,13 +7,60 @@
 > target queries, URL structure, competitor pages, the ka/th epic. This plan takes its phase 1 (landing in
 > en + ru); the rest are separate plans.
 
+## Update 2026-12-24 (wins over the text below where they differ)
+
+The page is now also what Paddle reviews before live payments
+([domain review](https://www.paddle.com/help/start/account-verification/what-is-domain-verification)): product
+description, what the purchase includes, pricing, and Terms / Refund / Privacy reachable from navigation.
+
+### Changes to the draft
+
+- **Pricing is in scope** (was a non-goal): Starter / Pro / Advanced, month and year, 1 / 5 / unlimited masters,
+  14-day trial without a card. Prices must match the Paddle catalog.
+- **Footer** with `LegalFooter` (`src/legal/`): five documents, seller, support email.
+- **Decision d / open question 4:** say «14-day free trial, no card», not «Free to start».
+- **Claims** (only what production has): notifications are **Telegram** only. WhatsApp and web push are not set on the
+  server (`deploy/api.env.example` in BookedUp-back), email notifications are deferred (E14, J10). Drop «several
+  locations»: the front has no screen for them.
+- **Decision h:** no PostHog events until J6 and J6b of `2026-12-22-e14-legal.md`; PostHog is not connected and not in
+  the Privacy Policy.
+- **Open question f:** screenshots exist (cabinet and client booking, demo data, Russian UI) in
+  `~/.claude/projects/-Users-mac-work-BookedUp-back/memory/promo-screenshots/`. English ones must be re-taken.
+  Still no reviews or numbers: none on the page.
+
+### Two phases
+
+Phase A is what Paddle needs, rendered on the client, no Caddy change. Phase B is SEO.
+
+**Phase A** (in order; each task is one session):
+
+- [ ] **A1. «Today» moves to `/today`.** `src/app/router.tsx`, redirects after sign-in / sign-up / invite, nav,
+      PWA `start_url`. Check: `npm test`, `npm run test:e2e`, `npm run test:pwa`.
+- [ ] **A2. Landing at `/` and `/ru`: description and features.** `src/pages/landing/`, strings per language, lazy
+      route, «Create an account» / «Open the cabinet», footer. Check: page tests for guest and signed-in;
+      `check:chunks` fails if the landing chunk loads cabinet code.
+- [ ] **A3. (BookedUp-back) public price ids.** `GET` of the public Paddle config (`paddle-config.controller.ts`)
+      also returns the plans with their price ids. Check: e2e without a session; 'null' when billing is off.
+- [ ] **A4. Pricing section.** Amounts in the HTML are the base USD (10/100, 40/400, 120/1200); when the public
+      config answers, Paddle's `PricePreview` replaces them. Paddle.js loads after first paint. Check: tests for both;
+      390×844 and 1440 without sideways scroll.
+- [ ] **A5. Screenshots.** Pick up to four, re-take in English, optimised into `src/pages/landing/assets/`. Check: each
+      language shows its own shots; images are lazy and have alt text.
+- [ ] **A6 (owner). Release and submit.** Deploy back and front, open `/`, `/ru` and the five documents on
+      `bookedup.live`, check `support@` delivers, prepare a test cabinet account, submit the domain in Paddle.
+
+Without live `PADDLE_*` on the server A4 shows the base USD amounts, which is enough for the review. Regional prices
+(BookedUp-back `docs/superpowers/plans/2026-12-24-regional-prices.md`) then appear through `PricePreview`.
+
+**Phase B** (SEO, after submission): L3 (prerender, meta, `hreflang`, sitemap), L4 (Caddy), the keyword check.
+
 ## Why
 
 A visitor who lands on `bookedup.live` learns what functionality they get and goes to sign-up
 (`/sign-up`). The one goal of the page is **creating an account**. Payment inside the cabinet comes
 later and is a separate conversation. Another goal is a good place in Google for the product's queries.
 
-**Non-goals:** pricing / plans section, payment, a blog, a demo account, a waiting list.
+**Non-goals:** payment on the page, a blog, a demo account, a waiting list.
 **Anti-goals:** a flash of the landing on `/sign-in` and other app routes; cabinet code in the
 landing's chunk (the page must stay light, like `/book`); different content for bots and for people;
 claims the product can't back (the brief's «Чего нет» list: service prices, payments, LINE, own booking bot,
@@ -90,7 +137,7 @@ the same button. Separate texts per language, not a word-for-word translation.
 6. **Keyword check** (brief, last chapter): frequencies from Google Keyword Planner before the final
    Title/H1; a manual look at the top-10 for each level-A query. Not done.
 
-## Rough task outline (to be split after the answers)
+## Rough task outline (L1, L2, L5 are replaced by phase A above)
 
 - L1 — `/today`: move the cabinet's «Today» off `/`, redirects after sign-in/sign-up, PWA `start_url`, tests.
 - L2 — language list as data + landing page component in `src/pages/landing/` (sections, strings per
