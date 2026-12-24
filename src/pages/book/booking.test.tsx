@@ -121,6 +121,18 @@ test('a business without a subscription takes no booking, and its times are not 
   expect(api.calls.some((c) => c.route === SLOTS)).toBe(false)
 })
 
+test('a business without a subscription still lists the client’s own bookings', async () => {
+  fakeApi({
+    [BUSINESS]: [200, { ...business, bookingOpen: false }],
+    [MINE]: [200, { bookings: [mine('b1')] }],
+  })
+  renderApp('/book/judo')
+
+  expect(await screen.findByText("Online booking isn't available")).toBeTruthy()
+  const link = await screen.findByRole('link', { name: /Anna/ })
+  expect(link.getAttribute('href')).toBe('/book/judo/my/b1')
+})
+
 test('a booking refused because the subscription ended while the client was filling in shows the off screen', async () => {
   let open = true
   fakeApi({

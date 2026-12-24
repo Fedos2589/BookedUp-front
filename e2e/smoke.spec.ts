@@ -37,6 +37,7 @@ test('/book/judo-kids renders without page errors', async ({ page }) => {
         timeZone: 'Asia/Bangkok',
         maxDaysAhead: 13,
         clientSignIn: true,
+        bookingOpen: true,
         masters: [
           {
             id: '00000000-0000-4000-8000-000000000003',

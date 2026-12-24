@@ -83,6 +83,11 @@ export function BookingPage() {
         <Typography variant="t2" color="grey-500" component="h1">
           {business.data.name}
         </Typography>
+        {/* Without a subscription the client can still sign in: their bookings
+            are theirs to see, cancel and move. */}
+        {business.data.clientSignIn && (
+          <MyBookings slug={businessSlug} timeZone={business.data.timeZone} />
+        )}
         <OnlineBookingOff contacts={business.data} />
       </BookScreen>
     )

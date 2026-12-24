@@ -290,6 +290,17 @@ test('moves the booking to another time of the same master', async () => {
   })
 })
 
+// The back refuses only a new booking without a subscription: a move works.
+test('a business without a subscription still lets the client move a booking', async () => {
+  fakeApi({
+    ...movable(),
+    [BUSINESS]: [200, { ...business, bookingOpen: false }],
+  })
+  renderApp('/book/judo/manage/secret-token')
+
+  expect(await openMove()).toBeTruthy()
+})
+
 test('a move with no free time does not ask to call: the contacts are already on the page', async () => {
   fakeApi({
     ...movable(),
