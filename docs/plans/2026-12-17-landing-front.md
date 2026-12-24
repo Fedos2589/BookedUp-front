@@ -44,10 +44,10 @@ Phase A is what Paddle needs, rendered on the client, no Caddy change. Phase B i
       `check:chunks` fails if the landing chunk loads cabinet code.
 - [ ] **A3. (BookedUp-back) public price ids.** `GET` of the public Paddle config (`paddle-config.controller.ts`)
       also returns the plans with their price ids. Check: e2e without a session; 'null' when billing is off.
-- [ ] **A4. Pricing section.** Amounts in the HTML are the base USD (10/100, 40/400, 120/1200); when the public
+- [x] **A4. Pricing section.** Amounts in the HTML are the base USD (10/100, 40/400, 120/1200); when the public
       config answers, Paddle's `PricePreview` replaces them. Paddle.js loads after first paint. Check: tests for both;
       390×844 and 1440 without sideways scroll.
-- [ ] **A5. Screenshots.** Pick up to four, re-take in English, optimised into `src/pages/landing/assets/`. Check: each
+- [x] **A5. Screenshots.** Pick up to four, re-take in English, optimised into `src/pages/landing/assets/`. Check: each
       language shows its own shots; images are lazy and have alt text.
 - [ ] **A6 (owner). Release and submit.** Deploy back and front, open `/`, `/ru` and the five documents on
       `bookedup.live`, check `support@` delivers, prepare a test cabinet account, submit the domain in Paddle.

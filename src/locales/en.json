@@ -6,6 +6,13 @@
     "ctaSigned": "Open the cabinet",
     "trialNote": "14-day free trial — no card required",
     "haveAccount": "Already have an account?",
+    "pricing": {
+      "title": "Simple pricing"
+    },
+    "screenshots": {
+      "schedule": "BookedUp schedule — manage appointments by day or week",
+      "booking": "Client booking page — pick a time in Telegram-confirmed flow"
+    },
     "features": {
       "title": "Everything you need to run bookings",
       "booking": {

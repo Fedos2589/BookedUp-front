@@ -1,0 +1,70 @@
+@use 'ted-ui/styles/breakpoints' as *;
+
+.section {
+  padding: var(--spacing-32) var(--spacing-16);
+  max-width: 920px;
+  margin-inline: auto;
+  width: 100%;
+}
+
+.title {
+  text-align: center;
+  margin-bottom: var(--spacing-24);
+}
+
+.toggle {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--spacing-12);
+  margin-bottom: var(--spacing-24);
+}
+
+.plans {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-16);
+
+  @include desktop {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.plan {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+  padding: var(--spacing-16);
+  border: 1px solid var(--color-grey-300);
+  border-radius: var(--radius-md);
+}
+
+.recommended {
+  border-color: var(--color-blue-300);
+}
+
+.planHeader {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  flex-wrap: wrap;
+}
+
+.masters {
+  margin-top: var(--spacing-4);
+}
+
+.priceRow {
+  display: flex;
+  align-items: baseline;
+  gap: var(--spacing-4);
+  margin-top: var(--spacing-4);
+}
+
+.trial {
+  text-align: center;
+  margin-top: var(--spacing-16);
+}
