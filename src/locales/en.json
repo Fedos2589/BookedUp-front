@@ -750,7 +750,7 @@
     "managePayment": "Manage payment",
     "portalFailed": "Couldn’t open the payment settings. Try again.",
     "switch": {
-      "button": "Switch",
+      "button": "Switch to {{plan}}",
       "title": "Switch to {{plan}}?",
       "confirm": "Switch",
       "prorata": "Paddle recalculates the charge right away, taking the unused days of the current plan into account.",

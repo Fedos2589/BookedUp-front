@@ -80,12 +80,12 @@ export function TierCard({
         </div>
         {onSwitch && (
           <Button
-            variant="ghost"
-            colorScheme="blue"
+            variant="solid"
+            colorScheme="outline"
             fullWidth
             onClick={(event) => onSwitch(event.currentTarget)}
           >
-            {t('billing.switch.button')}
+            {t('billing.switch.button', { plan: t(tier.nameKey) })}
           </Button>
         )}
         {onSubscribe &&

@@ -69,9 +69,11 @@
   flex-direction: column;
   align-items: flex-end;
   gap: var(--spacing-8);
+  width: 220px;
 
   @include mobile {
     align-items: stretch;
+    width: auto;
   }
 }
 

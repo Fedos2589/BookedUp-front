@@ -90,7 +90,9 @@ test('the current plan is marked, the others offer a switch', async () => {
   expect((await cardOf('Starter')).getAttribute('aria-current')).toBeNull()
   for (const name of ['Starter', 'Advanced'])
     expect(
-      within(await cardOf(name)).getByRole('button', { name: 'Switch' }),
+      within(await cardOf(name)).getByRole('button', {
+        name: `Switch to ${name}`,
+      }),
     ).toBeTruthy()
 })
 
@@ -108,7 +110,9 @@ test('a downgrade asks first, warns about the masters, and waits for the new pla
   renderApp('/billing')
 
   fireEvent.click(
-    within(await cardOf('Starter')).getByRole('button', { name: 'Switch' }),
+    within(await cardOf('Starter')).getByRole('button', {
+      name: 'Switch to Starter',
+    }),
   )
   const dialog = await screen.findByRole('alertdialog', {
     name: 'Switch to Starter?',
@@ -136,7 +140,7 @@ test('a downgrade asks first, warns about the masters, and waits for the new pla
   // The request is out: the dialog is done, the page waits for the webhook.
   await waitFor(() => expect(screen.queryByRole('alertdialog')).toBeNull())
   expect(await screen.findByText(/Switching the plan/)).toBeTruthy()
-  expect(screen.queryByRole('button', { name: 'Switch' })).toBeNull()
+  expect(screen.queryByRole('button', { name: /^Switch to / })).toBeNull()
 
   await vi.advanceTimersByTimeAsync(3100)
   expect(screen.getByText(/Switching the plan/)).toBeTruthy()
@@ -167,7 +171,9 @@ test('a failed read while waiting is not a failed switch', async () => {
   renderApp('/billing')
 
   fireEvent.click(
-    within(await cardOf('Advanced')).getByRole('button', { name: 'Switch' }),
+    within(await cardOf('Advanced')).getByRole('button', {
+      name: 'Switch to Advanced',
+    }),
   )
   fireEvent.click(
     within(await screen.findByRole('alertdialog')).getByRole('button', {
@@ -196,7 +202,9 @@ test('a minute without the new plan says it is still changing', async () => {
   renderApp('/billing')
 
   fireEvent.click(
-    within(await cardOf('Advanced')).getByRole('button', { name: 'Switch' }),
+    within(await cardOf('Advanced')).getByRole('button', {
+      name: 'Switch to Advanced',
+    }),
   )
   fireEvent.click(
     within(await screen.findByRole('alertdialog')).getByRole('button', {
@@ -220,7 +228,9 @@ test('the dialog cannot be dismissed while its request is on the way', async () 
   renderApp('/billing')
 
   fireEvent.click(
-    within(await cardOf('Advanced')).getByRole('button', { name: 'Switch' }),
+    within(await cardOf('Advanced')).getByRole('button', {
+      name: 'Switch to Advanced',
+    }),
   )
   const dialog = await screen.findByRole('alertdialog')
   fireEvent.click(within(dialog).getByRole('button', { name: 'Switch' }))
@@ -249,7 +259,7 @@ test.each([
     expect(
       await screen.findByText(/first put the payment in order/),
     ).toBeTruthy()
-    expect(screen.queryByRole('button', { name: 'Switch' })).toBeNull()
+    expect(screen.queryByRole('button', { name: /^Switch to / })).toBeNull()
     expect(screen.getByRole('button', { name: 'Manage payment' })).toBeTruthy()
   },
 )
@@ -275,7 +285,9 @@ test('an upgrade has no warning about masters', async () => {
   renderApp('/billing')
 
   fireEvent.click(
-    within(await cardOf('Advanced')).getByRole('button', { name: 'Switch' }),
+    within(await cardOf('Advanced')).getByRole('button', {
+      name: 'Switch to Advanced',
+    }),
   )
   const dialog = await screen.findByRole('alertdialog')
   expect(within(dialog).queryByText(/the plan allows/)).toBeNull()
@@ -290,7 +302,9 @@ test('a switch the back refuses says so and stays open', async () => {
   renderApp('/billing')
 
   fireEvent.click(
-    within(await cardOf('Advanced')).getByRole('button', { name: 'Switch' }),
+    within(await cardOf('Advanced')).getByRole('button', {
+      name: 'Switch to Advanced',
+    }),
   )
   fireEvent.click(
     within(await screen.findByRole('alertdialog')).getByRole('button', {
@@ -372,7 +386,9 @@ test('a switch with no clear answer reads the plan again and says to check befor
   renderApp('/billing')
 
   fireEvent.click(
-    within(await cardOf('Advanced')).getByRole('button', { name: 'Switch' }),
+    within(await cardOf('Advanced')).getByRole('button', {
+      name: 'Switch to Advanced',
+    }),
   )
   fireEvent.click(
     within(await screen.findByRole('alertdialog')).getByRole('button', {
