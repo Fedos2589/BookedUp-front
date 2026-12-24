@@ -34,10 +34,14 @@ test('the settings show the business, its booking page and its time zone', async
   expect(screen.getByText(/^Indochina Time \(UTC\+7\)$/)).toBeTruthy()
   expect(screen.queryByText('Asia/Bangkok')).toBeNull()
   expect(screen.getByText(/^It’s \d\d:\d\d there now$/)).toBeTruthy()
-  // Everything shown comes with GET /me (review of #4): no other request.
+  // Everything shown comes with GET /me (review of #4): the page asks for
+  // nothing else. The header asks the owner's billing state, for its link.
   await waitFor(() =>
     expect(new Set(api.calls.map((call) => call.route))).toEqual(
-      new Set(['GET /api/me']),
+      new Set([
+        'GET /api/me',
+        `GET /api/businesses/${account.businesses[0].id}/billing`,
+      ]),
     ),
   )
 })

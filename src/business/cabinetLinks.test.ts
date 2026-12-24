@@ -17,6 +17,24 @@ test('the owner sees every link, in the navigation order', () => {
   ])
 })
 
+test('the owner sees the billing link only where there is something to pay', () => {
+  expect(cabinetLinksFor('OWNER').map((link) => link.to)).not.toContain(
+    '/billing',
+  )
+  expect(cabinetLinksFor('OWNER', true).map((link) => link.to)).toContain(
+    '/billing',
+  )
+})
+
+test('nobody but the owner sees the billing link', () => {
+  expect(cabinetLinksFor('ADMIN', true).map((link) => link.to)).not.toContain(
+    '/billing',
+  )
+  expect(cabinetLinksFor('MASTER', true).map((link) => link.to)).not.toContain(
+    '/billing',
+  )
+})
+
 test('an admin sees settings and the team', () => {
   expect(targets('ADMIN')).toEqual([
     '/',

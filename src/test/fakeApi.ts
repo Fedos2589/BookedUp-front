@@ -22,7 +22,13 @@ export function fakeApi(routes: Routes) {
       const body = init.body ? JSON.parse(String(init.body)) : undefined
       calls.push({ route, body })
 
-      const handler = routes[route]
+      // Every owner's header asks for the billing state: a test that is not
+      // about billing gets a business that pays nothing.
+      const handler =
+        routes[route] ??
+        (/^GET \/api\/businesses\/[^/]+\/billing$/.test(route)
+          ? ([200, billing] as Answer)
+          : undefined)
       if (!handler) throw new Error(`fakeApi: no answer for ${route}`)
       const [status, answer] =
         typeof handler === 'function' ? await handler(body) : handler
@@ -51,6 +57,17 @@ export function deferredAnswer() {
       send = resolve
     })
   return { answer, send: (answer: Answer) => send(answer) }
+}
+
+// GET /businesses/:id/billing of a business that existed before billing.
+export const billing = {
+  state: 'exempt',
+  trialEndsAt: '2027-01-05T10:00:00.000Z',
+  staffLimit: null,
+  staffCount: 1,
+  subscription: null,
+  plans: [],
+  paddle: null,
 }
 
 export const account = {

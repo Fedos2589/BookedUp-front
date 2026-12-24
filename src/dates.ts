@@ -64,6 +64,25 @@ export function weekdayDateIn(
   }
 }
 
+// A day and a month ("January 5") in an IANA time zone, worded in the app's
+// language; undefined for a zone this browser doesn't know, as timeIn.
+export function monthDayIn(
+  moment: Date,
+  timeZone: string,
+  language: string,
+): string | undefined {
+  try {
+    return new Intl.DateTimeFormat(language, {
+      timeZone,
+      day: 'numeric',
+      month: 'long',
+    }).format(moment)
+  } catch (error) {
+    if (error instanceof RangeError) return undefined
+    throw error
+  }
+}
+
 // The calendar day ("2026-11-13") on the business's clock; undefined for a zone
 // this browser does not know, as timeIn.
 export function dateIn(moment: Date, timeZone: string): string | undefined {

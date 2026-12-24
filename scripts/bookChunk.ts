@@ -23,6 +23,7 @@ const ALLOWED_PAGES = [
   /^src\/pages\/calendar\/calendarSearch\./,
   /^src\/pages\/clients\/clientsSearch\./,
   /^src\/pages\/schedule\/scheduleSearch\./,
+  /^src\/pages\/billing\/billingSearch\./,
   /^src\/pages\/auth\/emailSearch\./,
   /^src\/pages\/auth\/resetToken\./,
   /^src\/pages\/invite\/invitationToken\./,

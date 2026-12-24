@@ -81,7 +81,7 @@ route in `src/app/router.tsx`, new `src/pages/billing/PayPage.tsx`; `src/api/` r
 **Check:** `npm run typecheck && npm run lint && npm test -- paddle bookChunk && npm run build && npm run check:chunks`
 (Paddle.js must not land in the `/book` chunk — now the check can fail on it). Commit `feat(billing): Paddle.js loader and the pay page`.
 
-### - [ ] F2a: billing route, access and state card
+### - [x] F2a: billing route, access and state card
 
 **Files:** new `src/pages/billing/BillingPage.tsx`, `StateCard.tsx`, `billingSearch.ts` (pure parser of `?paid`;
 imported statically in `router.tsx`, the page itself via `lazyRouteComponent`), `billing.test.tsx`;

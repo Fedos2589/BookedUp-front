@@ -259,7 +259,8 @@
       "title": "You’re not in a business",
       "text": "This account is no longer a member of any business. To join one, open the invitation link someone on its team sends you."
     },
-    "clients": "Clients"
+    "clients": "Clients",
+    "billing": "Subscription"
   },
   "clients": {
     "title": "Clients",
@@ -688,6 +689,35 @@
     "notFound": "No such document"
   },
   "billing": {
-    "payUnavailable": "Payment isn’t available right now"
+    "payUnavailable": "Payment isn’t available right now",
+    "title": "Subscription",
+    "loadFailed": "Couldn’t load the subscription",
+    "plans": {
+      "STARTER": "Starter",
+      "PRO": "Pro",
+      "ADVANCED": "Advanced"
+    },
+    "state": {
+      "exempt": {
+        "title": "Free forever",
+        "text": "Your business was here before subscriptions: nothing to pay."
+      },
+      "trial": {
+        "title": "Free trial",
+        "text": "Ends on {{date}}. Then online booking needs a plan."
+      },
+      "active": {
+        "title": "Plan {{plan}}",
+        "text": "Next payment on {{date}}"
+      },
+      "pastDue": {
+        "title": "Payment didn’t go through",
+        "text": "Update your payment method, or new bookings will stop."
+      },
+      "expired": {
+        "title": "Subscription ended",
+        "text": "New bookings are off until you subscribe."
+      }
+    }
   }
 }

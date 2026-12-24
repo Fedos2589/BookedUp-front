@@ -29,6 +29,8 @@ export const roleManages = (role: Role, target: Role): boolean =>
 const abilities = {
   // Business settings: the owner's and the admins' (E3: a master doesn't see them).
   viewSettings: (role: Role) => role === 'OWNER' || role === 'ADMIN',
+  // The subscription: only the owner pays and changes the plan.
+  manageBilling: (role: Role) => role === 'OWNER',
   // The team page: whoever manages someone in it (the back's manageTeam).
   viewTeam: (role: Role) => rolesManagedBy(role).length > 0,
   // The calendar of every master: whoever runs the business; a master sees their own.

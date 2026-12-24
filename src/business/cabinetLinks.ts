@@ -1,5 +1,6 @@
 import {
   type RemixiconComponentType,
+  RiBankCardLine,
   RiCalendarLine,
   RiHomeLine,
   RiNotification3Line,
@@ -48,6 +49,15 @@ const links = [
     group: 'setup',
   },
   {
+    to: '/billing',
+    label: 'cabinet.billing',
+    icon: RiBankCardLine,
+    group: 'setup',
+    needs: 'manageBilling',
+    // Only where there is something to pay: not for a free-forever business.
+    billing: true,
+  },
+  {
     to: '/settings',
     label: 'cabinet.settings',
     icon: RiSettings3Line,
@@ -60,9 +70,16 @@ const links = [
   icon: RemixiconComponentType
   group: 'daily' | 'setup'
   needs?: Ability
+  billing?: true
 }[]
 
 export type CabinetLink = (typeof links)[number]
 
-export const cabinetLinksFor = (role: Role): CabinetLink[] =>
-  links.filter((link) => !('needs' in link) || roleCan(role, link.needs))
+// `billingOn`: the business has a subscription to manage (GET …/billing says
+// it is not exempt); the link to it waits for that answer.
+export const cabinetLinksFor = (role: Role, billingOn = false): CabinetLink[] =>
+  links.filter(
+    (link) =>
+      (!('needs' in link) || roleCan(role, link.needs)) &&
+      (!('billing' in link) || billingOn),
+  )

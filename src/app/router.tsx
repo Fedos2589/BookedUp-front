@@ -8,6 +8,7 @@ import {
 } from '@tanstack/react-router'
 
 import { redirectIfSignedIn, requireAccount } from '@/auth/session'
+import { billingSearchOf } from '@/pages/billing/billingSearch'
 import { bookingSearchOf } from '@/pages/book/bookingSearch'
 import { calendarSearchOf } from '@/pages/calendar/calendarSearch'
 import { scheduleSearchOf } from '@/pages/schedule/scheduleSearch'
@@ -80,6 +81,17 @@ const teamRoute = createRoute({
   component: lazyRouteComponent(
     () => import('@/pages/team/TeamPage'),
     'TeamPage',
+  ),
+})
+
+// The owner's subscription: the plan, the checkout. `?paid=1` is Paddle's return.
+const billingRoute = createRoute({
+  getParentRoute: () => cabinetRoute,
+  path: '/billing',
+  validateSearch: billingSearchOf,
+  component: lazyRouteComponent(
+    () => import('@/pages/billing/BillingPage'),
+    'BillingPage',
   ),
 })
 
@@ -262,6 +274,7 @@ export const routeTree = rootRoute.addChildren([
     settingsRoute,
     notificationsRoute,
     teamRoute,
+    billingRoute,
   ]),
   signInRoute,
   forgotPasswordRoute,
