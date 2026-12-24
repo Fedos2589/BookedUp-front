@@ -739,7 +739,8 @@
       "text": "The subscription will end on {{date}}. Everything works until then.",
       "textNoDate": "The subscription will end with the paid period. Everything works until then.",
       "email": "The cancellation is made on the payment page: sign in with the email you paid with.",
-      "confirm": "Continue"
+      "confirm": "Go to cancellation",
+      "keep": "Keep subscription"
     },
     "included": "Included in every plan",
     "mastersUnlimited": "Any number of masters",
@@ -762,6 +763,10 @@
     "portalFailed": "Couldn’t open the payment settings. Try again.",
     "switch": {
       "button": "Switch to {{plan}}",
+      "toYear": "Pay yearly",
+      "toMonth": "Pay monthly",
+      "titleYear": "Pay {{plan}} yearly?",
+      "titleMonth": "Pay {{plan}} monthly?",
       "title": "Switch to {{plan}}?",
       "confirm": "Switch",
       "prorata": "We recalculate the charge right away, taking the unused days of the current plan into account.",

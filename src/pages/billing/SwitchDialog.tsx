@@ -8,6 +8,8 @@ import type { Tier } from './tiers'
 export interface SwitchTarget {
   tier: Tier
   interval: 'MONTH' | 'YEAR'
+  // The subscription's own plan, only the period changes.
+  samePlan: boolean
   // Paddle's text for the price, when it was loaded.
   price: string | undefined
   // The new plan's masters; null — any number.
@@ -40,9 +42,14 @@ export function SwitchDialog({
   return (
     <ConfirmDialog
       isVisible={!!target}
-      title={t('billing.switch.title', {
-        plan: target ? t(target.tier.nameKey) : '',
-      })}
+      title={t(
+        target?.samePlan
+          ? target.interval === 'YEAR'
+            ? 'billing.switch.titleYear'
+            : 'billing.switch.titleMonth'
+          : 'billing.switch.title',
+        { plan: target ? t(target.tier.nameKey) : '' },
+      )}
       confirmLabel={t('billing.switch.confirm')}
       loading={loading}
       finalFocus={finalFocus}

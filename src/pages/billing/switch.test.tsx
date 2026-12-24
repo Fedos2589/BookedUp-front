@@ -13,6 +13,7 @@ vi.mock('@paddle/paddle-js', () => ({ initializePaddle }))
 
 import { resetPaddle } from '@/billing/paddle'
 import { account, billing, deferredAnswer, fakeApi } from '@/test/fakeApi'
+import { hasUnsavedInput } from '@/pwa/unsavedInput'
 import { renderApp } from '@/test/renderApp'
 
 const business = account.businesses[0].id
@@ -415,7 +416,14 @@ test('«Cancel subscription» sits below the plans, asks, then opens the portal 
   const dialog = await screen.findByRole('alertdialog')
   expect(within(dialog).getByText(/February 12, 2027/)).toBeTruthy()
   expect(tab.location.href).toBe('')
-  fireEvent.click(within(dialog).getByRole('button', { name: 'Continue' }))
+  // «Cancel» of the kit would read as cancelling the subscription.
+  expect(within(dialog).queryByRole('button', { name: 'Cancel' })).toBeNull()
+  expect(
+    within(dialog).getByRole('button', { name: 'Keep subscription' }),
+  ).toBeTruthy()
+  fireEvent.click(
+    within(dialog).getByRole('button', { name: 'Go to cancellation' }),
+  )
 
   await waitFor(() =>
     expect(tab.location.href).toBe('https://portal.example/login'),
@@ -447,6 +455,70 @@ test('no «Cancel subscription» once it is cancelled, or without a subscription
   expect(
     screen.queryByRole('button', { name: 'Cancel subscription' }),
   ).toBeNull()
+})
+
+test('the same plan on the other period offers to change how it is paid, by name', async () => {
+  fakeApi({
+    'GET /api/me': [200, account],
+    [route]: [
+      200,
+      onPro({ subscription: { ...subscription('PRO'), interval: 'YEAR' } }),
+    ],
+  })
+  renderApp('/billing')
+
+  await cardOf('Pro')
+  fireEvent.click(screen.getByRole('tab', { name: 'Monthly' }))
+  const pro = await cardOf('Pro')
+  expect(within(pro).queryByText('Your plan')).toBeNull()
+  // Other plans still name the plan.
+  expect(
+    within(await cardOf('Starter')).getByRole('button', {
+      name: 'Switch to Starter',
+    }),
+  ).toBeTruthy()
+  fireEvent.click(within(pro).getByRole('button', { name: 'Pay monthly' }))
+  const dialog = await screen.findByRole('alertdialog')
+  expect(within(dialog).getByText('Pay Pro monthly?')).toBeTruthy()
+})
+
+test('a payment that failed gets no promise that everything works', async () => {
+  fakeApi({
+    'GET /api/me': [200, account],
+    [route]: [200, onPro({ state: 'pastDue' })],
+  })
+  renderApp('/billing')
+
+  fireEvent.click(
+    await screen.findByRole('button', { name: 'Cancel subscription' }),
+  )
+  const dialog = await screen.findByRole('alertdialog')
+  expect(within(dialog).queryByText(/Everything works/)).toBeNull()
+  expect(within(dialog).getByText(/sign in with the email/)).toBeTruthy()
+})
+
+test('while the portal opens, a new app version waits', async () => {
+  const tab = { location: { href: '' }, opener: window, close: vi.fn() }
+  vi.stubGlobal(
+    'open',
+    vi.fn(() => tab),
+  )
+  const later = deferredAnswer()
+  fakeApi({
+    'GET /api/me': [200, account],
+    [route]: [200, onPro()],
+    [portalRoute]: later.answer,
+  })
+  renderApp('/billing')
+
+  expect(hasUnsavedInput()).toBe(false)
+  fireEvent.click(await screen.findByRole('button', { name: 'Manage payment' }))
+  // At once, in the click: the page is hidden by the new tab right away.
+  expect(hasUnsavedInput()).toBe(true)
+  // Let the request leave before it is answered.
+  await new Promise((resolve) => setTimeout(resolve, 50))
+  later.send([201, { url: 'https://portal.example/login' }])
+  await waitFor(() => expect(hasUnsavedInput()).toBe(false))
 })
 
 test('a subscription that is cancelled says when it ends', async () => {

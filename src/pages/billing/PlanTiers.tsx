@@ -163,6 +163,7 @@ export function PlanTiers({
               // One checkout at a time: a second would open a second window.
               subscribeDisabled={checkout.isPending}
               current={current}
+              samePlan={!current && subscription?.plan === tier.plan}
               onSwitch={
                 canSwitch && !current
                   ? (button) => {
@@ -171,6 +172,7 @@ export function PlanTiers({
                       setTarget({
                         tier,
                         interval,
+                        samePlan: subscription?.plan === tier.plan,
                         price,
                         staffLimit: plan.staffLimit,
                       })

@@ -15,9 +15,12 @@ import { useManagePayment } from './useManagePayment'
 // «Continue» opens the portal in a new tab.
 export function CancelSubscription({
   periodEndsAt,
+  pastDue,
 }: {
   // Unknown while the payment service has not told: the button stays.
   periodEndsAt: string | null | undefined
+  // The payment failed: the subscription is not «working until the end».
+  pastDue: boolean
 }) {
   const { t, i18n } = useTranslation()
   const business = useCurrentBusiness()
@@ -47,22 +50,20 @@ export function CancelSubscription({
         isVisible={asking}
         title={t('billing.cancel.title')}
         confirmLabel={t('billing.cancel.confirm')}
+        cancelLabel={t('billing.cancel.keep')}
         loading={portal.isPending}
         finalFocus={opener}
         // The request is on its way: closing now would not take it back.
         onClose={() => !portal.isPending && setAsking(false)}
-        onConfirm={() =>
-          // The click opens the tab itself, or the browser blocks it.
-          portal.mutate(window.open('', '_blank'), {
-            onSuccess: () => setAsking(false),
-          })
-        }
+        onConfirm={() => portal.open({ onSuccess: () => setAsking(false) })}
       >
-        <Typography variant="t2" component="p">
-          {date
-            ? t('billing.cancel.text', { date })
-            : t('billing.cancel.textNoDate')}
-        </Typography>
+        {!pastDue && (
+          <Typography variant="t2" component="p">
+            {date
+              ? t('billing.cancel.text', { date })
+              : t('billing.cancel.textNoDate')}
+          </Typography>
+        )}
         <Typography variant="t2" component="p">
           {t('billing.cancel.email')}
         </Typography>

@@ -60,6 +60,7 @@ export function BillingPage() {
           {billing.data.subscription && !billing.data.subscription.cancelAt && (
             <CancelSubscription
               periodEndsAt={billing.data.subscription.currentPeriodEndsAt}
+              pastDue={billing.data.state === 'pastDue'}
             />
           )}
         </>

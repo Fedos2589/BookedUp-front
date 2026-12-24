@@ -24,6 +24,7 @@ export function TierCard({
   subscribeDisabled,
   subscribing,
   current,
+  samePlan,
   onSwitch,
 }: {
   tier: Tier
@@ -43,6 +44,8 @@ export function TierCard({
   subscribeDisabled?: boolean
   subscribing: boolean
   current?: boolean
+  // The plan is the subscription's own, only the period differs.
+  samePlan?: boolean
   onSwitch?: (opener: HTMLElement) => void
 }) {
   const { t } = useTranslation()
@@ -109,7 +112,13 @@ export function TierCard({
             fullWidth
             onClick={(event) => onSwitch(event.currentTarget)}
           >
-            {t('billing.switch.button', { plan: t(tier.nameKey) })}
+            {samePlan
+              ? t(
+                  interval === 'YEAR'
+                    ? 'billing.switch.toYear'
+                    : 'billing.switch.toMonth',
+                )
+              : t('billing.switch.button', { plan: t(tier.nameKey) })}
           </Button>
         )}
         {onSubscribe &&

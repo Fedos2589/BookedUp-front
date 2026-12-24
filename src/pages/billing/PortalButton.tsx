@@ -17,7 +17,7 @@ export function PortalButton() {
         variant="ghost"
         colorScheme="blue"
         loading={portal.isPending}
-        onClick={() => portal.mutate(window.open('', '_blank'))}
+        onClick={() => portal.open()}
       >
         {t('billing.managePayment')}
       </Button>

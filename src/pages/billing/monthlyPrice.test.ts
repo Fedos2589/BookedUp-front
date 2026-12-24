@@ -16,3 +16,11 @@ test('no price, nothing to say', () => {
   expect(monthlyPrice({ total: 'abc', currency: 'USD' }, 'en')).toBeUndefined()
   expect(monthlyPrice({ total: '100', currency: 'nope' }, 'en')).toBeUndefined()
 })
+
+test('Paddle counts forints in hundredths, though Intl shows none', () => {
+  // 39 900 Ft a year = 3 990 000 in Paddle's units; a month is 3 325 Ft.
+  // Intl puts a no-break space after the code.
+  expect(monthlyPrice({ total: '3990000', currency: 'HUF' }, 'en')).toMatch(
+    /^HUF\s3,325$/,
+  )
+})
