@@ -118,4 +118,4 @@
 **Проверка:** полный набор из `AGENTS.md` перед PR: `format:check`, `typecheck`, `lint`, `test`, `build`,
 `check:chunks`, `test:pwa`, `test:e2e`.
 
-- [ ] готово: набор проверок из AGENTS.md зелёный (format:check, typecheck, lint, test, build, check:chunks, test:pwa, test:e2e). Осталось руками: снимки 390×844 и 1440 в `docs/plans/assets/billing-redesign/`, проверка `scrollWidth` и фокус-рамок (нужен вход и бизнес с Paddle).
+- [x] готово: `e2e/billing.spec.ts` (390×844 touch и 1440) проверяет `scrollWidth` = ширине окна, что кнопка «Перейти на Advanced» и «Отменить подписку» достижимы и что у кнопки есть рамка фокуса. Снимки — `docs/plans/assets/billing-redesign/billing-390.png` и `billing-1440.png` (`BILLING_SHOTS=<папка> npx playwright test e2e/billing.spec.ts`; Paddle подменён заглушкой, цена «в месяц» форматируется по языку браузера).
