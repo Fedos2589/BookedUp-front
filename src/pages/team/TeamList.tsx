@@ -25,6 +25,8 @@ import {
   useStaffControllerCreate,
   useStaffControllerList,
 } from '@/api/staff/staff'
+import { PaymentRefusal } from '@/billing/PaymentRefusal'
+import { paymentRequiredCode } from '@/billing/paymentRequired'
 import { useCurrentBusiness } from '@/business/currentBusiness'
 import { roleManages, rolesManagedBy } from '@/business/roles'
 import { RowMenu } from '@/menu/RowMenu'
@@ -131,10 +133,14 @@ export function TeamList({
   return (
     <>
       {loadFailed}
-      {failed && (
-        <Typography variant="t4" color="red-300" role="alert">
-          {changeErrorText(t, failed)}
-        </Typography>
+      {paymentRequiredCode(failed) ? (
+        <PaymentRefusal error={failed} />
+      ) : (
+        failed && (
+          <Typography variant="t4" color="red-300" role="alert">
+            {changeErrorText(t, failed)}
+          </Typography>
+        )
       )}
       <ul className={styles.list} aria-label={t('team.title')}>
         {rows.map((row) => (

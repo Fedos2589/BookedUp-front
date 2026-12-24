@@ -1,6 +1,7 @@
 import { Outlet } from '@tanstack/react-router'
 
 import { useMeControllerMeSuspense } from '@/api/account/account'
+import { BillingBanner } from '@/billing/BillingBanner'
 import { CurrentBusiness, currentBusinessOf } from '@/business/currentBusiness'
 import { useFillsScreen } from '@/app/useFillsScreen'
 import styles from './Cabinet.module.scss'
@@ -20,6 +21,7 @@ export function CabinetLayout() {
     <div className={fillsScreen ? styles.screenShell : styles.shell}>
       {business ? (
         <CurrentBusiness value={business}>
+          <BillingBanner />
           <Outlet />
         </CurrentBusiness>
       ) : (

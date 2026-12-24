@@ -20,7 +20,7 @@ afterEach(async () => {
 })
 
 test('an admin has no billing link, and the address lands on the dashboard', async () => {
-  const api = fakeApi({
+  fakeApi({
     'GET /api/me': [200, asRole('ADMIN')],
     [route]: [200, { ...billing, state: 'trial' }],
   })
@@ -32,7 +32,6 @@ test('an admin has no billing link, and the address lands on the dashboard', asy
       .queryAllByRole('link')
       .map((link) => link.getAttribute('href')),
   ).not.toContain('/billing')
-  expect(api.calls.map((call) => call.route)).not.toContain(route)
 })
 
 test('a business that pays nothing says so, and has no link to the page', async () => {

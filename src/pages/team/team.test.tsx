@@ -9,7 +9,7 @@ import {
 import { afterEach, expect, test, vi } from 'vitest'
 
 import { hasUnsavedInput } from '@/pwa/unsavedInput'
-import { account, deferredAnswer, fakeApi } from '@/test/fakeApi'
+import { account, billing, deferredAnswer, fakeApi } from '@/test/fakeApi'
 import { renderApp } from '@/test/renderApp'
 
 afterEach(() => {
@@ -591,6 +591,76 @@ test('a member without a schedule gets one under their name', async () => {
     route: `POST ${api('/staff')}`,
     body: { name: 'Boris', userId: admin.userId },
   })
+})
+
+const staffLimit = {
+  statusCode: 402,
+  error: 'Payment Required',
+  code: 'staffLimit',
+  message: 'a message that is not shown',
+}
+// A business on Starter: one master.
+const onStarter = {
+  [`GET ${api('/billing')}`]: [
+    200,
+    {
+      ...billing,
+      state: 'active',
+      staffLimit: 1,
+      subscription: {
+        plan: 'STARTER',
+        interval: 'MONTH',
+        status: 'ACTIVE',
+        currentPeriodEndsAt: '2027-02-12T10:00:00.000Z',
+        cancelAt: null,
+      },
+    },
+  ] as [number, unknown],
+}
+
+test('a schedule refused for the plan’s limit says the limit from the billing state', async () => {
+  fakeApi({
+    ...team(),
+    ...onStarter,
+    [`POST ${api('/staff')}`]: [402, staffLimit],
+  })
+  renderApp('/team')
+  await screen.findByRole('list', { name: 'Team' })
+
+  fireEvent.click(
+    within(rowOf('Boris')).getByRole('button', { name: 'Add a schedule' }),
+  )
+
+  expect(await screen.findByText('On the Starter plan — 1 master')).toBeTruthy()
+  expect(screen.queryByText('a message that is not shown')).toBeNull()
+})
+
+test('a master added by name refused for the limit says so in the dialog', async () => {
+  fakeApi({
+    ...team(),
+    ...onStarter,
+    [`POST ${api('/staff')}`]: [402, staffLimit],
+  })
+  renderApp('/team')
+  await screen.findByRole('list', { name: 'Team' })
+
+  fireEvent.click(screen.getByRole('button', { name: 'Add to the team' }))
+  fireEvent.click(
+    await screen.findByRole('button', {
+      name: /^Add a master without an account/,
+    }),
+  )
+  const dialog = await screen.findByRole('dialog', {
+    name: 'Master without an account',
+  })
+  fireEvent.change(within(dialog).getByLabelText('Name'), {
+    target: { value: 'Ivan' },
+  })
+  fireEvent.click(within(dialog).getByRole('button', { name: 'Add' }))
+
+  expect(
+    await within(dialog).findByText('On the Starter plan — 1 master'),
+  ).toBeTruthy()
 })
 
 // Review of #7, finding 1.

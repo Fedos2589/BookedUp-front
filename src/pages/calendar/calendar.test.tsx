@@ -673,6 +673,84 @@ test.each([
   },
 )
 
+const lapsed = {
+  statusCode: 402,
+  error: 'Payment Required',
+  code: 'subscriptionRequired',
+  message: 'x',
+}
+
+test('a booking refused for a lapsed subscription says so and links the owner to it', async () => {
+  beforeFree()
+  fakeApi({
+    'GET /api/me': [200, account],
+    ...clientRoutes,
+    [`GET /api/businesses/${businessId}/staff`]: [200, staff],
+    [listUrl]: [200, []],
+    [slotsUrl]: [200, [free]],
+    [`POST /api/businesses/${businessId}/appointments`]: [402, lapsed],
+  })
+  renderApp(`/calendar?date=${day}`)
+  const dialog = await fillNewBooking()
+  fireEvent.click(within(dialog).getByRole('button', { name: 'Book' }))
+
+  expect(
+    await within(dialog).findByText(
+      'The subscription has ended: new bookings are off',
+    ),
+  ).toBeTruthy()
+  expect(
+    within(dialog)
+      .getByRole('link', { name: 'Subscription' })
+      .getAttribute('href'),
+  ).toBe('/billing')
+  expect(within(dialog).queryByText(/Couldn’t save/)).toBeNull()
+})
+
+test.each([
+  ['a seat', 'Add', `POST /api/businesses/${businessId}/appointments`],
+  [
+    'a walk-in',
+    'Add someone who came',
+    `POST /api/businesses/${businessId}/appointments/walk-ins`,
+  ],
+])('%s refused for a lapsed subscription says so', async (_, button, post) => {
+  vi.useFakeTimers({ toFake: ['Date'] })
+  // A meeting that is on takes walk-ins; one ahead, seats.
+  vi.setSystemTime(
+    new Date(
+      button === 'Add' ? '2026-11-17T01:00:00Z' : '2026-11-17T11:20:00Z',
+    ),
+  )
+  fakeApi({
+    'GET /api/me': [200, account],
+    ...clientRoutes,
+    [`GET /api/businesses/${businessId}/staff`]: [200, staff],
+    [meetingUrls.list]: [200, [seatOf('a1', 'Anna')]],
+    [meetingUrls.slots]: [
+      200,
+      [
+        button === 'Add'
+          ? judo
+          : { ...judo, capacity: 1, booked: 1, full: true },
+      ],
+    ],
+    [post]: [402, lapsed],
+  })
+  renderApp(`/calendar?date=${day}`)
+  const grid = await screen.findByRole('group', { name: 'Bookings' })
+  fireEvent.click(await within(grid).findByText(/Judo: \d of \d free/))
+  const dialog = await screen.findByRole('dialog')
+  await fillNewClient(dialog)
+  fireEvent.click(within(dialog).getByRole('button', { name: button }))
+
+  expect(
+    await within(dialog).findByText(
+      'The subscription has ended: new bookings are off',
+    ),
+  ).toBeTruthy()
+})
+
 test('a phone that already has an account says so on the phone field and keeps the dialog', async () => {
   beforeFree()
   fakeApi({

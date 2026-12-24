@@ -13,6 +13,8 @@ import type {
 } from '@/api/generated.schemas'
 import { ClientLinkCard } from '@/booking/ClientLinkCard'
 import { formatPhone } from '@/phone/formatPhone'
+import { PaymentRefusal } from '@/billing/PaymentRefusal'
+import { paymentRequiredCode } from '@/billing/paymentRequired'
 import { BookingClientFields } from './BookingClientFields'
 import type { joinMode } from './meetingOf'
 import { clientRefusalKey, conflictCode, slotRange } from './newBooking'
@@ -153,10 +155,15 @@ export function SessionModal({
             }}
           >
             <BookingClientFields state={booking} refused={add.error} />
-            {add.isError && !clientRefusalKey(add.error) && (
-              <Typography variant="t4" color="red-300" role="alert">
-                {refusal(conflictCode(add.error))}
-              </Typography>
+            {paymentRequiredCode(add.error) ? (
+              <PaymentRefusal error={add.error} />
+            ) : (
+              add.isError &&
+              !clientRefusalKey(add.error) && (
+                <Typography variant="t4" color="red-300" role="alert">
+                  {refusal(conflictCode(add.error))}
+                </Typography>
+              )
             )}
           </form>
         )}

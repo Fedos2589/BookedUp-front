@@ -133,7 +133,7 @@ from the plan; fix in a new task, not here.
 
 **Check:** `npm run typecheck && npm run lint && npm test -- billing`. Commit `feat(billing): switch plan and Paddle portal`.
 
-### - [ ] F4: banner and the 402s in the cabinet
+### - [x] F4: banner and the 402s in the cabinet
 
 **Files:** new `src/billing/BillingBanner.tsx`, `billingBanner.test.tsx`, `src/pages/cabinet/CabinetLayout.tsx`
 (not `RootLayout`: that wraps `/book` and `/pay` and loads statically), `src/pages/calendar/NewBookingModal.tsx`,

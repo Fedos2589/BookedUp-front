@@ -755,6 +755,23 @@
       "downgrade_other": "You have {{count}} masters, the plan allows {{limit}}. The existing ones stay, but you can’t add new ones.",
       "failed": "Couldn’t switch the plan. Try again.",
       "late": "The plan is still changing — check back later."
+    },
+    "banner": {
+      "trial": "Your free trial ends on {{date}}",
+      "pastDue": "The last payment didn’t go through",
+      "expired": "The subscription has ended: new bookings are off",
+      "open": "Subscription",
+      "askOwner": "Ask the business owner",
+      "label": "Subscription notice"
+    },
+    "refusal": {
+      "subscriptionRequired": "The subscription has ended: new bookings are off",
+      "staffLimit": "The plan’s limit of masters is reached",
+      "onPlan_one": "On the {{plan}} plan — {{count}} master",
+      "onPlan_other": "On the {{plan}} plan — up to {{count}} masters",
+      "noPlan_one": "The plan allows {{count}} master",
+      "noPlan_other": "The plan allows up to {{count}} masters",
+      "open": "Subscription"
     }
   }
 }
