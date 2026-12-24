@@ -33,7 +33,7 @@ export function AppHeader({ linkedLogo }: { linkedLogo: boolean }) {
   return (
     <header className={styles.header}>
       {linkedLogo ? (
-        <Link to="/" className={styles.logo}>
+        <Link to={links ? '/today' : '/'} className={styles.logo}>
           {logo}
         </Link>
       ) : (

@@ -76,3 +76,58 @@ export function foreignPages(chunks: Chunks): string[] {
           !ALLOWED_PAGES.some((allowed) => allowed.test(id))),
     )
 }
+
+const LANDING_PAGE = 'src/pages/landing/LandingPage.tsx'
+const ALLOWED_PAGES_FOR_LANDING = [
+  /^src\/pages\/landing\//,
+  /^src\/pages\/PagePending\./,
+  /^src\/pages\/calendar\/calendarSearch\./,
+  /^src\/pages\/clients\/clientsSearch\./,
+  /^src\/pages\/schedule\/scheduleSearch\./,
+  /^src\/pages\/billing\/billingSearch\./,
+  /^src\/pages\/auth\/emailSearch\./,
+  /^src\/pages\/auth\/resetToken\./,
+  /^src\/pages\/invite\/invitationToken\./,
+]
+
+function landingLoadedFiles(chunks: Chunks): string[] {
+  const entry = Object.keys(chunks).find((file) => chunks[file].isEntry)
+  const landing = Object.keys(chunks).find(
+    (file) => chunks[file].facade === LANDING_PAGE,
+  )
+  if (!entry) throw new Error('the build has no entry chunk')
+  if (!landing)
+    throw new Error(
+      `${LANDING_PAGE} is not a chunk of its own: LandingPage is not lazy`,
+    )
+  const seen = new Set<string>()
+  const visit = (file: string) => {
+    if (seen.has(file)) return
+    seen.add(file)
+    for (const next of chunks[file]?.imports ?? []) visit(next)
+  }
+  visit(entry)
+  visit(landing)
+  return [...seen]
+}
+
+export function landingChunkFiles(chunks: Chunks): string[] {
+  return [
+    ...new Set(
+      landingLoadedFiles(chunks).flatMap((file) => [file, ...chunks[file].css]),
+    ),
+  ]
+}
+
+// Cabinet pages merged into the landing chunk and the markdown renderer (heavy,
+// never needed on the marketing page).
+export function foreignForLanding(chunks: Chunks): string[] {
+  return landingLoadedFiles(chunks)
+    .flatMap((file) => chunks[file].modules)
+    .filter(
+      (id) =>
+        id.includes('/marked/') ||
+        (id.startsWith('src/pages/') &&
+          !ALLOWED_PAGES_FOR_LANDING.some((allowed) => allowed.test(id))),
+    )
+}

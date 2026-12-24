@@ -1,4 +1,4 @@
-import { Link } from '@tanstack/react-router'
+import { Link, useLocation } from '@tanstack/react-router'
 import {
   RiCalendarLine,
   RiGroupLine,
@@ -16,11 +16,20 @@ import { LegalFooter } from '@/legal/LegalFooter'
 import styles from './LandingPage.module.scss'
 
 export function LandingPage() {
-  const { t } = useTranslation()
-  const { data: account } = useMeControllerMe()
-  const signedIn = !!account
+  const pathname = useLocation({ select: (l) => l.pathname })
+  const lang = pathname.startsWith('/ru') ? 'ru' : 'en'
+  const { t } = useTranslation(undefined, { lng: lang })
+  const { data: account, isPending, isFetched } = useMeControllerMe()
+  // Show the CTA only once /me resolves so a signed-in owner doesn't see
+  // "Create a free account" flash before "Open the cabinet" appears.
+  const resolved = isFetched || !isPending
+  const signedIn = resolved && !!account
 
-  const cta = (
+  const cta = !resolved ? (
+    <Button variant="solid" colorScheme="blue" size="large" loading>
+      {t('landing.cta')}
+    </Button>
+  ) : (
     <Button
       variant="solid"
       colorScheme="blue"
@@ -35,103 +44,109 @@ export function LandingPage() {
 
   return (
     <div className={styles.page}>
-      <main className={styles.hero}>
-        <Typography variant="h1" component="h1" className={styles.heroTitle}>
-          {t('landing.heroTitle')}
-        </Typography>
-        <Typography variant="t1" color="grey-500" className={styles.heroText}>
-          {t('landing.heroText')}
-        </Typography>
-        {cta}
-        {!signedIn && (
-          <div className={styles.signInRow}>
-            <Typography variant="t3" color="grey-400">
-              {t('landing.haveAccount')}
-            </Typography>
-            <Button
-              variant="ghost"
-              colorScheme="blue"
-              size="small"
-              nativeButton={false}
-              role="link"
-              render={<Link to="/sign-in" />}
-            >
-              {t('auth.signIn.submit')}
-            </Button>
-          </div>
-        )}
-        <Typography variant="t3" color="grey-400" className={styles.trialNote}>
-          {t('landing.trialNote')}
-        </Typography>
-      </main>
-
-      <section className={styles.features}>
-        <Typography
-          variant="h2"
-          component="h2"
-          className={styles.featuresTitle}
-        >
-          {t('landing.features.title')}
-        </Typography>
-        <div className={styles.grid}>
-          <div className={styles.featureCard}>
-            <RiCalendarLine aria-hidden size={24} />
-            <Typography variant="h5" component="h3">
-              {t('landing.features.booking.title')}
-            </Typography>
-            <Typography variant="t2" color="grey-500">
-              {t('landing.features.booking.text')}
-            </Typography>
-          </div>
-          <div className={styles.featureCard}>
-            <RiGroupLine aria-hidden size={24} />
-            <Typography variant="h5" component="h3">
-              {t('landing.features.schedule.title')}
-            </Typography>
-            <Typography variant="t2" color="grey-500">
-              {t('landing.features.schedule.text')}
-            </Typography>
-          </div>
-          <div className={styles.featureCard}>
-            <RiNotification3Line aria-hidden size={24} />
-            <Typography variant="h5" component="h3">
-              {t('landing.features.notifications.title')}
-            </Typography>
-            <Typography variant="t2" color="grey-500">
-              {t('landing.features.notifications.text')}
-            </Typography>
-          </div>
-          <div className={styles.featureCard}>
-            <RiTeamLine aria-hidden size={24} />
-            <Typography variant="h5" component="h3">
-              {t('landing.features.team.title')}
-            </Typography>
-            <Typography variant="t2" color="grey-500">
-              {t('landing.features.team.text')}
-            </Typography>
-          </div>
-          <div className={styles.featureCard}>
-            <RiUserLine aria-hidden size={24} />
-            <Typography variant="h5" component="h3">
-              {t('landing.features.clients.title')}
-            </Typography>
-            <Typography variant="t2" color="grey-500">
-              {t('landing.features.clients.text')}
-            </Typography>
-          </div>
-          <div className={styles.featureCard}>
-            <RiSmartphoneLine aria-hidden size={24} />
-            <Typography variant="h5" component="h3">
-              {t('landing.features.pwa.title')}
-            </Typography>
-            <Typography variant="t2" color="grey-500">
-              {t('landing.features.pwa.text')}
-            </Typography>
-          </div>
+      <main>
+        <div className={styles.hero}>
+          <Typography variant="h1" component="h1">
+            {t('landing.heroTitle')}
+          </Typography>
+          <Typography variant="t1" color="grey-500" className={styles.heroText}>
+            {t('landing.heroText')}
+          </Typography>
+          {cta}
+          {resolved && !signedIn && (
+            <div className={styles.signInRow}>
+              <Typography variant="t3" color="grey-400">
+                {t('landing.haveAccount')}
+              </Typography>
+              <Button
+                variant="ghost"
+                colorScheme="blue"
+                size="small"
+                nativeButton={false}
+                role="link"
+                render={<Link to="/sign-in" />}
+              >
+                {t('auth.signIn.submit')}
+              </Button>
+            </div>
+          )}
+          <Typography
+            variant="t3"
+            color="grey-400"
+            className={styles.trialNote}
+          >
+            {t('landing.trialNote')}
+          </Typography>
         </div>
-      </section>
 
-      <div className={styles.closingCta}>{cta}</div>
+        <section className={styles.features}>
+          <Typography
+            variant="h2"
+            component="h2"
+            className={styles.featuresTitle}
+          >
+            {t('landing.features.title')}
+          </Typography>
+          <div className={styles.grid}>
+            <div className={styles.featureCard}>
+              <RiCalendarLine aria-hidden size={24} />
+              <Typography variant="h5" component="h3">
+                {t('landing.features.booking.title')}
+              </Typography>
+              <Typography variant="t2" color="grey-500">
+                {t('landing.features.booking.text')}
+              </Typography>
+            </div>
+            <div className={styles.featureCard}>
+              <RiGroupLine aria-hidden size={24} />
+              <Typography variant="h5" component="h3">
+                {t('landing.features.schedule.title')}
+              </Typography>
+              <Typography variant="t2" color="grey-500">
+                {t('landing.features.schedule.text')}
+              </Typography>
+            </div>
+            <div className={styles.featureCard}>
+              <RiNotification3Line aria-hidden size={24} />
+              <Typography variant="h5" component="h3">
+                {t('landing.features.notifications.title')}
+              </Typography>
+              <Typography variant="t2" color="grey-500">
+                {t('landing.features.notifications.text')}
+              </Typography>
+            </div>
+            <div className={styles.featureCard}>
+              <RiTeamLine aria-hidden size={24} />
+              <Typography variant="h5" component="h3">
+                {t('landing.features.team.title')}
+              </Typography>
+              <Typography variant="t2" color="grey-500">
+                {t('landing.features.team.text')}
+              </Typography>
+            </div>
+            <div className={styles.featureCard}>
+              <RiUserLine aria-hidden size={24} />
+              <Typography variant="h5" component="h3">
+                {t('landing.features.clients.title')}
+              </Typography>
+              <Typography variant="t2" color="grey-500">
+                {t('landing.features.clients.text')}
+              </Typography>
+            </div>
+            <div className={styles.featureCard}>
+              <RiSmartphoneLine aria-hidden size={24} />
+              <Typography variant="h5" component="h3">
+                {t('landing.features.pwa.title')}
+              </Typography>
+              <Typography variant="t2" color="grey-500">
+                {t('landing.features.pwa.text')}
+              </Typography>
+            </div>
+          </div>
+        </section>
+
+        <div className={styles.closingCta}>{cta}</div>
+      </main>
 
       <LegalFooter />
     </div>

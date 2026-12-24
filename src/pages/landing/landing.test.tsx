@@ -16,7 +16,7 @@ test('a guest sees the landing with create-account CTAs and a sign-in link', asy
       name: 'Online booking for your business',
     }),
   ).toBeTruthy()
-  const ctaLinks = screen.getAllByRole('link', {
+  const ctaLinks = await screen.findAllByRole('link', {
     name: 'Create a free account',
   })
   expect(ctaLinks.length).toBeGreaterThan(0)
@@ -46,13 +46,13 @@ test('the landing does not redirect a guest to sign in', async () => {
   expect(router.state.location.pathname).toBe('/')
 })
 
-test('/ru also shows the landing', async () => {
+test('/ru shows the landing in Russian', async () => {
   fakeApi({ 'GET /api/me': [401] })
   renderApp('/ru')
 
   expect(
     await screen.findByRole('heading', {
-      name: 'Online booking for your business',
+      name: 'Онлайн-запись для вашего бизнеса',
     }),
   ).toBeTruthy()
 })
