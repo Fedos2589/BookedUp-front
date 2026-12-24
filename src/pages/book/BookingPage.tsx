@@ -75,8 +75,12 @@ export function BookingPage() {
   }
   // No Telegram, or no subscription: nobody can book, so the times are not even
   // asked for. The client is told nothing of payment: that is the owner's matter.
+  // The confirmation of a booking just made stays, even when the fresh answer
+  // says the booking has closed meanwhile.
+  const done = booked && search.done ? booked : undefined
   if (
     business.data &&
+    !done &&
     (!business.data.clientSignIn || !business.data.bookingOpen)
   ) {
     return (
@@ -84,6 +88,7 @@ export function BookingPage() {
         <Typography variant="t2" color="grey-500" component="h1">
           {business.data.name}
         </Typography>
+        <OnlineBookingOff contacts={business.data} />
         {/* Without a subscription the client can still sign in: their bookings
             are theirs to see, cancel and move. */}
         {business.data.clientSignIn && (
@@ -93,7 +98,6 @@ export function BookingPage() {
             contacts={business.data}
           />
         )}
-        <OnlineBookingOff contacts={business.data} />
       </BookScreen>
     )
   }
@@ -146,13 +150,13 @@ export function BookingPage() {
   return (
     <BookScreen
       businessName={business.data.name}
-      className={booked && search.done ? styles.narrow : ''}
+      className={done ? styles.narrow : ''}
     >
       <Typography variant="t2" color="grey-500" component="h1">
         {business.data.name}
       </Typography>
-      {booked && search.done ? (
-        <DoneStep booked={booked} business={business.data} />
+      {done ? (
+        <DoneStep booked={done} business={business.data} />
       ) : contacts ? (
         <ContactsStep
           slug={businessSlug}

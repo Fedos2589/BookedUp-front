@@ -31,7 +31,10 @@ export function BillingBanner() {
     state === 'trial' &&
     endsAt > now &&
     (endsAt.getTime() - now.getTime()) / DAY_MS <= WARN_DAYS
-  if (!trialEnding && state !== 'pastDue' && state !== 'expired') return null
+  // The clock passed the trial's end, the cache still says `trial` (the next
+  // read is not here yet): the new bookings are already refused.
+  const over = state === 'expired' || (state === 'trial' && endsAt <= now)
+  if (!trialEnding && state !== 'pastDue' && !over) return null
 
   const text = trialEnding
     ? t('billing.banner.trial', {
@@ -39,11 +42,7 @@ export function BillingBanner() {
           monthDayIn(endsAt, business.timeZone, i18n.language) ??
           trialEndsAt.slice(0, 10),
       })
-    : t(
-        state === 'pastDue'
-          ? 'billing.banner.pastDue'
-          : 'billing.banner.expired',
-      )
+    : t(over ? 'billing.banner.expired' : 'billing.banner.pastDue')
 
   return (
     <div

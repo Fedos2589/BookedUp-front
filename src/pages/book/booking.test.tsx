@@ -146,6 +146,8 @@ test('a business without a subscription lets a client without a session confirm 
   renderApp('/book/judo')
 
   expect(await screen.findByText("Online booking isn't available")).toBeTruthy()
+  // Nothing is asked of a newcomer until they say they have bookings.
+  fireEvent.click(await screen.findByRole('button', { name: 'My bookings' }))
   expect(
     (await screen.findByRole('link', { name: 'Open Telegram' })).getAttribute(
       'href',

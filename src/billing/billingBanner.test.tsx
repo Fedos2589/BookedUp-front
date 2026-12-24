@@ -89,3 +89,11 @@ test('a trial with 5 days left, a paying or a free business have no banner', asy
     cleanup()
   }
 })
+
+test('a trial that ended while the page was open still shows the banner', async () => {
+  await showFor('OWNER', { state: 'trial', trialEndsAt: inDays(-1) })
+
+  expect(
+    await screen.findByText('The subscription has ended: new bookings are off'),
+  ).toBeTruthy()
+})
