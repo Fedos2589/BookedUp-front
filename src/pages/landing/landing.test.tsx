@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { cleanup, screen } from '@testing-library/react'
+import { cleanup, fireEvent, screen } from '@testing-library/react'
 import { afterEach, expect, test } from 'vitest'
 
 import { account, fakeApi } from '@/test/fakeApi'
@@ -55,4 +55,28 @@ test('/ru shows the landing in Russian', async () => {
       name: 'Онлайн-запись для вашего бизнеса',
     }),
   ).toBeTruthy()
+})
+
+test('pricing section shows three plans with yearly prices by default', async () => {
+  fakeApi({ 'GET /api/me': [401] })
+  renderApp('/')
+
+  expect(
+    await screen.findByRole('heading', { name: 'Simple pricing' }),
+  ).toBeTruthy()
+  expect(screen.getByText('$1,200')).toBeTruthy()
+  expect(screen.getByText('$400')).toBeTruthy()
+  expect(screen.getByText('$100')).toBeTruthy()
+})
+
+test('pricing interval toggle switches to monthly prices', async () => {
+  fakeApi({ 'GET /api/me': [401] })
+  renderApp('/')
+
+  await screen.findByRole('heading', { name: 'Simple pricing' })
+  fireEvent.click(screen.getByRole('tab', { name: 'Monthly' }))
+
+  expect(screen.getByText('$120')).toBeTruthy()
+  expect(screen.getByText('$40')).toBeTruthy()
+  expect(screen.getByText('$10')).toBeTruthy()
 })

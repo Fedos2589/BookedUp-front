@@ -6,6 +6,9 @@
     "ctaSigned": "Open the cabinet",
     "trialNote": "14-day free trial — no card required",
     "haveAccount": "Already have an account?",
+    "pricing": {
+      "title": "Simple pricing"
+    },
     "features": {
       "title": "Everything you need to run bookings",
       "booking": {

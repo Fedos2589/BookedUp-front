@@ -13,6 +13,7 @@ import { Typography } from 'ted-ui/Typography'
 
 import { useMeControllerMe } from '@/api/account/account'
 import { LegalFooter } from '@/legal/LegalFooter'
+import { PricingSection } from './PricingSection'
 import styles from './LandingPage.module.scss'
 
 export function LandingPage() {
@@ -144,6 +145,8 @@ export function LandingPage() {
             </div>
           </div>
         </section>
+
+        <PricingSection lang={lang} signedIn={signedIn} />
 
         <div className={styles.closingCta}>{cta}</div>
       </main>
