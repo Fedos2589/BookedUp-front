@@ -756,7 +756,7 @@
       "button": "Switch to {{plan}}",
       "title": "Switch to {{plan}}?",
       "confirm": "Switch",
-      "prorata": "Paddle recalculates the charge right away, taking the unused days of the current plan into account.",
+      "prorata": "We recalculate the charge right away, taking the unused days of the current plan into account.",
       "downgrade_one": "You have {{count}} master, the plan allows {{limit}}. The existing one stays, but you can’t add new ones.",
       "downgrade_other": "You have {{count}} masters, the plan allows {{limit}}. The existing ones stay, but you can’t add new ones.",
       "failed": "No clear answer from the payment service. Check the plan in a minute before trying again.",
