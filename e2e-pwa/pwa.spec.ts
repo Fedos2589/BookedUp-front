@@ -17,6 +17,7 @@ test('the manifest makes it installable as a standalone app', async ({
   expect(manifest).toMatchObject({
     name: 'BookedUp',
     display: 'standalone',
+    id: '/',
     start_url: '/today',
   })
   expect(manifest.icons).toEqual(
