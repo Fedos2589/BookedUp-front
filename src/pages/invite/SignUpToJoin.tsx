@@ -10,6 +10,8 @@ import { Typography } from 'ted-ui/Typography'
 import { useInvitationLinkControllerSignUp } from '@/api/invitations/invitations'
 import { fieldErrorText } from '@/forms/fieldError'
 import { PasswordInput } from '@/forms/PasswordInput'
+import { TERMS_VERSION } from '@/legal/documents'
+import { TermsConsent } from '@/legal/TermsConsent'
 import { currentLanguage } from '@/language'
 import authStyles from '@/pages/auth/AuthLayout.module.scss'
 import { AuthSwitch } from '@/pages/auth/AuthSwitch'
@@ -62,7 +64,11 @@ export function SignUpToJoin({ token }: { token: string }) {
         onSubmit={form.handleSubmit((data) =>
           signUp.mutate({
             token,
-            data: { ...data, locale: currentLanguage(i18n.language) },
+            data: {
+              ...data,
+              locale: currentLanguage(i18n.language),
+              termsVersion: TERMS_VERSION,
+            },
           }),
         )}
       >
@@ -98,6 +104,7 @@ export function SignUpToJoin({ token }: { token: string }) {
           </Typography>
         )}
         <ActionBar className={authStyles.actions}>
+          <TermsConsent />
           <Button
             type="submit"
             variant="solid"

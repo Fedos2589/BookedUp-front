@@ -1,5 +1,11 @@
 // @vitest-environment happy-dom
-import { cleanup, fireEvent, screen, waitFor } from '@testing-library/react'
+import {
+  cleanup,
+  fireEvent,
+  screen,
+  waitFor,
+  within,
+} from '@testing-library/react'
 import { afterEach, expect, test, vi } from 'vitest'
 
 import { account, fakeApi } from '@/test/fakeApi'
@@ -65,6 +71,7 @@ test('an owner signs up in two steps and lands in the cabinet', async () => {
       email: 'anna@example.com',
       password: 'long enough',
       locale: 'en',
+      termsVersion: '2026-12-22',
       business: {
         name: 'Judo Kids',
         slug: 'judo-kids',
@@ -331,4 +338,22 @@ test('time zones read in words, and a city finds its zone; the id is what is sen
       }),
     ),
   )
+})
+
+test('the business step says the sign-up accepts the Terms and the Privacy Policy', async () => {
+  fakeApi({ 'GET /api/me': [401] })
+  renderApp('/sign-up')
+  await passAccountStep()
+
+  const consent = screen.getByText(/By creating an account you agree to the/)
+  for (const [name, doc] of [
+    ['Terms of Service', 'terms'],
+    ['Privacy Policy', 'privacy'],
+  ]) {
+    const link = within(consent).getByRole('link', {
+      name,
+    }) as HTMLAnchorElement
+    expect(link.getAttribute('href')).toBe(`/legal/${doc}`)
+    expect(link.target).toBe('_blank')
+  }
 })

@@ -6,6 +6,7 @@ import {
   fireEvent,
   screen,
   waitFor,
+  within,
 } from '@testing-library/react'
 import { afterEach, expect, test, vi } from 'vitest'
 
@@ -146,6 +147,7 @@ test('a guest signs up through the link and lands in the business', async () => 
       email: 'boris@example.com',
       password: 'long enough pass',
       locale: 'en',
+      termsVersion: '2026-12-22',
     },
   })
 })
@@ -551,4 +553,22 @@ test('back from sign in, the page asks GET /me no more', async () => {
   expect(api.calls.filter((c) => c.route === 'GET /api/me')).toHaveLength(
     before,
   )
+})
+
+test('the join form says the sign-up accepts the Terms and the Privacy Policy', async () => {
+  fakeApi({ 'GET /api/me': [401], [PREVIEW]: [200, preview] })
+  renderApp(`/invite/${TOKEN}`)
+  await screen.findByRole('heading', { name: 'Join Judo Kids' })
+
+  const consent = screen.getByText(/By creating an account you agree to the/)
+  for (const [name, doc] of [
+    ['Terms of Service', 'terms'],
+    ['Privacy Policy', 'privacy'],
+  ]) {
+    const link = within(consent).getByRole('link', {
+      name,
+    }) as HTMLAnchorElement
+    expect(link.getAttribute('href')).toBe(`/legal/${doc}`)
+    expect(link.target).toBe('_blank')
+  }
 })

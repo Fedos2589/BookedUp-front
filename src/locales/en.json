@@ -685,6 +685,7 @@
     "documents": "Legal documents",
     "onBehalf": "Bookings are handled by {{business}}; BookedUp processes the data on its behalf.",
     "effective": "Effective {{date}}",
+    "consent": "By creating an account you agree to the <terms>Terms of Service</terms> and the <privacy>Privacy Policy</privacy>.",
     "englishOnly": "These documents are in English, and the English text applies",
     "back": "Back",
     "notFound": "No such document"

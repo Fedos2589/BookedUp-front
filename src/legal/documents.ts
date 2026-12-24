@@ -1,8 +1,11 @@
 // The legal documents, metadata only: the footer and the sign-up forms import
 // this without pulling the texts (src/pages/legal/content.ts). A document's
 // version is the date it took effect; a changed text gets a new date.
+// What a sign-up form sends as `termsVersion`: the Terms' version the form showed.
+export const TERMS_VERSION = '2026-12-22'
+
 export const LEGAL_DOCUMENTS = [
-  { slug: 'terms', titleKey: 'legal.docs.terms', version: '2026-12-22' },
+  { slug: 'terms', titleKey: 'legal.docs.terms', version: TERMS_VERSION },
   { slug: 'privacy', titleKey: 'legal.docs.privacy', version: '2026-12-22' },
   { slug: 'refunds', titleKey: 'legal.docs.refunds', version: '2026-12-22' },
   { slug: 'dpa', titleKey: 'legal.docs.dpa', version: '2026-12-22' },
