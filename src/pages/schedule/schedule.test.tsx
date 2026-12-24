@@ -69,7 +69,7 @@ test('the owner opens the schedule from the navigation, picks a master and switc
       return [200, { mode: 'GROUPS' }]
     },
   })
-  renderApp('/')
+  renderApp('/today')
   fireEvent.click(await screen.findByRole('link', { name: 'Schedule' }))
 
   expect(await screen.findByRole('heading', { name: 'Schedule' })).toBeTruthy()

@@ -79,7 +79,7 @@ test('the navigation links to the clients', async () => {
     [clientsUrl('limit=20&offset=0')]: [200, { items: [anna], total: 1 }],
     'GET /api/businesses/00000000-0000-4000-8000-000000000002/staff': [200, []],
   })
-  const { router } = renderApp('/')
+  const { router } = renderApp('/today')
   await screen.findByRole('heading', { name: /^Today, / })
 
   fireEvent.click(screen.getByRole('link', { name: 'Clients' }))

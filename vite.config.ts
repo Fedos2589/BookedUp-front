@@ -73,7 +73,7 @@ export default defineConfig(({ mode }) => {
           name: 'BookedUp',
           short_name: 'BookedUp',
           description: 'Bookings, schedule and clients of your business',
-          start_url: '/',
+          start_url: '/today',
           scope: '/',
           display: 'standalone',
           // Raw values: a manifest can't read CSS tokens. White = the app's

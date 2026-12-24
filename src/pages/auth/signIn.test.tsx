@@ -19,7 +19,7 @@ function fill(label: string, value: string) {
 
 test('a guest opening the dashboard is sent to sign in', async () => {
   fakeApi({ 'GET /api/me': [401] })
-  const { router } = renderApp('/')
+  const { router } = renderApp('/today')
 
   expect(await screen.findByRole('heading', { name: 'Sign in' })).toBeTruthy()
   expect(router.state.location.pathname).toBe('/sign-in')
@@ -38,7 +38,7 @@ test('signing in opens the dashboard of the business', async () => {
   fireEvent.click(screen.getByRole('button', { name: 'Sign in' }))
 
   expect(await screen.findByRole('heading', { name: /^Today, / })).toBeTruthy()
-  expect(router.state.location.pathname).toBe('/')
+  expect(router.state.location.pathname).toBe('/today')
   expect(api.calls).toContainEqual({
     route: 'POST /api/auth/sign-in',
     body: { email: 'anna@example.com', password: 'correct horse' },
@@ -103,7 +103,7 @@ test('a signed-in owner opening sign in lands on the dashboard', async () => {
   const { router } = renderApp('/sign-in')
 
   expect(await screen.findByRole('heading', { name: /^Today, / })).toBeTruthy()
-  expect(router.state.location.pathname).toBe('/')
+  expect(router.state.location.pathname).toBe('/today')
 })
 
 test('signing out returns to sign in and forgets the account', async () => {
@@ -111,7 +111,7 @@ test('signing out returns to sign in and forgets the account', async () => {
     'GET /api/me': [200, account],
     'POST /api/auth/sign-out': [204],
   })
-  const { router, queryClient } = renderApp('/')
+  const { router, queryClient } = renderApp('/today')
   await screen.findByRole('heading', { name: /^Today, / })
   api.set('GET /api/me', [401])
 
@@ -124,7 +124,7 @@ test('signing out returns to sign in and forgets the account', async () => {
 
 test('when the session check fails, the cabinet offers to try again', async () => {
   const api = fakeApi({ 'GET /api/me': [502] })
-  renderApp('/')
+  renderApp('/today')
 
   const retry = await screen.findByRole('button', { name: 'Try again' })
   api.set('GET /api/me', [200, account])
@@ -142,11 +142,11 @@ test('with the back down, the session check asks at most twice', async () => {
   expect(api.calls.filter((c) => c.route === 'GET /api/me').length).toBe(2)
 })
 
-// A 401 is an answer: no retry, so a guest waits for no backoff (once on `/`,
-// once more on /sign-in, whose check finds no account cached).
+// A 401 is an answer: no retry, so a guest waits for no backoff (once on
+// /today, once more on /sign-in, whose check finds no account cached).
 test('a guest is redirected after one session check per page', async () => {
   const api = fakeApi({ 'GET /api/me': [401] })
-  renderApp('/')
+  renderApp('/today')
 
   await screen.findByRole('heading', { name: 'Sign in' })
   expect(api.calls.filter((c) => c.route === 'GET /api/me').length).toBe(2)
@@ -155,7 +155,7 @@ test('a guest is redirected after one session check per page', async () => {
 // Review #2: a session ended elsewhere (another tab, expiry).
 test('a session that ended elsewhere sends the cabinet to sign in on its next check', async () => {
   const api = fakeApi({ 'GET /api/me': [200, account] })
-  const { router, queryClient } = renderApp('/')
+  const { router, queryClient } = renderApp('/today')
   await screen.findByRole('heading', { name: /^Today, / })
   api.set('GET /api/me', [401])
 
@@ -169,7 +169,7 @@ test('a cached account older than 30 s is checked again before bouncing from sig
   vi.useFakeTimers({ toFake: ['Date'] })
   try {
     const api = fakeApi({ 'GET /api/me': [200, account] })
-    const { router } = renderApp('/')
+    const { router } = renderApp('/today')
     await screen.findByRole('heading', { name: /^Today, / })
     api.set('GET /api/me', [401])
     vi.setSystemTime(Date.now() + 31_000)
@@ -189,7 +189,7 @@ test('a failed sign out is reported and the owner stays', async () => {
     'GET /api/me': [200, account],
     'POST /api/auth/sign-out': [503],
   })
-  const { router } = renderApp('/')
+  const { router } = renderApp('/today')
   await screen.findByRole('heading', { name: /^Today, / })
 
   fireEvent.click(screen.getByRole('button', { name: 'Sign out' }))
@@ -197,7 +197,7 @@ test('a failed sign out is reported and the owner stays', async () => {
   expect(
     await screen.findByText('Something went wrong. Try again.'),
   ).toBeTruthy()
-  expect(router.state.location.pathname).toBe('/')
+  expect(router.state.location.pathname).toBe('/today')
 })
 
 // A new app version reloads the page: typed input holds it back (src/pwa).

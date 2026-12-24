@@ -26,7 +26,7 @@ export function SettingsPage() {
   // The navigation has no link here for this role; an address typed by hand
   // lands on the dashboard.
   if (!roleCan(business.role, 'viewSettings'))
-    return <Navigate to="/" replace />
+    return <Navigate to="/today" replace />
 
   const localTime = timeIn(now, business.timeZone)
 

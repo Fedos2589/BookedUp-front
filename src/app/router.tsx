@@ -47,7 +47,7 @@ const cabinetRoute = createRoute({
 
 const todayRoute = createRoute({
   getParentRoute: () => cabinetRoute,
-  path: '/',
+  path: '/today',
   component: lazyRouteComponent(
     () => import('@/pages/today/TodayPage'),
     'TodayPage',

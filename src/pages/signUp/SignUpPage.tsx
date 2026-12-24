@@ -114,7 +114,7 @@ export function SignUpPage() {
       // account; the cabinet's own GET /me tells which (401 → sign in). It does
       // ask again: this page is only reachable when GET /me failed, and a failed
       // query with no data is fetched anew.
-      onSuccess: () => navigate({ to: '/' }),
+      onSuccess: () => navigate({ to: '/today' }),
       onError: (error) => {
         const fields = fieldsOfSignUpError(error)
         if (fields.length === 0) return

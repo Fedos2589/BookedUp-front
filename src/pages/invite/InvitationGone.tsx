@@ -21,7 +21,7 @@ export function InvitationGone({ signedIn = false }: { signedIn?: boolean }) {
           colorScheme="blue"
           nativeButton={false}
           role="link"
-          render={<Link to={signedIn ? '/' : '/sign-in'} />}
+          render={<Link to={signedIn ? '/today' : '/sign-in'} />}
         >
           {signedIn ? t('invite.openCabinet') : t('auth.signIn.submit')}
         </Button>

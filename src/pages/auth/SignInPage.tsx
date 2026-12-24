@@ -56,7 +56,7 @@ export function SignInPage() {
         queryClient.setQueryData(meQueryKey(), account)
         await (invitation
           ? navigate({ to: '/invite/$token', params: { token: invitation } })
-          : navigate({ to: '/' }))
+          : navigate({ to: '/today' }))
       },
     },
   })

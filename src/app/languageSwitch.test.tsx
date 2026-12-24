@@ -79,7 +79,7 @@ test('the language of the account wins over the one the page started in', async 
       { ...account, user: { ...account.user, locale: 'ru' } },
     ],
   })
-  renderApp('/')
+  renderApp('/today')
 
   expect(await screen.findByRole('button', { name: 'Выйти' })).toBeTruthy()
   expect(document.documentElement.lang).toBe('ru')
@@ -87,7 +87,7 @@ test('the language of the account wins over the one the page started in', async 
 
 test('a cached answer of GET /me does not undo the language just chosen', async () => {
   fakeApi({ 'GET /api/me': [200, account], 'PUT /api/locale': [204] })
-  const { router } = renderApp('/')
+  const { router } = renderApp('/today')
 
   fireEvent.click(
     await screen.findByRole('button', { name: 'Language: English' }),
@@ -105,7 +105,7 @@ test('the interface returns when the back refuses, though the menu with the drop
   fakeApi({ 'GET /api/me': [200, account], 'PUT /api/locale': later.answer })
   setViewport({ width: 390, height: 844 })
   try {
-    renderApp('/')
+    renderApp('/today')
     fireEvent.click(await screen.findByRole('button', { name: 'Menu' }))
     const menu = await screen.findByRole('dialog')
     fireEvent.click(within(menu).getByRole('button', { name: /Language/ }))
@@ -126,7 +126,7 @@ test('the interface returns when the back refuses, though the menu with the drop
 test('a GET /me that answers while the choice is on its way does not undo it', async () => {
   const later = deferredAnswer()
   fakeApi({ 'GET /api/me': [200, account], 'PUT /api/locale': later.answer })
-  const { queryClient } = renderApp('/')
+  const { queryClient } = renderApp('/today')
 
   fireEvent.click(
     await screen.findByRole('button', { name: 'Language: English' }),
