@@ -18,7 +18,7 @@ const staff = [
 }))
 
 // The cabinet as `role`, with the lists its pages ask for empty or small.
-async function openCabinetAs(page: Page, role: Role, path = '/') {
+async function openCabinetAs(page: Page, role: Role, path = '/today') {
   await mockMe(page, role)
   await page.route('**/api/businesses/*/staff', (route) =>
     route.fulfill(json(staff)),
@@ -48,7 +48,7 @@ for (const path of ['/settings', '/team']) {
   }) => {
     await openCabinetAs(page, 'MASTER', path)
 
-    await expect(page).toHaveURL('/')
+    await expect(page).toHaveURL('/today')
     await expect(link(page, 'Calendar')).toBeVisible()
   })
 }
