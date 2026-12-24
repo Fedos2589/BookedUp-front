@@ -123,27 +123,29 @@ export function PricingSection({
                   )}
                 </Typography>
               </div>
-              {signedIn === undefined ? (
-                <Button
-                  variant="solid"
-                  colorScheme={recommended ? 'blue' : 'outline'}
-                  fullWidth
-                  loading
-                >
-                  {t('landing.cta')}
-                </Button>
-              ) : (
-                <Button
-                  variant="solid"
-                  colorScheme={recommended ? 'blue' : 'outline'}
-                  fullWidth
-                  nativeButton={false}
-                  role="link"
-                  render={<Link to={signedIn ? '/today' : '/sign-up'} />}
-                >
-                  {t(signedIn ? 'landing.ctaSigned' : 'landing.cta')}
-                </Button>
-              )}
+              <div className={styles.action}>
+                {signedIn === undefined ? (
+                  <Button
+                    variant="solid"
+                    colorScheme={recommended ? 'blue' : 'outline'}
+                    fullWidth
+                    loading
+                  >
+                    {t('landing.cta')}
+                  </Button>
+                ) : (
+                  <Button
+                    variant="solid"
+                    colorScheme={recommended ? 'blue' : 'outline'}
+                    fullWidth
+                    nativeButton={false}
+                    role="link"
+                    render={<Link to={signedIn ? '/today' : '/sign-up'} />}
+                  >
+                    {t(signedIn ? 'landing.ctaSigned' : 'landing.cta')}
+                  </Button>
+                )}
+              </div>
             </li>
           ),
         )}

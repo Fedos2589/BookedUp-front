@@ -4,8 +4,10 @@ export type Language = (typeof LANGUAGES)[number]
 // The landing page is the one place where the address says the language: / is
 // English, /ru is Russian. Anywhere else null.
 export function landingLanguage(pathname: string): Language | null {
-  if (pathname === '/') return 'en'
-  if (pathname === '/ru') return 'ru'
+  // The router opens /ru/ and /RU as the same page, so the address is read the same way.
+  const path = pathname.toLowerCase().replace(/\/+$/, '')
+  if (path === '') return 'en'
+  if (path === '/ru') return 'ru'
   return null
 }
 

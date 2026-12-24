@@ -167,3 +167,21 @@ test('pricing buttons wait for /me too, instead of offering sign-up to an owner'
     screen.queryByRole('link', { name: 'Create a free account' }),
   ).toBeNull()
 })
+
+test('the owner entering the cabinet right after choosing a language keeps the choice', async () => {
+  const locale = deferredAnswer()
+  fakeApi({
+    'GET /api/me': [200, account],
+    'PUT /api/locale': locale.answer,
+  })
+  const { router } = renderApp('/')
+  await screen.findAllByRole('link', { name: 'Open the cabinet' })
+
+  fireEvent.click(screen.getByRole('button', { name: 'Language: English' }))
+  fireEvent.click(await screen.findByRole('button', { name: 'Русский' }))
+  await router.navigate({ to: '/today' })
+
+  await waitFor(() => expect(router.state.location.pathname).toBe('/today'))
+  expect(i18n.language).toBe('ru')
+  locale.send([204])
+})

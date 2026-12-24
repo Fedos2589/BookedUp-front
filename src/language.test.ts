@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, test } from 'vitest'
 
-import { detectLanguage, initialLanguage } from './language'
+import { detectLanguage, initialLanguage, landingLanguage } from './language'
 
 test.each([
   [['ru-RU', 'en-US'], 'ru'],
@@ -35,4 +35,15 @@ describe('the language cookie', () => {
     setCookie('de')
     expect(initialLanguage(['ru-RU'])).toBe('ru')
   })
+})
+
+test.each([
+  ['/', 'en'],
+  ['/ru', 'ru'],
+  ['/ru/', 'ru'],
+  ['/RU', 'ru'],
+  ['/today', null],
+  ['/ru/today', null],
+])('landing address %s → %s', (pathname, language) => {
+  expect(landingLanguage(pathname)).toBe(language)
 })

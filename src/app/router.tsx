@@ -7,6 +7,7 @@ import {
   type RouterHistory,
 } from '@tanstack/react-router'
 
+import { getLocaleControllerChooseMutationKey } from '@/api/account/account'
 import { redirectIfSignedIn, requireAccount } from '@/auth/session'
 import { billingSearchOf } from '@/pages/billing/billingSearch'
 import { bookingSearchOf } from '@/pages/book/bookingSearch'
@@ -40,9 +41,15 @@ const cabinetRoute = createRoute({
   // it back (the answer of GET /me is cached, so no refetch event does it).
   beforeLoad: async ({ context, preload, cause }) => {
     const { user } = await requireAccount(context.queryClient)
+    // While PUT /locale is on its way the cached answer may still say the old
+    // language: a choice just made must not be undone (as followAccountLanguage).
+    const choosing = context.queryClient.isMutating({
+      mutationKey: getLocaleControllerChooseMutationKey(),
+    })
     if (
       !preload &&
       cause === 'enter' &&
+      choosing === 0 &&
       isLanguage(user.locale) &&
       user.locale !== i18n.language
     ) {
