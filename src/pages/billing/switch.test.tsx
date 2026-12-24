@@ -326,7 +326,12 @@ test('«Manage payment» goes to the portal the back returns', async () => {
   })
   renderApp('/billing')
 
-  fireEvent.click(await screen.findByRole('button', { name: 'Manage payment' }))
+  // The summary and the portal are one block, with no hint about the email.
+  const summary = await screen.findByRole('region', { name: 'Plan Pro' })
+  expect(screen.queryByText(/Sign in with the email/)).toBeNull()
+  fireEvent.click(
+    within(summary).getByRole('button', { name: 'Manage payment' }),
+  )
 
   await waitFor(() =>
     expect(assign).toHaveBeenCalledWith('https://portal.example/login'),

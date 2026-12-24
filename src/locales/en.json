@@ -781,7 +781,6 @@
     },
     "paddleLoadFailed": "Couldn’t load the payment service. Reload the page.",
     "reload": "Reload",
-    "portalHint": "Sign in with the email you paid with.",
     "payNoLink": "This payment link is incomplete. Open it again from the email.",
     "payDone": "Payment received. Thank you!",
     "payClosed": "The payment window is closed",

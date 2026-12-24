@@ -10,7 +10,6 @@ import { roleCan } from '@/business/roles'
 import styles from './Billing.module.scss'
 import { StateCard } from './StateCard'
 import { PlanTiers } from './PlanTiers'
-import { useManagePayment } from './useManagePayment'
 import { usePaidPolling } from './usePaidPolling'
 
 const route = getRouteApi('/cabinet/billing')
@@ -25,7 +24,6 @@ export function BillingPage() {
   const billing = useBillingControllerDescribe(business.id, {
     query: { enabled: allowed },
   })
-  const portal = useManagePayment(business.id)
   const phase = usePaidPolling({
     businessId: business.id,
     paid: !!paid,
@@ -50,26 +48,6 @@ export function BillingPage() {
       {billing.data ? (
         <>
           <StateCard billing={billing.data} />
-          {(billing.data.subscription || billing.data.everSubscribed) && (
-            <div className={styles.failed}>
-              <Button
-                variant="ghost"
-                colorScheme="blue"
-                loading={portal.isPending}
-                onClick={() => portal.mutate()}
-              >
-                {t('billing.managePayment')}
-              </Button>
-              <Typography variant="t3" color="grey-500">
-                {t('billing.portalHint')}
-              </Typography>
-              {portal.isError && (
-                <Typography variant="t4" color="red-300" role="alert">
-                  {t('billing.portalFailed')}
-                </Typography>
-              )}
-            </div>
-          )}
           {billing.data.paddle && billing.data.state !== 'exempt' && (
             <PlanTiers
               billing={billing.data}
