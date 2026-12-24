@@ -16,6 +16,7 @@ import {
 import { ApiError } from '@/apiFetch'
 import { PagePending } from '@/pages/PagePending'
 import styles from './BookingPage.module.scss'
+import { BookScreen } from './BookScreen'
 import { refusalOf } from './bookRefusal'
 import { CancelBooking } from './CancelBooking'
 import { CancelledNote } from './CancelledNote'
@@ -92,7 +93,7 @@ export function MyBookingPage() {
 
   if (session.phone === null) {
     return (
-      <main className={styles.page}>
+      <BookScreen businessName={business.data.name}>
         <Typography variant="t2" color="grey-500" component="h1">
           {business.data.name}
         </Typography>
@@ -115,7 +116,7 @@ export function MyBookingPage() {
         ) : (
           <OnlineBookingOff contacts={business.data} />
         )}
-      </main>
+      </BookScreen>
     )
   }
   // The session is being asked for again (its end is the list's 401).
@@ -132,12 +133,12 @@ export function MyBookingPage() {
     (cancel.data?.id === bookingId ? cancel.data : undefined)
   if (!booking) {
     return (
-      <main className={styles.page}>
+      <BookScreen businessName={business.data.name}>
         <Typography variant="h3" component="h1">
           {t('booking.notMine')}
         </Typography>
         <ToBookingPage slug={slug} label={t('booking.toBooking')} />
-      </main>
+      </BookScreen>
     )
   }
 
@@ -158,7 +159,7 @@ export function MyBookingPage() {
   )
 
   return (
-    <main className={styles.page}>
+    <BookScreen businessName={business.data.name}>
       <Typography variant="t2" color="grey-500" component="p">
         {business.data.name}
       </Typography>
@@ -202,6 +203,6 @@ export function MyBookingPage() {
       {!booking.canChange && booking.status !== 'CANCELLED' && (
         <ActionBar flush>{allMine}</ActionBar>
       )}
-    </main>
+    </BookScreen>
   )
 }

@@ -109,6 +109,20 @@ test('on a phone the cabinet header is the logo and a burger that opens the menu
         .getAttribute('aria-current'),
     ).toBeNull()
     expect(within(menu).getAllByRole('separator')).toHaveLength(1)
+    const legal = within(menu).getByRole('navigation', {
+      name: 'Legal documents',
+    })
+    expect(
+      within(legal)
+        .getAllByRole('link')
+        .map((link) => link.getAttribute('href')),
+    ).toEqual([
+      '/legal/terms',
+      '/legal/privacy',
+      '/legal/refunds',
+      '/legal/dpa',
+      '/legal/subprocessors',
+    ])
 
     fireEvent.click(within(menu).getByRole('link', { name: 'Calendar' }))
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
@@ -145,7 +159,9 @@ test('on a phone the menu of an account without a business has sign out and no n
     const menu = await screen.findByRole('dialog')
 
     expect(within(menu).getByRole('button', { name: 'Sign out' })).toBeTruthy()
-    expect(within(menu).queryByRole('navigation')).toBeNull()
+    expect(
+      within(menu).queryByRole('navigation', { name: 'Cabinet' }),
+    ).toBeNull()
   } finally {
     setViewport(DESKTOP)
   }

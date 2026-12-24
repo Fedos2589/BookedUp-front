@@ -27,7 +27,7 @@ const gzipKb = (files) =>
 const foreign = foreignPages(chunks)
 if (foreign.length > 0) {
   console.error(
-    `The booking page loads the cabinet's pages:\n  ${foreign.join('\n  ')}`,
+    `The booking page loads code it must not:\n  ${foreign.join('\n  ')}`,
   )
   process.exit(1)
 }

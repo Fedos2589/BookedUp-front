@@ -1,5 +1,11 @@
 // @vitest-environment happy-dom
-import { cleanup, fireEvent, screen, waitFor } from '@testing-library/react'
+import {
+  cleanup,
+  fireEvent,
+  screen,
+  waitFor,
+  within,
+} from '@testing-library/react'
 import { afterEach, expect, test, vi } from 'vitest'
 
 import { account, fakeApi } from '@/test/fakeApi'
@@ -34,6 +40,28 @@ test('the settings show the business, its booking page and its time zone', async
       new Set(['GET /api/me']),
     ),
   )
+})
+
+// The burger is phones only: on a wide screen the documents are found here.
+test('the settings link the legal documents, in a new tab', async () => {
+  fakeApi({ 'GET /api/me': [200, account] })
+  renderApp('/settings')
+
+  const legal = await screen.findByRole('navigation', {
+    name: 'Legal documents',
+  })
+  const links = within(legal).getAllByRole('link')
+  expect(links.map((link) => link.getAttribute('href'))).toEqual([
+    '/legal/terms',
+    '/legal/privacy',
+    '/legal/refunds',
+    '/legal/dpa',
+    '/legal/subprocessors',
+  ])
+  expect(links.map((link) => link.getAttribute('target'))).toEqual(
+    Array(5).fill('_blank'),
+  )
+  expect(screen.getByRole('heading', { name: 'Legal' })).toBeTruthy()
 })
 
 test('the cabinet links to the settings and back', async () => {
@@ -115,10 +143,8 @@ test('the name and the time zone say they cannot be changed', async () => {
   await screen.findByRole('heading', { name: 'Business settings' })
 
   const links = screen.getAllByRole('link', {
-    name: 'gromovted+bookedup@gmail.com',
+    name: 'support@bookedup.live',
   })
   expect(links).toHaveLength(2)
-  expect(links[0].getAttribute('href')).toBe(
-    'mailto:gromovted+bookedup@gmail.com',
-  )
+  expect(links[0].getAttribute('href')).toBe('mailto:support@bookedup.live')
 })
