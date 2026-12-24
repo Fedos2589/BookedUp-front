@@ -7,7 +7,7 @@ const targets = (role: Parameters<typeof cabinetLinksFor>[0]) =>
 
 test('the owner sees every link, in the navigation order', () => {
   expect(targets('OWNER')).toEqual([
-    '/',
+    '/today',
     '/calendar',
     '/clients',
     '/schedule',
@@ -37,7 +37,7 @@ test('nobody but the owner sees the billing link', () => {
 
 test('an admin sees settings and the team', () => {
   expect(targets('ADMIN')).toEqual([
-    '/',
+    '/today',
     '/calendar',
     '/clients',
     '/schedule',
@@ -49,7 +49,7 @@ test('an admin sees settings and the team', () => {
 
 test('a master sees their notifications, but neither settings nor the team', () => {
   expect(targets('MASTER')).toEqual([
-    '/',
+    '/today',
     '/calendar',
     '/clients',
     '/schedule',

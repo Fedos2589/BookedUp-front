@@ -26,7 +26,7 @@ const setViewport = (size: { width: number; height: number }) =>
 
 test('on a wide screen the one header holds the navigation, the language and sign out', async () => {
   fakeApi({ 'GET /api/me': [200, account] })
-  renderApp('/')
+  renderApp('/today')
   const header = await screen.findByRole('banner')
 
   expect(within(header).getByRole('navigation')).toBeTruthy()
@@ -35,9 +35,9 @@ test('on a wide screen the one header holds the navigation, the language and sig
   expect(screen.getAllByRole('button', { name: 'Sign out' })).toHaveLength(1)
 })
 
-test('the header marks the current page: Today on «/», not on every page', async () => {
+test('the header marks the current page: Today on «/today», not on every page', async () => {
   fakeApi({ 'GET /api/me': [200, account] })
-  const { router } = renderApp('/')
+  const { router } = renderApp('/today')
   const header = await screen.findByRole('banner')
   const current = () =>
     within(within(header).getByRole('navigation'))
@@ -56,7 +56,7 @@ test('on a tablet the cabinet header is a burger too: the navigation does not fi
   setViewport({ width: 1024, height: 768 })
   try {
     fakeApi({ 'GET /api/me': [200, account] })
-    renderApp('/')
+    renderApp('/today')
     const header = await screen.findByRole('banner')
 
     expect(
@@ -81,7 +81,7 @@ test('on a phone the cabinet header is the logo and a burger that opens the menu
   setViewport({ width: 390, height: 844 })
   try {
     fakeApi({ 'GET /api/me': [200, account] })
-    renderApp('/')
+    renderApp('/today')
     const header = await screen.findByRole('banner')
 
     expect(within(header).queryByRole('navigation')).toBeNull()
@@ -136,7 +136,7 @@ test('on a phone the menu closes when the page changes without it (the Back butt
   setViewport({ width: 390, height: 844 })
   try {
     fakeApi({ 'GET /api/me': [200, account] })
-    const { router } = renderApp('/')
+    const { router } = renderApp('/today')
     const header = await screen.findByRole('banner')
     fireEvent.click(within(header).getByRole('button', { name: 'Menu' }))
     await screen.findByRole('dialog')
@@ -153,7 +153,7 @@ test('on a phone the menu of an account without a business has sign out and no n
   setViewport({ width: 390, height: 844 })
   try {
     fakeApi({ 'GET /api/me': [200, { ...account, businesses: [] }] })
-    renderApp('/')
+    renderApp('/today')
     const header = await screen.findByRole('banner')
     fireEvent.click(await within(header).findByRole('button', { name: 'Menu' }))
     const menu = await screen.findByRole('dialog')

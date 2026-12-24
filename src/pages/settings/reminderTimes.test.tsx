@@ -91,7 +91,7 @@ test('a master does not get to the settings, so not to the times either', async 
   })
   const { router } = renderApp('/settings')
 
-  await waitFor(() => expect(router.state.location.pathname).toBe('/'))
+  await waitFor(() => expect(router.state.location.pathname).toBe('/today'))
   expect(
     screen.queryByRole('heading', { name: 'Reminders to clients' }),
   ).toBeNull()

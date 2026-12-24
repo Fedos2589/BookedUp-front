@@ -37,9 +37,9 @@ Phase A is what Paddle needs, rendered on the client, no Caddy change. Phase B i
 
 **Phase A** (in order; each task is one session):
 
-- [ ] **A1. «Today» moves to `/today`.** `src/app/router.tsx`, redirects after sign-in / sign-up / invite, nav,
+- [x] **A1. «Today» moves to `/today`.** `src/app/router.tsx`, redirects after sign-in / sign-up / invite, nav,
       PWA `start_url`. Check: `npm test`, `npm run test:e2e`, `npm run test:pwa`.
-- [ ] **A2. Landing at `/` and `/ru`: description and features.** `src/pages/landing/`, strings per language, lazy
+- [x] **A2. Landing at `/` and `/ru`: description and features.** `src/pages/landing/`, strings per language, lazy
       route, «Create an account» / «Open the cabinet», footer. Check: page tests for guest and signed-in;
       `check:chunks` fails if the landing chunk loads cabinet code.
 - [ ] **A3. (BookedUp-back) public price ids.** `GET` of the public Paddle config (`paddle-config.controller.ts`)

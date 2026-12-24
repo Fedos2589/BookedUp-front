@@ -98,7 +98,7 @@ const asMaster = {
 const open = () => {
   vi.useFakeTimers({ toFake: ['Date'] })
   vi.setSystemTime(new Date('2026-11-17T12:00:00Z'))
-  return renderApp('/')
+  return renderApp('/today')
 }
 
 test("the owner sees the booking-link card and today's bookings with their time, client and master", async () => {

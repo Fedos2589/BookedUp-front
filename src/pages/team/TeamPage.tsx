@@ -31,7 +31,8 @@ export function TeamPage() {
 
   // The navigation has no link here for this role; an address typed by hand
   // lands on the dashboard, without asking the back for what it would refuse.
-  if (!roleCan(business.role, 'viewTeam')) return <Navigate to="/" replace />
+  if (!roleCan(business.role, 'viewTeam'))
+    return <Navigate to="/today" replace />
 
   return (
     <main className={styles.page}>

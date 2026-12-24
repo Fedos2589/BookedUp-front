@@ -70,7 +70,7 @@ test('/book/judo-kids renders without page errors', async ({ page }) => {
 test('a guest opening the cabinet lands on sign in', async ({ page }) => {
   await page.route('**/api/me', (route) => route.fulfill({ status: 401 }))
 
-  await page.goto('/')
+  await page.goto('/today')
 
   await expect(page).toHaveURL(/\/sign-in$/)
   await expect(page.getByRole('heading', { name: 'Sign in' })).toBeVisible()
@@ -114,7 +114,7 @@ test('the cabinet renders for a signed-in owner without page errors', async ({
     route.fulfill({ status: 200, contentType: 'application/json', body: '[]' }),
   )
 
-  await page.goto('/', { waitUntil: 'networkidle' })
+  await page.goto('/today', { waitUntil: 'networkidle' })
 
   expect(errors).toEqual([])
   const heading = page.getByRole('heading', { name: /^Today, / })
@@ -127,7 +127,7 @@ test('the cabinet’s error screen, when the session check fails', async ({
 }) => {
   await page.route('**/api/me', (route) => route.fulfill({ status: 502 }))
 
-  await page.goto('/')
+  await page.goto('/today')
 
   const heading = page.getByRole('heading', {
     name: "Couldn't load your account",
@@ -205,7 +205,7 @@ test('the «no business» screen keeps sign out in the burger', async ({
   await page.route('**/api/locale', (route) => route.fulfill({ status: 204 }))
   await page.setViewportSize({ width: 390, height: 844 })
 
-  await page.goto('/', { waitUntil: 'networkidle' })
+  await page.goto('/today', { waitUntil: 'networkidle' })
 
   const heading = page.getByRole('heading', {
     name: 'You’re not in a business',

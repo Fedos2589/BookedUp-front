@@ -9,6 +9,6 @@ export function useOpenCabinet() {
   const queryClient = useQueryClient()
   return async () => {
     await queryClient.invalidateQueries({ queryKey: meQueryKey() })
-    await navigate({ to: '/' })
+    await navigate({ to: '/today' })
   }
 }
