@@ -686,5 +686,8 @@
     "englishOnly": "These documents are in English, and the English text applies",
     "back": "Back",
     "notFound": "No such document"
+  },
+  "billing": {
+    "payUnavailable": "Payment isn’t available right now"
   }
 }

@@ -30,11 +30,13 @@ import type {
 import type {
   StaffControllerCreate201,
   StaffControllerCreate400,
+  StaffControllerCreate402,
   StaffControllerCreate409,
   StaffControllerCreateBody,
   StaffControllerList200Item,
   StaffControllerUpdate200,
   StaffControllerUpdate400,
+  StaffControllerUpdate402,
   StaffControllerUpdateBody
 } from '../generated.schemas';
 
@@ -245,7 +247,7 @@ return apiFetch<StaffControllerCreate201>(getStaffControllerCreateUrl(businessId
 
 export const getStaffControllerCreateMutationKey = () => ['staffControllerCreate'] as const;
 
-export const getStaffControllerCreateMutationOptions = <TError = ErrorType<StaffControllerCreate400 | void | StaffControllerCreate409>,
+export const getStaffControllerCreateMutationOptions = <TError = ErrorType<StaffControllerCreate400 | void | StaffControllerCreate402 | StaffControllerCreate409>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof staffControllerCreate>>, TError,StaffControllerCreateMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
 ): UseMutationOptions<Awaited<ReturnType<typeof staffControllerCreate>>, TError,StaffControllerCreateMutationVariables, TContext> => {
 
@@ -274,10 +276,10 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
     export type StaffControllerCreateMutationResult = NonNullable<Awaited<ReturnType<typeof staffControllerCreate>>>
     export type StaffControllerCreateMutationBody = StaffControllerCreateBody
-    export type StaffControllerCreateMutationError = ErrorType<StaffControllerCreate400 | void | StaffControllerCreate409>
+    export type StaffControllerCreateMutationError = ErrorType<StaffControllerCreate400 | void | StaffControllerCreate402 | StaffControllerCreate409>
     export type StaffControllerCreateMutationVariables = {businessId: string;data: StaffControllerCreateBody}
 
-    export const useStaffControllerCreate = <TError = ErrorType<StaffControllerCreate400 | void | StaffControllerCreate409>,
+    export const useStaffControllerCreate = <TError = ErrorType<StaffControllerCreate400 | void | StaffControllerCreate402 | StaffControllerCreate409>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof staffControllerCreate>>, TError,StaffControllerCreateMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof staffControllerCreate>>,
@@ -329,7 +331,7 @@ return apiFetch<StaffControllerUpdate200>(getStaffControllerUpdateUrl(businessId
 
 export const getStaffControllerUpdateMutationKey = () => ['staffControllerUpdate'] as const;
 
-export const getStaffControllerUpdateMutationOptions = <TError = ErrorType<StaffControllerUpdate400 | void>,
+export const getStaffControllerUpdateMutationOptions = <TError = ErrorType<StaffControllerUpdate400 | void | StaffControllerUpdate402>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof staffControllerUpdate>>, TError,StaffControllerUpdateMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
 ): UseMutationOptions<Awaited<ReturnType<typeof staffControllerUpdate>>, TError,StaffControllerUpdateMutationVariables, TContext> => {
 
@@ -358,10 +360,10 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
     export type StaffControllerUpdateMutationResult = NonNullable<Awaited<ReturnType<typeof staffControllerUpdate>>>
     export type StaffControllerUpdateMutationBody = StaffControllerUpdateBody
-    export type StaffControllerUpdateMutationError = ErrorType<StaffControllerUpdate400 | void>
+    export type StaffControllerUpdateMutationError = ErrorType<StaffControllerUpdate400 | void | StaffControllerUpdate402>
     export type StaffControllerUpdateMutationVariables = {businessId: string;staffId: string;data: StaffControllerUpdateBody}
 
-    export const useStaffControllerUpdate = <TError = ErrorType<StaffControllerUpdate400 | void>,
+    export const useStaffControllerUpdate = <TError = ErrorType<StaffControllerUpdate400 | void | StaffControllerUpdate402>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof staffControllerUpdate>>, TError,StaffControllerUpdateMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof staffControllerUpdate>>,

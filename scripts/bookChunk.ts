@@ -61,14 +61,16 @@ export function bookChunkFiles(chunks: Chunks): string[] {
 }
 
 // Page modules outside the allowed ones that the booking page loads (the
-// cabinet's code on a client's phone), and the Markdown renderer of the legal
-// pages.
+// cabinet's code on a client's phone), the Markdown renderer of the legal pages
+// and Paddle (a payment script a client never needs).
 export function foreignPages(chunks: Chunks): string[] {
   return loadedFiles(chunks)
     .flatMap((file) => chunks[file].modules)
     .filter(
       (id) =>
         id.includes('/marked/') ||
+        id.includes('@paddle/') ||
+        id.startsWith('src/billing/') ||
         (id.startsWith('src/pages/') &&
           !ALLOWED_PAGES.some((allowed) => allowed.test(id))),
     )

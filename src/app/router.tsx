@@ -242,6 +242,16 @@ const legalRoute = createRoute({
   ),
 })
 
+// Paddle's default payment link: a bare page, no sign-in (the customer comes from an email).
+const payRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/pay',
+  component: lazyRouteComponent(
+    () => import('@/pages/billing/PayPage'),
+    'PayPage',
+  ),
+})
+
 export const routeTree = rootRoute.addChildren([
   cabinetRoute.addChildren([
     todayRoute,
@@ -262,6 +272,7 @@ export const routeTree = rootRoute.addChildren([
   manageRoute,
   myBookingRoute,
   legalRoute,
+  payRoute,
 ])
 
 export function createAppRouter(

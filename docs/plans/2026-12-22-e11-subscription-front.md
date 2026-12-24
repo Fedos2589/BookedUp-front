@@ -64,7 +64,7 @@ settings: { displayMode: 'overlay', variant: 'one-page', successUrl: <origin>/bi
 
 ## Tasks
 
-### - [ ] F1: Paddle.js and `/pay`
+### - [x] F1: Paddle.js and `/pay`
 
 **Files:** `package.json` (`@paddle/paddle-js`), new `src/billing/paddle.ts`, `src/billing/paddle.test.ts`, new
 route in `src/app/router.tsx`, new `src/pages/billing/PayPage.tsx`; `src/api/` regenerated. Skills `front-api`,
