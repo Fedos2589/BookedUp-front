@@ -17,3 +17,6 @@ export type LegalSlug = (typeof LEGAL_DOCUMENTS)[number]['slug']
 
 export const legalDocument = (slug: string) =>
   LEGAL_DOCUMENTS.find((document) => document.slug === slug)
+
+// What a sign-up form sends as `termsVersion`: the Terms' version the form showed.
+export const TERMS_VERSION = LEGAL_DOCUMENTS[0].version
