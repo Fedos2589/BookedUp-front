@@ -56,6 +56,7 @@ beforeEach(() => {
   initializePaddle.mockReset()
   resetPaddle()
   initializePaddle.mockResolvedValue({
+    Initialized: true,
     PricePreview: async ({ items }: { items: { priceId: string }[] }) => ({
       data: {
         details: {
@@ -113,7 +114,7 @@ test('a downgrade asks first, warns about the masters, and waits for the new pla
   expect(
     within(dialog).getByText(`${priceOf('pri_STARTER_MONTH')} per month`),
   ).toBeTruthy()
-  expect(within(dialog).getByText(/pay the difference/)).toBeTruthy()
+  expect(within(dialog).getByText(/unused days/)).toBeTruthy()
   expect(
     within(dialog).getByText(
       'You have 3 masters, the plan allows 1. The existing ones stay, but you can’t add new ones.',
@@ -343,4 +344,31 @@ test('with no subscription there is nothing to manage', async () => {
 
   expect(await screen.findByText('Free trial')).toBeTruthy()
   expect(screen.queryByRole('button', { name: 'Manage payment' })).toBeNull()
+})
+
+test('a switch with no clear answer reads the plan again and says to check before repeating', async () => {
+  const api = fakeApi({
+    'GET /api/me': [200, account],
+    [route]: [200, onPro()],
+    [planRoute]: [502, {}],
+  })
+  renderApp('/billing')
+
+  fireEvent.click(
+    within(await cardOf('Advanced')).getByRole('button', { name: 'Switch' }),
+  )
+  fireEvent.click(
+    within(await screen.findByRole('alertdialog')).getByRole('button', {
+      name: 'Switch',
+    }),
+  )
+
+  expect(
+    await screen.findByText(/Check the plan in a minute before trying again/),
+  ).toBeTruthy()
+  await waitFor(() =>
+    expect(api.calls.filter((c) => c.route === route).length).toBeGreaterThan(
+      1,
+    ),
+  )
 })

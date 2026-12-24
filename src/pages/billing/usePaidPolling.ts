@@ -6,8 +6,9 @@ const GIVE_UP_MS = 60_000
 
 // After Paddle's checkout returns with ?paid=1 the plan turns on when the
 // webhook arrives, which may lag: ask for the billing state every 3 s until it
-// is `active`, for at most a minute. `?paid` leaves the address once it is
-// answered, so a reload does not start it again.
+// is `active`, for at most a minute. `?paid` stays in the address until the
+// plan is there: a reload (the late text may be followed by one) still knows
+// that a payment went through and must not offer a second one.
 export function usePaidPolling({
   paid,
   active,
@@ -18,10 +19,8 @@ export function usePaidPolling({
   refetch: (options: { cancelRefetch: boolean }) => unknown
 }): 'idle' | 'waiting' | 'late' {
   const navigate = useNavigate({ from: '/billing' })
-  // Whether this visit came back from the checkout: the address forgets it.
-  const [cameBack] = useState(paid)
   const [gaveUp, setGaveUp] = useState(false)
-  const phase = !cameBack || active ? 'idle' : gaveUp ? 'late' : 'waiting'
+  const phase = !paid || active ? 'idle' : gaveUp ? 'late' : 'waiting'
 
   useEffect(() => {
     if (phase !== 'waiting') return
@@ -35,9 +34,8 @@ export function usePaidPolling({
   }, [phase, refetch])
 
   useEffect(() => {
-    if (paid && phase !== 'waiting')
-      void navigate({ search: {}, replace: true })
-  }, [paid, phase, navigate])
+    if (paid && active) void navigate({ search: {}, replace: true })
+  }, [paid, active, navigate])
 
   return phase
 }

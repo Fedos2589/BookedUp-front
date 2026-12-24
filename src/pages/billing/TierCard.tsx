@@ -18,6 +18,7 @@ export function TierCard({
   priceLoading,
   staffLimit,
   onSubscribe,
+  subscribeDisabled,
   subscribing,
   current,
   onSwitch,
@@ -28,6 +29,8 @@ export function TierCard({
   priceLoading: boolean
   staffLimit: number | null
   onSubscribe?: () => void
+  // Another plan's checkout is on its way; this one's own button is `loading`.
+  subscribeDisabled?: boolean
   subscribing: boolean
   current?: boolean
   onSwitch?: (opener: HTMLElement) => void
@@ -86,6 +89,7 @@ export function TierCard({
           colorScheme="blue"
           fullWidth
           loading={subscribing}
+          disabled={subscribeDisabled && !subscribing}
           onClick={onSubscribe}
         >
           {t('billing.subscribe')}

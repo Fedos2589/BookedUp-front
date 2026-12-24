@@ -37,7 +37,7 @@ test('without Paddle on the server the page says payment is unavailable', async 
 })
 
 test('with the config the page starts Paddle with it', async () => {
-  initializePaddle.mockResolvedValue({ Checkout: {} })
+  initializePaddle.mockResolvedValue({ Initialized: true, Checkout: {} })
   fakeApi({
     'GET /api/me': [401, {}],
     'GET /api/public/paddle': [
@@ -82,7 +82,7 @@ test('a link without a transaction says so and starts nothing', async () => {
 
 test('a closed payment window offers to open it again, and a paid one says thanks', async () => {
   const open = vi.fn()
-  initializePaddle.mockResolvedValue({ Checkout: { open } })
+  initializePaddle.mockResolvedValue({ Initialized: true, Checkout: { open } })
   configured()
   renderApp('/pay?_ptxn=txn_1')
   await waitFor(() => expect(initializePaddle).toHaveBeenCalled())
@@ -106,4 +106,20 @@ test('a closed payment window offers to open it again, and a paid one says thank
       name: 'Payment received. Thank you!',
     }),
   ).toBeTruthy()
+})
+
+test('a checkout error is said, with a way to open the payment again', async () => {
+  const open = vi.fn()
+  initializePaddle.mockResolvedValue({ Initialized: true, Checkout: { open } })
+  configured()
+  renderApp('/pay?_ptxn=txn_1')
+  await waitFor(() => expect(initializePaddle).toHaveBeenCalled())
+
+  emit('checkout.error')
+  expect(
+    await screen.findByRole('heading', { name: 'The payment can’t be opened' }),
+  ).toBeTruthy()
+
+  fireEvent.click(screen.getByRole('button', { name: 'Open the payment' }))
+  expect(open).toHaveBeenCalledWith({ transactionId: 'txn_1' })
 })

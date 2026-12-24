@@ -40,9 +40,10 @@ export function PlanTiers({
 }) {
   const { t } = useTranslation()
   const business = useCurrentBusiness()
-  const [interval, setInterval] = useState<Interval>(
-    billing.subscription?.interval ?? 'MONTH',
-  )
+  // The visitor's own pick; until there is one, the subscription's period
+  // (which may arrive after the first render, when the webhook is late).
+  const [chosen, setChosen] = useState<Interval>()
+  const interval = chosen ?? billing.subscription?.interval ?? 'MONTH'
   const [target, setTarget] = useState<SwitchTarget>()
   const opener = useRef<HTMLElement | null>(null)
   const prices = usePricePreview(billing)
@@ -52,6 +53,12 @@ export function PlanTiers({
   const wait = useSwitchWait(subscription ?? undefined, refetch)
   // The back refuses a switch while a cancel is scheduled or the payment is
   // not in order: that is fixed in Paddle's portal, so the button is not offered.
+  // A refusal for «already subscribed» (409) and an unclear answer to a switch
+  // both mean the plan may differ from what the page shows: read it again.
+  const settle = (error: unknown) => {
+    if (error instanceof PaddleLoadError) return
+    void refetch({ cancelRefetch: false })
+  }
   const canSwitch =
     subscription?.status === 'ACTIVE' &&
     !subscription.cancelAt &&
@@ -66,7 +73,7 @@ export function PlanTiers({
         className={styles.period}
         aria-label={t('billing.period')}
         value={interval}
-        onChange={setInterval}
+        onChange={setChosen}
         data={[
           { value: 'MONTH', label: t('billing.month') },
           { value: 'YEAR', label: t('billing.year') },
@@ -96,8 +103,14 @@ export function PlanTiers({
               onSubscribe={
                 subscription || awaitingPayment
                   ? undefined
-                  : () => checkout.mutate({ plan: tier.plan, interval })
+                  : () =>
+                      checkout.mutate(
+                        { plan: tier.plan, interval },
+                        { onError: (error) => settle(error) },
+                      )
               }
+              // One checkout at a time: a second would open a second window.
+              subscribeDisabled={checkout.isPending}
               current={current}
               onSwitch={
                 canSwitch && !current
@@ -133,7 +146,12 @@ export function PlanTiers({
       ) : (
         checkout.isError && (
           <Typography variant="t4" color="red-300" role="alert">
-            {t('billing.checkoutFailed')}
+            {t(
+              checkout.error instanceof ApiError &&
+                checkout.error.status === 409
+                ? 'billing.alreadySubscribed'
+                : 'billing.checkoutFailed',
+            )}
           </Typography>
         )
       )}
@@ -173,6 +191,10 @@ export function PlanTiers({
               data: { plan: target.tier.plan, interval: target.interval },
             },
             {
+              onError: (error) => {
+                if (!(error instanceof ApiError && error.status === 409))
+                  settle(error)
+              },
               onSuccess: () => {
                 setTarget(undefined)
                 wait.start({

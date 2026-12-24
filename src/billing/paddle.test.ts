@@ -18,7 +18,7 @@ beforeEach(() => {
 })
 
 test('two calls with one token load Paddle once', async () => {
-  const paddle = { Checkout: {} }
+  const paddle = { Initialized: true, Checkout: {} }
   initializePaddle.mockResolvedValue(paddle)
 
   const [first, second] = await Promise.all([
@@ -47,7 +47,7 @@ test('after a failed load the next call tries again', async () => {
   initializePaddle.mockRejectedValueOnce(new Error('offline'))
   await expect(getPaddle(config)).rejects.toThrow('offline')
 
-  const paddle = { Checkout: {} }
+  const paddle = { Initialized: true, Checkout: {} }
   initializePaddle.mockResolvedValueOnce(paddle)
   expect(await getPaddle(config)).toBe(paddle)
   expect(initializePaddle).toHaveBeenCalledTimes(2)
@@ -57,9 +57,14 @@ test('Paddle that does not start counts as a failed load', async () => {
   initializePaddle.mockResolvedValueOnce(undefined)
   await expect(getPaddle(config)).rejects.toThrow(/Paddle/)
 
-  initializePaddle.mockResolvedValueOnce({ Checkout: {} })
+  initializePaddle.mockResolvedValueOnce({ Initialized: true, Checkout: {} })
   await getPaddle(config)
   expect(initializePaddle).toHaveBeenCalledTimes(2)
+})
+
+test('Paddle that returns not initialised (a wrong token) is a failed load', async () => {
+  initializePaddle.mockResolvedValueOnce({ Initialized: false, Checkout: {} })
+  await expect(getPaddle(config)).rejects.toBeInstanceOf(PaddleLoadError)
 })
 
 test('a load that fails is a PaddleLoadError with the reason', async () => {
@@ -70,7 +75,7 @@ test('a load that fails is a PaddleLoadError with the reason', async () => {
 })
 
 test('Paddle’s events reach whoever listens, until they stop', async () => {
-  initializePaddle.mockResolvedValue({ Checkout: {} })
+  initializePaddle.mockResolvedValue({ Initialized: true, Checkout: {} })
   await getPaddle(config)
   const { eventCallback } = initializePaddle.mock.calls[0][0]
   const seen: (string | undefined)[] = []

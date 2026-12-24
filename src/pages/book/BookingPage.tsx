@@ -30,6 +30,7 @@ import { MyBookings } from './MyBookings'
 import { NoMasters } from './NoMasters'
 import { NoSuchPage } from './NoSuchPage'
 import { OnlineBookingOff } from './OnlineBookingOff'
+import { ReturningClient } from './ReturningClient'
 import { type PickerSlot, pickedSlot } from './slotsForPicker'
 import { TimeStep } from './TimeStep'
 import { useBookingData } from './useBookingData'
@@ -86,7 +87,11 @@ export function BookingPage() {
         {/* Without a subscription the client can still sign in: their bookings
             are theirs to see, cancel and move. */}
         {business.data.clientSignIn && (
-          <MyBookings slug={businessSlug} timeZone={business.data.timeZone} />
+          <ReturningClient
+            slug={businessSlug}
+            timeZone={business.data.timeZone}
+            contacts={business.data}
+          />
         )}
         <OnlineBookingOff contacts={business.data} />
       </BookScreen>

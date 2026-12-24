@@ -51,6 +51,7 @@ beforeEach(() => {
   resetPaddle()
   open.mockReset()
   initializePaddle.mockResolvedValue({
+    Initialized: true,
     PricePreview: async ({ items }: { items: { priceId: string }[] }) => ({
       data: {
         details: {
@@ -195,7 +196,7 @@ test('back from the checkout, the page waits for the plan and then drops ?paid',
   expect(screen.getByText('Plan Pro')).toBeTruthy()
 })
 
-test('a minute without the plan says it is still processing, and drops ?paid', async () => {
+test('a minute without the plan says it is still processing, and keeps ?paid', async () => {
   vi.useFakeTimers({
     shouldAdvanceTime: true,
     toFake: ['setTimeout', 'clearTimeout', 'setInterval', 'clearInterval'],
@@ -208,10 +209,89 @@ test('a minute without the plan says it is still processing, and drops ?paid', a
 
   expect(
     await screen.findByText(
-      'The payment is still being processed — check back later.',
+      'The payment is still being processed. No need to pay again: the plan turns on as soon as it arrives.',
     ),
   ).toBeTruthy()
-  await waitFor(() => expect(router.state.location.search).toEqual({}))
+  // A reload must not offer «Subscribe» again before the plan is there.
+  expect(router.state.location.search).toEqual({ paid: true })
+  expect(screen.queryByRole('button', { name: 'Subscribe' })).toBeNull()
+})
+
+test('the plan that arrives after the return opens on its own period, marked', async () => {
+  vi.useFakeTimers({
+    shouldAdvanceTime: true,
+    toFake: ['setTimeout', 'clearTimeout', 'setInterval', 'clearInterval'],
+  })
+  let state = 'trial'
+  fakeApi({
+    'GET /api/me': [200, account],
+    [route]: () => [
+      200,
+      {
+        ...buyer,
+        state,
+        subscription: state === 'active' ? { ...live, interval: 'YEAR' } : null,
+      },
+    ],
+  })
+  renderApp('/billing?paid=1')
+  await screen.findByText(PAID)
+
+  state = 'active'
+  await vi.advanceTimersByTimeAsync(3100)
+
+  expect(
+    await screen.findByRole('tab', { name: 'Yearly', selected: true }),
+  ).toBeTruthy()
+  expect(screen.getByText('Your plan')).toBeTruthy()
+})
+
+test('while one checkout is being made, the other plans cannot start one', async () => {
+  let finish: () => void = () => {}
+  const api = fakeApi({
+    'GET /api/me': [200, account],
+    [route]: [200, buyer],
+    [`POST /api/businesses/${business}/billing/checkout`]: () =>
+      new Promise((resolve) => {
+        finish = () => resolve([201, { transactionId: 'txn_1' }])
+      }),
+  })
+  renderApp('/billing')
+
+  const buttons = await screen.findAllByRole('button', { name: 'Subscribe' })
+  fireEvent.click(buttons[0])
+  await waitFor(() =>
+    expect(api.calls.some((c) => c.route.startsWith('POST'))).toBe(true),
+  )
+  fireEvent.click(screen.getAllByRole('button', { name: 'Subscribe' })[1])
+
+  // Time for a second request to leave, were it started.
+  await new Promise((resolve) => setTimeout(resolve, 50))
+  expect(api.calls.filter((c) => c.route.startsWith('POST'))).toHaveLength(1)
+  finish()
+  await waitFor(() => expect(open).toHaveBeenCalledTimes(1))
+})
+
+test('a checkout refused because the plan exists says so and reads the plan again', async () => {
+  const api = fakeApi({
+    'GET /api/me': [200, account],
+    [route]: [200, buyer],
+    [`POST /api/businesses/${business}/billing/checkout`]: [409, {}],
+  })
+  renderApp('/billing')
+
+  fireEvent.click(
+    (await screen.findAllByRole('button', { name: 'Subscribe' }))[0],
+  )
+
+  expect(
+    await screen.findByText('The subscription is already active.'),
+  ).toBeTruthy()
+  await waitFor(() =>
+    expect(api.calls.filter((c) => c.route === route).length).toBeGreaterThan(
+      1,
+    ),
+  )
 })
 
 test('while the plan is awaited after the payment, nothing can be bought again', async () => {

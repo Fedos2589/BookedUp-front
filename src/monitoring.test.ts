@@ -24,6 +24,11 @@ test.each([
     `/api/public/bookings/${TOKEN}/cancel`,
     '/api/public/bookings/:token/cancel',
   ],
+  // A Paddle payment link opens that unpaid transaction for whoever holds it.
+  [
+    'https://app.test/pay?_ptxn=txn_01hxyz',
+    'https://app.test/pay?_ptxn=:token',
+  ],
   ['/team', '/team'],
   // Review of #70: a reset link's token sets a new password for whoever holds it.
   [

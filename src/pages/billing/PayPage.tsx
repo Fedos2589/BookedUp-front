@@ -15,11 +15,11 @@ const route = getRouteApi('/pay')
 // Paddle's default payment link: emails send customers here with ?_ptxn=…, and
 // Paddle.js, once initialised, opens that transaction's checkout by itself. So
 // the page starts Paddle, waits behind its overlay, and says what became of it:
-// paid, or closed (with a way to open it again).
+// paid, closed or failed (the last two with a way to open it again).
 export function PayPage() {
   const { t } = useTranslation()
   const { _ptxn: transaction } = route.useSearch()
-  const [outcome, setOutcome] = useState<'completed' | 'closed'>()
+  const [outcome, setOutcome] = useState<'completed' | 'closed' | 'error'>()
   const config = useQuery({
     ...getPaddleConfigControllerGetQueryOptions(),
     retry: false,
@@ -39,6 +39,7 @@ export function PayPage() {
     () =>
       onPaddleEvent(({ name }) => {
         if (name === 'checkout.completed') setOutcome('completed')
+        else if (name === 'checkout.error') setOutcome('error')
         else if (name === 'checkout.closed')
           setOutcome((now) => now ?? 'closed')
       }),
@@ -51,9 +52,13 @@ export function PayPage() {
     return <AuthLayout title={t('billing.payUnavailable')}>{null}</AuthLayout>
   if (outcome === 'completed')
     return <AuthLayout title={t('billing.payDone')}>{null}</AuthLayout>
-  if (outcome === 'closed' && paddle.data)
+  if (outcome && paddle.data)
     return (
-      <AuthLayout title={t('billing.payClosed')}>
+      <AuthLayout
+        title={t(
+          outcome === 'error' ? 'billing.payError' : 'billing.payClosed',
+        )}
+      >
         <Button
           variant="solid"
           colorScheme="blue"

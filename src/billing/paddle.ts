@@ -43,7 +43,10 @@ export function getPaddle(config: PaddleConfig): Promise<Paddle> {
     eventCallback: (event) => listeners.forEach((listener) => listener(event)),
   }).then(
     (paddle) => {
-      if (!paddle) throw new PaddleLoadError(new Error('Paddle did not start'))
+      // The package swallows a failed Initialize (a wrong token) and returns an
+      // object that is not initialised.
+      if (!paddle?.Initialized)
+        throw new PaddleLoadError(new Error('Paddle did not start'))
       return paddle
     },
     (error: unknown) => {

@@ -133,6 +133,26 @@ test('a business without a subscription still lists the client’s own bookings'
   expect(link.getAttribute('href')).toBe('/book/judo/my/b1')
 })
 
+test('a business without a subscription lets a client without a session confirm their phone', async () => {
+  fakeApi({
+    [BUSINESS]: [200, { ...business, bookingOpen: false }],
+    [SESSION]: [200, { phone: null }],
+    'POST /api/public/client-login': [
+      201,
+      { url: 'https://t.me/bot?start=abc' },
+    ],
+    'GET /api/public/client-login': [200, { status: 'pending' }],
+  })
+  renderApp('/book/judo')
+
+  expect(await screen.findByText("Online booking isn't available")).toBeTruthy()
+  expect(
+    (await screen.findByRole('link', { name: 'Open Telegram' })).getAttribute(
+      'href',
+    ),
+  ).toBe('https://t.me/bot?start=abc')
+})
+
 test('a booking refused because the subscription ended while the client was filling in shows the off screen', async () => {
   let open = true
   fakeApi({
