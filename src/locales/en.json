@@ -733,6 +733,14 @@
     "saving": "−{{percent}}%",
     "recommended": "Recommended",
     "perMonthEquivalent": "{{price}} per month",
+    "cancel": {
+      "button": "Cancel subscription",
+      "title": "Cancel the subscription?",
+      "text": "The subscription will end on {{date}}. Everything works until then.",
+      "textNoDate": "The subscription will end with the paid period. Everything works until then.",
+      "email": "The cancellation is made on the payment page: sign in with the email you paid with.",
+      "confirm": "Continue"
+    },
     "included": "Included in every plan",
     "mastersUnlimited": "Any number of masters",
     "checkoutFailed": "Couldn’t open the payment. Try again.",

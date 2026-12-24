@@ -9,6 +9,7 @@ import { useCurrentBusiness } from '@/business/currentBusiness'
 import { roleCan } from '@/business/roles'
 import styles from './Billing.module.scss'
 import { StateCard } from './StateCard'
+import { CancelSubscription } from './CancelSubscription'
 import { PlanTiers } from './PlanTiers'
 import { usePaidPolling } from './usePaidPolling'
 
@@ -54,6 +55,11 @@ export function BillingPage() {
               paddle={billing.data.paddle}
               awaitingPayment={phase !== 'idle'}
               refetch={billing.refetch}
+            />
+          )}
+          {billing.data.subscription && !billing.data.subscription.cancelAt && (
+            <CancelSubscription
+              periodEndsAt={billing.data.subscription.currentPeriodEndsAt}
             />
           )}
         </>

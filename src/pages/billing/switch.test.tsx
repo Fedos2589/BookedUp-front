@@ -389,6 +389,66 @@ test('when the browser blocks the new tab, the portal opens in this one', async 
   )
 })
 
+test('«Cancel subscription» sits below the plans, asks, then opens the portal in a new tab', async () => {
+  const tab = { location: { href: '' }, opener: window, close: vi.fn() }
+  vi.stubGlobal(
+    'open',
+    vi.fn(() => tab),
+  )
+  fakeApi({
+    'GET /api/me': [200, account],
+    [route]: [200, onPro()],
+    [portalRoute]: [201, { url: 'https://portal.example/login' }],
+  })
+  renderApp('/billing')
+
+  const cancel = await screen.findByRole('button', {
+    name: 'Cancel subscription',
+  })
+  const plansTitle = screen.getByRole('heading', { name: 'Plans' })
+  expect(
+    plansTitle.compareDocumentPosition(cancel) &
+      Node.DOCUMENT_POSITION_FOLLOWING,
+  ).toBeTruthy()
+
+  fireEvent.click(cancel)
+  const dialog = await screen.findByRole('alertdialog')
+  expect(within(dialog).getByText(/February 12, 2027/)).toBeTruthy()
+  expect(tab.location.href).toBe('')
+  fireEvent.click(within(dialog).getByRole('button', { name: 'Continue' }))
+
+  await waitFor(() =>
+    expect(tab.location.href).toBe('https://portal.example/login'),
+  )
+  await waitFor(() => expect(screen.queryByRole('alertdialog')).toBeNull())
+})
+
+test('no «Cancel subscription» once it is cancelled, or without a subscription', async () => {
+  fakeApi({
+    'GET /api/me': [200, account],
+    [route]: [
+      200,
+      onPro({ subscription: subscription('PRO', '2027-03-12T10:00:00.000Z') }),
+    ],
+  })
+  renderApp('/billing')
+  await screen.findByText(/Subscription ends on/)
+  expect(
+    screen.queryByRole('button', { name: 'Cancel subscription' }),
+  ).toBeNull()
+  cleanup()
+
+  fakeApi({
+    'GET /api/me': [200, account],
+    [route]: [200, onPro({ state: 'trial', subscription: null })],
+  })
+  renderApp('/billing')
+  await screen.findByText('Free trial')
+  expect(
+    screen.queryByRole('button', { name: 'Cancel subscription' }),
+  ).toBeNull()
+})
+
 test('a subscription that is cancelled says when it ends', async () => {
   fakeApi({
     'GET /api/me': [200, account],
