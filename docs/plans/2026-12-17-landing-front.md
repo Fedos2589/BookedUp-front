@@ -2,10 +2,10 @@
 
 > **Status:** draft, updated 2026-12-21. **Not ready for execution:** the questions in «Still open» must be
 > answered first. After that the plan is split into small tasks (one Sonnet session each, with a check per task).
->
-> Скоп прогона: A1, A2, A4, A5
-> Ветка эпика: epic/landing
->
+
+Скоп прогона: A1, A2, A4, A5
+Ветка эпика: epic/landing
+
 > **Companion:** `~/Downloads/BookedUp — SEO-бриф для лендинга.md` (2026-12-21, written with another agent):
 > target queries, URL structure, competitor pages, the ka/th epic. This plan takes its phase 1 (landing in
 > en + ru); the rest are separate plans.
