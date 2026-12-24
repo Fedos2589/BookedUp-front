@@ -318,9 +318,12 @@ test('a switch the back refuses says so and stays open', async () => {
   expect(screen.getByRole('alertdialog')).toBeTruthy()
 })
 
-test('«Manage payment» goes to the portal the back returns', async () => {
+test('«Manage payment» opens the portal the back returns in a new tab, bookedup stays', async () => {
   const assign = vi.fn()
   vi.stubGlobal('location', { ...window.location, assign })
+  const tab = { location: { href: '' }, opener: window, close: vi.fn() }
+  const open = vi.fn(() => tab)
+  vi.stubGlobal('open', open)
   fakeApi({
     'GET /api/me': [200, account],
     [route]: [200, onPro()],
@@ -334,6 +337,52 @@ test('«Manage payment» goes to the portal the back returns', async () => {
   fireEvent.click(
     within(summary).getByRole('button', { name: 'Manage payment' }),
   )
+
+  // The tab is opened by the click itself (a later one would be blocked).
+  expect(open).toHaveBeenCalledWith('', '_blank')
+  await waitFor(() =>
+    expect(tab.location.href).toBe('https://portal.example/login'),
+  )
+  expect(tab.opener).toBeNull()
+  expect(assign).not.toHaveBeenCalled()
+})
+
+test('a refused portal closes the empty tab and says so', async () => {
+  const tab = { location: { href: '' }, opener: window, close: vi.fn() }
+  vi.stubGlobal(
+    'open',
+    vi.fn(() => tab),
+  )
+  fakeApi({
+    'GET /api/me': [200, account],
+    [route]: [200, onPro()],
+    [portalRoute]: [500, { message: 'no' }],
+  })
+  renderApp('/billing')
+
+  fireEvent.click(await screen.findByRole('button', { name: 'Manage payment' }))
+
+  expect(
+    await screen.findByText('Couldn’t open the payment settings. Try again.'),
+  ).toBeTruthy()
+  expect(tab.close).toHaveBeenCalled()
+})
+
+test('when the browser blocks the new tab, the portal opens in this one', async () => {
+  const assign = vi.fn()
+  vi.stubGlobal('location', { ...window.location, assign })
+  vi.stubGlobal(
+    'open',
+    vi.fn(() => null),
+  )
+  fakeApi({
+    'GET /api/me': [200, account],
+    [route]: [200, onPro()],
+    [portalRoute]: [201, { url: 'https://portal.example/login' }],
+  })
+  renderApp('/billing')
+
+  fireEvent.click(await screen.findByRole('button', { name: 'Manage payment' }))
 
   await waitFor(() =>
     expect(assign).toHaveBeenCalledWith('https://portal.example/login'),
