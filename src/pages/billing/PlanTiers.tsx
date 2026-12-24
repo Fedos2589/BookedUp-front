@@ -53,7 +53,7 @@ export function PlanTiers({
   // The visitor's own pick; until there is one, the subscription's period
   // (which may arrive after the first render, when the webhook is late).
   const [chosen, setChosen] = useState<Interval>()
-  const interval = chosen ?? billing.subscription?.interval ?? 'MONTH'
+  const interval = chosen ?? billing.subscription?.interval ?? 'YEAR'
   const [target, setTarget] = useState<SwitchTarget>()
   const opener = useRef<HTMLElement | null>(null)
   const prices = usePricePreview(billing)

@@ -15,11 +15,12 @@ export const SHARED_FEATURES: readonly ParseKeys[] = [
   'billing.features.reminders',
 ]
 
+// The dearest first: the owner sees it before the cheaper ones.
 export const TIERS: readonly Tier[] = [
   {
-    plan: 'STARTER',
-    nameKey: 'billing.plans.STARTER',
-    descriptionKey: 'billing.tiers.STARTER',
+    plan: 'ADVANCED',
+    nameKey: 'billing.plans.ADVANCED',
+    descriptionKey: 'billing.tiers.ADVANCED',
   },
   {
     plan: 'PRO',
@@ -27,8 +28,8 @@ export const TIERS: readonly Tier[] = [
     descriptionKey: 'billing.tiers.PRO',
   },
   {
-    plan: 'ADVANCED',
-    nameKey: 'billing.plans.ADVANCED',
-    descriptionKey: 'billing.tiers.ADVANCED',
+    plan: 'STARTER',
+    nameKey: 'billing.plans.STARTER',
+    descriptionKey: 'billing.tiers.STARTER',
   },
 ]

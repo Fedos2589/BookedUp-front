@@ -80,16 +80,21 @@ test('each plan shows its own price for the chosen period', async () => {
   fakeApi({ 'GET /api/me': [200, account], [route]: [200, buyer] })
   renderApp('/billing')
 
-  const month = ['STARTER', 'PRO', 'ADVANCED'].map((p) =>
-    priceOf(`pri_${p}_MONTH`),
+  // The year is what opens: the dearer offer is the first thing seen.
+  const year = ['STARTER', 'PRO', 'ADVANCED'].map((p) =>
+    priceOf(`pri_${p}_YEAR`),
   )
-  expect(new Set(month).size).toBe(3)
-  for (const price of month) expect(await screen.findByText(price)).toBeTruthy()
+  expect(new Set(year).size).toBe(3)
+  for (const price of year) expect(await screen.findByText(price)).toBeTruthy()
 
-  fireEvent.click(screen.getByRole('tab', { name: 'Yearly' }))
+  fireEvent.click(screen.getByRole('tab', { name: 'Monthly' }))
   for (const p of ['STARTER', 'PRO', 'ADVANCED'])
-    expect(await screen.findByText(priceOf(`pri_${p}_YEAR`))).toBeTruthy()
-  expect(screen.queryByText(month[0])).toBeNull()
+    expect(await screen.findByText(priceOf(`pri_${p}_MONTH`))).toBeTruthy()
+  expect(screen.queryByText(year[0])).toBeNull()
+  // The dearest plan comes first.
+  expect(
+    screen.getAllByRole('heading', { level: 3 }).map((h) => h.textContent),
+  ).toEqual(['Advanced', 'Pro', 'Starter'])
   // The masters come from the back's plans.
   expect(screen.getByText('1 master')).toBeTruthy()
   expect(screen.getByText('Up to 5 masters')).toBeTruthy()
@@ -100,7 +105,7 @@ test('the yearly tab says how much a year saves', async () => {
   fakeApi({ 'GET /api/me': [200, account], [route]: [200, buyer] })
   renderApp('/billing')
 
-  await screen.findByText(priceOf('pri_PRO_MONTH'))
+  await screen.findByText(priceOf('pri_PRO_YEAR'))
   expect(screen.getByText('−17%')).toBeTruthy()
 })
 
@@ -133,7 +138,7 @@ test('what every plan includes is said once, above the plans', async () => {
   fakeApi({ 'GET /api/me': [200, account], [route]: [200, buyer] })
   renderApp('/billing')
 
-  await screen.findByText(priceOf('pri_PRO_MONTH'))
+  await screen.findByText(priceOf('pri_PRO_YEAR'))
   expect(screen.getAllByText('Online booking page')).toHaveLength(1)
   expect(screen.getByText('Included in every plan')).toBeTruthy()
 })
@@ -345,7 +350,7 @@ test('while the plan is awaited after the payment, nothing can be bought again',
   renderApp('/billing?paid=1')
 
   await screen.findByText(PAID)
-  await screen.findByText(priceOf('pri_PRO_MONTH'))
+  await screen.findByText(priceOf('pri_PRO_YEAR'))
   expect(screen.queryByRole('button', { name: 'Subscribe' })).toBeNull()
 })
 
