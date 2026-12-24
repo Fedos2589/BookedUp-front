@@ -5,5 +5,9 @@ export type BillingSearch = { paid?: true }
 export const billingSearchOf = (
   search: Record<string, unknown>,
 ): BillingSearch => ({
-  paid: search.paid === 1 || search.paid === '1' ? true : undefined,
+  // The router reads `1` as a number and writes `true` back to the address.
+  paid:
+    search.paid === true || search.paid === 1 || search.paid === '1'
+      ? true
+      : undefined,
 })

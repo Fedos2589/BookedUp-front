@@ -718,6 +718,29 @@
         "title": "Subscription ended",
         "text": "New bookings are off until you subscribe."
       }
+    },
+    "plansTitle": "Plans",
+    "period": "Billing period",
+    "month": "Monthly",
+    "year": "Yearly",
+    "perMonth": "per month",
+    "perYear": "per year",
+    "subscribe": "Subscribe",
+    "masters_one": "{{count}} master",
+    "masters_other": "Up to {{count}} masters",
+    "mastersUnlimited": "Any number of masters",
+    "checkoutFailed": "Couldn’t open the payment. Try again.",
+    "paidWaiting": "Payment received. The plan turns on in a minute.",
+    "paidLate": "The payment is still being processed — check back later.",
+    "tiers": {
+      "STARTER": "For one specialist",
+      "PRO": "For a small team",
+      "ADVANCED": "For a growing business"
+    },
+    "features": {
+      "booking": "Online booking page",
+      "clients": "Calendar and client list",
+      "reminders": "Reminders to clients"
     }
   }
 }

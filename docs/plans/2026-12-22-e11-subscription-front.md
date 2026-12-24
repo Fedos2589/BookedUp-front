@@ -97,7 +97,7 @@ imported statically in `router.tsx`, the page itself via `lazyRouteComponent`), 
 **Check:** `npm run typecheck && npm run lint && npm test -- billing cabinetLinks && npm run build && npm run check:chunks`.
 Commit `feat(billing): billing page and its state card`.
 
-### - [ ] F2b: tiers, toggle, checkout
+### - [x] F2b: tiers, toggle, checkout
 
 **Files:** `src/pages/billing/BillingPage.tsx`, new `tiers.ts`, `TierCard.tsx`, `usePricePreview.ts`,
 `usePaidPolling.ts`, `billing.test.tsx`, locale files. Skills `front-design`, `front-api`.

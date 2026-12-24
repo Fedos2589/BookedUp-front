@@ -1,4 +1,4 @@
-import { Navigate } from '@tanstack/react-router'
+import { Navigate, getRouteApi } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
 import { Button } from 'ted-ui/Button'
 import { Spinner } from 'ted-ui/Spinner/Spinner'
@@ -9,15 +9,25 @@ import { useCurrentBusiness } from '@/business/currentBusiness'
 import { roleCan } from '@/business/roles'
 import styles from './Billing.module.scss'
 import { StateCard } from './StateCard'
+import { PlanTiers } from './PlanTiers'
+import { usePaidPolling } from './usePaidPolling'
+
+const route = getRouteApi('/cabinet/billing')
 
 // The owner's page for the subscription: where the business stands, then the
-// plans (billing.test.tsx; tiers come with the checkout).
+// plans and the checkout. A business that pays nothing sees only the first.
 export function BillingPage() {
   const { t } = useTranslation()
   const business = useCurrentBusiness()
+  const { paid } = route.useSearch()
   const allowed = roleCan(business.role, 'manageBilling')
   const billing = useBillingControllerDescribe(business.id, {
     query: { enabled: allowed },
+  })
+  const phase = usePaidPolling({
+    paid: !!paid,
+    active: billing.data?.state === 'active',
+    refetch: billing.refetch,
   })
 
   // The navigation has no link here for this role; an address typed by hand
@@ -29,8 +39,18 @@ export function BillingPage() {
       <Typography variant="h3" component="h1">
         {t('billing.title')}
       </Typography>
+      {phase !== 'idle' && (
+        <Typography variant="t2" role="status">
+          {t(phase === 'late' ? 'billing.paidLate' : 'billing.paidWaiting')}
+        </Typography>
+      )}
       {billing.data ? (
-        <StateCard billing={billing.data} />
+        <>
+          <StateCard billing={billing.data} />
+          {billing.data.paddle && billing.data.state !== 'exempt' && (
+            <PlanTiers billing={billing.data} paddle={billing.data.paddle} />
+          )}
+        </>
       ) : billing.isError ? (
         <div className={styles.failed}>
           <Typography variant="t4" color="red-300" role="alert">

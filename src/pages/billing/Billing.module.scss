@@ -19,3 +19,53 @@
   align-items: flex-start;
   gap: var(--spacing-8);
 }
+
+.tiers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--spacing-16);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tier {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-12);
+  padding: var(--spacing-16);
+  border: 1px solid var(--color-grey-400);
+  border-radius: var(--radius-md);
+}
+
+.price {
+  display: flex;
+  align-items: baseline;
+  gap: var(--spacing-4);
+  min-height: 32px;
+}
+
+.features {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.period {
+  align-self: flex-start;
+}
+
+.priceSkeleton {
+  width: 96px;
+  height: 24px;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-16);
+}

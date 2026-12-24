@@ -1,0 +1,208 @@
+// @vitest-environment happy-dom
+import { cleanup, fireEvent, screen, waitFor } from '@testing-library/react'
+import { afterEach, beforeEach, expect, test, vi } from 'vitest'
+
+const initializePaddle = vi.hoisted(() => vi.fn())
+vi.mock('@paddle/paddle-js', () => ({ initializePaddle }))
+
+import { resetPaddle } from '@/billing/paddle'
+import { account, billing, fakeApi } from '@/test/fakeApi'
+import { renderApp } from '@/test/renderApp'
+
+const business = account.businesses[0].id
+const route = `GET /api/businesses/${business}/billing`
+const paddleOn = { environment: 'sandbox', clientToken: 'test_abc' }
+const plans = [
+  ['STARTER', 'MONTH', 1],
+  ['PRO', 'MONTH', 5],
+  ['ADVANCED', 'MONTH', null],
+  ['STARTER', 'YEAR', 1],
+  ['PRO', 'YEAR', 5],
+  ['ADVANCED', 'YEAR', null],
+].map(([plan, interval, staffLimit]) => ({
+  plan,
+  interval,
+  staffLimit,
+  priceId: `pri_${plan}_${interval}`,
+}))
+// A business that can buy: Paddle on, a trial running.
+const buyer = { ...billing, state: 'trial', paddle: paddleOn, plans }
+const live = {
+  plan: 'PRO',
+  interval: 'MONTH',
+  status: 'ACTIVE',
+  currentPeriodEndsAt: '2027-02-12T10:00:00.000Z',
+  cancelAt: null,
+}
+// Every tier has a price of its own, never one for all.
+const priceOf = (priceId: string) => `$${priceId.length}.${priceId.slice(4, 6)}`
+const PAID = 'Payment received. The plan turns on in a minute.'
+const open = vi.fn()
+
+beforeEach(() => {
+  initializePaddle.mockReset()
+  resetPaddle()
+  open.mockReset()
+  initializePaddle.mockResolvedValue({
+    PricePreview: async ({ items }: { items: { priceId: string }[] }) => ({
+      data: {
+        details: {
+          lineItems: items.map(({ priceId }) => ({
+            price: { id: priceId },
+            formattedTotals: { total: priceOf(priceId) },
+          })),
+        },
+      },
+    }),
+    Checkout: { open },
+  })
+})
+
+afterEach(() => {
+  cleanup()
+  vi.useRealTimers()
+  vi.unstubAllGlobals()
+})
+
+test('each plan shows its own price for the chosen period', async () => {
+  fakeApi({ 'GET /api/me': [200, account], [route]: [200, buyer] })
+  renderApp('/billing')
+
+  const month = ['STARTER', 'PRO', 'ADVANCED'].map((p) =>
+    priceOf(`pri_${p}_MONTH`),
+  )
+  expect(new Set(month).size).toBe(3)
+  for (const price of month) expect(await screen.findByText(price)).toBeTruthy()
+
+  fireEvent.click(screen.getByRole('tab', { name: 'Yearly' }))
+  for (const p of ['STARTER', 'PRO', 'ADVANCED'])
+    expect(await screen.findByText(priceOf(`pri_${p}_YEAR`))).toBeTruthy()
+  expect(screen.queryByText(month[0])).toBeNull()
+  // The masters come from the back's plans.
+  expect(screen.getByText('1 master')).toBeTruthy()
+  expect(screen.getByText('Up to 5 masters')).toBeTruthy()
+  expect(screen.getByText('Any number of masters')).toBeTruthy()
+})
+
+test('Subscribe on Pro, yearly, creates that checkout and opens it', async () => {
+  const api = fakeApi({
+    'GET /api/me': [200, account],
+    [route]: [200, buyer],
+    [`POST /api/businesses/${business}/billing/checkout`]: [
+      201,
+      { transactionId: 'txn_42' },
+    ],
+  })
+  renderApp('/billing')
+
+  fireEvent.click(await screen.findByRole('tab', { name: 'Yearly' }))
+  const buttons = await screen.findAllByRole('button', { name: 'Subscribe' })
+  fireEvent.click(buttons[1])
+
+  await waitFor(() =>
+    expect(open).toHaveBeenCalledWith({
+      transactionId: 'txn_42',
+      settings: {
+        displayMode: 'overlay',
+        variant: 'one-page',
+        successUrl: `${window.location.origin}/billing?paid=1`,
+      },
+    }),
+  )
+  expect(api.calls.find((call) => call.route.startsWith('POST'))?.body).toEqual(
+    { plan: 'PRO', interval: 'YEAR' },
+  )
+})
+
+test('a checkout the back refuses says so', async () => {
+  fakeApi({
+    'GET /api/me': [200, account],
+    [route]: [200, buyer],
+    [`POST /api/businesses/${business}/billing/checkout`]: [500, {}],
+  })
+  renderApp('/billing')
+
+  fireEvent.click(
+    (await screen.findAllByRole('button', { name: 'Subscribe' }))[0],
+  )
+
+  expect(
+    await screen.findByText('Couldn’t open the payment. Try again.'),
+  ).toBeTruthy()
+  expect(open).not.toHaveBeenCalled()
+})
+
+test('without Paddle, or for a free business, there are no plans', async () => {
+  fakeApi({
+    'GET /api/me': [200, account],
+    [route]: [200, { ...buyer, paddle: null }],
+  })
+  renderApp('/billing')
+  expect(await screen.findByText('Free trial')).toBeTruthy()
+  expect(screen.queryByRole('tab', { name: 'Yearly' })).toBeNull()
+  cleanup()
+
+  fakeApi({
+    'GET /api/me': [200, account],
+    [route]: [200, { ...buyer, state: 'exempt' }],
+  })
+  renderApp('/billing')
+  expect(await screen.findByText('Free forever')).toBeTruthy()
+  expect(screen.queryByRole('button', { name: 'Subscribe' })).toBeNull()
+})
+
+test('with a live subscription the plans have no Subscribe button', async () => {
+  fakeApi({
+    'GET /api/me': [200, account],
+    [route]: [200, { ...buyer, state: 'active', subscription: live }],
+  })
+  renderApp('/billing')
+
+  expect(await screen.findByText('Plan Pro')).toBeTruthy()
+  expect(await screen.findByText(priceOf('pri_PRO_MONTH'))).toBeTruthy()
+  expect(screen.queryByRole('button', { name: 'Subscribe' })).toBeNull()
+})
+
+test('back from the checkout, the page waits for the plan and then drops ?paid', async () => {
+  vi.useFakeTimers({
+    shouldAdvanceTime: true,
+    toFake: ['setTimeout', 'clearTimeout', 'setInterval', 'clearInterval'],
+  })
+  let state = 'trial'
+  fakeApi({
+    'GET /api/me': [200, account],
+    [route]: () => [
+      200,
+      { ...buyer, state, subscription: state === 'active' ? live : null },
+    ],
+  })
+  const { router } = renderApp('/billing?paid=1')
+
+  expect(await screen.findByText(PAID)).toBeTruthy()
+  expect(router.state.location.search).toEqual({ paid: true })
+
+  state = 'active'
+  await vi.advanceTimersByTimeAsync(3100)
+  await waitFor(() => expect(screen.queryByText(PAID)).toBeNull())
+  await waitFor(() => expect(router.state.location.search).toEqual({}))
+  expect(screen.getByText('Plan Pro')).toBeTruthy()
+})
+
+test('a minute without the plan says it is still processing, and drops ?paid', async () => {
+  vi.useFakeTimers({
+    shouldAdvanceTime: true,
+    toFake: ['setTimeout', 'clearTimeout', 'setInterval', 'clearInterval'],
+  })
+  fakeApi({ 'GET /api/me': [200, account], [route]: [200, buyer] })
+  const { router } = renderApp('/billing?paid=1')
+  await screen.findByText(PAID)
+
+  await vi.advanceTimersByTimeAsync(60_100)
+
+  expect(
+    await screen.findByText(
+      'The payment is still being processed — check back later.',
+    ),
+  ).toBeTruthy()
+  await waitFor(() => expect(router.state.location.search).toEqual({}))
+})
