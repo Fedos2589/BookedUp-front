@@ -16,6 +16,7 @@ import { clientsSearchOf } from '@/pages/clients/clientsSearch'
 import { emailOf } from '@/pages/auth/emailSearch'
 import { resetTokenOf } from '@/pages/auth/resetToken'
 import { invitationTokenOf } from '@/pages/invite/invitationToken'
+import i18n from '@/i18n'
 import { PagePending } from '@/pages/PagePending'
 import { RootLayout } from './RootLayout'
 
@@ -250,6 +251,7 @@ const myBookingRoute = createRoute({
 const landingRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/',
+  beforeLoad: () => void i18n.changeLanguage('en'),
   component: lazyRouteComponent(
     () => import('@/pages/landing/LandingPage'),
     'LandingPage',
@@ -259,6 +261,7 @@ const landingRoute = createRoute({
 const landingRuRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/ru',
+  beforeLoad: () => void i18n.changeLanguage('ru'),
   component: lazyRouteComponent(
     () => import('@/pages/landing/LandingPage'),
     'LandingPage',

@@ -23,6 +23,30 @@ for (const path of ['/sign-in', '/sign-up']) {
   })
 }
 
+// The landing: open to guests, one language per address, no sideways scroll.
+for (const [path, lang] of [
+  ['/', 'en'],
+  ['/ru', 'ru'],
+] as const) {
+  test(`${path} renders in ${lang} without page errors or sideways scroll`, async ({
+    page,
+  }) => {
+    const errors: string[] = []
+    page.on('pageerror', (error) => errors.push(error.message))
+    await page.route('**/api/me', (route) => route.fulfill({ status: 401 }))
+    await page.setViewportSize({ width: 390, height: 844 })
+
+    await page.goto(path, { waitUntil: 'networkidle' })
+
+    expect(errors).toEqual([])
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+    await expect(page.locator('html')).toHaveAttribute('lang', lang)
+    expect(await page.evaluate('document.documentElement.scrollWidth')).toBe(
+      390,
+    )
+  })
+}
+
 // The booking page asks the public API for the business and its free times.
 test('/book/judo-kids renders without page errors', async ({ page }) => {
   const errors: string[] = []

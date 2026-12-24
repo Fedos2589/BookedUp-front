@@ -12,6 +12,8 @@ import { Button } from 'ted-ui/Button'
 import { Typography } from 'ted-ui/Typography'
 
 import { useMeControllerMe } from '@/api/account/account'
+import { sessionCheckOptions } from '@/auth/session'
+import { landingLanguage } from '@/language'
 import { LegalFooter } from '@/legal/LegalFooter'
 import { PricingSection } from './PricingSection'
 import { ScreenshotsSection } from './ScreenshotsSection'
@@ -19,11 +21,19 @@ import styles from './LandingPage.module.scss'
 
 export function LandingPage() {
   const pathname = useLocation({ select: (l) => l.pathname })
-  const lang = pathname.startsWith('/ru') ? 'ru' : 'en'
-  const { t } = useTranslation(undefined, { lng: lang })
-  const { data: account, isPending, isFetched } = useMeControllerMe()
-  // Show the CTA only once /me resolves so a signed-in owner doesn't see
-  // "Create a free account" flash before "Open the cabinet" appears.
+  // The address is the language (the route sets i18n to it).
+  const lang = landingLanguage(pathname) ?? 'en'
+  const { t } = useTranslation()
+  // No retries: a failing /me is a guest view at once, not after seconds of
+  // a spinner on the main button.
+  const {
+    data: account,
+    isPending,
+    isFetched,
+  } = useMeControllerMe({ query: { ...sessionCheckOptions(), retry: false } })
+  // Show the CTAs only once /me resolves so a signed-in owner doesn't see
+  // "Create a free account" flash before "Open the cabinet" appears. One state
+  // for the whole page: the pricing buttons get the same.
   const resolved = isFetched || !isPending
   const signedIn = resolved && !!account
 
@@ -149,7 +159,7 @@ export function LandingPage() {
 
         <ScreenshotsSection lang={lang} />
 
-        <PricingSection lang={lang} signedIn={signedIn} />
+        <PricingSection signedIn={resolved ? signedIn : undefined} />
 
         <div className={styles.closingCta}>{cta}</div>
       </main>
