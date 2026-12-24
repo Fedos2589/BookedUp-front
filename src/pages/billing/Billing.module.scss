@@ -1,3 +1,5 @@
+@use 'ted-ui/styles/breakpoints' as *;
+
 .page {
   display: flex;
   flex-direction: column;
@@ -21,8 +23,8 @@
 }
 
 .tiers {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  display: flex;
+  flex-direction: column;
   gap: var(--spacing-16);
   margin: 0;
   padding: 0;
@@ -31,11 +33,34 @@
 
 .tier {
   display: flex;
-  flex-direction: column;
-  gap: var(--spacing-12);
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-16);
   padding: var(--spacing-16);
   border: 1px solid var(--color-grey-400);
   border-radius: var(--radius-md);
+
+  @include mobile {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+.tierInfo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+}
+
+.tierAction {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--spacing-8);
+
+  @include mobile {
+    align-items: stretch;
+  }
 }
 
 .price {
@@ -45,11 +70,16 @@
   min-height: 32px;
 }
 
-.features {
+.included {
   display: flex;
   flex-direction: column;
   gap: var(--spacing-4);
-  flex: 1;
+}
+
+.includedList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-4) var(--spacing-16);
   margin: 0;
   padding: 0;
   list-style: none;

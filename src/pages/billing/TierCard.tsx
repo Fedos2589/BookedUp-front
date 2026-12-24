@@ -42,71 +42,70 @@ export function TierCard({
   const { t } = useTranslation()
   return (
     <li className={styles.tier}>
-      <Typography variant="h4" component="h3">
-        {t(tier.nameKey)}
-      </Typography>
-      <Typography variant="t3" color="grey-500">
-        {t(tier.descriptionKey)}
-      </Typography>
-      <div className={styles.price}>
-        {price ? (
-          <>
-            <Typography variant="h3" component="span">
-              {price}
-            </Typography>
-            <Typography variant="t3" color="grey-500">
-              {t(interval === 'YEAR' ? 'billing.perYear' : 'billing.perMonth')}
-            </Typography>
-          </>
-        ) : priceLoading ? (
-          <Skeleton variant="text" className={styles.priceSkeleton} />
-        ) : null}
-      </div>
-      <ul className={styles.features}>
-        <li>
-          <Typography variant="t2">
-            {staffLimit === null
-              ? t('billing.mastersUnlimited')
-              : t('billing.masters', { count: staffLimit })}
-          </Typography>
-        </li>
-        {tier.featureKeys.map((key) => (
-          <li key={key}>
-            <Typography variant="t2">{t(key)}</Typography>
-          </li>
-        ))}
-      </ul>
-      {current && <Tag label={t('billing.yourPlan')} colorScheme="blue" />}
-      {onSwitch && (
-        <Button
-          variant="ghost"
-          colorScheme="blue"
-          fullWidth
-          onClick={(event) => onSwitch(event.currentTarget)}
-        >
-          {t('billing.switch.button')}
-        </Button>
-      )}
-      {onSubscribe && staffLimit !== null && (staffCount ?? 0) > staffLimit && (
-        <Typography variant="t3" color="red-300" component="p">
-          {t('billing.switch.downgrade', {
-            count: staffCount,
-            limit: staffLimit,
-          })}
+      <div className={styles.tierInfo}>
+        <Typography variant="h4" component="h3">
+          {t(tier.nameKey)}
         </Typography>
-      )}
-      {onSubscribe && (
-        <Button
-          variant="solid"
-          colorScheme="blue"
-          fullWidth
-          loading={subscribing}
-          disabled={subscribeDisabled && !subscribing}
-          onClick={onSubscribe}
-        >
-          {t('billing.subscribe')}
-        </Button>
-      )}
+        <Typography variant="t3" color="grey-500">
+          {t(tier.descriptionKey)}
+        </Typography>
+        <Typography variant="h4" component="p">
+          {staffLimit === null
+            ? t('billing.mastersUnlimited')
+            : t('billing.masters', { count: staffLimit })}
+        </Typography>
+      </div>
+      <div className={styles.tierAction}>
+        <div className={styles.price}>
+          {price ? (
+            <>
+              <Typography variant="h3" component="span">
+                {price}
+              </Typography>
+              <Typography variant="t3" color="grey-500">
+                {t(
+                  interval === 'YEAR' ? 'billing.perYear' : 'billing.perMonth',
+                )}
+              </Typography>
+            </>
+          ) : priceLoading ? (
+            <Skeleton variant="text" className={styles.priceSkeleton} />
+          ) : null}
+        </div>
+        {current && <Tag label={t('billing.yourPlan')} colorScheme="blue" />}
+        {onSwitch && (
+          <Button
+            variant="ghost"
+            colorScheme="blue"
+            fullWidth
+            onClick={(event) => onSwitch(event.currentTarget)}
+          >
+            {t('billing.switch.button')}
+          </Button>
+        )}
+        {onSubscribe &&
+          staffLimit !== null &&
+          (staffCount ?? 0) > staffLimit && (
+            <Typography variant="t3" color="red-300" component="p">
+              {t('billing.switch.downgrade', {
+                count: staffCount,
+                limit: staffLimit,
+              })}
+            </Typography>
+          )}
+        {onSubscribe && (
+          <Button
+            variant="solid"
+            colorScheme="blue"
+            fullWidth
+            loading={subscribing}
+            disabled={subscribeDisabled && !subscribing}
+            onClick={onSubscribe}
+          >
+            {t('billing.subscribe')}
+          </Button>
+        )}
+      </div>
     </li>
   )
 }

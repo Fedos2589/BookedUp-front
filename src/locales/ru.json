@@ -746,6 +746,7 @@
     "masters_few": "До {{count}} мастеров",
     "masters_many": "До {{count}} мастеров",
     "masters_other": "До {{count}} мастера",
+    "included": "Входит во все тарифы",
     "mastersUnlimited": "Любое число мастеров",
     "checkoutFailed": "Не удалось открыть оплату. Попробуйте ещё раз.",
     "alreadySubscribed": "Подписка уже оформлена.",

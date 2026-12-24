@@ -15,7 +15,7 @@ import { useCurrentBusiness } from '@/business/currentBusiness'
 import styles from './Billing.module.scss'
 import { SwitchDialog, type SwitchTarget } from './SwitchDialog'
 import { TierCard } from './TierCard'
-import { TIERS } from './tiers'
+import { SHARED_FEATURES, TIERS } from './tiers'
 import { useCheckout } from './useCheckout'
 import { usePricePreview } from './usePricePreview'
 import { useSwitchWait } from './useSwitchWait'
@@ -79,6 +79,18 @@ export function PlanTiers({
           { value: 'YEAR', label: t('billing.year') },
         ]}
       />
+      <div className={styles.included}>
+        <Typography variant="t3" color="grey-500">
+          {t('billing.included')}
+        </Typography>
+        <ul className={styles.includedList}>
+          {SHARED_FEATURES.map((key) => (
+            <li key={key}>
+              <Typography variant="t2">{t(key)}</Typography>
+            </li>
+          ))}
+        </ul>
+      </div>
       <ul className={styles.tiers}>
         {TIERS.map((tier) => {
           const plan = billing.plans.find(

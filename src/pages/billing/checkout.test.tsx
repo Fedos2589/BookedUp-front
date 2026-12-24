@@ -93,6 +93,15 @@ test('each plan shows its own price for the chosen period', async () => {
   expect(screen.getByText('Any number of masters')).toBeTruthy()
 })
 
+test('what every plan includes is said once, above the plans', async () => {
+  fakeApi({ 'GET /api/me': [200, account], [route]: [200, buyer] })
+  renderApp('/billing')
+
+  await screen.findByText(priceOf('pri_PRO_MONTH'))
+  expect(screen.getAllByText('Online booking page')).toHaveLength(1)
+  expect(screen.getByText('Included in every plan')).toBeTruthy()
+})
+
 test('Subscribe on Pro, yearly, creates that checkout and opens it', async () => {
   const api = fakeApi({
     'GET /api/me': [200, account],
