@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { Button } from 'ted-ui/Button'
 import { Skeleton } from 'ted-ui/Skeleton/Skeleton'
+import { Tag } from 'ted-ui/Tag'
 import { Typography } from 'ted-ui/Typography'
 
 import styles from './Billing.module.scss'
@@ -8,7 +9,8 @@ import type { Tier } from './tiers'
 
 // One plan: its name, who it is for, what it costs this period (Paddle's own
 // text) and what it includes. `onSubscribe` is absent where there is nothing to
-// buy (a live subscription changes plan elsewhere).
+// buy; `current` marks the plan the business is on, `onSwitch` moves to this
+// one (the opener is the dialog's finalFocus).
 export function TierCard({
   tier,
   interval,
@@ -17,6 +19,8 @@ export function TierCard({
   staffLimit,
   onSubscribe,
   subscribing,
+  current,
+  onSwitch,
 }: {
   tier: Tier
   interval: 'MONTH' | 'YEAR'
@@ -25,6 +29,8 @@ export function TierCard({
   staffLimit: number | null
   onSubscribe?: () => void
   subscribing: boolean
+  current?: boolean
+  onSwitch?: (opener: HTMLElement) => void
 }) {
   const { t } = useTranslation()
   return (
@@ -63,6 +69,17 @@ export function TierCard({
           </li>
         ))}
       </ul>
+      {current && <Tag label={t('billing.yourPlan')} colorScheme="blue" />}
+      {onSwitch && (
+        <Button
+          variant="ghost"
+          colorScheme="blue"
+          fullWidth
+          onClick={(event) => onSwitch(event.currentTarget)}
+        >
+          {t('billing.switch.button')}
+        </Button>
+      )}
       {onSubscribe && (
         <Button
           variant="solid"

@@ -119,7 +119,7 @@ With the back running locally (sandbox `PADDLE_*`, webhook tunnel — back's B8)
 overlay opens, payment completes, back to `/billing?paid=1`, state turns `active`. Write down what differs
 from the plan; fix in a new task, not here.
 
-### - [ ] F3: change plan and manage payment
+### - [x] F3: change plan and manage payment
 
 **Files:** `src/pages/billing/BillingPage.tsx`, `TierCard.tsx`, `billing.test.tsx`, locale files.
 

@@ -717,7 +717,8 @@
       "expired": {
         "title": "Subscription ended",
         "text": "New bookings are off until you subscribe."
-      }
+      },
+      "ending": "Subscription ends on {{date}}. Access stays until then."
     },
     "plansTitle": "Plans",
     "period": "Billing period",
@@ -741,6 +742,19 @@
       "booking": "Online booking page",
       "clients": "Calendar and client list",
       "reminders": "Reminders to clients"
+    },
+    "yourPlan": "Your plan",
+    "managePayment": "Manage payment",
+    "portalFailed": "Couldn’t open the payment settings. Try again.",
+    "switch": {
+      "button": "Switch",
+      "title": "Switch to {{plan}}?",
+      "confirm": "Switch",
+      "prorata": "The charge is recalculated right away: you pay the difference for the rest of the period.",
+      "downgrade_one": "You have {{count}} master, the plan allows {{limit}}. The existing one stays, but you can’t add new ones.",
+      "downgrade_other": "You have {{count}} masters, the plan allows {{limit}}. The existing ones stay, but you can’t add new ones.",
+      "failed": "Couldn’t switch the plan. Try again.",
+      "late": "The plan is still changing — check back later."
     }
   }
 }

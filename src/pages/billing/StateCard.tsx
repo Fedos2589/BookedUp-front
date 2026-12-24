@@ -22,10 +22,16 @@ export function StateCard({
         iso.slice(0, 10))
       : ''
   const { state, subscription } = billing
+  // A cancelled subscription works to the end of the paid period.
+  const endsAt = subscription?.cancelAt
   const date =
     state === 'trial'
       ? day(billing.trialEndsAt)
-      : day(subscription?.currentPeriodEndsAt)
+      : day(endsAt ?? subscription?.currentPeriodEndsAt)
+  const text =
+    state === 'active' && endsAt
+      ? t('billing.state.ending', { date })
+      : t(`billing.state.${state}.text`, { date })
 
   return (
     <section className={styles.card} aria-labelledby="billing-state">
@@ -40,7 +46,7 @@ export function StateCard({
           state === 'pastDue' || state === 'expired' ? 'red-300' : 'grey-500'
         }
       >
-        {t(`billing.state.${state}.text`, { date })}
+        {text}
       </Typography>
     </section>
   )
