@@ -17,6 +17,7 @@ export function TierCard({
   price,
   priceLoading,
   staffLimit,
+  staffCount,
   onSubscribe,
   subscribeDisabled,
   subscribing,
@@ -28,6 +29,9 @@ export function TierCard({
   price: string | undefined
   priceLoading: boolean
   staffLimit: number | null
+  // The masters the business has already: more than the plan takes is said
+  // before the payment, not after the refusal.
+  staffCount?: number
   onSubscribe?: () => void
   // Another plan's checkout is on its way; this one's own button is `loading`.
   subscribeDisabled?: boolean
@@ -82,6 +86,14 @@ export function TierCard({
         >
           {t('billing.switch.button')}
         </Button>
+      )}
+      {onSubscribe && staffLimit !== null && (staffCount ?? 0) > staffLimit && (
+        <Typography variant="t3" color="red-300" component="p">
+          {t('billing.switch.downgrade', {
+            count: staffCount,
+            limit: staffLimit,
+          })}
+        </Typography>
       )}
       {onSubscribe && (
         <Button

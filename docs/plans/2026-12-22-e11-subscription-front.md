@@ -113,11 +113,14 @@ Commit `feat(billing): billing page and its state card`.
 **Check:** `npm run typecheck && npm run lint && npm test -- billing`; screenshots 390×844 and 1440.
 Commit `feat(billing): tiers and Paddle checkout`.
 
-### - [ ] F2c: sandbox end-to-end (manual, no code)
+### - [x] F2c: sandbox end-to-end (manual, no code)
 
 With the back running locally (sandbox `PADDLE_*`, webhook tunnel — back's B8): card `4242 4242 4242 4242` —
 overlay opens, payment completes, back to `/billing?paid=1`, state turns `active`. Write down what differs
 from the plan; fix in a new task, not here.
+
+Done 2026-12-24: the sandbox payment went through (see `2026-12-24-billing-redesign-front.md`). Not checked by hand: the
+webhook arriving late, a second payment right after the first, the screens at 390×844 and 1440.
 
 ### - [x] F3: change plan and manage payment
 

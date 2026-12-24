@@ -66,6 +66,7 @@ export const billing = {
   staffLimit: null,
   staffCount: 1,
   subscription: null,
+  everSubscribed: false,
   plans: [],
   paddle: null,
 }

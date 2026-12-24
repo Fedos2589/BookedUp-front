@@ -97,6 +97,7 @@ export function PlanTiers({
               price={price}
               priceLoading={prices.isPending && prices.fetchStatus !== 'idle'}
               staffLimit={plan.staffLimit}
+              staffCount={billing.staffCount}
               subscribing={
                 checkout.isPending && checkout.variables?.plan === tier.plan
               }

@@ -346,6 +346,21 @@ test('with no subscription there is nothing to manage', async () => {
   expect(screen.queryByRole('button', { name: 'Manage payment' })).toBeNull()
 })
 
+test('a subscription that ended still leads to the portal, for the invoices', async () => {
+  fakeApi({
+    'GET /api/me': [200, account],
+    [route]: [
+      200,
+      onPro({ state: 'expired', subscription: null, everSubscribed: true }),
+    ],
+  })
+  renderApp('/billing')
+
+  expect(
+    await screen.findByRole('button', { name: 'Manage payment' }),
+  ).toBeTruthy()
+})
+
 test('a switch with no clear answer reads the plan again and says to check before repeating', async () => {
   const api = fakeApi({
     'GET /api/me': [200, account],

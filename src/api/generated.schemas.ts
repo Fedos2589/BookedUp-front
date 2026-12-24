@@ -869,6 +869,8 @@ export type BillingControllerDescribe200 = {
      * @nullable
      */
   subscription: BillingControllerDescribe200Subscription;
+  /** Anything was ever bought, a PAUSED or CANCELED subscription included: the portal has something to show */
+  everSubscribed: boolean;
   plans: BillingControllerDescribe200PlansItem[];
   /**
      * null = billing is off
