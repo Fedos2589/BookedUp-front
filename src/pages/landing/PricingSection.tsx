@@ -1,5 +1,5 @@
 import type { ParseKeys } from 'i18next'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { Link } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
 import { Button } from 'ted-ui/Button'
@@ -7,8 +7,6 @@ import { TabsRounded } from 'ted-ui/TabsRounded'
 import { Tag } from 'ted-ui/Tag'
 import { Typography } from 'ted-ui/Typography'
 
-import { usePaddleConfigControllerGet } from '@/api/billing/billing'
-import { getPaddle } from '@/billing/paddle'
 import styles from './PricingSection.module.scss'
 
 type Interval = 'MONTH' | 'YEAR'
@@ -51,23 +49,13 @@ const BASE_PRICES: Record<Plan, Record<Interval, string>> = {
 const YEARLY_SAVING = 17
 
 export function PricingSection({
-  lang,
   signedIn,
 }: {
-  lang: 'en' | 'ru'
-  signedIn: boolean
+  // undefined: GET /me has not answered yet.
+  signedIn: boolean | undefined
 }) {
-  const { t } = useTranslation(undefined, { lng: lang })
+  const { t } = useTranslation()
   const [interval, setInterval] = useState<Interval>('YEAR')
-  const { data: paddleConfig } = usePaddleConfigControllerGet({
-    query: { retry: false, staleTime: Infinity },
-  })
-
-  useEffect(() => {
-    if (paddleConfig) {
-      void getPaddle(paddleConfig).catch(() => {})
-    }
-  }, [paddleConfig])
 
   return (
     <section className={styles.section} aria-labelledby="pricing-title">
@@ -135,21 +123,37 @@ export function PricingSection({
                   )}
                 </Typography>
               </div>
-              <Button
-                variant="solid"
-                colorScheme={recommended ? 'blue' : 'outline'}
-                fullWidth
-                nativeButton={false}
-                role="link"
-                render={<Link to={signedIn ? '/today' : '/sign-up'} />}
-              >
-                {t(signedIn ? 'landing.ctaSigned' : 'landing.cta')}
-              </Button>
+              {signedIn === undefined ? (
+                <Button
+                  variant="solid"
+                  colorScheme={recommended ? 'blue' : 'outline'}
+                  fullWidth
+                  loading
+                >
+                  {t('landing.cta')}
+                </Button>
+              ) : (
+                <Button
+                  variant="solid"
+                  colorScheme={recommended ? 'blue' : 'outline'}
+                  fullWidth
+                  nativeButton={false}
+                  role="link"
+                  render={<Link to={signedIn ? '/today' : '/sign-up'} />}
+                >
+                  {t(signedIn ? 'landing.ctaSigned' : 'landing.cta')}
+                </Button>
+              )}
             </li>
           ),
         )}
       </ul>
-      <Typography variant="t3" color="grey-400" className={styles.trial}>
+      <Typography
+        variant="t3"
+        component="p"
+        color="grey-400"
+        className={styles.trial}
+      >
         {t('landing.trialNote')}
       </Typography>
     </section>
