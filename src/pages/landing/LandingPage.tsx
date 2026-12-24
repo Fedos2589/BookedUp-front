@@ -14,6 +14,7 @@ import { Typography } from 'ted-ui/Typography'
 import { useMeControllerMe } from '@/api/account/account'
 import { LegalFooter } from '@/legal/LegalFooter'
 import { PricingSection } from './PricingSection'
+import { ScreenshotsSection } from './ScreenshotsSection'
 import styles from './LandingPage.module.scss'
 
 export function LandingPage() {
@@ -145,6 +146,8 @@ export function LandingPage() {
             </div>
           </div>
         </section>
+
+        <ScreenshotsSection lang={lang} />
 
         <PricingSection lang={lang} signedIn={signedIn} />
 
