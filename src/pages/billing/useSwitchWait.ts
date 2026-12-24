@@ -24,6 +24,10 @@ export function useSwitchWait(
     subscription.interval === wait.target.interval
   const phase = !wait || done ? 'idle' : wait.late ? 'late' : 'waiting'
 
+  // The wait is over once the plan shows: a later change of the subscription
+  // (another tab) must not open it again.
+  if (done) setWait(undefined)
+
   useEffect(() => {
     if (phase !== 'waiting') return
     // A slow answer must not be thrown away by the next ask.

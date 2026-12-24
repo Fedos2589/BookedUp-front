@@ -123,3 +123,18 @@ test('a checkout error is said, with a way to open the payment again', async () 
   fireEvent.click(screen.getByRole('button', { name: 'Open the payment' }))
   expect(open).toHaveBeenCalledWith({ transactionId: 'txn_1' })
 })
+
+test('coming back to the page with Paddle already started offers to open the payment', async () => {
+  const open = vi.fn()
+  initializePaddle.mockResolvedValue({ Initialized: true, Checkout: { open } })
+  configured()
+  renderApp('/pay?_ptxn=txn_1')
+  await waitFor(() => expect(initializePaddle).toHaveBeenCalled())
+  cleanup()
+
+  renderApp('/pay?_ptxn=txn_1')
+  fireEvent.click(
+    await screen.findByRole('button', { name: 'Open the payment' }),
+  )
+  expect(open).toHaveBeenCalledWith({ transactionId: 'txn_1' })
+})

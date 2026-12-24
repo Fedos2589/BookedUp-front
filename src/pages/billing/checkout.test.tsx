@@ -47,6 +47,7 @@ const PAID = 'Payment received. The plan turns on in a minute.'
 const open = vi.fn()
 
 beforeEach(() => {
+  sessionStorage.clear()
   initializePaddle.mockReset()
   resetPaddle()
   open.mockReset()
@@ -375,4 +376,30 @@ test('when Paddle cannot load, no transaction is made and the page says to reloa
   ).toBeTruthy()
   expect(screen.getByRole('button', { name: 'Reload' })).toBeTruthy()
   expect(api.calls.some((call) => call.route.startsWith('POST'))).toBe(false)
+})
+
+test('a click on a link to /billing after paying does not offer a second payment', async () => {
+  fakeApi({
+    'GET /api/me': [200, account],
+    [route]: [200, buyer],
+  })
+  const { router } = renderApp('/billing?paid=1')
+  expect(await screen.findByText(PAID)).toBeTruthy()
+
+  await act(() => router.navigate({ to: '/billing', search: {} }))
+
+  expect(screen.getByText(PAID)).toBeTruthy()
+  expect(screen.queryByRole('button', { name: 'Subscribe' })).toBeNull()
+})
+
+test('a plan with fewer masters than the business has warns before the payment', async () => {
+  fakeApi({
+    'GET /api/me': [200, account],
+    [route]: [200, { ...buyer, staffCount: 3 }],
+  })
+  renderApp('/billing')
+
+  // Starter takes 1 master, Pro 5: only the first card warns.
+  await screen.findAllByRole('button', { name: 'Subscribe' })
+  expect(screen.getAllByText(/3 masters/)).toHaveLength(1)
 })

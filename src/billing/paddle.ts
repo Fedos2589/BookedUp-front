@@ -29,6 +29,10 @@ export function onPaddleEvent(listener: (event: PaddleEvent) => void) {
 // same token would only repeat that.
 const loads = new Map<string, Promise<Paddle>>()
 
+// Paddle.js was already started for this token (an earlier visit to a page).
+export const paddleStarted = (config: PaddleConfig) =>
+  loads.has(config.clientToken)
+
 export function getPaddle(config: PaddleConfig): Promise<Paddle> {
   // Never a default: sandbox money on production (or the reverse) is worse than a broken page.
   if (!config.environment) {

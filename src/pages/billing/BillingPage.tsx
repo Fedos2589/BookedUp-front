@@ -27,6 +27,7 @@ export function BillingPage() {
   })
   const portal = useManagePayment(business.id)
   const phase = usePaidPolling({
+    businessId: business.id,
     paid: !!paid,
     active: billing.data?.state === 'active',
     refetch: billing.refetch,
@@ -49,7 +50,7 @@ export function BillingPage() {
       {billing.data ? (
         <>
           <StateCard billing={billing.data} />
-          {billing.data.subscription && (
+          {(billing.data.subscription || billing.data.everSubscribed) && (
             <div className={styles.failed}>
               <Button
                 variant="ghost"
