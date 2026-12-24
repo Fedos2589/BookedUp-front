@@ -244,6 +244,27 @@ const myBookingRoute = createRoute({
   ),
 })
 
+// The public landing page: product overview, sign-up CTA, pricing (A4), footer.
+// Served at / (English) and /ru (Russian). No auth check: guests and owners
+// both see it, the button adapts to sign-in state via GET /me.
+const landingRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/',
+  component: lazyRouteComponent(
+    () => import('@/pages/landing/LandingPage'),
+    'LandingPage',
+  ),
+})
+
+const landingRuRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/ru',
+  component: lazyRouteComponent(
+    () => import('@/pages/landing/LandingPage'),
+    'LandingPage',
+  ),
+})
+
 // Terms, privacy and the like: open to anyone, signed in or not.
 const legalRoute = createRoute({
   getParentRoute: () => rootRoute,
@@ -280,6 +301,8 @@ export const routeTree = rootRoute.addChildren([
     teamRoute,
     billingRoute,
   ]),
+  landingRoute,
+  landingRuRoute,
   signInRoute,
   forgotPasswordRoute,
   resetPasswordRoute,

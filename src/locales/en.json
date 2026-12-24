@@ -1,4 +1,39 @@
 {
+  "landing": {
+    "heroTitle": "Online booking for your business",
+    "heroText": "Let clients book around the clock. Manage your schedule, masters and clients in one place.",
+    "cta": "Create a free account",
+    "ctaSigned": "Open the cabinet",
+    "trialNote": "14-day free trial — no card required",
+    "haveAccount": "Already have an account?",
+    "features": {
+      "title": "Everything you need to run bookings",
+      "booking": {
+        "title": "Public booking page",
+        "text": "Share a link — clients book themselves, without calling."
+      },
+      "schedule": {
+        "title": "Individual and group sessions",
+        "text": "One-to-one slots and group classes with seat limits."
+      },
+      "notifications": {
+        "title": "Telegram notifications",
+        "text": "Clients receive booking confirmations, reminders and updates in Telegram."
+      },
+      "team": {
+        "title": "Team with roles",
+        "text": "Owners, admins and masters — each with their own access level."
+      },
+      "clients": {
+        "title": "Client base",
+        "text": "All clients in one list with their booking history."
+      },
+      "pwa": {
+        "title": "Works on mobile",
+        "text": "Install the app on your phone and manage the schedule from anywhere."
+      }
+    }
+  },
   "dashboard": {
     "loadFailed": "Couldn't load your account"
   },
