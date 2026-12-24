@@ -1,6 +1,7 @@
 export * from './account/account';
 export * from './appointments/appointments';
 export * from './auth/auth';
+export * from './billing/billing';
 export * from './businesses/businesses';
 export * from './client-session/client-session';
 export * from './clients/clients';

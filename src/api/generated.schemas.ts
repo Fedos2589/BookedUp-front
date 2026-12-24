@@ -41,6 +41,11 @@ export type SignUpControllerSignUpBody = {
      */
   name: string;
   locale?: SignUpControllerSignUpBodyLocale;
+  /**
+     * @minLength 1
+     * @maxLength 20
+     */
+  termsVersion?: string;
   business: SignUpControllerSignUpBodyBusiness;
 };
 
@@ -598,6 +603,35 @@ export type StaffControllerCreate400 = {
   message: string[];
 };
 
+export type StaffControllerCreate402StatusCode = typeof StaffControllerCreate402StatusCode[keyof typeof StaffControllerCreate402StatusCode];
+
+
+export const StaffControllerCreate402StatusCode = {
+  NUMBER_402: 402,
+} as const;
+
+export type StaffControllerCreate402Error = typeof StaffControllerCreate402Error[keyof typeof StaffControllerCreate402Error];
+
+
+export const StaffControllerCreate402Error = {
+  Payment_Required: 'Payment Required',
+} as const;
+
+export type StaffControllerCreate402Code = typeof StaffControllerCreate402Code[keyof typeof StaffControllerCreate402Code];
+
+
+export const StaffControllerCreate402Code = {
+  subscriptionRequired: 'subscriptionRequired',
+  staffLimit: 'staffLimit',
+} as const;
+
+export type StaffControllerCreate402 = {
+  statusCode: StaffControllerCreate402StatusCode;
+  error: StaffControllerCreate402Error;
+  code: StaffControllerCreate402Code;
+  message: string;
+};
+
 export type StaffControllerCreate409StatusCode = typeof StaffControllerCreate409StatusCode[keyof typeof StaffControllerCreate409StatusCode];
 
 
@@ -687,6 +721,379 @@ export type StaffControllerUpdate400 = {
   error: string;
   code: StaffControllerUpdate400Code;
   message: string[];
+};
+
+export type StaffControllerUpdate402StatusCode = typeof StaffControllerUpdate402StatusCode[keyof typeof StaffControllerUpdate402StatusCode];
+
+
+export const StaffControllerUpdate402StatusCode = {
+  NUMBER_402: 402,
+} as const;
+
+export type StaffControllerUpdate402Error = typeof StaffControllerUpdate402Error[keyof typeof StaffControllerUpdate402Error];
+
+
+export const StaffControllerUpdate402Error = {
+  Payment_Required: 'Payment Required',
+} as const;
+
+export type StaffControllerUpdate402Code = typeof StaffControllerUpdate402Code[keyof typeof StaffControllerUpdate402Code];
+
+
+export const StaffControllerUpdate402Code = {
+  subscriptionRequired: 'subscriptionRequired',
+  staffLimit: 'staffLimit',
+} as const;
+
+export type StaffControllerUpdate402 = {
+  statusCode: StaffControllerUpdate402StatusCode;
+  error: StaffControllerUpdate402Error;
+  code: StaffControllerUpdate402Code;
+  message: string;
+};
+
+export type BillingControllerDescribe200State = typeof BillingControllerDescribe200State[keyof typeof BillingControllerDescribe200State];
+
+
+export const BillingControllerDescribe200State = {
+  exempt: 'exempt',
+  trial: 'trial',
+  active: 'active',
+  pastDue: 'pastDue',
+  expired: 'expired',
+} as const;
+
+export type BillingControllerDescribe200SubscriptionPlan = typeof BillingControllerDescribe200SubscriptionPlan[keyof typeof BillingControllerDescribe200SubscriptionPlan];
+
+
+export const BillingControllerDescribe200SubscriptionPlan = {
+  STARTER: 'STARTER',
+  PRO: 'PRO',
+  ADVANCED: 'ADVANCED',
+} as const;
+
+export type BillingControllerDescribe200SubscriptionInterval = typeof BillingControllerDescribe200SubscriptionInterval[keyof typeof BillingControllerDescribe200SubscriptionInterval];
+
+
+export const BillingControllerDescribe200SubscriptionInterval = {
+  MONTH: 'MONTH',
+  YEAR: 'YEAR',
+} as const;
+
+export type BillingControllerDescribe200SubscriptionStatus = typeof BillingControllerDescribe200SubscriptionStatus[keyof typeof BillingControllerDescribe200SubscriptionStatus];
+
+
+export const BillingControllerDescribe200SubscriptionStatus = {
+  ACTIVE: 'ACTIVE',
+  TRIALING: 'TRIALING',
+  PAST_DUE: 'PAST_DUE',
+  PAUSED: 'PAUSED',
+  CANCELED: 'CANCELED',
+} as const;
+
+/**
+ * The live subscription; null without one
+ * @nullable
+ */
+export type BillingControllerDescribe200Subscription = {
+  plan: BillingControllerDescribe200SubscriptionPlan;
+  interval: BillingControllerDescribe200SubscriptionInterval;
+  status: BillingControllerDescribe200SubscriptionStatus;
+  /**
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  currentPeriodEndsAt: string | null;
+  /**
+     * When the scheduled cancel takes effect
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  cancelAt: string | null;
+} | null;
+
+export type BillingControllerDescribe200PlansItemPlan = typeof BillingControllerDescribe200PlansItemPlan[keyof typeof BillingControllerDescribe200PlansItemPlan];
+
+
+export const BillingControllerDescribe200PlansItemPlan = {
+  STARTER: 'STARTER',
+  PRO: 'PRO',
+  ADVANCED: 'ADVANCED',
+} as const;
+
+export type BillingControllerDescribe200PlansItemInterval = typeof BillingControllerDescribe200PlansItemInterval[keyof typeof BillingControllerDescribe200PlansItemInterval];
+
+
+export const BillingControllerDescribe200PlansItemInterval = {
+  MONTH: 'MONTH',
+  YEAR: 'YEAR',
+} as const;
+
+export type BillingControllerDescribe200PlansItem = {
+  plan: BillingControllerDescribe200PlansItemPlan;
+  interval: BillingControllerDescribe200PlansItemInterval;
+  priceId: string;
+  /** @nullable */
+  staffLimit: number | null;
+};
+
+export type BillingControllerDescribe200PaddleEnvironment = typeof BillingControllerDescribe200PaddleEnvironment[keyof typeof BillingControllerDescribe200PaddleEnvironment];
+
+
+export const BillingControllerDescribe200PaddleEnvironment = {
+  sandbox: 'sandbox',
+  production: 'production',
+} as const;
+
+/**
+ * null = billing is off
+ * @nullable
+ */
+export type BillingControllerDescribe200Paddle = {
+  environment: BillingControllerDescribe200PaddleEnvironment;
+  clientToken: string;
+} | null;
+
+export type BillingControllerDescribe200 = {
+  state: BillingControllerDescribe200State;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  trialEndsAt: string;
+  /**
+     * Active masters allowed; null = no limit
+     * @nullable
+     */
+  staffLimit: number | null;
+  staffCount: number;
+  /**
+     * The live subscription; null without one
+     * @nullable
+     */
+  subscription: BillingControllerDescribe200Subscription;
+  /** Anything was ever bought, a PAUSED or CANCELED subscription included: the portal has something to show */
+  everSubscribed: boolean;
+  plans: BillingControllerDescribe200PlansItem[];
+  /**
+     * null = billing is off
+     * @nullable
+     */
+  paddle: BillingControllerDescribe200Paddle;
+};
+
+export type BillingControllerCheckoutBodyPlan = typeof BillingControllerCheckoutBodyPlan[keyof typeof BillingControllerCheckoutBodyPlan];
+
+
+export const BillingControllerCheckoutBodyPlan = {
+  STARTER: 'STARTER',
+  PRO: 'PRO',
+  ADVANCED: 'ADVANCED',
+} as const;
+
+export type BillingControllerCheckoutBodyInterval = typeof BillingControllerCheckoutBodyInterval[keyof typeof BillingControllerCheckoutBodyInterval];
+
+
+export const BillingControllerCheckoutBodyInterval = {
+  MONTH: 'MONTH',
+  YEAR: 'YEAR',
+} as const;
+
+export type BillingControllerCheckoutBody = {
+  plan: BillingControllerCheckoutBodyPlan;
+  interval: BillingControllerCheckoutBodyInterval;
+};
+
+export type BillingControllerCheckout201 = {
+  /** Open with Paddle.Checkout.open({ transactionId }) */
+  transactionId: string;
+};
+
+export type BillingControllerCheckout400StatusCode = typeof BillingControllerCheckout400StatusCode[keyof typeof BillingControllerCheckout400StatusCode];
+
+
+export const BillingControllerCheckout400StatusCode = {
+  NUMBER_400: 400,
+} as const;
+
+export type BillingControllerCheckout400Code = typeof BillingControllerCheckout400Code[keyof typeof BillingControllerCheckout400Code];
+
+
+export const BillingControllerCheckout400Code = {
+  badRequest: 'badRequest',
+} as const;
+
+export type BillingControllerCheckout400 = {
+  statusCode: BillingControllerCheckout400StatusCode;
+  error: string;
+  code: BillingControllerCheckout400Code;
+  message: string[];
+};
+
+export type BillingControllerCheckout409StatusCode = typeof BillingControllerCheckout409StatusCode[keyof typeof BillingControllerCheckout409StatusCode];
+
+
+export const BillingControllerCheckout409StatusCode = {
+  NUMBER_409: 409,
+} as const;
+
+export type BillingControllerCheckout409Error = typeof BillingControllerCheckout409Error[keyof typeof BillingControllerCheckout409Error];
+
+
+export const BillingControllerCheckout409Error = {
+  Conflict: 'Conflict',
+} as const;
+
+export type BillingControllerCheckout409Code = typeof BillingControllerCheckout409Code[keyof typeof BillingControllerCheckout409Code];
+
+
+export const BillingControllerCheckout409Code = {
+  conflict: 'conflict',
+} as const;
+
+export type BillingControllerCheckout409Field = typeof BillingControllerCheckout409Field[keyof typeof BillingControllerCheckout409Field];
+
+
+export const BillingControllerCheckout409Field = {
+  plan: 'plan',
+} as const;
+
+export type BillingControllerCheckout409 = {
+  statusCode: BillingControllerCheckout409StatusCode;
+  error: BillingControllerCheckout409Error;
+  code: BillingControllerCheckout409Code;
+  message: string;
+  field: BillingControllerCheckout409Field;
+};
+
+export type BillingControllerChangePlanBodyPlan = typeof BillingControllerChangePlanBodyPlan[keyof typeof BillingControllerChangePlanBodyPlan];
+
+
+export const BillingControllerChangePlanBodyPlan = {
+  STARTER: 'STARTER',
+  PRO: 'PRO',
+  ADVANCED: 'ADVANCED',
+} as const;
+
+export type BillingControllerChangePlanBodyInterval = typeof BillingControllerChangePlanBodyInterval[keyof typeof BillingControllerChangePlanBodyInterval];
+
+
+export const BillingControllerChangePlanBodyInterval = {
+  MONTH: 'MONTH',
+  YEAR: 'YEAR',
+} as const;
+
+export type BillingControllerChangePlanBody = {
+  plan: BillingControllerChangePlanBodyPlan;
+  interval: BillingControllerChangePlanBodyInterval;
+};
+
+export type BillingControllerChangePlan400StatusCode = typeof BillingControllerChangePlan400StatusCode[keyof typeof BillingControllerChangePlan400StatusCode];
+
+
+export const BillingControllerChangePlan400StatusCode = {
+  NUMBER_400: 400,
+} as const;
+
+export type BillingControllerChangePlan400Code = typeof BillingControllerChangePlan400Code[keyof typeof BillingControllerChangePlan400Code];
+
+
+export const BillingControllerChangePlan400Code = {
+  badRequest: 'badRequest',
+} as const;
+
+export type BillingControllerChangePlan400 = {
+  statusCode: BillingControllerChangePlan400StatusCode;
+  error: string;
+  code: BillingControllerChangePlan400Code;
+  message: string[];
+};
+
+export type BillingControllerChangePlan409StatusCode = typeof BillingControllerChangePlan409StatusCode[keyof typeof BillingControllerChangePlan409StatusCode];
+
+
+export const BillingControllerChangePlan409StatusCode = {
+  NUMBER_409: 409,
+} as const;
+
+export type BillingControllerChangePlan409Error = typeof BillingControllerChangePlan409Error[keyof typeof BillingControllerChangePlan409Error];
+
+
+export const BillingControllerChangePlan409Error = {
+  Conflict: 'Conflict',
+} as const;
+
+export type BillingControllerChangePlan409Code = typeof BillingControllerChangePlan409Code[keyof typeof BillingControllerChangePlan409Code];
+
+
+export const BillingControllerChangePlan409Code = {
+  conflict: 'conflict',
+} as const;
+
+export type BillingControllerChangePlan409Field = typeof BillingControllerChangePlan409Field[keyof typeof BillingControllerChangePlan409Field];
+
+
+export const BillingControllerChangePlan409Field = {
+  plan: 'plan',
+} as const;
+
+export type BillingControllerChangePlan409 = {
+  statusCode: BillingControllerChangePlan409StatusCode;
+  error: BillingControllerChangePlan409Error;
+  code: BillingControllerChangePlan409Code;
+  message: string;
+  field: BillingControllerChangePlan409Field;
+};
+
+export type BillingControllerPortal201 = {
+  /** The sign-in page of the portal, the same for everyone */
+  url: string;
+};
+
+export type BillingControllerPortal409StatusCode = typeof BillingControllerPortal409StatusCode[keyof typeof BillingControllerPortal409StatusCode];
+
+
+export const BillingControllerPortal409StatusCode = {
+  NUMBER_409: 409,
+} as const;
+
+export type BillingControllerPortal409Error = typeof BillingControllerPortal409Error[keyof typeof BillingControllerPortal409Error];
+
+
+export const BillingControllerPortal409Error = {
+  Conflict: 'Conflict',
+} as const;
+
+export type BillingControllerPortal409Code = typeof BillingControllerPortal409Code[keyof typeof BillingControllerPortal409Code];
+
+
+export const BillingControllerPortal409Code = {
+  conflict: 'conflict',
+} as const;
+
+export type BillingControllerPortal409Field = typeof BillingControllerPortal409Field[keyof typeof BillingControllerPortal409Field];
+
+
+export const BillingControllerPortal409Field = {
+  plan: 'plan',
+} as const;
+
+export type BillingControllerPortal409 = {
+  statusCode: BillingControllerPortal409StatusCode;
+  error: BillingControllerPortal409Error;
+  code: BillingControllerPortal409Code;
+  message: string;
+  field: BillingControllerPortal409Field;
+};
+
+export type PaddleConfigControllerGet200Environment = typeof PaddleConfigControllerGet200Environment[keyof typeof PaddleConfigControllerGet200Environment];
+
+
+export const PaddleConfigControllerGet200Environment = {
+  sandbox: 'sandbox',
+  production: 'production',
+} as const;
+
+export type PaddleConfigControllerGet200 = {
+  environment: PaddleConfigControllerGet200Environment;
+  clientToken: string;
 };
 
 export type StaffScheduleControllerSetModeBodyMode = typeof StaffScheduleControllerSetModeBodyMode[keyof typeof StaffScheduleControllerSetModeBodyMode];
@@ -1903,6 +2310,35 @@ export type AppointmentsControllerCreate400 = {
   message: string[];
 };
 
+export type AppointmentsControllerCreate402StatusCode = typeof AppointmentsControllerCreate402StatusCode[keyof typeof AppointmentsControllerCreate402StatusCode];
+
+
+export const AppointmentsControllerCreate402StatusCode = {
+  NUMBER_402: 402,
+} as const;
+
+export type AppointmentsControllerCreate402Error = typeof AppointmentsControllerCreate402Error[keyof typeof AppointmentsControllerCreate402Error];
+
+
+export const AppointmentsControllerCreate402Error = {
+  Payment_Required: 'Payment Required',
+} as const;
+
+export type AppointmentsControllerCreate402Code = typeof AppointmentsControllerCreate402Code[keyof typeof AppointmentsControllerCreate402Code];
+
+
+export const AppointmentsControllerCreate402Code = {
+  subscriptionRequired: 'subscriptionRequired',
+  staffLimit: 'staffLimit',
+} as const;
+
+export type AppointmentsControllerCreate402 = {
+  statusCode: AppointmentsControllerCreate402StatusCode;
+  error: AppointmentsControllerCreate402Error;
+  code: AppointmentsControllerCreate402Code;
+  message: string;
+};
+
 export type AppointmentsControllerCreate409StatusCode = typeof AppointmentsControllerCreate409StatusCode[keyof typeof AppointmentsControllerCreate409StatusCode];
 
 
@@ -2182,6 +2618,35 @@ export type AppointmentsControllerWalkIn400 = {
   error: string;
   code: AppointmentsControllerWalkIn400Code;
   message: string[];
+};
+
+export type AppointmentsControllerWalkIn402StatusCode = typeof AppointmentsControllerWalkIn402StatusCode[keyof typeof AppointmentsControllerWalkIn402StatusCode];
+
+
+export const AppointmentsControllerWalkIn402StatusCode = {
+  NUMBER_402: 402,
+} as const;
+
+export type AppointmentsControllerWalkIn402Error = typeof AppointmentsControllerWalkIn402Error[keyof typeof AppointmentsControllerWalkIn402Error];
+
+
+export const AppointmentsControllerWalkIn402Error = {
+  Payment_Required: 'Payment Required',
+} as const;
+
+export type AppointmentsControllerWalkIn402Code = typeof AppointmentsControllerWalkIn402Code[keyof typeof AppointmentsControllerWalkIn402Code];
+
+
+export const AppointmentsControllerWalkIn402Code = {
+  subscriptionRequired: 'subscriptionRequired',
+  staffLimit: 'staffLimit',
+} as const;
+
+export type AppointmentsControllerWalkIn402 = {
+  statusCode: AppointmentsControllerWalkIn402StatusCode;
+  error: AppointmentsControllerWalkIn402Error;
+  code: AppointmentsControllerWalkIn402Code;
+  message: string;
 };
 
 export type AppointmentsControllerWalkIn409StatusCode = typeof AppointmentsControllerWalkIn409StatusCode[keyof typeof AppointmentsControllerWalkIn409StatusCode];
@@ -3196,6 +3661,11 @@ export type InvitationLinkControllerSignUpBody = {
      */
   name: string;
   locale?: InvitationLinkControllerSignUpBodyLocale;
+  /**
+     * @minLength 1
+     * @maxLength 20
+     */
+  termsVersion?: string;
 };
 
 export type InvitationLinkControllerSignUp201UserLocale = typeof InvitationLinkControllerSignUp201UserLocale[keyof typeof InvitationLinkControllerSignUp201UserLocale];
@@ -3355,6 +3825,8 @@ export type PublicBookingControllerBusiness200 = {
   maxDaysAhead: number;
   /** Telegram is on, so a client can confirm a phone and book; false: call the business */
   clientSignIn: boolean;
+  /** false: the business takes no new bookings (no live subscription) */
+  bookingOpen: boolean;
 };
 
 export type PublicBookingControllerBusiness400StatusCode = typeof PublicBookingControllerBusiness400StatusCode[keyof typeof PublicBookingControllerBusiness400StatusCode];
@@ -3608,6 +4080,35 @@ export type PublicBookingControllerBook401 = {
   error: PublicBookingControllerBook401Error;
   message: string;
   code: PublicBookingControllerBook401Code;
+};
+
+export type PublicBookingControllerBook402StatusCode = typeof PublicBookingControllerBook402StatusCode[keyof typeof PublicBookingControllerBook402StatusCode];
+
+
+export const PublicBookingControllerBook402StatusCode = {
+  NUMBER_402: 402,
+} as const;
+
+export type PublicBookingControllerBook402Error = typeof PublicBookingControllerBook402Error[keyof typeof PublicBookingControllerBook402Error];
+
+
+export const PublicBookingControllerBook402Error = {
+  Payment_Required: 'Payment Required',
+} as const;
+
+export type PublicBookingControllerBook402Code = typeof PublicBookingControllerBook402Code[keyof typeof PublicBookingControllerBook402Code];
+
+
+export const PublicBookingControllerBook402Code = {
+  subscriptionRequired: 'subscriptionRequired',
+  staffLimit: 'staffLimit',
+} as const;
+
+export type PublicBookingControllerBook402 = {
+  statusCode: PublicBookingControllerBook402StatusCode;
+  error: PublicBookingControllerBook402Error;
+  code: PublicBookingControllerBook402Code;
+  message: string;
 };
 
 export type PublicBookingControllerBook409StatusCode = typeof PublicBookingControllerBook409StatusCode[keyof typeof PublicBookingControllerBook409StatusCode];
