@@ -41,11 +41,17 @@ export function TierCard({
 }) {
   const { t } = useTranslation()
   return (
-    <li className={styles.tier}>
+    <li
+      className={current ? `${styles.tier} ${styles.current}` : styles.tier}
+      aria-current={current ? 'true' : undefined}
+    >
       <div className={styles.tierInfo}>
-        <Typography variant="h4" component="h3">
-          {t(tier.nameKey)}
-        </Typography>
+        <div className={styles.tierName}>
+          <Typography variant="h4" component="h3">
+            {t(tier.nameKey)}
+          </Typography>
+          {current && <Tag label={t('billing.yourPlan')} colorScheme="blue" />}
+        </div>
         <Typography variant="t3" color="grey-500">
           {t(tier.descriptionKey)}
         </Typography>
@@ -72,7 +78,6 @@ export function TierCard({
             <Skeleton variant="text" className={styles.priceSkeleton} />
           ) : null}
         </div>
-        {current && <Tag label={t('billing.yourPlan')} colorScheme="blue" />}
         {onSwitch && (
           <Button
             variant="ghost"

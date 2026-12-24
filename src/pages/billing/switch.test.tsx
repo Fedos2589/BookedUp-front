@@ -86,6 +86,8 @@ test('the current plan is marked, the others offer a switch', async () => {
   const pro = await cardOf('Pro')
   expect(within(pro).getByText('Your plan')).toBeTruthy()
   expect(within(pro).queryByRole('button')).toBeNull()
+  expect(pro.getAttribute('aria-current')).toBe('true')
+  expect((await cardOf('Starter')).getAttribute('aria-current')).toBeNull()
   for (const name of ['Starter', 'Advanced'])
     expect(
       within(await cardOf(name)).getByRole('button', { name: 'Switch' }),
