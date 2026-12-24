@@ -118,4 +118,4 @@
 **Проверка:** полный набор из `AGENTS.md` перед PR: `format:check`, `typecheck`, `lint`, `test`, `build`,
 `check:chunks`, `test:pwa`, `test:e2e`.
 
-- [ ] готово
+- [ ] готово: набор проверок из AGENTS.md зелёный (format:check, typecheck, lint, test, build, check:chunks, test:pwa, test:e2e). Осталось руками: снимки 390×844 и 1440 в `docs/plans/assets/billing-redesign/`, проверка `scrollWidth` и фокус-рамок (нужен вход и бизнес с Paddle).
