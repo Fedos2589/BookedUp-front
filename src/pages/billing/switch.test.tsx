@@ -13,6 +13,7 @@ vi.mock('@paddle/paddle-js', () => ({ initializePaddle }))
 
 import { resetPaddle } from '@/billing/paddle'
 import { account, billing, deferredAnswer, fakeApi } from '@/test/fakeApi'
+import { hasUnsavedInput } from '@/pwa/unsavedInput'
 import { renderApp } from '@/test/renderApp'
 
 const business = account.businesses[0].id
@@ -59,10 +60,12 @@ beforeEach(() => {
     Initialized: true,
     PricePreview: async ({ items }: { items: { priceId: string }[] }) => ({
       data: {
+        currencyCode: 'USD',
         details: {
           lineItems: items.map(({ priceId }) => ({
             price: { id: priceId },
             formattedTotals: { total: priceOf(priceId) },
+            unitTotals: { total: '100' },
           })),
         },
       },
@@ -86,9 +89,13 @@ test('the current plan is marked, the others offer a switch', async () => {
   const pro = await cardOf('Pro')
   expect(within(pro).getByText('Your plan')).toBeTruthy()
   expect(within(pro).queryByRole('button')).toBeNull()
+  expect(pro.getAttribute('aria-current')).toBe('true')
+  expect((await cardOf('Starter')).getAttribute('aria-current')).toBeNull()
   for (const name of ['Starter', 'Advanced'])
     expect(
-      within(await cardOf(name)).getByRole('button', { name: 'Switch' }),
+      within(await cardOf(name)).getByRole('button', {
+        name: `Switch to ${name}`,
+      }),
     ).toBeTruthy()
 })
 
@@ -106,7 +113,9 @@ test('a downgrade asks first, warns about the masters, and waits for the new pla
   renderApp('/billing')
 
   fireEvent.click(
-    within(await cardOf('Starter')).getByRole('button', { name: 'Switch' }),
+    within(await cardOf('Starter')).getByRole('button', {
+      name: 'Switch to Starter',
+    }),
   )
   const dialog = await screen.findByRole('alertdialog', {
     name: 'Switch to Starter?',
@@ -134,7 +143,7 @@ test('a downgrade asks first, warns about the masters, and waits for the new pla
   // The request is out: the dialog is done, the page waits for the webhook.
   await waitFor(() => expect(screen.queryByRole('alertdialog')).toBeNull())
   expect(await screen.findByText(/Switching the plan/)).toBeTruthy()
-  expect(screen.queryByRole('button', { name: 'Switch' })).toBeNull()
+  expect(screen.queryByRole('button', { name: /^Switch to / })).toBeNull()
 
   await vi.advanceTimersByTimeAsync(3100)
   expect(screen.getByText(/Switching the plan/)).toBeTruthy()
@@ -165,7 +174,9 @@ test('a failed read while waiting is not a failed switch', async () => {
   renderApp('/billing')
 
   fireEvent.click(
-    within(await cardOf('Advanced')).getByRole('button', { name: 'Switch' }),
+    within(await cardOf('Advanced')).getByRole('button', {
+      name: 'Switch to Advanced',
+    }),
   )
   fireEvent.click(
     within(await screen.findByRole('alertdialog')).getByRole('button', {
@@ -194,7 +205,9 @@ test('a minute without the new plan says it is still changing', async () => {
   renderApp('/billing')
 
   fireEvent.click(
-    within(await cardOf('Advanced')).getByRole('button', { name: 'Switch' }),
+    within(await cardOf('Advanced')).getByRole('button', {
+      name: 'Switch to Advanced',
+    }),
   )
   fireEvent.click(
     within(await screen.findByRole('alertdialog')).getByRole('button', {
@@ -218,7 +231,9 @@ test('the dialog cannot be dismissed while its request is on the way', async () 
   renderApp('/billing')
 
   fireEvent.click(
-    within(await cardOf('Advanced')).getByRole('button', { name: 'Switch' }),
+    within(await cardOf('Advanced')).getByRole('button', {
+      name: 'Switch to Advanced',
+    }),
   )
   const dialog = await screen.findByRole('alertdialog')
   fireEvent.click(within(dialog).getByRole('button', { name: 'Switch' }))
@@ -247,7 +262,7 @@ test.each([
     expect(
       await screen.findByText(/first put the payment in order/),
     ).toBeTruthy()
-    expect(screen.queryByRole('button', { name: 'Switch' })).toBeNull()
+    expect(screen.queryByRole('button', { name: /^Switch to / })).toBeNull()
     expect(screen.getByRole('button', { name: 'Manage payment' })).toBeTruthy()
   },
 )
@@ -273,7 +288,9 @@ test('an upgrade has no warning about masters', async () => {
   renderApp('/billing')
 
   fireEvent.click(
-    within(await cardOf('Advanced')).getByRole('button', { name: 'Switch' }),
+    within(await cardOf('Advanced')).getByRole('button', {
+      name: 'Switch to Advanced',
+    }),
   )
   const dialog = await screen.findByRole('alertdialog')
   expect(within(dialog).queryByText(/the plan allows/)).toBeNull()
@@ -288,7 +305,9 @@ test('a switch the back refuses says so and stays open', async () => {
   renderApp('/billing')
 
   fireEvent.click(
-    within(await cardOf('Advanced')).getByRole('button', { name: 'Switch' }),
+    within(await cardOf('Advanced')).getByRole('button', {
+      name: 'Switch to Advanced',
+    }),
   )
   fireEvent.click(
     within(await screen.findByRole('alertdialog')).getByRole('button', {
@@ -300,9 +319,63 @@ test('a switch the back refuses says so and stays open', async () => {
   expect(screen.getByRole('alertdialog')).toBeTruthy()
 })
 
-test('«Manage payment» goes to the portal the back returns', async () => {
+test('«Manage payment» opens the portal the back returns in a new tab, bookedup stays', async () => {
   const assign = vi.fn()
   vi.stubGlobal('location', { ...window.location, assign })
+  const tab = { location: { href: '' }, opener: window, close: vi.fn() }
+  const open = vi.fn(() => tab)
+  vi.stubGlobal('open', open)
+  fakeApi({
+    'GET /api/me': [200, account],
+    [route]: [200, onPro()],
+    [portalRoute]: [201, { url: 'https://portal.example/login' }],
+  })
+  renderApp('/billing')
+
+  // The summary and the portal are one block, with no hint about the email.
+  const summary = await screen.findByRole('region', { name: 'Plan Pro' })
+  expect(screen.queryByText(/Sign in with the email/)).toBeNull()
+  fireEvent.click(
+    within(summary).getByRole('button', { name: 'Manage payment' }),
+  )
+
+  // The tab is opened by the click itself (a later one would be blocked).
+  expect(open).toHaveBeenCalledWith('', '_blank')
+  await waitFor(() =>
+    expect(tab.location.href).toBe('https://portal.example/login'),
+  )
+  expect(tab.opener).toBeNull()
+  expect(assign).not.toHaveBeenCalled()
+})
+
+test('a refused portal closes the empty tab and says so', async () => {
+  const tab = { location: { href: '' }, opener: window, close: vi.fn() }
+  vi.stubGlobal(
+    'open',
+    vi.fn(() => tab),
+  )
+  fakeApi({
+    'GET /api/me': [200, account],
+    [route]: [200, onPro()],
+    [portalRoute]: [500, { message: 'no' }],
+  })
+  renderApp('/billing')
+
+  fireEvent.click(await screen.findByRole('button', { name: 'Manage payment' }))
+
+  expect(
+    await screen.findByText('Couldn’t open the payment settings. Try again.'),
+  ).toBeTruthy()
+  expect(tab.close).toHaveBeenCalled()
+})
+
+test('when the browser blocks the new tab, the portal opens in this one', async () => {
+  const assign = vi.fn()
+  vi.stubGlobal('location', { ...window.location, assign })
+  vi.stubGlobal(
+    'open',
+    vi.fn(() => null),
+  )
   fakeApi({
     'GET /api/me': [200, account],
     [route]: [200, onPro()],
@@ -315,6 +388,137 @@ test('«Manage payment» goes to the portal the back returns', async () => {
   await waitFor(() =>
     expect(assign).toHaveBeenCalledWith('https://portal.example/login'),
   )
+})
+
+test('«Cancel subscription» sits below the plans, asks, then opens the portal in a new tab', async () => {
+  const tab = { location: { href: '' }, opener: window, close: vi.fn() }
+  vi.stubGlobal(
+    'open',
+    vi.fn(() => tab),
+  )
+  fakeApi({
+    'GET /api/me': [200, account],
+    [route]: [200, onPro()],
+    [portalRoute]: [201, { url: 'https://portal.example/login' }],
+  })
+  renderApp('/billing')
+
+  const cancel = await screen.findByRole('button', {
+    name: 'Cancel subscription',
+  })
+  const plansTitle = screen.getByRole('heading', { name: 'Plans' })
+  expect(
+    plansTitle.compareDocumentPosition(cancel) &
+      Node.DOCUMENT_POSITION_FOLLOWING,
+  ).toBeTruthy()
+
+  fireEvent.click(cancel)
+  const dialog = await screen.findByRole('alertdialog')
+  expect(within(dialog).getByText(/February 12, 2027/)).toBeTruthy()
+  expect(tab.location.href).toBe('')
+  // «Cancel» of the kit would read as cancelling the subscription.
+  expect(within(dialog).queryByRole('button', { name: 'Cancel' })).toBeNull()
+  expect(
+    within(dialog).getByRole('button', { name: 'Keep subscription' }),
+  ).toBeTruthy()
+  fireEvent.click(
+    within(dialog).getByRole('button', { name: 'Go to cancellation' }),
+  )
+
+  await waitFor(() =>
+    expect(tab.location.href).toBe('https://portal.example/login'),
+  )
+  await waitFor(() => expect(screen.queryByRole('alertdialog')).toBeNull())
+})
+
+test('no «Cancel subscription» once it is cancelled, or without a subscription', async () => {
+  fakeApi({
+    'GET /api/me': [200, account],
+    [route]: [
+      200,
+      onPro({ subscription: subscription('PRO', '2027-03-12T10:00:00.000Z') }),
+    ],
+  })
+  renderApp('/billing')
+  await screen.findByText(/Subscription ends on/)
+  expect(
+    screen.queryByRole('button', { name: 'Cancel subscription' }),
+  ).toBeNull()
+  cleanup()
+
+  fakeApi({
+    'GET /api/me': [200, account],
+    [route]: [200, onPro({ state: 'trial', subscription: null })],
+  })
+  renderApp('/billing')
+  await screen.findByText('Free trial')
+  expect(
+    screen.queryByRole('button', { name: 'Cancel subscription' }),
+  ).toBeNull()
+})
+
+test('the same plan on the other period offers to change how it is paid, by name', async () => {
+  fakeApi({
+    'GET /api/me': [200, account],
+    [route]: [
+      200,
+      onPro({ subscription: { ...subscription('PRO'), interval: 'YEAR' } }),
+    ],
+  })
+  renderApp('/billing')
+
+  await cardOf('Pro')
+  fireEvent.click(screen.getByRole('tab', { name: 'Monthly' }))
+  const pro = await cardOf('Pro')
+  expect(within(pro).queryByText('Your plan')).toBeNull()
+  // Other plans still name the plan.
+  expect(
+    within(await cardOf('Starter')).getByRole('button', {
+      name: 'Switch to Starter',
+    }),
+  ).toBeTruthy()
+  fireEvent.click(within(pro).getByRole('button', { name: 'Pay monthly' }))
+  const dialog = await screen.findByRole('alertdialog')
+  expect(within(dialog).getByText('Pay Pro monthly?')).toBeTruthy()
+})
+
+test('a payment that failed gets no promise that everything works', async () => {
+  fakeApi({
+    'GET /api/me': [200, account],
+    [route]: [200, onPro({ state: 'pastDue' })],
+  })
+  renderApp('/billing')
+
+  fireEvent.click(
+    await screen.findByRole('button', { name: 'Cancel subscription' }),
+  )
+  const dialog = await screen.findByRole('alertdialog')
+  expect(within(dialog).queryByText(/Everything works/)).toBeNull()
+  expect(within(dialog).getByText(/sign in with the email/)).toBeTruthy()
+})
+
+test('while the portal opens, a new app version waits', async () => {
+  const tab = { location: { href: '' }, opener: window, close: vi.fn() }
+  vi.stubGlobal(
+    'open',
+    vi.fn(() => tab),
+  )
+  const later = deferredAnswer()
+  fakeApi({
+    'GET /api/me': [200, account],
+    [route]: [200, onPro()],
+    [portalRoute]: later.answer,
+  })
+  renderApp('/billing')
+
+  expect(hasUnsavedInput()).toBe(false)
+  fireEvent.click(await screen.findByRole('button', { name: 'Manage payment' }))
+  // At once, in the click: the page is hidden by the new tab right away.
+  expect(hasUnsavedInput()).toBe(true)
+  // Let the request leave before it is answered.
+  await new Promise((resolve) => setTimeout(resolve, 50))
+  later.send([201, { url: 'https://portal.example/login' }])
+  await waitFor(() => expect(hasUnsavedInput()).toBe(false))
 })
 
 test('a subscription that is cancelled says when it ends', async () => {
@@ -370,7 +574,9 @@ test('a switch with no clear answer reads the plan again and says to check befor
   renderApp('/billing')
 
   fireEvent.click(
-    within(await cardOf('Advanced')).getByRole('button', { name: 'Switch' }),
+    within(await cardOf('Advanced')).getByRole('button', {
+      name: 'Switch to Advanced',
+    }),
   )
   fireEvent.click(
     within(await screen.findByRole('alertdialog')).getByRole('button', {

@@ -16,18 +16,25 @@ export function TierCard({
   interval,
   price,
   priceLoading,
+  perMonth,
+  saving,
   staffLimit,
   staffCount,
   onSubscribe,
   subscribeDisabled,
   subscribing,
   current,
+  samePlan,
   onSwitch,
 }: {
   tier: Tier
   interval: 'MONTH' | 'YEAR'
   price: string | undefined
   priceLoading: boolean
+  // A yearly price told per month, in the currency's own format.
+  perMonth?: string
+  // Percent a year saves, when this plan's own differs from the others'.
+  saving?: number
   staffLimit: number | null
   // The masters the business has already: more than the plan takes is said
   // before the payment, not after the refusal.
@@ -37,76 +44,106 @@ export function TierCard({
   subscribeDisabled?: boolean
   subscribing: boolean
   current?: boolean
+  // The plan is the subscription's own, only the period differs.
+  samePlan?: boolean
   onSwitch?: (opener: HTMLElement) => void
 }) {
   const { t } = useTranslation()
   return (
-    <li className={styles.tier}>
-      <Typography variant="h4" component="h3">
-        {t(tier.nameKey)}
-      </Typography>
-      <Typography variant="t3" color="grey-500">
-        {t(tier.descriptionKey)}
-      </Typography>
-      <div className={styles.price}>
-        {price ? (
-          <>
-            <Typography variant="h3" component="span">
-              {price}
-            </Typography>
-            <Typography variant="t3" color="grey-500">
-              {t(interval === 'YEAR' ? 'billing.perYear' : 'billing.perMonth')}
-            </Typography>
-          </>
-        ) : priceLoading ? (
-          <Skeleton variant="text" className={styles.priceSkeleton} />
-        ) : null}
-      </div>
-      <ul className={styles.features}>
-        <li>
-          <Typography variant="t2">
-            {staffLimit === null
-              ? t('billing.mastersUnlimited')
-              : t('billing.masters', { count: staffLimit })}
+    <li
+      className={current ? `${styles.tier} ${styles.current}` : styles.tier}
+      aria-current={current ? 'true' : undefined}
+    >
+      <div className={styles.tierInfo}>
+        <div className={styles.tierName}>
+          <Typography variant="h4" component="h3">
+            {t(tier.nameKey)}
           </Typography>
-        </li>
-        {tier.featureKeys.map((key) => (
-          <li key={key}>
-            <Typography variant="t2">{t(key)}</Typography>
-          </li>
-        ))}
-      </ul>
-      {current && <Tag label={t('billing.yourPlan')} colorScheme="blue" />}
-      {onSwitch && (
-        <Button
-          variant="ghost"
-          colorScheme="blue"
-          fullWidth
-          onClick={(event) => onSwitch(event.currentTarget)}
-        >
-          {t('billing.switch.button')}
-        </Button>
-      )}
-      {onSubscribe && staffLimit !== null && (staffCount ?? 0) > staffLimit && (
-        <Typography variant="t3" color="red-300" component="p">
-          {t('billing.switch.downgrade', {
-            count: staffCount,
-            limit: staffLimit,
-          })}
+          {current && <Tag label={t('billing.yourPlan')} colorScheme="blue" />}
+          {!current && tier.recommended && (
+            <Tag label={t('billing.recommended')} colorScheme="orange" />
+          )}
+        </div>
+        <Typography variant="t3" color="grey-500">
+          {t(tier.descriptionKey)}
         </Typography>
-      )}
-      {onSubscribe && (
-        <Button
-          variant="solid"
-          colorScheme="blue"
-          fullWidth
-          loading={subscribing}
-          disabled={subscribeDisabled && !subscribing}
-          onClick={onSubscribe}
-        >
-          {t('billing.subscribe')}
-        </Button>
-      )}
+        <Typography variant="h4" component="p">
+          {staffLimit === null
+            ? t('billing.mastersUnlimited')
+            : t('billing.masters', { count: staffLimit })}
+        </Typography>
+      </div>
+      <div className={styles.tierAction}>
+        <div className={styles.priceBlock}>
+          <div className={styles.price}>
+            {price ? (
+              <>
+                <Typography variant="h3" component="span">
+                  {price}
+                </Typography>
+                <Typography variant="t3" color="grey-500">
+                  {t(
+                    interval === 'YEAR'
+                      ? 'billing.perYear'
+                      : 'billing.perMonth',
+                  )}
+                </Typography>
+              </>
+            ) : priceLoading ? (
+              <Skeleton variant="text" className={styles.priceSkeleton} />
+            ) : null}
+            {interval === 'YEAR' && saving && (
+              <Tag
+                label={t('billing.saving', { percent: saving })}
+                colorScheme="emerald"
+              />
+            )}
+          </div>
+          {perMonth && (
+            <Typography variant="t3" color="grey-500">
+              {t('billing.perMonthEquivalent', { price: perMonth })}
+            </Typography>
+          )}
+        </div>
+        {onSwitch && (
+          <Button
+            variant="solid"
+            colorScheme={tier.recommended ? 'blue' : 'outline'}
+            fullWidth
+            onClick={(event) => onSwitch(event.currentTarget)}
+          >
+            {samePlan
+              ? t(
+                  interval === 'YEAR'
+                    ? 'billing.switch.toYear'
+                    : 'billing.switch.toMonth',
+                )
+              : t('billing.switch.button', { plan: t(tier.nameKey) })}
+          </Button>
+        )}
+        {onSubscribe &&
+          staffLimit !== null &&
+          (staffCount ?? 0) > staffLimit && (
+            <Typography variant="t3" color="red-300" component="p">
+              {t('billing.switch.downgrade', {
+                count: staffCount,
+                limit: staffLimit,
+              })}
+            </Typography>
+          )}
+        {onSubscribe && (
+          <Button
+            variant="solid"
+            colorScheme={tier.recommended ? 'blue' : 'outline'}
+            fullWidth
+            loading={subscribing}
+            disabled={subscribeDisabled && !subscribing}
+            onClick={onSubscribe}
+          >
+            {t('billing.subscribe')}
+          </Button>
+        )}
+      </div>
     </li>
   )
 }

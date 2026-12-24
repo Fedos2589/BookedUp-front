@@ -99,34 +99,36 @@ export function ContactsSettings() {
           {t('settings.contacts.hint')}
         </Typography>
       </div>
-      <PhoneNumberField
-        label={t('settings.contacts.phone')}
-        colorScheme="white"
-        size="medium"
-        country={country}
-        nationalNumber={phone}
-        onCountryChange={(c) => {
-          save.reset()
-          form.setValue('country', c, { shouldDirty: true })
-        }}
-        onNationalNumberChange={(n) => {
-          save.reset()
-          form.setValue('phone', n, { shouldDirty: true })
-        }}
-        error={!!errors.phone}
-        errorText={fieldErrorText(t, errors.phone)}
-      />
-      <Input
-        label={t('settings.contacts.telegram')}
-        placeholder="@username"
-        fullWidth
-        autoCapitalize="none"
-        autoCorrect="off"
-        spellCheck={false}
-        error={!!errors.telegram}
-        errorText={fieldErrorText(t, errors.telegram)}
-        {...form.register('telegram', { onChange: () => save.reset() })}
-      />
+      <div className={styles.contactFields}>
+        <PhoneNumberField
+          label={t('settings.contacts.phone')}
+          colorScheme="white"
+          size="medium"
+          country={country}
+          nationalNumber={phone}
+          onCountryChange={(c) => {
+            save.reset()
+            form.setValue('country', c, { shouldDirty: true })
+          }}
+          onNationalNumberChange={(n) => {
+            save.reset()
+            form.setValue('phone', n, { shouldDirty: true })
+          }}
+          error={!!errors.phone}
+          errorText={fieldErrorText(t, errors.phone)}
+        />
+        <Input
+          label={t('settings.contacts.telegram')}
+          placeholder="@username"
+          fullWidth
+          autoCapitalize="none"
+          autoCorrect="off"
+          spellCheck={false}
+          error={!!errors.telegram}
+          errorText={fieldErrorText(t, errors.telegram)}
+          {...form.register('telegram', { onChange: () => save.reset() })}
+        />
+      </div>
       {save.isError && (
         <Typography variant="t4" color="red-300">
           {failed}

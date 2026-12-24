@@ -1,3 +1,5 @@
+@use 'ted-ui/styles/breakpoints' as *;
+
 .page {
   display: flex;
   flex-direction: column;
@@ -6,8 +8,10 @@
 
 .card {
   display: flex;
-  flex-direction: column;
-  gap: var(--spacing-8);
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-12);
   padding: var(--spacing-16);
   border-radius: var(--radius-md);
   background: var(--color-grey-100);
@@ -21,8 +25,8 @@
 }
 
 .tiers {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  display: flex;
+  flex-direction: column;
   gap: var(--spacing-16);
   margin: 0;
   padding: 0;
@@ -31,11 +35,66 @@
 
 .tier {
   display: flex;
-  flex-direction: column;
-  gap: var(--spacing-12);
+  align-items: stretch;
+  justify-content: space-between;
+  gap: var(--spacing-16);
   padding: var(--spacing-16);
   border: 1px solid var(--color-grey-400);
   border-radius: var(--radius-md);
+
+  @include mobile {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+.current {
+  border-color: var(--color-blue-300);
+  background: var(--color-blue-50);
+}
+
+.tierName {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-8);
+}
+
+.tierInfo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+
+  // The masters sit at the row's foot, level with the button.
+  > :last-child {
+    margin-top: auto;
+    padding-top: var(--spacing-8);
+  }
+}
+
+.priceBlock {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--spacing-4);
+
+  @include mobile {
+    align-items: flex-start;
+  }
+}
+
+.tierAction {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--spacing-12);
+  width: 220px;
+
+  @include mobile {
+    align-items: stretch;
+    width: auto;
+  }
 }
 
 .price {
@@ -45,14 +104,33 @@
   min-height: 32px;
 }
 
-.features {
+.included {
   display: flex;
   flex-direction: column;
   gap: var(--spacing-4);
-  flex: 1;
+}
+
+.includedList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-4) var(--spacing-16);
   margin: 0;
   padding: 0;
   list-style: none;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-4);
+    color: var(--color-emerald-400);
+  }
+}
+
+.periodRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-8);
 }
 
 .period {
@@ -68,4 +146,23 @@
   display: flex;
   flex-direction: column;
   gap: var(--spacing-16);
+}
+
+.cardText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+}
+
+.portal {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-8);
+}
+
+// The foot of the page, centred: a plain action, not a banner.
+.cancel {
+  display: flex;
+  justify-content: center;
 }

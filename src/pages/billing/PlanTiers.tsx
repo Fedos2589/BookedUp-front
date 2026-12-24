@@ -1,6 +1,8 @@
+import { RiCheckLine } from '@remixicon/react'
 import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from 'ted-ui/Button'
+import { Tag } from 'ted-ui/Tag'
 import { TabsRounded } from 'ted-ui/TabsRounded'
 import { Typography } from 'ted-ui/Typography'
 
@@ -15,9 +17,11 @@ import { useCurrentBusiness } from '@/business/currentBusiness'
 import styles from './Billing.module.scss'
 import { SwitchDialog, type SwitchTarget } from './SwitchDialog'
 import { TierCard } from './TierCard'
-import { TIERS } from './tiers'
+import { SHARED_FEATURES, TIERS } from './tiers'
 import { useCheckout } from './useCheckout'
 import { usePricePreview } from './usePricePreview'
+import { monthlyPrice } from './monthlyPrice'
+import { yearlySaving } from './yearlySaving'
 import { useSwitchWait } from './useSwitchWait'
 
 type Interval = 'MONTH' | 'YEAR'
@@ -43,7 +47,7 @@ export function PlanTiers({
   // The visitor's own pick; until there is one, the subscription's period
   // (which may arrive after the first render, when the webhook is late).
   const [chosen, setChosen] = useState<Interval>()
-  const interval = chosen ?? billing.subscription?.interval ?? 'MONTH'
+  const interval = chosen ?? billing.subscription?.interval ?? 'YEAR'
   const [target, setTarget] = useState<SwitchTarget>()
   const opener = useRef<HTMLElement | null>(null)
   const prices = usePricePreview(billing)
@@ -51,14 +55,27 @@ export function PlanTiers({
   const switcher = useBillingControllerChangePlan()
   const { subscription } = billing
   const wait = useSwitchWait(subscription ?? undefined, refetch)
-  // The back refuses a switch while a cancel is scheduled or the payment is
-  // not in order: that is fixed in Paddle's portal, so the button is not offered.
   // A refusal for «already subscribed» (409) and an unclear answer to a switch
   // both mean the plan may differ from what the page shows: read it again.
   const settle = (error: unknown) => {
     if (error instanceof PaddleLoadError) return
     void refetch({ cancelRefetch: false })
   }
+  const quoteOf = (plan: string, period: Interval) => {
+    const item = billing.plans.find(
+      (candidate) => candidate.plan === plan && candidate.interval === period,
+    )
+    return item && prices.data?.[item.priceId]
+  }
+  // The saving of a year, per plan; one badge by the tab when all agree.
+  const savings = TIERS.map((tier) =>
+    yearlySaving(quoteOf(tier.plan, 'MONTH'), quoteOf(tier.plan, 'YEAR')),
+  )
+  const common = savings.every((value) => value && value === savings[0])
+    ? savings[0]
+    : undefined
+  // The back refuses a switch while a cancel is scheduled or the payment is
+  // not in order: that is fixed in Paddle's portal, so the button is not offered.
   const canSwitch =
     subscription?.status === 'ACTIVE' &&
     !subscription.cancelAt &&
@@ -69,23 +86,45 @@ export function PlanTiers({
       <Typography variant="h5" component="h2" id="billing-plans">
         {t('billing.plansTitle')}
       </Typography>
-      <TabsRounded
-        className={styles.period}
-        aria-label={t('billing.period')}
-        value={interval}
-        onChange={setChosen}
-        data={[
-          { value: 'MONTH', label: t('billing.month') },
-          { value: 'YEAR', label: t('billing.year') },
-        ]}
-      />
+      <div className={styles.periodRow}>
+        <TabsRounded
+          className={styles.period}
+          aria-label={t('billing.period')}
+          value={interval}
+          onChange={setChosen}
+          data={[
+            { value: 'YEAR', label: t('billing.year') },
+            { value: 'MONTH', label: t('billing.month') },
+          ]}
+        />
+        {common && (
+          <Tag
+            label={t('billing.saving', { percent: common })}
+            colorScheme="emerald"
+          />
+        )}
+      </div>
+      <div className={styles.included}>
+        <Typography variant="t3" color="grey-500">
+          {t('billing.included')}
+        </Typography>
+        <ul className={styles.includedList}>
+          {SHARED_FEATURES.map((key) => (
+            <li key={key}>
+              <RiCheckLine size={16} aria-hidden />
+              <Typography variant="t3">{t(key)}</Typography>
+            </li>
+          ))}
+        </ul>
+      </div>
       <ul className={styles.tiers}>
-        {TIERS.map((tier) => {
+        {TIERS.map((tier, index) => {
           const plan = billing.plans.find(
             (item) => item.plan === tier.plan && item.interval === interval,
           )
           if (!plan) return null
-          const price = prices.data?.[plan.priceId]
+          const quote = prices.data?.[plan.priceId]
+          const price = quote?.text
           const current =
             subscription?.plan === tier.plan &&
             subscription.interval === interval
@@ -95,6 +134,12 @@ export function PlanTiers({
               tier={tier}
               interval={interval}
               price={price}
+              perMonth={
+                interval === 'YEAR'
+                  ? monthlyPrice(quote, navigator.language)
+                  : undefined
+              }
+              saving={common ? undefined : savings[index]}
               priceLoading={prices.isPending && prices.fetchStatus !== 'idle'}
               staffLimit={plan.staffLimit}
               staffCount={billing.staffCount}
@@ -113,6 +158,7 @@ export function PlanTiers({
               // One checkout at a time: a second would open a second window.
               subscribeDisabled={checkout.isPending}
               current={current}
+              samePlan={!current && subscription?.plan === tier.plan}
               onSwitch={
                 canSwitch && !current
                   ? (button) => {
@@ -121,6 +167,7 @@ export function PlanTiers({
                       setTarget({
                         tier,
                         interval,
+                        samePlan: subscription?.plan === tier.plan,
                         price,
                         staffLimit: plan.staffLimit,
                       })

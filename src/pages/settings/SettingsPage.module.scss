@@ -1,3 +1,5 @@
+@use 'ted-ui/styles/breakpoints' as *;
+
 .page {
   display: flex;
   flex-direction: column;
@@ -44,4 +46,24 @@
   flex-direction: column;
   align-items: flex-start;
   gap: var(--spacing-12);
+
+  // Five documents in a column are a long list: on a wide screen they wrap.
+  @include desktop {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: var(--spacing-8) var(--spacing-16);
+  }
+}
+
+// The phone and the Telegram are two short fields: side by side on a wide screen.
+.contactFields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-16);
+
+  @include desktop {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
 }

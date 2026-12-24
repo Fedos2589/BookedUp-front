@@ -55,10 +55,13 @@ beforeEach(() => {
     Initialized: true,
     PricePreview: async ({ items }: { items: { priceId: string }[] }) => ({
       data: {
+        currencyCode: 'USD',
         details: {
           lineItems: items.map(({ priceId }) => ({
             price: { id: priceId },
             formattedTotals: { total: priceOf(priceId) },
+            // 12 months at 100 against a year at 1 000: 17 % off.
+            unitTotals: { total: priceId.endsWith('YEAR') ? '1000' : '100' },
           })),
         },
       },
@@ -77,20 +80,138 @@ test('each plan shows its own price for the chosen period', async () => {
   fakeApi({ 'GET /api/me': [200, account], [route]: [200, buyer] })
   renderApp('/billing')
 
-  const month = ['STARTER', 'PRO', 'ADVANCED'].map((p) =>
-    priceOf(`pri_${p}_MONTH`),
+  // The dearer offer is the first thing seen.
+  const year = ['STARTER', 'PRO', 'ADVANCED'].map((p) =>
+    priceOf(`pri_${p}_YEAR`),
   )
-  expect(new Set(month).size).toBe(3)
-  for (const price of month) expect(await screen.findByText(price)).toBeTruthy()
+  expect(new Set(year).size).toBe(3)
+  for (const price of year) expect(await screen.findByText(price)).toBeTruthy()
+  // The year is what opens, and its tab is the first.
+  expect(screen.getAllByRole('tab').map((tab) => tab.textContent)).toEqual([
+    'Yearly',
+    'Monthly',
+  ])
 
-  fireEvent.click(screen.getByRole('tab', { name: 'Yearly' }))
+  fireEvent.click(screen.getByRole('tab', { name: 'Monthly' }))
   for (const p of ['STARTER', 'PRO', 'ADVANCED'])
-    expect(await screen.findByText(priceOf(`pri_${p}_YEAR`))).toBeTruthy()
-  expect(screen.queryByText(month[0])).toBeNull()
+    expect(await screen.findByText(priceOf(`pri_${p}_MONTH`))).toBeTruthy()
+  expect(screen.queryByText(year[0])).toBeNull()
+  // The dearest plan comes first.
+  expect(
+    screen.getAllByRole('heading', { level: 3 }).map((h) => h.textContent),
+  ).toEqual(['Advanced', 'Pro', 'Starter'])
   // The masters come from the back's plans.
   expect(screen.getByText('1 master')).toBeTruthy()
   expect(screen.getByText('Up to 5 masters')).toBeTruthy()
   expect(screen.getByText('Any number of masters')).toBeTruthy()
+})
+
+test('the yearly tab says how much a year saves', async () => {
+  fakeApi({ 'GET /api/me': [200, account], [route]: [200, buyer] })
+  renderApp('/billing')
+
+  await screen.findByText(priceOf('pri_PRO_YEAR'))
+  expect(screen.getByText('−17%')).toBeTruthy()
+})
+
+test('the yearly price is also told per month, the monthly one is not', async () => {
+  fakeApi({ 'GET /api/me': [200, account], [route]: [200, buyer] })
+  renderApp('/billing')
+
+  await screen.findByText(priceOf('pri_PRO_YEAR'))
+  // 1 000 cents a year is $0.83 a month.
+  expect(screen.getAllByText('$0.83 per month')).toHaveLength(3)
+  fireEvent.click(screen.getByRole('tab', { name: 'Monthly' }))
+  await screen.findByText(priceOf('pri_PRO_MONTH'))
+  expect(screen.queryByText('$0.83 per month')).toBeNull()
+})
+
+test('only the dearest plan is recommended', async () => {
+  fakeApi({ 'GET /api/me': [200, account], [route]: [200, buyer] })
+  renderApp('/billing')
+
+  await screen.findByText(priceOf('pri_PRO_YEAR'))
+  const cards = screen
+    .getAllByRole('listitem')
+    .filter((li) => li.querySelector('h3'))
+  const recommended = cards.filter((li) =>
+    li.textContent?.includes('Recommended'),
+  )
+  expect(recommended).toHaveLength(1)
+  expect(recommended[0].querySelector('h3')?.textContent).toBe('Advanced')
+})
+
+test('when the plans save different shares, each plan row says its own', async () => {
+  const year: Record<string, string> = {
+    STARTER: '1000',
+    PRO: '900',
+    ADVANCED: '1000',
+  }
+  initializePaddle.mockResolvedValue({
+    Initialized: true,
+    PricePreview: async ({ items }: { items: { priceId: string }[] }) => ({
+      data: {
+        currencyCode: 'USD',
+        details: {
+          lineItems: items.map(({ priceId }) => ({
+            price: { id: priceId },
+            formattedTotals: { total: priceOf(priceId) },
+            unitTotals: {
+              total: priceId.endsWith('YEAR')
+                ? year[priceId.split('_')[1]]
+                : '100',
+            },
+          })),
+        },
+      },
+    }),
+    Checkout: { open },
+  })
+  fakeApi({ 'GET /api/me': [200, account], [route]: [200, buyer] })
+  renderApp('/billing')
+
+  await screen.findByText(priceOf('pri_PRO_YEAR'))
+  // Not one badge by the tab: one on each row, with its own number.
+  expect(screen.getAllByText('−17%')).toHaveLength(2)
+  expect(screen.getAllByText('−25%')).toHaveLength(1)
+  const pro = (await screen.findByRole('heading', { name: 'Pro' })).closest(
+    'li',
+  )!
+  expect(pro.textContent).toContain('−25%')
+})
+
+test('no saving is shown when Paddle gave no monthly price', async () => {
+  initializePaddle.mockResolvedValue({
+    Initialized: true,
+    PricePreview: async () => ({
+      data: {
+        currencyCode: 'USD',
+        details: {
+          lineItems: ['STARTER', 'PRO', 'ADVANCED'].map((p) => ({
+            price: { id: `pri_${p}_YEAR` },
+            formattedTotals: { total: priceOf(`pri_${p}_YEAR`) },
+            unitTotals: { total: '1000' },
+          })),
+        },
+      },
+    }),
+    Checkout: { open },
+  })
+  fakeApi({ 'GET /api/me': [200, account], [route]: [200, buyer] })
+  renderApp('/billing')
+
+  fireEvent.click(await screen.findByRole('tab', { name: 'Yearly' }))
+  await screen.findByText(priceOf('pri_PRO_YEAR'))
+  expect(screen.queryByText(/−\d+%/)).toBeNull()
+})
+
+test('what every plan includes is said once, above the plans', async () => {
+  fakeApi({ 'GET /api/me': [200, account], [route]: [200, buyer] })
+  renderApp('/billing')
+
+  await screen.findByText(priceOf('pri_PRO_YEAR'))
+  expect(screen.getAllByText('Online booking page')).toHaveLength(1)
+  expect(screen.getByText('Included in every plan')).toBeTruthy()
 })
 
 test('Subscribe on Pro, yearly, creates that checkout and opens it', async () => {
@@ -300,7 +421,7 @@ test('while the plan is awaited after the payment, nothing can be bought again',
   renderApp('/billing?paid=1')
 
   await screen.findByText(PAID)
-  await screen.findByText(priceOf('pri_PRO_MONTH'))
+  await screen.findByText(priceOf('pri_PRO_YEAR'))
   expect(screen.queryByRole('button', { name: 'Subscribe' })).toBeNull()
 })
 
