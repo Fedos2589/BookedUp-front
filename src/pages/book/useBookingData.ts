@@ -11,8 +11,13 @@ import { useNow } from '@/useNow'
 // the back answers 400 to a window over 31 days (to ≤ from + 30) while a visitor may book up to
 // today + maxDaysAhead (31), so the last day stays out. Steps 1 and 2 share the one slots request. "Today" is on the business's
 // clock; the slots wait for the business to say what it is, and are not asked at all
-// when nobody can book (no Telegram).
-export function useBookingData(slug: string) {
+// when nobody can book (no Telegram, no subscription). A move is not a new
+// booking: the back allows it without a subscription, so `moving` asks for the
+// times anyway.
+export function useBookingData(
+  slug: string,
+  { moving = false }: { moving?: boolean } = {},
+) {
   const business = usePublicBookingControllerBusiness(slug)
   const now = useNow()
   const today = business.data
@@ -26,7 +31,9 @@ export function useBookingData(slug: string) {
     },
     {
       query: {
-        enabled: Boolean(business.data?.clientSignIn),
+        enabled: Boolean(
+          business.data?.clientSignIn && (moving || business.data.bookingOpen),
+        ),
         // The window moves at midnight: the old times stay until the new come.
         placeholderData: keepPreviousData,
       },

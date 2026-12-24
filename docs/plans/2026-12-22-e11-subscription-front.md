@@ -64,7 +64,7 @@ settings: { displayMode: 'overlay', variant: 'one-page', successUrl: <origin>/bi
 
 ## Tasks
 
-### - [ ] F1: Paddle.js and `/pay`
+### - [x] F1: Paddle.js and `/pay`
 
 **Files:** `package.json` (`@paddle/paddle-js`), new `src/billing/paddle.ts`, `src/billing/paddle.test.ts`, new
 route in `src/app/router.tsx`, new `src/pages/billing/PayPage.tsx`; `src/api/` regenerated. Skills `front-api`,
@@ -81,7 +81,7 @@ route in `src/app/router.tsx`, new `src/pages/billing/PayPage.tsx`; `src/api/` r
 **Check:** `npm run typecheck && npm run lint && npm test -- paddle bookChunk && npm run build && npm run check:chunks`
 (Paddle.js must not land in the `/book` chunk — now the check can fail on it). Commit `feat(billing): Paddle.js loader and the pay page`.
 
-### - [ ] F2a: billing route, access and state card
+### - [x] F2a: billing route, access and state card
 
 **Files:** new `src/pages/billing/BillingPage.tsx`, `StateCard.tsx`, `billingSearch.ts` (pure parser of `?paid`;
 imported statically in `router.tsx`, the page itself via `lazyRouteComponent`), `billing.test.tsx`;
@@ -97,7 +97,7 @@ imported statically in `router.tsx`, the page itself via `lazyRouteComponent`), 
 **Check:** `npm run typecheck && npm run lint && npm test -- billing cabinetLinks && npm run build && npm run check:chunks`.
 Commit `feat(billing): billing page and its state card`.
 
-### - [ ] F2b: tiers, toggle, checkout
+### - [x] F2b: tiers, toggle, checkout
 
 **Files:** `src/pages/billing/BillingPage.tsx`, new `tiers.ts`, `TierCard.tsx`, `usePricePreview.ts`,
 `usePaidPolling.ts`, `billing.test.tsx`, locale files. Skills `front-design`, `front-api`.
@@ -113,13 +113,16 @@ Commit `feat(billing): billing page and its state card`.
 **Check:** `npm run typecheck && npm run lint && npm test -- billing`; screenshots 390×844 and 1440.
 Commit `feat(billing): tiers and Paddle checkout`.
 
-### - [ ] F2c: sandbox end-to-end (manual, no code)
+### - [x] F2c: sandbox end-to-end (manual, no code)
 
 With the back running locally (sandbox `PADDLE_*`, webhook tunnel — back's B8): card `4242 4242 4242 4242` —
 overlay opens, payment completes, back to `/billing?paid=1`, state turns `active`. Write down what differs
 from the plan; fix in a new task, not here.
 
-### - [ ] F3: change plan and manage payment
+Done 2026-12-24: the sandbox payment went through (see `2026-12-24-billing-redesign-front.md`). Not checked by hand: the
+webhook arriving late, a second payment right after the first, the screens at 390×844 and 1440.
+
+### - [x] F3: change plan and manage payment
 
 **Files:** `src/pages/billing/BillingPage.tsx`, `TierCard.tsx`, `billing.test.tsx`, locale files.
 
@@ -133,7 +136,7 @@ from the plan; fix in a new task, not here.
 
 **Check:** `npm run typecheck && npm run lint && npm test -- billing`. Commit `feat(billing): switch plan and Paddle portal`.
 
-### - [ ] F4: banner and the 402s in the cabinet
+### - [x] F4: banner and the 402s in the cabinet
 
 **Files:** new `src/billing/BillingBanner.tsx`, `billingBanner.test.tsx`, `src/pages/cabinet/CabinetLayout.tsx`
 (not `RootLayout`: that wraps `/book` and `/pay` and loads statically), `src/pages/calendar/NewBookingModal.tsx`,
@@ -151,7 +154,7 @@ them all: `grep -rni "ControllerCreate\|ControllerWalkIn" src/pages`. Locale fil
 **Check:** `npm run typecheck && npm run lint && npm test -- billingBanner calendar team && npm run build && npm run check:chunks`.
 Commit `feat(billing): lapsed-subscription banner and plan-limit errors`.
 
-### - [ ] F5: `/book` when the business doesn't take bookings
+### - [x] F5: `/book` when the business doesn't take bookings
 
 **Files:** `src/pages/book/BookingPage.tsx`, `ContactsStep.tsx` (`usePublicBookingControllerBook`),
 `bookRefusal.ts` (+ `bookRefusal.test.ts`), `useBookingData.ts` (don't load slots when `bookingOpen` is false),

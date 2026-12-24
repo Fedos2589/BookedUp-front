@@ -8,6 +8,7 @@ import {
 } from '@tanstack/react-router'
 
 import { redirectIfSignedIn, requireAccount } from '@/auth/session'
+import { billingSearchOf } from '@/pages/billing/billingSearch'
 import { bookingSearchOf } from '@/pages/book/bookingSearch'
 import { calendarSearchOf } from '@/pages/calendar/calendarSearch'
 import { scheduleSearchOf } from '@/pages/schedule/scheduleSearch'
@@ -80,6 +81,17 @@ const teamRoute = createRoute({
   component: lazyRouteComponent(
     () => import('@/pages/team/TeamPage'),
     'TeamPage',
+  ),
+})
+
+// The owner's subscription: the plan, the checkout. `?paid=1` is Paddle's return.
+const billingRoute = createRoute({
+  getParentRoute: () => cabinetRoute,
+  path: '/billing',
+  validateSearch: billingSearchOf,
+  component: lazyRouteComponent(
+    () => import('@/pages/billing/BillingPage'),
+    'BillingPage',
   ),
 })
 
@@ -242,6 +254,20 @@ const legalRoute = createRoute({
   ),
 })
 
+// Paddle's default payment link: a bare page, no sign-in (the customer comes from an email).
+const payRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/pay',
+  // Paddle reads `_ptxn` itself; the page needs to know there is one.
+  validateSearch: (search: Record<string, unknown>) => ({
+    _ptxn: typeof search._ptxn === 'string' ? search._ptxn : undefined,
+  }),
+  component: lazyRouteComponent(
+    () => import('@/pages/billing/PayPage'),
+    'PayPage',
+  ),
+})
+
 export const routeTree = rootRoute.addChildren([
   cabinetRoute.addChildren([
     todayRoute,
@@ -252,6 +278,7 @@ export const routeTree = rootRoute.addChildren([
     settingsRoute,
     notificationsRoute,
     teamRoute,
+    billingRoute,
   ]),
   signInRoute,
   forgotPasswordRoute,
@@ -262,6 +289,7 @@ export const routeTree = rootRoute.addChildren([
   manageRoute,
   myBookingRoute,
   legalRoute,
+  payRoute,
 ])
 
 export function createAppRouter(

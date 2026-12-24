@@ -28,7 +28,9 @@ export function useSetupState(
   if (pub.isError || slots.isError || staff.isError) return { kind: 'ready' }
   if (!staff.data || pub.isPending || slots.isLoading)
     return { kind: 'unknown' }
-  if (!pub.data.clientSignIn) return { kind: 'ready' }
+  // Nobody books online (no Telegram, or no subscription: the banner says so):
+  // there are no times to be missing.
+  if (!pub.data.clientSignIn || !pub.data.bookingOpen) return { kind: 'ready' }
   const times = slots.data ?? []
   const active = staff.data.filter((s) => !s.archived)
   if (manages) {

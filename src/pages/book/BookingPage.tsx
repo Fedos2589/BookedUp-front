@@ -9,7 +9,10 @@ import type {
   PublicBookingControllerBusiness200,
   PublicBookingControllerSlots200Item,
 } from '@/api/generated.schemas'
-import { getPublicBookingControllerMyBookingsQueryKey } from '@/api/public-booking/public-booking'
+import {
+  getPublicBookingControllerBusinessQueryKey,
+  getPublicBookingControllerMyBookingsQueryKey,
+} from '@/api/public-booking/public-booking'
 import { ApiError } from '@/apiFetch'
 import { PagePending } from '@/pages/PagePending'
 import { anyMasterOffered, onlyClasses } from './anyMasterOffered'
@@ -27,6 +30,7 @@ import { MyBookings } from './MyBookings'
 import { NoMasters } from './NoMasters'
 import { NoSuchPage } from './NoSuchPage'
 import { OnlineBookingOff } from './OnlineBookingOff'
+import { ReturningClient } from './ReturningClient'
 import { type PickerSlot, pickedSlot } from './slotsForPicker'
 import { TimeStep } from './TimeStep'
 import { useBookingData } from './useBookingData'
@@ -69,14 +73,31 @@ export function BookingPage() {
   if (business.error instanceof ApiError && business.error.status === 404) {
     return <NoSuchPage />
   }
-  // No Telegram: nobody can book, so the times are not even asked for.
-  if (business.data && !business.data.clientSignIn) {
+  // No Telegram, or no subscription: nobody can book, so the times are not even
+  // asked for. The client is told nothing of payment: that is the owner's matter.
+  // The confirmation of a booking just made stays, even when the fresh answer
+  // says the booking has closed meanwhile.
+  const done = booked && search.done ? booked : undefined
+  if (
+    business.data &&
+    !done &&
+    (!business.data.clientSignIn || !business.data.bookingOpen)
+  ) {
     return (
       <BookScreen businessName={business.data.name}>
         <Typography variant="t2" color="grey-500" component="h1">
           {business.data.name}
         </Typography>
         <OnlineBookingOff contacts={business.data} />
+        {/* Without a subscription the client can still sign in: their bookings
+            are theirs to see, cancel and move. */}
+        {business.data.clientSignIn && (
+          <ReturningClient
+            slug={businessSlug}
+            timeZone={business.data.timeZone}
+            contacts={business.data}
+          />
+        )}
       </BookScreen>
     )
   }
@@ -129,13 +150,13 @@ export function BookingPage() {
   return (
     <BookScreen
       businessName={business.data.name}
-      className={booked && search.done ? styles.narrow : ''}
+      className={done ? styles.narrow : ''}
     >
       <Typography variant="t2" color="grey-500" component="h1">
         {business.data.name}
       </Typography>
-      {booked && search.done ? (
-        <DoneStep booked={booked} business={business.data} />
+      {done ? (
+        <DoneStep booked={done} business={business.data} />
       ) : contacts ? (
         <ContactsStep
           slug={businessSlug}
@@ -146,6 +167,14 @@ export function BookingPage() {
             business.data.masters.find((m) => m.id === contacts.staffId)?.name
           }
           onBack={() => leaveContacts(true)}
+          // The fresh answer says `bookingOpen: false`, and the page then shows
+          // the off screen by itself.
+          onClosed={() =>
+            void queryClient.invalidateQueries({
+              queryKey:
+                getPublicBookingControllerBusinessQueryKey(businessSlug),
+            })
+          }
           onTaken={() => {
             setTaken(true)
             void slots.refetch()

@@ -28,6 +28,7 @@ const judo = {
   pushKey: null,
   maxDaysAhead: 13,
   clientSignIn: true,
+  bookingOpen: true,
   masters: [],
 }
 
@@ -287,6 +288,17 @@ test('moves the booking to another time of the same master', async () => {
     startsAt: '2026-11-25T13:00:00.000Z',
     endsAt: '2026-11-25T14:00:00.000Z',
   })
+})
+
+// The back refuses only a new booking without a subscription: a move works.
+test('a business without a subscription still lets the client move a booking', async () => {
+  fakeApi({
+    ...movable(),
+    [BUSINESS]: [200, { ...business, bookingOpen: false }],
+  })
+  renderApp('/book/judo/manage/secret-token')
+
+  expect(await openMove()).toBeTruthy()
 })
 
 test('a move with no free time does not ask to call: the contacts are already on the page', async () => {

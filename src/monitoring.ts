@@ -7,9 +7,10 @@ import posthog, { type CaptureResult } from 'posthog-js'
 // (/invite/<token>, /book/<slug>/manage/<token>), in sign in
 // (?invitation=<token>) and in API calls (/invitations/<token>/…,
 // /public/bookings/<token>/…). A password reset token (/reset-password?token=)
-// sets a new password for whoever holds it.
+// sets a new password for whoever holds it; a Paddle payment link
+// (/pay?_ptxn=) opens that unpaid transaction for whoever holds it.
 const SECRET_TOKEN =
-  /(\/invite\/|\/invitations\/|[?&]invitation=|[?&]token=|\/manage\/|\/public\/bookings\/)[A-Za-z0-9_-]+/g
+  /(\/invite\/|\/invitations\/|[?&]invitation=|[?&]token=|[?&]_ptxn=|\/manage\/|\/public\/bookings\/)[A-Za-z0-9_-]+/g
 
 // The address typed on sign-in travels to /forgot-password (?email=): personal
 // data, and not URL-safe characters, so it has a pattern of its own.

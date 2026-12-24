@@ -57,6 +57,7 @@ test('the booking step keeps its button on screen above the footer', async ({
         timeZone: 'Europe/Berlin',
         maxDaysAhead: 13,
         clientSignIn: true,
+        bookingOpen: true,
         masters: [
           {
             id: '00000000-0000-4000-8000-000000000021',

@@ -36,7 +36,7 @@ export function MoveBooking({
   onBack,
 }: Props) {
   const { t } = useTranslation()
-  const { business, slots, today } = useBookingData(slug)
+  const { business, slots, today } = useBookingData(slug, { moving: true })
   const [choice, setChoice] = useState<{ day?: string; slot?: string }>({})
   const [taken, setTaken] = useState(false)
   const [error, setError] = useState<unknown>()

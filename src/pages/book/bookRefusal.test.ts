@@ -25,6 +25,14 @@ test('a 401 clientSignIn asks to confirm the phone again', () => {
   ).toEqual({ kind: 'signIn' })
 })
 
+test('a 402 says the business no longer takes bookings', () => {
+  expect(
+    refusalOf(
+      new ApiError(402, { statusCode: 402, code: 'subscriptionRequired' }),
+    ),
+  ).toEqual({ kind: 'closed' })
+})
+
 // Review of #49 — finding 2: a cancel or a move that failed says so.
 test('a failed change says too many attempts for 429, else that it failed', () => {
   expect(changeFailureKey(new ApiError(429, undefined))).toBe(

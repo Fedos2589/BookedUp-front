@@ -11,6 +11,8 @@ import type {
   SlotsControllerSlots200Item,
   StaffControllerList200Item,
 } from '@/api/generated.schemas'
+import { PaymentRefusal } from '@/billing/PaymentRefusal'
+import { paymentRequiredCode } from '@/billing/paymentRequired'
 import { BookingClientFields } from './BookingClientFields'
 import {
   chosenSlot,
@@ -147,12 +149,17 @@ export function NewBookingModal({
             {t('calendar.new.chooseClient')}
           </Typography>
         )}
-        {create.isError && !clientRefusalKey(create.error) && (
-          <Typography variant="t4" color="red-300" role="alert">
-            {conflictCode(create.error) === 'notFree'
-              ? t('calendar.new.notFree')
-              : t('calendar.new.saveFailed')}
-          </Typography>
+        {paymentRequiredCode(create.error) ? (
+          <PaymentRefusal error={create.error} />
+        ) : (
+          create.isError &&
+          !clientRefusalKey(create.error) && (
+            <Typography variant="t4" color="red-300" role="alert">
+              {conflictCode(create.error) === 'notFree'
+                ? t('calendar.new.notFree')
+                : t('calendar.new.saveFailed')}
+            </Typography>
+          )
         )}
       </form>
     </Modal>

@@ -98,7 +98,8 @@
     "signOutText": "You will have to confirm again.",
     "signOut": "Sign out",
     "bookedOn": "Booked on <phone>{{phone}}</phone>",
-    "signOutFailed": "Couldn't sign out. Try again."
+    "signOutFailed": "Couldn't sign out. Try again.",
+    "closed": "Online booking has just closed. Reload the page or contact the business."
   },
   "notify": {
     "title": "Get a reminder",
@@ -259,7 +260,8 @@
       "title": "You’re not in a business",
       "text": "This account is no longer a member of any business. To join one, open the invitation link someone on its team sends you."
     },
-    "clients": "Clients"
+    "clients": "Clients",
+    "billing": "Subscription"
   },
   "clients": {
     "title": "Clients",
@@ -686,5 +688,103 @@
     "englishOnly": "These documents are in English, and the English text applies",
     "back": "Back",
     "notFound": "No such document"
+  },
+  "billing": {
+    "payUnavailable": "Payment isn’t available right now",
+    "title": "Subscription",
+    "loadFailed": "Couldn’t load the subscription",
+    "plans": {
+      "STARTER": "Starter",
+      "PRO": "Pro",
+      "ADVANCED": "Advanced"
+    },
+    "state": {
+      "exempt": {
+        "title": "Free forever",
+        "text": "Your business was here before subscriptions: nothing to pay."
+      },
+      "trial": {
+        "title": "Free trial",
+        "text": "Ends on {{date}}. Then online booking needs a plan."
+      },
+      "active": {
+        "title": "Plan {{plan}}",
+        "text": "Next payment on {{date}}"
+      },
+      "pastDue": {
+        "title": "Payment didn’t go through",
+        "text": "Update your payment method, or new bookings will stop."
+      },
+      "expired": {
+        "title": "Subscription ended",
+        "text": "New bookings are off until you subscribe."
+      },
+      "ending": "Subscription ends on {{date}}. Access stays until then."
+    },
+    "plansTitle": "Plans",
+    "period": "Billing period",
+    "month": "Monthly",
+    "year": "Yearly",
+    "perMonth": "per month",
+    "perYear": "per year",
+    "subscribe": "Subscribe",
+    "masters_one": "{{count}} master",
+    "masters_other": "Up to {{count}} masters",
+    "mastersUnlimited": "Any number of masters",
+    "checkoutFailed": "Couldn’t open the payment. Try again.",
+    "alreadySubscribed": "The subscription is already active.",
+    "paidWaiting": "Payment received. The plan turns on in a minute.",
+    "paidLate": "The payment is still being processed. No need to pay again: the plan turns on as soon as it arrives.",
+    "tiers": {
+      "STARTER": "For one specialist",
+      "PRO": "For a small team",
+      "ADVANCED": "For a growing business"
+    },
+    "features": {
+      "booking": "Online booking page",
+      "clients": "Calendar and client list",
+      "reminders": "Reminders to clients"
+    },
+    "yourPlan": "Your plan",
+    "managePayment": "Manage payment",
+    "portalFailed": "Couldn’t open the payment settings. Try again.",
+    "switch": {
+      "button": "Switch",
+      "title": "Switch to {{plan}}?",
+      "confirm": "Switch",
+      "prorata": "Paddle recalculates the charge right away, taking the unused days of the current plan into account.",
+      "downgrade_one": "You have {{count}} master, the plan allows {{limit}}. The existing one stays, but you can’t add new ones.",
+      "downgrade_other": "You have {{count}} masters, the plan allows {{limit}}. The existing ones stay, but you can’t add new ones.",
+      "failed": "No clear answer from the payment service. Check the plan in a minute before trying again.",
+      "late": "The plan is still changing — check back later.",
+      "waiting": "Switching the plan — it takes a minute.",
+      "unavailable": "To change the plan, first put the payment in order or resume the subscription in «Manage payment».",
+      "conflict": "The plan can’t be changed now: put the payment in order or resume the subscription in «Manage payment»."
+    },
+    "banner": {
+      "trial": "Your free trial ends on {{date}}",
+      "pastDue": "The last payment didn’t go through",
+      "expired": "The subscription has ended: new bookings are off",
+      "open": "Subscription",
+      "askOwner": "Ask the business owner",
+      "label": "Subscription notice"
+    },
+    "refusal": {
+      "subscriptionRequired": "The subscription has ended: new bookings are off",
+      "staffLimit": "The plan’s limit of masters is reached",
+      "onPlan_one": "On the {{plan}} plan — {{count}} master",
+      "onPlan_other": "On the {{plan}} plan — up to {{count}} masters",
+      "noPlan_one": "The plan allows {{count}} master",
+      "noPlan_other": "The plan allows up to {{count}} masters",
+      "open": "Subscription"
+    },
+    "paddleLoadFailed": "Couldn’t load the payment service. Reload the page.",
+    "reload": "Reload",
+    "portalHint": "Sign in with the email you paid with.",
+    "payNoLink": "This payment link is incomplete. Open it again from the email.",
+    "payDone": "Payment received. Thank you!",
+    "payClosed": "The payment window is closed",
+    "payError": "The payment can’t be opened",
+    "payOpen": "Open the payment"
   }
 }

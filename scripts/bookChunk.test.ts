@@ -102,6 +102,23 @@ test('the legal texts’ renderer is named, the legal metadata is not', () => {
   ])
 })
 
+test('Paddle and the billing code in the booking chunk are reported', () => {
+  const merged = {
+    ...chunks,
+    'assets/shared.js': chunk({
+      modules: [
+        'node_modules/@paddle/paddle-js/dist/index.js',
+        'src/billing/paddle.ts',
+        'src/legal/documents.ts',
+      ],
+    }),
+  }
+  expect(foreignPages(merged)).toEqual([
+    'node_modules/@paddle/paddle-js/dist/index.js',
+    'src/billing/paddle.ts',
+  ])
+})
+
 test('a build without the booking page fails loudly, not as a pass', () => {
   const { 'assets/BookingPage.js': _gone, ...rest } = chunks
   expect(() => bookChunkFiles(rest)).toThrow(/BookingPage/)

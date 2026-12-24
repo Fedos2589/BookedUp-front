@@ -1,0 +1,112 @@
+import { useTranslation } from 'react-i18next'
+import { Button } from 'ted-ui/Button'
+import { Skeleton } from 'ted-ui/Skeleton/Skeleton'
+import { Tag } from 'ted-ui/Tag'
+import { Typography } from 'ted-ui/Typography'
+
+import styles from './Billing.module.scss'
+import type { Tier } from './tiers'
+
+// One plan: its name, who it is for, what it costs this period (Paddle's own
+// text) and what it includes. `onSubscribe` is absent where there is nothing to
+// buy; `current` marks the plan the business is on, `onSwitch` moves to this
+// one (the opener is the dialog's finalFocus).
+export function TierCard({
+  tier,
+  interval,
+  price,
+  priceLoading,
+  staffLimit,
+  staffCount,
+  onSubscribe,
+  subscribeDisabled,
+  subscribing,
+  current,
+  onSwitch,
+}: {
+  tier: Tier
+  interval: 'MONTH' | 'YEAR'
+  price: string | undefined
+  priceLoading: boolean
+  staffLimit: number | null
+  // The masters the business has already: more than the plan takes is said
+  // before the payment, not after the refusal.
+  staffCount?: number
+  onSubscribe?: () => void
+  // Another plan's checkout is on its way; this one's own button is `loading`.
+  subscribeDisabled?: boolean
+  subscribing: boolean
+  current?: boolean
+  onSwitch?: (opener: HTMLElement) => void
+}) {
+  const { t } = useTranslation()
+  return (
+    <li className={styles.tier}>
+      <Typography variant="h4" component="h3">
+        {t(tier.nameKey)}
+      </Typography>
+      <Typography variant="t3" color="grey-500">
+        {t(tier.descriptionKey)}
+      </Typography>
+      <div className={styles.price}>
+        {price ? (
+          <>
+            <Typography variant="h3" component="span">
+              {price}
+            </Typography>
+            <Typography variant="t3" color="grey-500">
+              {t(interval === 'YEAR' ? 'billing.perYear' : 'billing.perMonth')}
+            </Typography>
+          </>
+        ) : priceLoading ? (
+          <Skeleton variant="text" className={styles.priceSkeleton} />
+        ) : null}
+      </div>
+      <ul className={styles.features}>
+        <li>
+          <Typography variant="t2">
+            {staffLimit === null
+              ? t('billing.mastersUnlimited')
+              : t('billing.masters', { count: staffLimit })}
+          </Typography>
+        </li>
+        {tier.featureKeys.map((key) => (
+          <li key={key}>
+            <Typography variant="t2">{t(key)}</Typography>
+          </li>
+        ))}
+      </ul>
+      {current && <Tag label={t('billing.yourPlan')} colorScheme="blue" />}
+      {onSwitch && (
+        <Button
+          variant="ghost"
+          colorScheme="blue"
+          fullWidth
+          onClick={(event) => onSwitch(event.currentTarget)}
+        >
+          {t('billing.switch.button')}
+        </Button>
+      )}
+      {onSubscribe && staffLimit !== null && (staffCount ?? 0) > staffLimit && (
+        <Typography variant="t3" color="red-300" component="p">
+          {t('billing.switch.downgrade', {
+            count: staffCount,
+            limit: staffLimit,
+          })}
+        </Typography>
+      )}
+      {onSubscribe && (
+        <Button
+          variant="solid"
+          colorScheme="blue"
+          fullWidth
+          loading={subscribing}
+          disabled={subscribeDisabled && !subscribing}
+          onClick={onSubscribe}
+        >
+          {t('billing.subscribe')}
+        </Button>
+      )}
+    </li>
+  )
+}

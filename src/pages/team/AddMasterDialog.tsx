@@ -9,6 +9,8 @@ import { Typography } from 'ted-ui/Typography'
 import { z } from 'zod'
 
 import { useStaffControllerCreate } from '@/api/staff/staff'
+import { PaymentRefusal } from '@/billing/PaymentRefusal'
+import { paymentRequiredCode } from '@/billing/paymentRequired'
 import { useCurrentBusiness } from '@/business/currentBusiness'
 import { fieldErrorText } from '@/forms/fieldError'
 import { useUnsavedInput } from '@/pwa/unsavedInput'
@@ -113,10 +115,14 @@ export function AddMasterDialog({
           errorText={fieldErrorText(t, form.formState.errors.name)}
           {...form.register('name')}
         />
-        {add.isError && (
-          <Typography variant="t4" color="red-300" role="alert">
-            {changeErrorText(t, add.error)}
-          </Typography>
+        {paymentRequiredCode(add.error) ? (
+          <PaymentRefusal error={add.error} />
+        ) : (
+          add.isError && (
+            <Typography variant="t4" color="red-300" role="alert">
+              {changeErrorText(t, add.error)}
+            </Typography>
+          )
         )}
       </form>
     </Modal>

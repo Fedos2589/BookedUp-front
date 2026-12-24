@@ -1,0 +1,389 @@
+// @vitest-environment happy-dom
+import {
+  cleanup,
+  fireEvent,
+  screen,
+  waitFor,
+  within,
+} from '@testing-library/react'
+import { afterEach, beforeEach, expect, test, vi } from 'vitest'
+
+const initializePaddle = vi.hoisted(() => vi.fn())
+vi.mock('@paddle/paddle-js', () => ({ initializePaddle }))
+
+import { resetPaddle } from '@/billing/paddle'
+import { account, billing, deferredAnswer, fakeApi } from '@/test/fakeApi'
+import { renderApp } from '@/test/renderApp'
+
+const business = account.businesses[0].id
+const route = `GET /api/businesses/${business}/billing`
+const planRoute = `PUT /api/businesses/${business}/billing/plan`
+const portalRoute = `POST /api/businesses/${business}/billing/portal`
+const plans = [
+  ['STARTER', 'MONTH', 1],
+  ['PRO', 'MONTH', 5],
+  ['ADVANCED', 'MONTH', null],
+  ['STARTER', 'YEAR', 1],
+  ['PRO', 'YEAR', 5],
+  ['ADVANCED', 'YEAR', null],
+].map(([plan, interval, staffLimit]) => ({
+  plan,
+  interval,
+  staffLimit,
+  priceId: `pri_${plan}_${interval}`,
+}))
+const subscription = (plan: string, cancelAt: string | null = null) => ({
+  plan,
+  interval: 'MONTH',
+  status: 'ACTIVE',
+  currentPeriodEndsAt: '2027-02-12T10:00:00.000Z',
+  cancelAt,
+})
+// On Pro with three masters.
+const onPro = (over = {}) => ({
+  ...billing,
+  state: 'active',
+  staffLimit: 5,
+  staffCount: 3,
+  subscription: subscription('PRO'),
+  paddle: { environment: 'sandbox', clientToken: 'test_abc' },
+  plans,
+  ...over,
+})
+const priceOf = (priceId: string) => `$${priceId.length}.${priceId.slice(4, 6)}`
+
+beforeEach(() => {
+  initializePaddle.mockReset()
+  resetPaddle()
+  initializePaddle.mockResolvedValue({
+    Initialized: true,
+    PricePreview: async ({ items }: { items: { priceId: string }[] }) => ({
+      data: {
+        details: {
+          lineItems: items.map(({ priceId }) => ({
+            price: { id: priceId },
+            formattedTotals: { total: priceOf(priceId) },
+          })),
+        },
+      },
+    }),
+  })
+})
+
+afterEach(() => {
+  cleanup()
+  vi.useRealTimers()
+  vi.unstubAllGlobals()
+})
+
+const cardOf = async (name: string) =>
+  (await screen.findByRole('heading', { name })).closest('li')!
+
+test('the current plan is marked, the others offer a switch', async () => {
+  fakeApi({ 'GET /api/me': [200, account], [route]: [200, onPro()] })
+  renderApp('/billing')
+
+  const pro = await cardOf('Pro')
+  expect(within(pro).getByText('Your plan')).toBeTruthy()
+  expect(within(pro).queryByRole('button')).toBeNull()
+  for (const name of ['Starter', 'Advanced'])
+    expect(
+      within(await cardOf(name)).getByRole('button', { name: 'Switch' }),
+    ).toBeTruthy()
+})
+
+test('a downgrade asks first, warns about the masters, and waits for the new plan', async () => {
+  vi.useFakeTimers({
+    shouldAdvanceTime: true,
+    toFake: ['setTimeout', 'clearTimeout', 'setInterval', 'clearInterval'],
+  })
+  let plan = 'PRO'
+  const api = fakeApi({
+    'GET /api/me': [200, account],
+    [route]: () => [200, onPro({ subscription: subscription(plan) })],
+    [planRoute]: [204],
+  })
+  renderApp('/billing')
+
+  fireEvent.click(
+    within(await cardOf('Starter')).getByRole('button', { name: 'Switch' }),
+  )
+  const dialog = await screen.findByRole('alertdialog', {
+    name: 'Switch to Starter?',
+  })
+  expect(
+    within(dialog).getByText(`${priceOf('pri_STARTER_MONTH')} per month`),
+  ).toBeTruthy()
+  expect(within(dialog).getByText(/unused days/)).toBeTruthy()
+  expect(
+    within(dialog).getByText(
+      'You have 3 masters, the plan allows 1. The existing ones stay, but you can’t add new ones.',
+    ),
+  ).toBeTruthy()
+  // Nothing is sent until it is confirmed.
+  expect(api.calls.some((call) => call.route === planRoute)).toBe(false)
+
+  fireEvent.click(within(dialog).getByRole('button', { name: 'Switch' }))
+  await waitFor(() =>
+    expect(api.calls.find((call) => call.route === planRoute)?.body).toEqual({
+      plan: 'STARTER',
+      interval: 'MONTH',
+    }),
+  )
+
+  // The request is out: the dialog is done, the page waits for the webhook.
+  await waitFor(() => expect(screen.queryByRole('alertdialog')).toBeNull())
+  expect(await screen.findByText(/Switching the plan/)).toBeTruthy()
+  expect(screen.queryByRole('button', { name: 'Switch' })).toBeNull()
+
+  await vi.advanceTimersByTimeAsync(3100)
+  expect(screen.getByText(/Switching the plan/)).toBeTruthy()
+
+  plan = 'STARTER'
+  await vi.advanceTimersByTimeAsync(3100)
+  await waitFor(() =>
+    expect(screen.queryByText(/Switching the plan/)).toBeNull(),
+  )
+  expect(within(await cardOf('Starter')).getByText('Your plan')).toBeTruthy()
+})
+
+test('a failed read while waiting is not a failed switch', async () => {
+  vi.useFakeTimers({
+    shouldAdvanceTime: true,
+    toFake: ['setTimeout', 'clearTimeout', 'setInterval', 'clearInterval'],
+  })
+  let plan = 'PRO'
+  let reads = 0
+  fakeApi({
+    'GET /api/me': [200, account],
+    [route]: () =>
+      ++reads > 1 && plan === 'PRO'
+        ? [429, {}]
+        : [200, onPro({ subscription: subscription(plan) })],
+    [planRoute]: [204],
+  })
+  renderApp('/billing')
+
+  fireEvent.click(
+    within(await cardOf('Advanced')).getByRole('button', { name: 'Switch' }),
+  )
+  fireEvent.click(
+    within(await screen.findByRole('alertdialog')).getByRole('button', {
+      name: 'Switch',
+    }),
+  )
+  await waitFor(() => expect(screen.queryByRole('alertdialog')).toBeNull())
+  await vi.advanceTimersByTimeAsync(3100)
+  expect(screen.queryByText(/Couldn’t switch/)).toBeNull()
+
+  plan = 'ADVANCED'
+  await vi.advanceTimersByTimeAsync(3100)
+  expect(within(await cardOf('Advanced')).getByText('Your plan')).toBeTruthy()
+})
+
+test('a minute without the new plan says it is still changing', async () => {
+  vi.useFakeTimers({
+    shouldAdvanceTime: true,
+    toFake: ['setTimeout', 'clearTimeout', 'setInterval', 'clearInterval'],
+  })
+  fakeApi({
+    'GET /api/me': [200, account],
+    [route]: [200, onPro()],
+    [planRoute]: [204],
+  })
+  renderApp('/billing')
+
+  fireEvent.click(
+    within(await cardOf('Advanced')).getByRole('button', { name: 'Switch' }),
+  )
+  fireEvent.click(
+    within(await screen.findByRole('alertdialog')).getByRole('button', {
+      name: 'Switch',
+    }),
+  )
+  await vi.advanceTimersByTimeAsync(60_100)
+
+  expect(
+    await screen.findByText('The plan is still changing — check back later.'),
+  ).toBeTruthy()
+})
+
+test('the dialog cannot be dismissed while its request is on the way', async () => {
+  const later = deferredAnswer()
+  fakeApi({
+    'GET /api/me': [200, account],
+    [route]: [200, onPro()],
+    [planRoute]: later.answer,
+  })
+  renderApp('/billing')
+
+  fireEvent.click(
+    within(await cardOf('Advanced')).getByRole('button', { name: 'Switch' }),
+  )
+  const dialog = await screen.findByRole('alertdialog')
+  fireEvent.click(within(dialog).getByRole('button', { name: 'Switch' }))
+  fireEvent.click(within(dialog).getByRole('button', { name: 'Cancel' }))
+
+  expect(screen.getByRole('alertdialog')).toBeTruthy()
+  later.send([204])
+  await waitFor(() => expect(screen.queryByRole('alertdialog')).toBeNull())
+})
+
+test.each([
+  ['a scheduled cancel', { cancelAt: '2027-03-12T10:00:00.000Z' }, 'ACTIVE'],
+  ['a failed payment', {}, 'PAST_DUE'],
+])(
+  'with %s there is no «Switch», only the way to put it right',
+  async (_, over, status) => {
+    fakeApi({
+      'GET /api/me': [200, account],
+      [route]: [
+        200,
+        onPro({ subscription: { ...subscription('PRO'), status, ...over } }),
+      ],
+    })
+    renderApp('/billing')
+
+    expect(
+      await screen.findByText(/first put the payment in order/),
+    ).toBeTruthy()
+    expect(screen.queryByRole('button', { name: 'Switch' })).toBeNull()
+    expect(screen.getByRole('button', { name: 'Manage payment' })).toBeTruthy()
+  },
+)
+
+test('a yearly subscription opens on the yearly plans, with its own marked', async () => {
+  fakeApi({
+    'GET /api/me': [200, account],
+    [route]: [
+      200,
+      onPro({ subscription: { ...subscription('PRO'), interval: 'YEAR' } }),
+    ],
+  })
+  renderApp('/billing')
+
+  expect(within(await cardOf('Pro')).getByText('Your plan')).toBeTruthy()
+  expect(
+    screen.getByRole('tab', { name: 'Yearly', selected: true }),
+  ).toBeTruthy()
+})
+
+test('an upgrade has no warning about masters', async () => {
+  fakeApi({ 'GET /api/me': [200, account], [route]: [200, onPro()] })
+  renderApp('/billing')
+
+  fireEvent.click(
+    within(await cardOf('Advanced')).getByRole('button', { name: 'Switch' }),
+  )
+  const dialog = await screen.findByRole('alertdialog')
+  expect(within(dialog).queryByText(/the plan allows/)).toBeNull()
+})
+
+test('a switch the back refuses says so and stays open', async () => {
+  fakeApi({
+    'GET /api/me': [200, account],
+    [route]: [200, onPro()],
+    [planRoute]: [409, { code: 'conflict' }],
+  })
+  renderApp('/billing')
+
+  fireEvent.click(
+    within(await cardOf('Advanced')).getByRole('button', { name: 'Switch' }),
+  )
+  fireEvent.click(
+    within(await screen.findByRole('alertdialog')).getByRole('button', {
+      name: 'Switch',
+    }),
+  )
+
+  expect(await screen.findByText(/The plan can’t be changed now/)).toBeTruthy()
+  expect(screen.getByRole('alertdialog')).toBeTruthy()
+})
+
+test('«Manage payment» goes to the portal the back returns', async () => {
+  const assign = vi.fn()
+  vi.stubGlobal('location', { ...window.location, assign })
+  fakeApi({
+    'GET /api/me': [200, account],
+    [route]: [200, onPro()],
+    [portalRoute]: [201, { url: 'https://portal.example/login' }],
+  })
+  renderApp('/billing')
+
+  fireEvent.click(await screen.findByRole('button', { name: 'Manage payment' }))
+
+  await waitFor(() =>
+    expect(assign).toHaveBeenCalledWith('https://portal.example/login'),
+  )
+})
+
+test('a subscription that is cancelled says when it ends', async () => {
+  fakeApi({
+    'GET /api/me': [200, account],
+    [route]: [
+      200,
+      onPro({ subscription: subscription('PRO', '2027-03-12T10:00:00.000Z') }),
+    ],
+  })
+  renderApp('/billing')
+
+  expect(
+    await screen.findByText(
+      'Subscription ends on March 12, 2027. Access stays until then.',
+    ),
+  ).toBeTruthy()
+  expect(screen.getByRole('button', { name: 'Manage payment' })).toBeTruthy()
+})
+
+test('with no subscription there is nothing to manage', async () => {
+  fakeApi({
+    'GET /api/me': [200, account],
+    [route]: [200, onPro({ state: 'trial', subscription: null })],
+  })
+  renderApp('/billing')
+
+  expect(await screen.findByText('Free trial')).toBeTruthy()
+  expect(screen.queryByRole('button', { name: 'Manage payment' })).toBeNull()
+})
+
+test('a subscription that ended still leads to the portal, for the invoices', async () => {
+  fakeApi({
+    'GET /api/me': [200, account],
+    [route]: [
+      200,
+      onPro({ state: 'expired', subscription: null, everSubscribed: true }),
+    ],
+  })
+  renderApp('/billing')
+
+  expect(
+    await screen.findByRole('button', { name: 'Manage payment' }),
+  ).toBeTruthy()
+})
+
+test('a switch with no clear answer reads the plan again and says to check before repeating', async () => {
+  const api = fakeApi({
+    'GET /api/me': [200, account],
+    [route]: [200, onPro()],
+    [planRoute]: [502, {}],
+  })
+  renderApp('/billing')
+
+  fireEvent.click(
+    within(await cardOf('Advanced')).getByRole('button', { name: 'Switch' }),
+  )
+  fireEvent.click(
+    within(await screen.findByRole('alertdialog')).getByRole('button', {
+      name: 'Switch',
+    }),
+  )
+
+  expect(
+    await screen.findByText(/Check the plan in a minute before trying again/),
+  ).toBeTruthy()
+  await waitFor(() =>
+    expect(api.calls.filter((c) => c.route === route).length).toBeGreaterThan(
+      1,
+    ),
+  )
+})

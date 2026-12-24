@@ -54,6 +54,7 @@ const business = {
   pushKey: null,
   maxDaysAhead: 13,
   clientSignIn: true,
+  bookingOpen: true,
   masters: [
     { id: HOURS_ANNA, name: 'Anna', scheduleMode: 'HOURS' },
     { id: HOURS_BORIS, name: 'Boris', scheduleMode: 'HOURS' },
@@ -104,6 +105,94 @@ test('without Telegram on the server there is no booking, only the way to call',
   expect(await screen.findByText("Online booking isn't available")).toBeTruthy()
   expect(screen.queryByRole('button', { name: /Anna/ })).toBeNull()
   expect(api.calls.some((c) => c.route === SLOTS)).toBe(false)
+})
+
+test('a business without a subscription takes no booking, and its times are not asked for', async () => {
+  const api = fakeApi({
+    [BUSINESS]: [200, { ...business, bookingOpen: false }],
+    [SLOTS]: [500, {}],
+  })
+  renderApp(`/book/judo?staff=${HOURS_ANNA}&slot=x&contacts=true`)
+
+  expect(await screen.findByText("Online booking isn't available")).toBeTruthy()
+  expect(screen.queryByRole('button', { name: /Anna/ })).toBeNull()
+  // Nothing tells the client why: that is the owner's matter.
+  expect(screen.queryByText(/subscription|payment/i)).toBeNull()
+  expect(api.calls.some((c) => c.route === SLOTS)).toBe(false)
+})
+
+test('a business without a subscription still lists the client’s own bookings', async () => {
+  fakeApi({
+    [BUSINESS]: [200, { ...business, bookingOpen: false }],
+    [MINE]: [200, { bookings: [mine('b1')] }],
+  })
+  renderApp('/book/judo')
+
+  expect(await screen.findByText("Online booking isn't available")).toBeTruthy()
+  const link = await screen.findByRole('link', { name: /Anna/ })
+  expect(link.getAttribute('href')).toBe('/book/judo/my/b1')
+})
+
+test('a business without a subscription lets a client without a session confirm their phone', async () => {
+  fakeApi({
+    [BUSINESS]: [200, { ...business, bookingOpen: false }],
+    [SESSION]: [200, { phone: null }],
+    'POST /api/public/client-login': [
+      201,
+      { url: 'https://t.me/bot?start=abc' },
+    ],
+    'GET /api/public/client-login': [200, { status: 'pending' }],
+  })
+  renderApp('/book/judo')
+
+  expect(await screen.findByText("Online booking isn't available")).toBeTruthy()
+  // Nothing is asked of a newcomer until they say they have bookings.
+  fireEvent.click(await screen.findByRole('button', { name: 'My bookings' }))
+  expect(
+    (await screen.findByRole('link', { name: 'Open Telegram' })).getAttribute(
+      'href',
+    ),
+  ).toBe('https://t.me/bot?start=abc')
+})
+
+test('a booking refused because the subscription ended while the client was filling in shows the off screen', async () => {
+  let open = true
+  fakeApi({
+    [BUSINESS]: () => [200, { ...business, bookingOpen: open }],
+    [SLOTS]: [200, [slot(HOURS_ANNA)]],
+    [BOOK]: () => {
+      open = false
+      return [
+        402,
+        {
+          statusCode: 402,
+          error: 'Payment Required',
+          code: 'subscriptionRequired',
+        },
+      ]
+    },
+  })
+  await toContactsFromStart(/Anna/)
+  await fillAndBook()
+
+  expect(await screen.findByText("Online booking isn't available")).toBeTruthy()
+  expect(screen.queryByText(/just taken/)).toBeNull()
+})
+
+test('a 402 whose follow-up read fails still says that booking has closed', async () => {
+  let refused = false
+  fakeApi({
+    [BUSINESS]: () => (refused ? [500, {}] : [200, business]),
+    [SLOTS]: [200, [slot(HOURS_ANNA)]],
+    [BOOK]: () => {
+      refused = true
+      return [402, { statusCode: 402, code: 'subscriptionRequired' }]
+    },
+  })
+  await toContactsFromStart(/Anna/)
+  await fillAndBook()
+
+  expect(await screen.findByText(/Online booking has just closed/)).toBeTruthy()
 })
 
 test('"Any free master" is chosen and offered when an hours master has a free time', async () => {

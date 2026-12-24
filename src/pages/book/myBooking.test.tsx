@@ -33,6 +33,7 @@ const business = {
   pushKey: null,
   maxDaysAhead: 13,
   clientSignIn: true,
+  bookingOpen: true,
   masters: [{ id: ANNA, name: 'Anna', scheduleMode: 'HOURS' }],
 }
 

@@ -43,6 +43,8 @@ type Props = {
   onBack: () => void
   // The time is gone: the client picks another.
   onTaken: () => void
+  // The business stopped taking bookings meanwhile (a 402).
+  onClosed: () => void
 }
 
 // Step 3: who is booking. The chosen time and master are shown above the form.
@@ -55,6 +57,7 @@ export function ContactsStep({
   onBooked,
   onBack,
   onTaken,
+  onClosed,
 }: Props) {
   const { t, i18n } = useTranslation()
   const heading = useStepHeading()
@@ -94,6 +97,7 @@ export function ContactsStep({
       onError: (error) => {
         const refusal = refusalOf(error)
         if (refusal.kind === 'taken') return onTaken()
+        if (refusal.kind === 'closed') return onClosed()
         if (refusal.kind === 'signIn') {
           void session.refresh()
           return setConfirming(true)
@@ -191,6 +195,11 @@ export function ContactsStep({
         errorText={fieldErrorText(t, errors.note)}
         {...form.register('note')}
       />
+      {refusal?.kind === 'closed' && (
+        <Typography variant="t4" color="red-300" role="alert">
+          {t('booking.closed')}
+        </Typography>
+      )}
       {refusal?.kind === 'text' && (
         <Typography variant="t4" color="red-300" role="alert">
           {t(refusal.key)}
