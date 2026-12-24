@@ -4,6 +4,8 @@ export interface Tier {
   plan: 'STARTER' | 'PRO' | 'ADVANCED'
   nameKey: ParseKeys
   descriptionKey: ParseKeys
+  // The plan the owner is led to: tagged, and its button is the blue one.
+  recommended?: true
 }
 
 // What each plan is called and says about itself. What a plan costs and how
@@ -19,6 +21,7 @@ export const SHARED_FEATURES: readonly ParseKeys[] = [
 export const TIERS: readonly Tier[] = [
   {
     plan: 'ADVANCED',
+    recommended: true,
     nameKey: 'billing.plans.ADVANCED',
     descriptionKey: 'billing.tiers.ADVANCED',
   },

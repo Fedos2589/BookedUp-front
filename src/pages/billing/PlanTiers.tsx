@@ -19,6 +19,7 @@ import { TierCard } from './TierCard'
 import { SHARED_FEATURES, TIERS } from './tiers'
 import { useCheckout } from './useCheckout'
 import { usePricePreview } from './usePricePreview'
+import { monthlyPrice } from './monthlyPrice'
 import { yearlySaving } from './yearlySaving'
 import { useSwitchWait } from './useSwitchWait'
 
@@ -48,7 +49,7 @@ export function PlanTiers({
   awaitingPayment: boolean
   refetch: (options: { cancelRefetch: boolean }) => unknown
 }) {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const business = useCurrentBusiness()
   // The visitor's own pick; until there is one, the subscription's period
   // (which may arrive after the first render, when the webhook is late).
@@ -136,6 +137,11 @@ export function PlanTiers({
               tier={tier}
               interval={interval}
               price={price}
+              perMonth={
+                interval === 'YEAR'
+                  ? monthlyPrice(quote, i18n.language)
+                  : undefined
+              }
               saving={common ? undefined : savings[index]}
               priceLoading={prices.isPending && prices.fetchStatus !== 'idle'}
               staffLimit={plan.staffLimit}

@@ -731,6 +731,8 @@
     "masters_one": "{{count}} master",
     "masters_other": "Up to {{count}} masters",
     "saving": "−{{percent}}%",
+    "recommended": "Recommended",
+    "perMonthEquivalent": "{{price}} per month",
     "included": "Included in every plan",
     "mastersUnlimited": "Any number of masters",
     "checkoutFailed": "Couldn’t open the payment. Try again.",

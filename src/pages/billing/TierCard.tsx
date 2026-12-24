@@ -16,6 +16,7 @@ export function TierCard({
   interval,
   price,
   priceLoading,
+  perMonth,
   saving,
   staffLimit,
   staffCount,
@@ -29,6 +30,8 @@ export function TierCard({
   interval: 'MONTH' | 'YEAR'
   price: string | undefined
   priceLoading: boolean
+  // A yearly price told per month, in the currency's own format.
+  perMonth?: string
   // Percent a year saves, when this plan's own differs from the others'.
   saving?: number
   staffLimit: number | null
@@ -54,6 +57,9 @@ export function TierCard({
             {t(tier.nameKey)}
           </Typography>
           {current && <Tag label={t('billing.yourPlan')} colorScheme="blue" />}
+          {!current && tier.recommended && (
+            <Tag label={t('billing.recommended')} colorScheme="orange" />
+          )}
         </div>
         <Typography variant="t3" color="grey-500">
           {t(tier.descriptionKey)}
@@ -87,10 +93,15 @@ export function TierCard({
             />
           )}
         </div>
+        {perMonth && (
+          <Typography variant="t3" color="grey-500">
+            {t('billing.perMonthEquivalent', { price: perMonth })}
+          </Typography>
+        )}
         {onSwitch && (
           <Button
             variant="solid"
-            colorScheme="outline"
+            colorScheme={tier.recommended ? 'blue' : 'outline'}
             fullWidth
             onClick={(event) => onSwitch(event.currentTarget)}
           >
@@ -110,7 +121,7 @@ export function TierCard({
         {onSubscribe && (
           <Button
             variant="solid"
-            colorScheme="blue"
+            colorScheme={tier.recommended ? 'blue' : 'outline'}
             fullWidth
             loading={subscribing}
             disabled={subscribeDisabled && !subscribing}

@@ -109,6 +109,33 @@ test('the yearly tab says how much a year saves', async () => {
   expect(screen.getByText('−17%')).toBeTruthy()
 })
 
+test('the yearly price is also told per month, the monthly one is not', async () => {
+  fakeApi({ 'GET /api/me': [200, account], [route]: [200, buyer] })
+  renderApp('/billing')
+
+  await screen.findByText(priceOf('pri_PRO_YEAR'))
+  // 1 000 cents a year is $0.83 a month.
+  expect(screen.getAllByText('$0.83 per month')).toHaveLength(3)
+  fireEvent.click(screen.getByRole('tab', { name: 'Monthly' }))
+  await screen.findByText(priceOf('pri_PRO_MONTH'))
+  expect(screen.queryByText('$0.83 per month')).toBeNull()
+})
+
+test('only the dearest plan is recommended', async () => {
+  fakeApi({ 'GET /api/me': [200, account], [route]: [200, buyer] })
+  renderApp('/billing')
+
+  await screen.findByText(priceOf('pri_PRO_YEAR'))
+  const cards = screen
+    .getAllByRole('listitem')
+    .filter((li) => li.querySelector('h3'))
+  const recommended = cards.filter((li) =>
+    li.textContent?.includes('Recommended'),
+  )
+  expect(recommended).toHaveLength(1)
+  expect(recommended[0].querySelector('h3')?.textContent).toBe('Advanced')
+})
+
 test('no saving is shown when Paddle gave no monthly price', async () => {
   initializePaddle.mockResolvedValue({
     Initialized: true,
