@@ -28,6 +28,7 @@ const judo = {
   pushKey: null,
   maxDaysAhead: 13,
   clientSignIn: true,
+  bookingOpen: true,
   masters: [],
 }
 

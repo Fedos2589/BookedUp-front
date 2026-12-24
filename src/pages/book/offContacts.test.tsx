@@ -21,6 +21,7 @@ const business = {
   pushKey: null,
   maxDaysAhead: 13,
   clientSignIn: false,
+  bookingOpen: true,
   phone: null,
   telegramUsername: null,
   masters: [],

@@ -1,10 +1,12 @@
 import { ApiError } from '@/apiFetch'
 
 // What the back's refusal of a booking means for the screen: the time is gone
-// (back to step 2), the sign-in is gone (confirm the phone again), a text under
-// the button (a locale key), or fields to mark.
+// (back to step 2), the business takes no bookings any more (its off screen),
+// the sign-in is gone (confirm the phone again), a text under the button (a
+// locale key), or fields to mark.
 export type Refusal =
   | { kind: 'taken' }
+  | { kind: 'closed' }
   | { kind: 'signIn' }
   | {
       kind: 'text'
@@ -26,6 +28,8 @@ export function refusalOf(error: unknown): Refusal {
     return { kind: 'text', key: 'booking.failed' }
   const { code, message } = bodyOf(error)
   if (error.status === 401 && code === 'clientSignIn') return { kind: 'signIn' }
+  // The subscription ended after the page loaded. Not for the client to fix.
+  if (error.status === 402) return { kind: 'closed' }
   if (error.status === 409) {
     if (code === 'notFree' || code === 'full') return { kind: 'taken' }
     if (code === 'tooManyBookings')

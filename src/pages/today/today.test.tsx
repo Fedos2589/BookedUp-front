@@ -32,6 +32,7 @@ const publicBusiness = {
   pushKey: null,
   maxDaysAhead: 14,
   clientSignIn: true,
+  bookingOpen: true,
   masters: [],
 }
 const freeSlot = (staffId: string) => ({
@@ -435,6 +436,19 @@ test('nobody books online: the steps are not shown, the link card stays', async 
     [staffUrl]: [200, [vera]],
     [listUrl]: [200, []],
     [publicUrl]: [200, { ...publicBusiness, clientSignIn: false }],
+  })
+  open()
+
+  await screen.findByRole('heading', { name: 'Your booking page' })
+  expect(stepsList()).toBeNull()
+})
+
+test('a business without a subscription is not told to set up: its times are off, not missing', async () => {
+  serve({
+    'GET /api/me': [200, account],
+    [staffUrl]: [200, [vera]],
+    [listUrl]: [200, []],
+    [publicUrl]: [200, { ...publicBusiness, bookingOpen: false }],
   })
   open()
 

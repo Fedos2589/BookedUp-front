@@ -9,7 +9,10 @@ import type {
   PublicBookingControllerBusiness200,
   PublicBookingControllerSlots200Item,
 } from '@/api/generated.schemas'
-import { getPublicBookingControllerMyBookingsQueryKey } from '@/api/public-booking/public-booking'
+import {
+  getPublicBookingControllerBusinessQueryKey,
+  getPublicBookingControllerMyBookingsQueryKey,
+} from '@/api/public-booking/public-booking'
 import { ApiError } from '@/apiFetch'
 import { PagePending } from '@/pages/PagePending'
 import { anyMasterOffered, onlyClasses } from './anyMasterOffered'
@@ -69,8 +72,12 @@ export function BookingPage() {
   if (business.error instanceof ApiError && business.error.status === 404) {
     return <NoSuchPage />
   }
-  // No Telegram: nobody can book, so the times are not even asked for.
-  if (business.data && !business.data.clientSignIn) {
+  // No Telegram, or no subscription: nobody can book, so the times are not even
+  // asked for. The client is told nothing of payment: that is the owner's matter.
+  if (
+    business.data &&
+    (!business.data.clientSignIn || !business.data.bookingOpen)
+  ) {
     return (
       <BookScreen businessName={business.data.name}>
         <Typography variant="t2" color="grey-500" component="h1">
@@ -146,6 +153,14 @@ export function BookingPage() {
             business.data.masters.find((m) => m.id === contacts.staffId)?.name
           }
           onBack={() => leaveContacts(true)}
+          // The fresh answer says `bookingOpen: false`, and the page then shows
+          // the off screen by itself.
+          onClosed={() =>
+            void queryClient.invalidateQueries({
+              queryKey:
+                getPublicBookingControllerBusinessQueryKey(businessSlug),
+            })
+          }
           onTaken={() => {
             setTaken(true)
             void slots.refetch()

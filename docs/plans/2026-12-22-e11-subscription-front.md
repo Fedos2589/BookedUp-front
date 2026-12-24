@@ -151,7 +151,7 @@ them all: `grep -rni "ControllerCreate\|ControllerWalkIn" src/pages`. Locale fil
 **Check:** `npm run typecheck && npm run lint && npm test -- billingBanner calendar team && npm run build && npm run check:chunks`.
 Commit `feat(billing): lapsed-subscription banner and plan-limit errors`.
 
-### - [ ] F5: `/book` when the business doesn't take bookings
+### - [x] F5: `/book` when the business doesn't take bookings
 
 **Files:** `src/pages/book/BookingPage.tsx`, `ContactsStep.tsx` (`usePublicBookingControllerBook`),
 `bookRefusal.ts` (+ `bookRefusal.test.ts`), `useBookingData.ts` (don't load slots when `bookingOpen` is false),
