@@ -55,10 +55,13 @@ beforeEach(() => {
     Initialized: true,
     PricePreview: async ({ items }: { items: { priceId: string }[] }) => ({
       data: {
+        currencyCode: 'USD',
         details: {
           lineItems: items.map(({ priceId }) => ({
             price: { id: priceId },
             formattedTotals: { total: priceOf(priceId) },
+            // 12 months at 100 against a year at 1 000: 17 % off.
+            unitTotals: { total: priceId.endsWith('YEAR') ? '1000' : '100' },
           })),
         },
       },
@@ -91,6 +94,39 @@ test('each plan shows its own price for the chosen period', async () => {
   expect(screen.getByText('1 master')).toBeTruthy()
   expect(screen.getByText('Up to 5 masters')).toBeTruthy()
   expect(screen.getByText('Any number of masters')).toBeTruthy()
+})
+
+test('the yearly tab says how much a year saves', async () => {
+  fakeApi({ 'GET /api/me': [200, account], [route]: [200, buyer] })
+  renderApp('/billing')
+
+  await screen.findByText(priceOf('pri_PRO_MONTH'))
+  expect(screen.getByText('−17%')).toBeTruthy()
+})
+
+test('no saving is shown when Paddle gave no monthly price', async () => {
+  initializePaddle.mockResolvedValue({
+    Initialized: true,
+    PricePreview: async () => ({
+      data: {
+        currencyCode: 'USD',
+        details: {
+          lineItems: ['STARTER', 'PRO', 'ADVANCED'].map((p) => ({
+            price: { id: `pri_${p}_YEAR` },
+            formattedTotals: { total: priceOf(`pri_${p}_YEAR`) },
+            unitTotals: { total: '1000' },
+          })),
+        },
+      },
+    }),
+    Checkout: { open },
+  })
+  fakeApi({ 'GET /api/me': [200, account], [route]: [200, buyer] })
+  renderApp('/billing')
+
+  fireEvent.click(await screen.findByRole('tab', { name: 'Yearly' }))
+  await screen.findByText(priceOf('pri_PRO_YEAR'))
+  expect(screen.queryByText(/−\d+%/)).toBeNull()
 })
 
 test('what every plan includes is said once, above the plans', async () => {

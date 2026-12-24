@@ -16,6 +16,7 @@ export function TierCard({
   interval,
   price,
   priceLoading,
+  saving,
   staffLimit,
   staffCount,
   onSubscribe,
@@ -28,6 +29,8 @@ export function TierCard({
   interval: 'MONTH' | 'YEAR'
   price: string | undefined
   priceLoading: boolean
+  // Percent a year saves, when this plan's own differs from the others'.
+  saving?: number
   staffLimit: number | null
   // The masters the business has already: more than the plan takes is said
   // before the payment, not after the refusal.
@@ -77,6 +80,12 @@ export function TierCard({
           ) : priceLoading ? (
             <Skeleton variant="text" className={styles.priceSkeleton} />
           ) : null}
+          {interval === 'YEAR' && saving && (
+            <Tag
+              label={t('billing.saving', { percent: saving })}
+              colorScheme="emerald"
+            />
+          )}
         </div>
         {onSwitch && (
           <Button

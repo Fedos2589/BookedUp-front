@@ -59,10 +59,12 @@ beforeEach(() => {
     Initialized: true,
     PricePreview: async ({ items }: { items: { priceId: string }[] }) => ({
       data: {
+        currencyCode: 'USD',
         details: {
           lineItems: items.map(({ priceId }) => ({
             price: { id: priceId },
             formattedTotals: { total: priceOf(priceId) },
+            unitTotals: { total: '100' },
           })),
         },
       },

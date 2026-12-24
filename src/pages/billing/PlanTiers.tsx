@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from 'ted-ui/Button'
+import { Tag } from 'ted-ui/Tag'
 import { TabsRounded } from 'ted-ui/TabsRounded'
 import { Typography } from 'ted-ui/Typography'
 
@@ -18,6 +19,7 @@ import { TierCard } from './TierCard'
 import { SHARED_FEATURES, TIERS } from './tiers'
 import { useCheckout } from './useCheckout'
 import { usePricePreview } from './usePricePreview'
+import { yearlySaving } from './yearlySaving'
 import { useSwitchWait } from './useSwitchWait'
 
 type Interval = 'MONTH' | 'YEAR'
@@ -25,6 +27,14 @@ type Interval = 'MONTH' | 'YEAR'
 // The plans for a month or a year, each with Paddle's price. Without a
 // subscription each has «Subscribe»; with one, the current plan is marked and
 // the others offer «Switch» (after a question).
+const priceIdOf = (
+  billing: BillingControllerDescribe200,
+  plan: string,
+  interval: Interval,
+) =>
+  billing.plans.find((item) => item.plan === plan && item.interval === interval)
+    ?.priceId ?? ''
+
 export function PlanTiers({
   billing,
   paddle,
@@ -59,6 +69,16 @@ export function PlanTiers({
     if (error instanceof PaddleLoadError) return
     void refetch({ cancelRefetch: false })
   }
+  // The saving of a year, per plan; one badge by the tab when all agree.
+  const savings = TIERS.map((tier) =>
+    yearlySaving(
+      prices.data?.[priceIdOf(billing, tier.plan, 'MONTH')],
+      prices.data?.[priceIdOf(billing, tier.plan, 'YEAR')],
+    ),
+  )
+  const common = savings.every((value) => value && value === savings[0])
+    ? savings[0]
+    : undefined
   const canSwitch =
     subscription?.status === 'ACTIVE' &&
     !subscription.cancelAt &&
@@ -69,16 +89,24 @@ export function PlanTiers({
       <Typography variant="h5" component="h2" id="billing-plans">
         {t('billing.plansTitle')}
       </Typography>
-      <TabsRounded
-        className={styles.period}
-        aria-label={t('billing.period')}
-        value={interval}
-        onChange={setChosen}
-        data={[
-          { value: 'MONTH', label: t('billing.month') },
-          { value: 'YEAR', label: t('billing.year') },
-        ]}
-      />
+      <div className={styles.periodRow}>
+        <TabsRounded
+          className={styles.period}
+          aria-label={t('billing.period')}
+          value={interval}
+          onChange={setChosen}
+          data={[
+            { value: 'MONTH', label: t('billing.month') },
+            { value: 'YEAR', label: t('billing.year') },
+          ]}
+        />
+        {common && (
+          <Tag
+            label={t('billing.saving', { percent: common })}
+            colorScheme="emerald"
+          />
+        )}
+      </div>
       <div className={styles.included}>
         <Typography variant="t3" color="grey-500">
           {t('billing.included')}
@@ -92,12 +120,13 @@ export function PlanTiers({
         </ul>
       </div>
       <ul className={styles.tiers}>
-        {TIERS.map((tier) => {
+        {TIERS.map((tier, index) => {
           const plan = billing.plans.find(
             (item) => item.plan === tier.plan && item.interval === interval,
           )
           if (!plan) return null
-          const price = prices.data?.[plan.priceId]
+          const quote = prices.data?.[plan.priceId]
+          const price = quote?.text
           const current =
             subscription?.plan === tier.plan &&
             subscription.interval === interval
@@ -107,6 +136,7 @@ export function PlanTiers({
               tier={tier}
               interval={interval}
               price={price}
+              saving={common ? undefined : savings[index]}
               priceLoading={prices.isPending && prices.fetchStatus !== 'idle'}
               staffLimit={plan.staffLimit}
               staffCount={billing.staffCount}
