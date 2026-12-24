@@ -81,6 +81,7 @@ const LANDING_PAGE = 'src/pages/landing/LandingPage.tsx'
 const ALLOWED_PAGES_FOR_LANDING = [
   /^src\/pages\/landing\//,
   /^src\/pages\/PagePending\./,
+  /^src\/pages\/book\/bookingSearch\./,
   /^src\/pages\/calendar\/calendarSearch\./,
   /^src\/pages\/clients\/clientsSearch\./,
   /^src\/pages\/schedule\/scheduleSearch\./,
