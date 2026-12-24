@@ -8,8 +8,6 @@ export interface Tier {
   recommended?: true
 }
 
-// What each plan is called and says about itself. What a plan costs and how
-// many masters it allows come from the back's answer, not from here.
 // What every plan includes: said once above the plans, not on each of them.
 export const SHARED_FEATURES: readonly ParseKeys[] = [
   'billing.features.booking',
@@ -17,7 +15,9 @@ export const SHARED_FEATURES: readonly ParseKeys[] = [
   'billing.features.reminders',
 ]
 
-// The dearest first: the owner sees it before the cheaper ones.
+// What each plan is called and says about itself. What a plan costs and how
+// many masters it allows come from the back's answer, not from here. The
+// dearest first: the owner sees it before the cheaper ones.
 export const TIERS: readonly Tier[] = [
   {
     plan: 'ADVANCED',

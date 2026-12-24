@@ -29,14 +29,6 @@ type Interval = 'MONTH' | 'YEAR'
 // The plans for a month or a year, each with Paddle's price. Without a
 // subscription each has «Subscribe»; with one, the current plan is marked and
 // the others offer «Switch» (after a question).
-const priceIdOf = (
-  billing: BillingControllerDescribe200,
-  plan: string,
-  interval: Interval,
-) =>
-  billing.plans.find((item) => item.plan === plan && item.interval === interval)
-    ?.priceId ?? ''
-
 export function PlanTiers({
   billing,
   paddle,
@@ -63,24 +55,27 @@ export function PlanTiers({
   const switcher = useBillingControllerChangePlan()
   const { subscription } = billing
   const wait = useSwitchWait(subscription ?? undefined, refetch)
-  // The back refuses a switch while a cancel is scheduled or the payment is
-  // not in order: that is fixed in Paddle's portal, so the button is not offered.
   // A refusal for «already subscribed» (409) and an unclear answer to a switch
   // both mean the plan may differ from what the page shows: read it again.
   const settle = (error: unknown) => {
     if (error instanceof PaddleLoadError) return
     void refetch({ cancelRefetch: false })
   }
+  const quoteOf = (plan: string, period: Interval) => {
+    const item = billing.plans.find(
+      (candidate) => candidate.plan === plan && candidate.interval === period,
+    )
+    return item && prices.data?.[item.priceId]
+  }
   // The saving of a year, per plan; one badge by the tab when all agree.
   const savings = TIERS.map((tier) =>
-    yearlySaving(
-      prices.data?.[priceIdOf(billing, tier.plan, 'MONTH')],
-      prices.data?.[priceIdOf(billing, tier.plan, 'YEAR')],
-    ),
+    yearlySaving(quoteOf(tier.plan, 'MONTH'), quoteOf(tier.plan, 'YEAR')),
   )
   const common = savings.every((value) => value && value === savings[0])
     ? savings[0]
     : undefined
+  // The back refuses a switch while a cancel is scheduled or the payment is
+  // not in order: that is fixed in Paddle's portal, so the button is not offered.
   const canSwitch =
     subscription?.status === 'ACTIVE' &&
     !subscription.cancelAt &&

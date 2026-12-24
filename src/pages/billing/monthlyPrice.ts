@@ -1,4 +1,4 @@
-import type { PriceQuote } from './yearlySaving'
+import type { PriceQuote } from './usePricePreview'
 
 // Currencies Paddle counts in whole units. Every other one is in hundredths
 // (forints and pesos included, though Intl shows them without decimals), so the

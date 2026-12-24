@@ -2,7 +2,14 @@ import { useQuery } from '@tanstack/react-query'
 
 import type { BillingControllerDescribe200 } from '@/api/generated.schemas'
 import { getPaddle } from '@/billing/paddle'
-import type { PriceQuote } from './yearlySaving'
+
+// What Paddle returned for one price: its text for the screen, the raw amount
+// (a string of the currency's smallest units) and the currency it is in.
+export interface PriceQuote {
+  text: string
+  total: string
+  currency: string
+}
 
 // What Paddle shows for each of the plans' prices, as it formats them (the
 // customer's currency, taxes, symbol): price ID → text and raw amount. A price Paddle does

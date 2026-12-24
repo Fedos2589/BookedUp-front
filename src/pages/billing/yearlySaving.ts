@@ -1,10 +1,4 @@
-// What Paddle returned for one price: its text for the screen, the raw amount
-// (a string of the currency's smallest units) and the currency it is in.
-export interface PriceQuote {
-  text: string
-  total: string
-  currency: string
-}
+import type { PriceQuote } from './usePricePreview'
 
 // How much a year saves against twelve months, in whole percent. Only when both
 // prices are known, in one currency, and the year is really cheaper.

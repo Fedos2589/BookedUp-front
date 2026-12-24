@@ -141,6 +141,45 @@ test('only the dearest plan is recommended', async () => {
   expect(recommended[0].querySelector('h3')?.textContent).toBe('Advanced')
 })
 
+test('when the plans save different shares, each plan row says its own', async () => {
+  const year: Record<string, string> = {
+    STARTER: '1000',
+    PRO: '900',
+    ADVANCED: '1000',
+  }
+  initializePaddle.mockResolvedValue({
+    Initialized: true,
+    PricePreview: async ({ items }: { items: { priceId: string }[] }) => ({
+      data: {
+        currencyCode: 'USD',
+        details: {
+          lineItems: items.map(({ priceId }) => ({
+            price: { id: priceId },
+            formattedTotals: { total: priceOf(priceId) },
+            unitTotals: {
+              total: priceId.endsWith('YEAR')
+                ? year[priceId.split('_')[1]]
+                : '100',
+            },
+          })),
+        },
+      },
+    }),
+    Checkout: { open },
+  })
+  fakeApi({ 'GET /api/me': [200, account], [route]: [200, buyer] })
+  renderApp('/billing')
+
+  await screen.findByText(priceOf('pri_PRO_YEAR'))
+  // Not one badge by the tab: one on each row, with its own number.
+  expect(screen.getAllByText('−17%')).toHaveLength(2)
+  expect(screen.getAllByText('−25%')).toHaveLength(1)
+  const pro = (await screen.findByRole('heading', { name: 'Pro' })).closest(
+    'li',
+  )!
+  expect(pro.textContent).toContain('−25%')
+})
+
 test('no saving is shown when Paddle gave no monthly price', async () => {
   initializePaddle.mockResolvedValue({
     Initialized: true,
