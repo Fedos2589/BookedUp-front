@@ -1,11 +1,18 @@
 // @vitest-environment happy-dom
-import { cleanup, fireEvent, screen, waitFor } from '@testing-library/react'
+import {
+  act,
+  cleanup,
+  fireEvent,
+  screen,
+  waitFor,
+} from '@testing-library/react'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 
 const initializePaddle = vi.hoisted(() => vi.fn())
 vi.mock('@paddle/paddle-js', () => ({ initializePaddle }))
 
 import { resetPaddle } from '@/billing/paddle'
+import { hasUnsavedInput } from '@/pwa/unsavedInput'
 import { account, billing, fakeApi } from '@/test/fakeApi'
 import { renderApp } from '@/test/renderApp'
 
@@ -244,4 +251,48 @@ test('an answer slower than the interval is still taken', async () => {
   await waitFor(() => expect(screen.queryByText(PAID)).toBeNull())
   expect(screen.queryByText(/still being processed/)).toBeNull()
   expect(screen.getByText('Plan Pro')).toBeTruthy()
+})
+
+test('while the payment window is open a new app version waits', async () => {
+  fakeApi({
+    'GET /api/me': [200, account],
+    [route]: [200, buyer],
+    [`POST /api/businesses/${business}/billing/checkout`]: [
+      201,
+      { transactionId: 'txn_42' },
+    ],
+  })
+  renderApp('/billing')
+
+  fireEvent.click(
+    (await screen.findAllByRole('button', { name: 'Subscribe' }))[0],
+  )
+  await waitFor(() => expect(open).toHaveBeenCalled())
+  expect(hasUnsavedInput()).toBe(true)
+
+  act(() =>
+    initializePaddle.mock.calls[0][0].eventCallback({
+      name: 'checkout.closed',
+    }),
+  )
+  await waitFor(() => expect(hasUnsavedInput()).toBe(false))
+})
+
+test('when Paddle cannot load, no transaction is made and the page says to reload', async () => {
+  initializePaddle.mockReset()
+  initializePaddle.mockRejectedValue(new Error('Failed to load Paddle.js'))
+  const api = fakeApi({ 'GET /api/me': [200, account], [route]: [200, buyer] })
+  renderApp('/billing')
+
+  fireEvent.click(
+    (await screen.findAllByRole('button', { name: 'Subscribe' }))[0],
+  )
+
+  expect(
+    await screen.findByText(
+      'Couldn’t load the payment service. Reload the page.',
+    ),
+  ).toBeTruthy()
+  expect(screen.getByRole('button', { name: 'Reload' })).toBeTruthy()
+  expect(api.calls.some((call) => call.route.startsWith('POST'))).toBe(false)
 })

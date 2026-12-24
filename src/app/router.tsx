@@ -258,6 +258,10 @@ const legalRoute = createRoute({
 const payRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/pay',
+  // Paddle reads `_ptxn` itself; the page needs to know there is one.
+  validateSearch: (search: Record<string, unknown>) => ({
+    _ptxn: typeof search._ptxn === 'string' ? search._ptxn : undefined,
+  }),
   component: lazyRouteComponent(
     () => import('@/pages/billing/PayPage'),
     'PayPage',

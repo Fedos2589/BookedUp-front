@@ -195,6 +195,11 @@ export function ContactsStep({
         errorText={fieldErrorText(t, errors.note)}
         {...form.register('note')}
       />
+      {refusal?.kind === 'closed' && (
+        <Typography variant="t4" color="red-300" role="alert">
+          {t('booking.closed')}
+        </Typography>
+      )}
       {refusal?.kind === 'text' && (
         <Typography variant="t4" color="red-300" role="alert">
           {t(refusal.key)}

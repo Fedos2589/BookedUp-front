@@ -157,6 +157,22 @@ test('a booking refused because the subscription ended while the client was fill
   expect(screen.queryByText(/just taken/)).toBeNull()
 })
 
+test('a 402 whose follow-up read fails still says that booking has closed', async () => {
+  let refused = false
+  fakeApi({
+    [BUSINESS]: () => (refused ? [500, {}] : [200, business]),
+    [SLOTS]: [200, [slot(HOURS_ANNA)]],
+    [BOOK]: () => {
+      refused = true
+      return [402, { statusCode: 402, code: 'subscriptionRequired' }]
+    },
+  })
+  await toContactsFromStart(/Anna/)
+  await fillAndBook()
+
+  expect(await screen.findByText(/Online booking has just closed/)).toBeTruthy()
+})
+
 test('"Any free master" is chosen and offered when an hours master has a free time', async () => {
   fakeApi({
     [BUSINESS]: [200, business],

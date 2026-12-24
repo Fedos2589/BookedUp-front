@@ -3,7 +3,12 @@ import { beforeEach, expect, test, vi } from 'vitest'
 const initializePaddle = vi.hoisted(() => vi.fn())
 vi.mock('@paddle/paddle-js', () => ({ initializePaddle }))
 
-import { getPaddle, resetPaddle } from './paddle'
+import {
+  getPaddle,
+  onPaddleEvent,
+  PaddleLoadError,
+  resetPaddle,
+} from './paddle'
 
 const config = { environment: 'sandbox', clientToken: 'test_token' } as const
 
@@ -27,6 +32,7 @@ test('two calls with one token load Paddle once', async () => {
   expect(initializePaddle).toHaveBeenCalledWith({
     environment: 'sandbox',
     token: 'test_token',
+    eventCallback: expect.any(Function),
   })
 })
 
@@ -54,4 +60,25 @@ test('Paddle that does not start counts as a failed load', async () => {
   initializePaddle.mockResolvedValueOnce({ Checkout: {} })
   await getPaddle(config)
   expect(initializePaddle).toHaveBeenCalledTimes(2)
+})
+
+test('a load that fails is a PaddleLoadError with the reason', async () => {
+  initializePaddle.mockRejectedValueOnce(new Error('Failed to load Paddle.js'))
+  await expect(getPaddle(config)).rejects.toBeInstanceOf(PaddleLoadError)
+  initializePaddle.mockRejectedValueOnce(new Error('Failed to load Paddle.js'))
+  await expect(getPaddle(config)).rejects.toThrow('Failed to load Paddle.js')
+})
+
+test('Paddle’s events reach whoever listens, until they stop', async () => {
+  initializePaddle.mockResolvedValue({ Checkout: {} })
+  await getPaddle(config)
+  const { eventCallback } = initializePaddle.mock.calls[0][0]
+  const seen: (string | undefined)[] = []
+  const stop = onPaddleEvent(({ name }) => seen.push(name))
+
+  eventCallback({ name: 'checkout.closed' })
+  stop()
+  eventCallback({ name: 'checkout.completed' })
+
+  expect(seen).toEqual(['checkout.closed'])
 })

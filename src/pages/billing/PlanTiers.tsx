@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { Button } from 'ted-ui/Button'
 import { TabsRounded } from 'ted-ui/TabsRounded'
 import { Typography } from 'ted-ui/Typography'
 
@@ -9,6 +10,7 @@ import type {
 } from '@/api/generated.schemas'
 import { useBillingControllerChangePlan } from '@/api/billing/billing'
 import { ApiError } from '@/apiFetch'
+import { PaddleLoadError } from '@/billing/paddle'
 import { useCurrentBusiness } from '@/business/currentBusiness'
 import styles from './Billing.module.scss'
 import { SwitchDialog, type SwitchTarget } from './SwitchDialog'
@@ -115,10 +117,25 @@ export function PlanTiers({
           )
         })}
       </ul>
-      {checkout.isError && (
-        <Typography variant="t4" color="red-300" role="alert">
-          {t('billing.checkoutFailed')}
-        </Typography>
+      {checkout.error instanceof PaddleLoadError ? (
+        <div className={styles.failed}>
+          <Typography variant="t4" color="red-300" role="alert">
+            {t('billing.paddleLoadFailed')}
+          </Typography>
+          <Button
+            variant="ghost"
+            colorScheme="black"
+            onClick={() => window.location.reload()}
+          >
+            {t('billing.reload')}
+          </Button>
+        </div>
+      ) : (
+        checkout.isError && (
+          <Typography variant="t4" color="red-300" role="alert">
+            {t('billing.checkoutFailed')}
+          </Typography>
+        )
       )}
       {wait.phase !== 'idle' && (
         <Typography variant="t2" role="status">

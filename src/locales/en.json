@@ -98,7 +98,8 @@
     "signOutText": "You will have to confirm again.",
     "signOut": "Sign out",
     "bookedOn": "Booked on <phone>{{phone}}</phone>",
-    "signOutFailed": "Couldn't sign out. Try again."
+    "signOutFailed": "Couldn't sign out. Try again.",
+    "closed": "Online booking has just closed. Reload the page or contact the business."
   },
   "notify": {
     "title": "Get a reminder",
@@ -775,6 +776,13 @@
       "noPlan_one": "The plan allows {{count}} master",
       "noPlan_other": "The plan allows up to {{count}} masters",
       "open": "Subscription"
-    }
+    },
+    "paddleLoadFailed": "Couldn’t load the payment service. Reload the page.",
+    "reload": "Reload",
+    "portalHint": "Sign in with the email you paid with.",
+    "payNoLink": "This payment link is incomplete. Open it again from the email.",
+    "payDone": "Payment received. Thank you!",
+    "payClosed": "The payment window is closed",
+    "payOpen": "Open the payment"
   }
 }

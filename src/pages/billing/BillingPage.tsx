@@ -59,6 +59,9 @@ export function BillingPage() {
               >
                 {t('billing.managePayment')}
               </Button>
+              <Typography variant="t3" color="grey-500">
+                {t('billing.portalHint')}
+              </Typography>
               {portal.isError && (
                 <Typography variant="t4" color="red-300" role="alert">
                   {t('billing.portalFailed')}
