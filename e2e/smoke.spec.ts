@@ -23,6 +23,30 @@ for (const path of ['/sign-in', '/sign-up']) {
   })
 }
 
+// The landing: open to guests, one language per address, no sideways scroll.
+for (const [path, lang] of [
+  ['/', 'en'],
+  ['/ru', 'ru'],
+] as const) {
+  test(`${path} renders in ${lang} without page errors or sideways scroll`, async ({
+    page,
+  }) => {
+    const errors: string[] = []
+    page.on('pageerror', (error) => errors.push(error.message))
+    await page.route('**/api/me', (route) => route.fulfill({ status: 401 }))
+    await page.setViewportSize({ width: 390, height: 844 })
+
+    await page.goto(path, { waitUntil: 'networkidle' })
+
+    expect(errors).toEqual([])
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+    await expect(page.locator('html')).toHaveAttribute('lang', lang)
+    expect(await page.evaluate('document.documentElement.scrollWidth')).toBe(
+      390,
+    )
+  })
+}
+
 // The booking page asks the public API for the business and its free times.
 test('/book/judo-kids renders without page errors', async ({ page }) => {
   const errors: string[] = []
@@ -70,7 +94,7 @@ test('/book/judo-kids renders without page errors', async ({ page }) => {
 test('a guest opening the cabinet lands on sign in', async ({ page }) => {
   await page.route('**/api/me', (route) => route.fulfill({ status: 401 }))
 
-  await page.goto('/')
+  await page.goto('/today')
 
   await expect(page).toHaveURL(/\/sign-in$/)
   await expect(page.getByRole('heading', { name: 'Sign in' })).toBeVisible()
@@ -114,7 +138,7 @@ test('the cabinet renders for a signed-in owner without page errors', async ({
     route.fulfill({ status: 200, contentType: 'application/json', body: '[]' }),
   )
 
-  await page.goto('/', { waitUntil: 'networkidle' })
+  await page.goto('/today', { waitUntil: 'networkidle' })
 
   expect(errors).toEqual([])
   const heading = page.getByRole('heading', { name: /^Today, / })
@@ -127,7 +151,7 @@ test('the cabinet’s error screen, when the session check fails', async ({
 }) => {
   await page.route('**/api/me', (route) => route.fulfill({ status: 502 }))
 
-  await page.goto('/')
+  await page.goto('/today')
 
   const heading = page.getByRole('heading', {
     name: "Couldn't load your account",
@@ -205,7 +229,7 @@ test('the «no business» screen keeps sign out in the burger', async ({
   await page.route('**/api/locale', (route) => route.fulfill({ status: 204 }))
   await page.setViewportSize({ width: 390, height: 844 })
 
-  await page.goto('/', { waitUntil: 'networkidle' })
+  await page.goto('/today', { waitUntil: 'networkidle' })
 
   const heading = page.getByRole('heading', {
     name: 'You’re not in a business',

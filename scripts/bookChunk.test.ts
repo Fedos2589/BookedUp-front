@@ -4,6 +4,8 @@ import { expect, test } from 'vitest'
 import {
   bookChunkFiles,
   foreignPages,
+  landingChunkFiles,
+  foreignForLanding,
   type Chunk,
   type Chunks,
 } from './bookChunk.ts'
@@ -122,4 +124,60 @@ test('Paddle and the billing code in the booking chunk are reported', () => {
 test('a build without the booking page fails loudly, not as a pass', () => {
   const { 'assets/BookingPage.js': _gone, ...rest } = chunks
   expect(() => bookChunkFiles(rest)).toThrow(/BookingPage/)
+})
+
+const chunksWithLanding: Chunks = {
+  ...chunks,
+  'assets/LandingPage.js': chunk({
+    facade: 'src/pages/landing/LandingPage.tsx',
+    imports: ['assets/shared.js'],
+    css: ['assets/LandingPage.css'],
+    modules: ['src/pages/landing/LandingPage.tsx'],
+  }),
+}
+
+test('the landing page loads the entry, shared chunks, its own chunk and their styles', () => {
+  expect(landingChunkFiles(chunksWithLanding).sort()).toEqual([
+    'assets/LandingPage.css',
+    'assets/LandingPage.js',
+    'assets/index.css',
+    'assets/index.js',
+    'assets/shared.js',
+  ])
+  expect(foreignForLanding(chunksWithLanding)).toEqual([])
+})
+
+test('a cabinet page merged into the landing chunk is named', () => {
+  const merged: Chunks = {
+    ...chunksWithLanding,
+    'assets/LandingPage.js': chunk({
+      facade: 'src/pages/landing/LandingPage.tsx',
+      imports: ['assets/shared.js'],
+      modules: [
+        'src/pages/landing/LandingPage.tsx',
+        'src/pages/today/TodayPage.tsx',
+      ],
+    }),
+  }
+  expect(foreignForLanding(merged)).toEqual(['src/pages/today/TodayPage.tsx'])
+})
+
+test('legal footer modules used in landing are not foreign', () => {
+  const withLegal: Chunks = {
+    ...chunksWithLanding,
+    'assets/LandingPage.js': chunk({
+      facade: 'src/pages/landing/LandingPage.tsx',
+      imports: ['assets/shared.js'],
+      modules: [
+        'src/pages/landing/LandingPage.tsx',
+        'src/legal/LegalFooter.tsx',
+        'src/legal/documents.ts',
+      ],
+    }),
+  }
+  expect(foreignForLanding(withLegal)).toEqual([])
+})
+
+test('a build without the landing page fails loudly, not as a pass', () => {
+  expect(() => landingChunkFiles(chunks)).toThrow(/LandingPage/)
 })

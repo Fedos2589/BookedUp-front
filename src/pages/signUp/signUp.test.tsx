@@ -63,7 +63,7 @@ test('an owner signs up in two steps and lands in the cabinet', async () => {
   click('Create account')
 
   expect(await screen.findByRole('heading', { name: /^Today, / })).toBeTruthy()
-  expect(router.state.location.pathname).toBe('/')
+  expect(router.state.location.pathname).toBe('/today')
   expect(api.calls).toContainEqual({
     route: 'POST /api/auth/sign-up',
     body: {

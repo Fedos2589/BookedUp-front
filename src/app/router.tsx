@@ -7,6 +7,7 @@ import {
   type RouterHistory,
 } from '@tanstack/react-router'
 
+import { getLocaleControllerChooseMutationKey } from '@/api/account/account'
 import { redirectIfSignedIn, requireAccount } from '@/auth/session'
 import { billingSearchOf } from '@/pages/billing/billingSearch'
 import { bookingSearchOf } from '@/pages/book/bookingSearch'
@@ -16,6 +17,8 @@ import { clientsSearchOf } from '@/pages/clients/clientsSearch'
 import { emailOf } from '@/pages/auth/emailSearch'
 import { resetTokenOf } from '@/pages/auth/resetToken'
 import { invitationTokenOf } from '@/pages/invite/invitationToken'
+import i18n from '@/i18n'
+import { isLanguage } from '@/language'
 import { PagePending } from '@/pages/PagePending'
 import { RootLayout } from './RootLayout'
 
@@ -34,7 +37,25 @@ const rootRoute = createRootRouteWithContext<RouterContext>()({
 const cabinetRoute = createRoute({
   getParentRoute: () => rootRoute,
   id: 'cabinet',
-  beforeLoad: ({ context }) => requireAccount(context.queryClient),
+  // The landing ignores the account's language; on the way in the cabinet takes
+  // it back (the answer of GET /me is cached, so no refetch event does it).
+  beforeLoad: async ({ context, preload, cause }) => {
+    const { user } = await requireAccount(context.queryClient)
+    // While PUT /locale is on its way the cached answer may still say the old
+    // language: a choice just made must not be undone (as followAccountLanguage).
+    const choosing = context.queryClient.isMutating({
+      mutationKey: getLocaleControllerChooseMutationKey(),
+    })
+    if (
+      !preload &&
+      cause === 'enter' &&
+      choosing === 0 &&
+      isLanguage(user.locale) &&
+      user.locale !== i18n.language
+    ) {
+      void i18n.changeLanguage(user.locale)
+    }
+  },
   component: lazyRouteComponent(
     () => import('@/pages/cabinet/CabinetLayout'),
     'CabinetLayout',
@@ -47,7 +68,7 @@ const cabinetRoute = createRoute({
 
 const todayRoute = createRoute({
   getParentRoute: () => cabinetRoute,
-  path: '/',
+  path: '/today',
   component: lazyRouteComponent(
     () => import('@/pages/today/TodayPage'),
     'TodayPage',
@@ -244,6 +265,35 @@ const myBookingRoute = createRoute({
   ),
 })
 
+// The public landing page: product overview, sign-up CTA, pricing (A4), footer.
+// Served at / (English) and /ru (Russian). No auth check: guests and owners
+// both see it, the button adapts to sign-in state via GET /me.
+const landingRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/',
+  // A preload (hovering a link) runs beforeLoad without navigating: it must not
+  // switch the language of the page the person is still on.
+  beforeLoad: ({ preload }) => {
+    if (!preload) void i18n.changeLanguage('en')
+  },
+  component: lazyRouteComponent(
+    () => import('@/pages/landing/LandingPage'),
+    'LandingPage',
+  ),
+})
+
+const landingRuRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/ru',
+  beforeLoad: ({ preload }) => {
+    if (!preload) void i18n.changeLanguage('ru')
+  },
+  component: lazyRouteComponent(
+    () => import('@/pages/landing/LandingPage'),
+    'LandingPage',
+  ),
+})
+
 // Terms, privacy and the like: open to anyone, signed in or not.
 const legalRoute = createRoute({
   getParentRoute: () => rootRoute,
@@ -280,6 +330,8 @@ export const routeTree = rootRoute.addChildren([
     teamRoute,
     billingRoute,
   ]),
+  landingRoute,
+  landingRuRoute,
   signInRoute,
   forgotPasswordRoute,
   resetPasswordRoute,

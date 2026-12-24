@@ -39,7 +39,7 @@ export function CabinetNav({
             onClick={onNavigate}
             nativeButton={false}
             role="link"
-            render={<Link to={to} activeOptions={{ exact: to === '/' }} />}
+            render={<Link to={to} activeOptions={{ exact: to === '/today' }} />}
           >
             {sheet && <Icon aria-hidden size={20} />}
             {t(label)}

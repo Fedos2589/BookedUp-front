@@ -2,7 +2,10 @@
 
 > **Status:** draft, updated 2026-12-21. **Not ready for execution:** the questions in «Still open» must be
 > answered first. After that the plan is split into small tasks (one Sonnet session each, with a check per task).
->
+
+Скоп прогона: A1, A2, A4, A5
+Ветка эпика: epic/landing
+
 > **Companion:** `~/Downloads/BookedUp — SEO-бриф для лендинга.md` (2026-12-21, written with another agent):
 > target queries, URL structure, competitor pages, the ka/th epic. This plan takes its phase 1 (landing in
 > en + ru); the rest are separate plans.
@@ -34,17 +37,17 @@ Phase A is what Paddle needs, rendered on the client, no Caddy change. Phase B i
 
 **Phase A** (in order; each task is one session):
 
-- [ ] **A1. «Today» moves to `/today`.** `src/app/router.tsx`, redirects after sign-in / sign-up / invite, nav,
+- [x] **A1. «Today» moves to `/today`.** `src/app/router.tsx`, redirects after sign-in / sign-up / invite, nav,
       PWA `start_url`. Check: `npm test`, `npm run test:e2e`, `npm run test:pwa`.
-- [ ] **A2. Landing at `/` and `/ru`: description and features.** `src/pages/landing/`, strings per language, lazy
+- [x] **A2. Landing at `/` and `/ru`: description and features.** `src/pages/landing/`, strings per language, lazy
       route, «Create an account» / «Open the cabinet», footer. Check: page tests for guest and signed-in;
       `check:chunks` fails if the landing chunk loads cabinet code.
 - [ ] **A3. (BookedUp-back) public price ids.** `GET` of the public Paddle config (`paddle-config.controller.ts`)
       also returns the plans with their price ids. Check: e2e without a session; 'null' when billing is off.
-- [ ] **A4. Pricing section.** Amounts in the HTML are the base USD (10/100, 40/400, 120/1200); when the public
+- [x] **A4. Pricing section (base USD only; `PricePreview` waits for A3).** Amounts in the HTML are the base USD (10/100, 40/400, 120/1200); when the public
       config answers, Paddle's `PricePreview` replaces them. Paddle.js loads after first paint. Check: tests for both;
       390×844 and 1440 without sideways scroll.
-- [ ] **A5. Screenshots.** Pick up to four, re-take in English, optimised into `src/pages/landing/assets/`. Check: each
+- [ ] **A5. Screenshots (English shots still to re-take: `assets/en/` are copies of `assets/ru/`, see Q3).** Pick up to four, re-take in English, optimised into `src/pages/landing/assets/`. Check: each
       language shows its own shots; images are lazy and have alt text.
 - [ ] **A6 (owner). Release and submit.** Deploy back and front, open `/`, `/ru` and the five documents on
       `bookedup.live`, check `support@` delivers, prepare a test cabinet account, submit the domain in Paddle.

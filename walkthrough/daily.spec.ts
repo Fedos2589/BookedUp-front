@@ -16,7 +16,7 @@ test('daily: today, calendar, clients, notifications', async ({
   const stamp = `${Date.now()}`.slice(-6)
   await signIn(page, testInfo.project.name)
 
-  await page.goto('/')
+  await page.goto('/today')
   await page.waitForLoadState('networkidle')
   await shoot(page, testInfo, flow, 'today')
 
@@ -113,7 +113,7 @@ test('daily as a master: the pages of that role', async ({
   await master
     .getByRole('button', { name: 'Создать аккаунт и вступить' })
     .click()
-  await expect(master).toHaveURL('/')
+  await expect(master).toHaveURL('/today')
   await master.waitForLoadState('networkidle')
   await shoot(master, testInfo, flow, 'master-today')
 

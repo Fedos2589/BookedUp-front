@@ -34,7 +34,7 @@ export function BillingPage() {
 
   // The navigation has no link here for this role; an address typed by hand
   // lands on the dashboard, without asking the back for what it would refuse.
-  if (!allowed) return <Navigate to="/" replace />
+  if (!allowed) return <Navigate to="/today" replace />
 
   return (
     <main className={styles.page}>

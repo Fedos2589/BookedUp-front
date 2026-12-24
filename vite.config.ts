@@ -73,7 +73,11 @@ export default defineConfig(({ mode }) => {
           name: 'BookedUp',
           short_name: 'BookedUp',
           description: 'Bookings, schedule and clients of your business',
-          start_url: '/',
+          // Pinned to the identity the app had when start_url was '/': without
+          // an id the browser derives it from start_url, so moving start_url
+          // would make installed apps a different app.
+          id: '/',
+          start_url: '/today',
           scope: '/',
           display: 'standalone',
           // Raw values: a manifest can't read CSS tokens. White = the app's

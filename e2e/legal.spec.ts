@@ -123,7 +123,7 @@ for (const role of ['OWNER', 'MASTER'] satisfies Role[]) {
       (route) => route.fulfill({ status: 500 }),
     )
     await mockMe(page, role)
-    await page.goto('/')
+    await page.goto('/today')
 
     await page.getByRole('button', { name: 'Menu' }).click()
 

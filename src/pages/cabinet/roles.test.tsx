@@ -30,7 +30,7 @@ test('an account in no business sees why, and can sign out', async () => {
     'GET /api/me': [200, noBusiness],
     'POST /api/auth/sign-out': [204],
   })
-  const { router } = renderApp('/')
+  const { router } = renderApp('/today')
 
   expect(
     await screen.findByRole('heading', { name: 'You’re not in a business' }),
@@ -58,7 +58,7 @@ test('the settings of no business are the same screen, not an error', async () =
 
 test('a member removed while the app is open sees the screen on the next /me', async () => {
   const api = fakeApi({ 'GET /api/me': [200, account] })
-  const { queryClient } = renderApp('/')
+  const { queryClient } = renderApp('/today')
   await screen.findByRole('heading', { name: /^Today, / })
 
   api.set('GET /api/me', [200, noBusiness])
@@ -71,7 +71,7 @@ test('a member removed while the app is open sees the screen on the next /me', a
 
 test('a master has no settings in the navigation', async () => {
   fakeApi({ 'GET /api/me': [200, withRole('MASTER')] })
-  renderApp('/')
+  renderApp('/today')
 
   await screen.findByRole('heading', { name: /^Today, / })
   expect(screen.getByRole('link', { name: 'Today' })).toBeTruthy()
@@ -83,7 +83,7 @@ test('a master opening the settings by address lands on the dashboard', async ()
   const { router } = renderApp('/settings')
 
   await screen.findByRole('heading', { name: /^Today, / })
-  await waitFor(() => expect(router.state.location.pathname).toBe('/'))
+  await waitFor(() => expect(router.state.location.pathname).toBe('/today'))
   expect(
     screen.queryByRole('heading', { name: 'Business settings' }),
   ).toBeNull()
@@ -104,6 +104,6 @@ test('a role the front does not know yet sees no settings', async () => {
   const { router } = renderApp('/settings')
 
   await screen.findByRole('heading', { name: /^Today, / })
-  await waitFor(() => expect(router.state.location.pathname).toBe('/'))
+  await waitFor(() => expect(router.state.location.pathname).toBe('/today'))
   expect(screen.queryByRole('link', { name: 'Settings' })).toBeNull()
 })

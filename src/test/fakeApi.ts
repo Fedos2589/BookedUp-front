@@ -28,7 +28,9 @@ export function fakeApi(routes: Routes) {
         routes[route] ??
         (/^GET \/api\/businesses\/[^/]+\/billing$/.test(route)
           ? ([200, billing] as Answer)
-          : undefined)
+          : route === 'GET /api/public/paddle'
+            ? ([404, { code: 'notFound' }] as Answer)
+            : undefined)
       if (!handler) throw new Error(`fakeApi: no answer for ${route}`)
       const [status, answer] =
         typeof handler === 'function' ? await handler(body) : handler

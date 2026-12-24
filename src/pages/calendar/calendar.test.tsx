@@ -62,7 +62,7 @@ test('the navigation opens the calendar and the arrows move its date', async () 
     ...clientRoutes,
     [`GET /api/businesses/${businessId}/staff`]: [200, staff],
   })
-  const { router } = renderApp('/')
+  const { router } = renderApp('/today')
   fireEvent.click(await screen.findByRole('link', { name: 'Calendar' }))
 
   expect(await screen.findByRole('heading', { name: 'Calendar' })).toBeTruthy()

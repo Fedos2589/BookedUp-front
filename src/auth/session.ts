@@ -56,5 +56,5 @@ export async function redirectIfSignedIn(
         params: { token: invitation },
         replace: true,
       })
-    : redirect({ to: '/', replace: true })
+    : redirect({ to: '/today', replace: true })
 }

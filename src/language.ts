@@ -1,6 +1,20 @@
 export const LANGUAGES = ['en', 'ru'] as const
 export type Language = (typeof LANGUAGES)[number]
 
+// The landing page is the one place where the address says the language: / is
+// English, /ru is Russian. Anywhere else null.
+export function landingLanguage(pathname: string): Language | null {
+  // The router opens /ru/ and /RU as the same page, so the address is read the same way.
+  const path = pathname.toLowerCase().replace(/\/+$/, '')
+  if (path === '') return 'en'
+  if (path === '/ru') return 'ru'
+  return null
+}
+
+// The landing's address for a language: the inverse of `landingLanguage`.
+export const landingPath = (language: Language) =>
+  language === 'ru' ? '/ru' : '/'
+
 // The first of the browser's preferred languages the app speaks; English when
 // none is (also the default). Only the primary subtag counts: ru-RU → ru.
 export function detectLanguage(preferred: readonly string[]): Language {

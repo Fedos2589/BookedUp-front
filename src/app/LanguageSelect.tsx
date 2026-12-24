@@ -1,6 +1,7 @@
 import { RiGlobalLine } from '@remixicon/react'
 import { useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
+import { useNavigate, useLocation } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
 import { Button } from 'ted-ui/Button'
 import { Popover } from 'ted-ui/Popover/Popover'
@@ -10,6 +11,8 @@ import { useLocaleControllerChoose } from '@/api/account/account'
 import { type Account, meQueryKey } from '@/auth/session'
 import {
   currentLanguage,
+  landingLanguage,
+  landingPath,
   LANGUAGE_NAMES,
   LANGUAGES,
   type Language,
@@ -23,6 +26,10 @@ export function LanguageSelect() {
   const [anchor, setAnchor] = useState<HTMLElement | null>(null)
   const [open, setOpen] = useState(false)
   const queryClient = useQueryClient()
+  const navigate = useNavigate()
+  const onLanding = useLocation({
+    select: (l) => landingLanguage(l.pathname) !== null,
+  })
   // The callbacks are the hook's, not mutate()'s: they run after this component
   // is gone too (the phone's menu closes at once), and one choice after another
   // goes to the back in order.
@@ -31,7 +38,9 @@ export function LanguageSelect() {
       scope: { id: 'locale' },
       onMutate: (): { previous: Language } => ({ previous: current }),
       onError: (_error, _variables, context) => {
-        void i18n.changeLanguage(context?.previous ?? 'en')
+        const previous = context?.previous ?? 'en'
+        void i18n.changeLanguage(previous)
+        if (onLanding) void navigate({ to: landingPath(previous) })
       },
       // GET /me in the cache says the language the back now keeps.
       onSuccess: (_data, { data }) => {
@@ -53,6 +62,8 @@ export function LanguageSelect() {
   const choose = (language: Language) => {
     mutate({ data: { locale: language } })
     void i18n.changeLanguage(language)
+    // The landing's language is its address: / or /ru.
+    if (onLanding) void navigate({ to: landingPath(language) })
     setOpen(false)
   }
 

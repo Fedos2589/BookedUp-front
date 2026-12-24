@@ -72,7 +72,7 @@ test('the cabinet links to the settings and back', async () => {
   fakeApi({
     'GET /api/me': [200, account],
   })
-  const { router } = renderApp('/')
+  const { router } = renderApp('/today')
   await screen.findByRole('heading', { name: /^Today, / })
 
   fireEvent.click(screen.getByRole('link', { name: 'Settings' }))
@@ -80,7 +80,7 @@ test('the cabinet links to the settings and back', async () => {
   expect(router.state.location.pathname).toBe('/settings')
 
   fireEvent.click(screen.getByRole('link', { name: 'Today' }))
-  await waitFor(() => expect(router.state.location.pathname).toBe('/'))
+  await waitFor(() => expect(router.state.location.pathname).toBe('/today'))
 })
 
 test('a guest opening the settings is sent to sign in', async () => {

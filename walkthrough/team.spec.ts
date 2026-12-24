@@ -86,7 +86,7 @@ test('team: invite an admin, add a master, accept the invitation', async ({
   await invitee
     .getByRole('button', { name: 'Создать аккаунт и вступить' })
     .click()
-  await expect(invitee).toHaveURL('/')
+  await expect(invitee).toHaveURL('/today')
   await invitee.waitForLoadState('networkidle')
   await shoot(invitee, testInfo, flow, 'invitee-cabinet')
 

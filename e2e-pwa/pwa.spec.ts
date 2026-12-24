@@ -17,7 +17,8 @@ test('the manifest makes it installable as a standalone app', async ({
   expect(manifest).toMatchObject({
     name: 'BookedUp',
     display: 'standalone',
-    start_url: '/',
+    id: '/',
+    start_url: '/today',
   })
   expect(manifest.icons).toEqual(
     expect.arrayContaining([
@@ -34,16 +35,16 @@ test('once installed, the app opens offline', async ({ page, context }) => {
   const errors: string[] = []
   page.on('pageerror', (error) => errors.push(error.message))
   await page.route('**/api/me', (route) => route.fulfill({ status: 401 }))
-  await page.goto('/')
+  await page.goto('/sign-in')
   await expect(page.getByRole('heading', { name: 'Sign in' })).toBeVisible()
   expect(await page.evaluate(activeWorkerState)).toBe('activated')
 
   // Offline the shell comes from the precache. The installed app starts at
-  // start_url `/`: the cabinet's session check cannot reach the API (a network
-  // error, not a 401), so its error screen offers to try again.
+  // start_url `/today`: the cabinet's session check cannot reach the API (a
+  // network error, not a 401), so its error screen offers to try again.
   await page.unroute('**/api/me')
   await context.setOffline(true)
-  await page.goto('/')
+  await page.goto('/today')
   await expect(
     page.getByRole('heading', { name: "Couldn't load your account" }),
   ).toBeVisible()

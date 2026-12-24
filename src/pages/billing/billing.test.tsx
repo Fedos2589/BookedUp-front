@@ -26,7 +26,7 @@ test('an admin has no billing link, and the address lands on the dashboard', asy
   })
   const { router } = renderApp('/billing')
 
-  await waitFor(() => expect(router.state.location.pathname).toBe('/'))
+  await waitFor(() => expect(router.state.location.pathname).toBe('/today'))
   expect(
     within(await nav())
       .queryAllByRole('link')

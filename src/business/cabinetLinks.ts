@@ -16,7 +16,7 @@ import { type Ability, type Role, roleCan } from './roles'
 // (daily work, then setup) and what a role needs to see it. The one list
 // the header and the burger menu both read.
 const links = [
-  { to: '/', label: 'cabinet.today', icon: RiHomeLine, group: 'daily' },
+  { to: '/today', label: 'cabinet.today', icon: RiHomeLine, group: 'daily' },
   {
     to: '/calendar',
     label: 'cabinet.calendar',

@@ -139,7 +139,7 @@ test('a guest signs up through the link and lands in the business', async () => 
   )
 
   expect(await screen.findByRole('heading', { name: /^Today, / })).toBeTruthy()
-  expect(router.state.location.pathname).toBe('/')
+  expect(router.state.location.pathname).toBe('/today')
   expect(api.calls).toContainEqual({
     route: `POST /api/invitations/${TOKEN}/sign-up`,
     body: {
@@ -294,7 +294,7 @@ test('a signed-in account joins with one button and lands in the business', asyn
   fireEvent.click(screen.getByRole('button', { name: 'Join' }))
 
   expect(await screen.findByRole('heading', { name: /^Today, / })).toBeTruthy()
-  expect(router.state.location.pathname).toBe('/')
+  expect(router.state.location.pathname).toBe('/today')
   expect(api.calls.map((c) => c.route)).toContain(
     `POST /api/invitations/${TOKEN}/accept`,
   )
@@ -410,7 +410,7 @@ test('sign in returns only to an invitation, not to any address it is given', as
   fireEvent.click(screen.getByRole('button', { name: 'Sign in' }))
 
   expect(await screen.findByRole('heading', { name: /^Today, / })).toBeTruthy()
-  expect(router.state.location.pathname).toBe('/')
+  expect(router.state.location.pathname).toBe('/today')
 })
 
 test('someone already signed in opening sign in for an invitation goes to it', async () => {
