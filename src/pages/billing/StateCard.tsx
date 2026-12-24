@@ -3,7 +3,7 @@ import { Typography } from 'ted-ui/Typography'
 
 import type { BillingControllerDescribe200 } from '@/api/generated.schemas'
 import { useCurrentBusiness } from '@/business/currentBusiness'
-import { monthDayIn } from '@/dates'
+import { dayYearIn, monthDayIn } from '@/dates'
 import styles from './Billing.module.scss'
 
 // Where the business stands: the trial's end, the plan and its next payment,
@@ -16,9 +16,10 @@ export function StateCard({
   const { t, i18n } = useTranslation()
   const business = useCurrentBusiness()
 
-  const day = (iso: string | null | undefined) =>
+  // The trial is short, so its end needs no year; a paid period may be a year long.
+  const day = (iso: string | null | undefined, format = dayYearIn) =>
     iso
-      ? (monthDayIn(new Date(iso), business.timeZone, i18n.language) ??
+      ? (format(new Date(iso), business.timeZone, i18n.language) ??
         iso.slice(0, 10))
       : ''
   const { state, subscription } = billing
@@ -26,7 +27,7 @@ export function StateCard({
   const endsAt = subscription?.cancelAt
   const date =
     state === 'trial'
-      ? day(billing.trialEndsAt)
+      ? day(billing.trialEndsAt, monthDayIn)
       : day(endsAt ?? subscription?.currentPeriodEndsAt)
   const text =
     state === 'active' && endsAt

@@ -89,7 +89,7 @@ test('an active plan shows its name and the next payment', async () => {
   renderApp('/billing')
 
   expect(await screen.findByText('Plan Pro')).toBeTruthy()
-  expect(screen.getByText('Next payment on February 12')).toBeTruthy()
+  expect(screen.getByText('Next payment on February 12, 2027')).toBeTruthy()
 })
 
 test('a failed payment and a lapsed subscription each warn', async () => {

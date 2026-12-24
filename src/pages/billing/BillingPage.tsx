@@ -67,7 +67,12 @@ export function BillingPage() {
             </div>
           )}
           {billing.data.paddle && billing.data.state !== 'exempt' && (
-            <PlanTiers billing={billing.data} paddle={billing.data.paddle} />
+            <PlanTiers
+              billing={billing.data}
+              paddle={billing.data.paddle}
+              awaitingPayment={phase !== 'idle'}
+              refetch={billing.refetch}
+            />
           )}
         </>
       ) : billing.isError ? (

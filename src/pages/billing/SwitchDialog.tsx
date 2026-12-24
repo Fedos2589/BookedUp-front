@@ -21,7 +21,7 @@ export function SwitchDialog({
   target,
   staffCount,
   loading,
-  failed,
+  failure,
   finalFocus,
   onConfirm,
   onClose,
@@ -29,7 +29,8 @@ export function SwitchDialog({
   target: SwitchTarget | undefined
   staffCount: number
   loading: boolean
-  failed: boolean
+  // The back refused (409: the payment or a cancel stands in the way) or failed.
+  failure: 'conflict' | 'failed' | undefined
   finalFocus: RefObject<HTMLElement | null>
   onConfirm: () => void
   onClose: () => void
@@ -71,9 +72,13 @@ export function SwitchDialog({
               })}
             </Typography>
           )}
-          {failed && (
+          {failure && (
             <Typography variant="t4" component="p" color="red-300" role="alert">
-              {t('billing.switch.failed')}
+              {t(
+                failure === 'conflict'
+                  ? 'billing.switch.conflict'
+                  : 'billing.switch.failed',
+              )}
             </Typography>
           )}
         </>

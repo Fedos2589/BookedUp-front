@@ -7,6 +7,8 @@ import type {
   BillingControllerDescribe200,
   BillingControllerDescribe200Paddle,
 } from '@/api/generated.schemas'
+import { useBillingControllerChangePlan } from '@/api/billing/billing'
+import { ApiError } from '@/apiFetch'
 import { useCurrentBusiness } from '@/business/currentBusiness'
 import styles from './Billing.module.scss'
 import { SwitchDialog, type SwitchTarget } from './SwitchDialog'
@@ -14,7 +16,7 @@ import { TierCard } from './TierCard'
 import { TIERS } from './tiers'
 import { useCheckout } from './useCheckout'
 import { usePricePreview } from './usePricePreview'
-import { useSwitchPlan } from './useSwitchPlan'
+import { useSwitchWait } from './useSwitchWait'
 
 type Interval = 'MONTH' | 'YEAR'
 
@@ -24,19 +26,34 @@ type Interval = 'MONTH' | 'YEAR'
 export function PlanTiers({
   billing,
   paddle,
+  awaitingPayment,
+  refetch,
 }: {
   billing: BillingControllerDescribe200
   paddle: NonNullable<BillingControllerDescribe200Paddle>
+  // Back from the checkout, the plan not here yet: a second payment would make
+  // a second subscription.
+  awaitingPayment: boolean
+  refetch: (options: { cancelRefetch: boolean }) => unknown
 }) {
   const { t } = useTranslation()
   const business = useCurrentBusiness()
-  const [interval, setInterval] = useState<Interval>('MONTH')
+  const [interval, setInterval] = useState<Interval>(
+    billing.subscription?.interval ?? 'MONTH',
+  )
   const [target, setTarget] = useState<SwitchTarget>()
   const opener = useRef<HTMLElement | null>(null)
   const prices = usePricePreview(billing)
   const checkout = useCheckout(business.id, paddle)
-  const switcher = useSwitchPlan(business.id)
+  const switcher = useBillingControllerChangePlan()
   const { subscription } = billing
+  const wait = useSwitchWait(subscription ?? undefined, refetch)
+  // The back refuses a switch while a cancel is scheduled or the payment is
+  // not in order: that is fixed in Paddle's portal, so the button is not offered.
+  const canSwitch =
+    subscription?.status === 'ACTIVE' &&
+    !subscription.cancelAt &&
+    wait.phase === 'idle'
 
   return (
     <section className={styles.section} aria-labelledby="billing-plans">
@@ -75,13 +92,13 @@ export function PlanTiers({
                 checkout.isPending && checkout.variables?.plan === tier.plan
               }
               onSubscribe={
-                subscription
+                subscription || awaitingPayment
                   ? undefined
                   : () => checkout.mutate({ plan: tier.plan, interval })
               }
               current={current}
               onSwitch={
-                subscription && !current
+                canSwitch && !current
                   ? (button) => {
                       opener.current = button
                       switcher.reset()
@@ -103,23 +120,50 @@ export function PlanTiers({
           {t('billing.checkoutFailed')}
         </Typography>
       )}
-      {switcher.data === 'late' && !target && (
+      {wait.phase !== 'idle' && (
         <Typography variant="t2" role="status">
-          {t('billing.switch.late')}
+          {t(
+            wait.phase === 'late'
+              ? 'billing.switch.late'
+              : 'billing.switch.waiting',
+          )}
+        </Typography>
+      )}
+      {subscription && !canSwitch && wait.phase === 'idle' && (
+        <Typography variant="t3" color="grey-500">
+          {t('billing.switch.unavailable')}
         </Typography>
       )}
       <SwitchDialog
         target={target}
         staffCount={billing.staffCount}
         loading={switcher.isPending}
-        failed={switcher.isError}
+        failure={
+          switcher.error instanceof ApiError && switcher.error.status === 409
+            ? 'conflict'
+            : switcher.isError
+              ? 'failed'
+              : undefined
+        }
         finalFocus={opener}
-        onClose={() => setTarget(undefined)}
+        // The request is on its way: closing now would not take it back.
+        onClose={() => !switcher.isPending && setTarget(undefined)}
         onConfirm={() =>
           target &&
           switcher.mutate(
-            { plan: target.tier.plan, interval: target.interval },
-            { onSuccess: () => setTarget(undefined) },
+            {
+              businessId: business.id,
+              data: { plan: target.tier.plan, interval: target.interval },
+            },
+            {
+              onSuccess: () => {
+                setTarget(undefined)
+                wait.start({
+                  plan: target.tier.plan,
+                  interval: target.interval,
+                })
+              },
+            },
           )
         }
       />

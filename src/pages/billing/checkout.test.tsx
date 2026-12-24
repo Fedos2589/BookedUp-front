@@ -206,3 +206,42 @@ test('a minute without the plan says it is still processing, and drops ?paid', a
   ).toBeTruthy()
   await waitFor(() => expect(router.state.location.search).toEqual({}))
 })
+
+test('while the plan is awaited after the payment, nothing can be bought again', async () => {
+  fakeApi({ 'GET /api/me': [200, account], [route]: [200, buyer] })
+  renderApp('/billing?paid=1')
+
+  await screen.findByText(PAID)
+  await screen.findByText(priceOf('pri_PRO_MONTH'))
+  expect(screen.queryByRole('button', { name: 'Subscribe' })).toBeNull()
+})
+
+test('an answer slower than the interval is still taken', async () => {
+  vi.useFakeTimers({
+    shouldAdvanceTime: true,
+    toFake: ['setTimeout', 'clearTimeout', 'setInterval', 'clearInterval'],
+  })
+  let state = 'trial'
+  fakeApi({
+    'GET /api/me': [200, account],
+    [route]: async () => {
+      // 4 s to answer, while it is asked for every 3 s.
+      await new Promise((resolve) => setTimeout(resolve, 4000))
+      return [
+        200,
+        { ...buyer, state, subscription: state === 'active' ? live : null },
+      ]
+    },
+  })
+  renderApp('/billing?paid=1')
+  await screen.findByText(PAID)
+
+  // The page's own first answer comes (still a trial); the webhook then lands.
+  await vi.advanceTimersByTimeAsync(4500)
+  state = 'active'
+  await vi.advanceTimersByTimeAsync(20_000)
+
+  await waitFor(() => expect(screen.queryByText(PAID)).toBeNull())
+  expect(screen.queryByText(/still being processed/)).toBeNull()
+  expect(screen.getByText('Plan Pro')).toBeTruthy()
+})

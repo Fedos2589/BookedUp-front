@@ -754,7 +754,10 @@
       "downgrade_one": "You have {{count}} master, the plan allows {{limit}}. The existing one stays, but you can’t add new ones.",
       "downgrade_other": "You have {{count}} masters, the plan allows {{limit}}. The existing ones stay, but you can’t add new ones.",
       "failed": "Couldn’t switch the plan. Try again.",
-      "late": "The plan is still changing — check back later."
+      "late": "The plan is still changing — check back later.",
+      "waiting": "Switching the plan — it takes a minute.",
+      "unavailable": "To change the plan, first put the payment in order or resume the subscription in «Manage payment».",
+      "conflict": "The plan can’t be changed now: put the payment in order or resume the subscription in «Manage payment»."
     },
     "banner": {
       "trial": "Your free trial ends on {{date}}",

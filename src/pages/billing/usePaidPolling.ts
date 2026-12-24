@@ -15,7 +15,7 @@ export function usePaidPolling({
 }: {
   paid: boolean
   active: boolean
-  refetch: () => unknown
+  refetch: (options: { cancelRefetch: boolean }) => unknown
 }): 'idle' | 'waiting' | 'late' {
   const navigate = useNavigate({ from: '/billing' })
   // Whether this visit came back from the checkout: the address forgets it.
@@ -25,7 +25,8 @@ export function usePaidPolling({
 
   useEffect(() => {
     if (phase !== 'waiting') return
-    const poll = setInterval(refetch, EVERY_MS)
+    // A slow answer must not be thrown away by the next ask.
+    const poll = setInterval(() => refetch({ cancelRefetch: false }), EVERY_MS)
     const giveUp = setTimeout(() => setGaveUp(true), GIVE_UP_MS)
     return () => {
       clearInterval(poll)
