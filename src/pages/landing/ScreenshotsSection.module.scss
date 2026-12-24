@@ -16,7 +16,8 @@
   gap: var(--spacing-16);
 
   @include desktop {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: 3fr 1fr;
+    align-items: center;
   }
 }
 

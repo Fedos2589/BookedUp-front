@@ -9,6 +9,10 @@ export function landingLanguage(pathname: string): Language | null {
   return null
 }
 
+// The landing's address for a language: the inverse of `landingLanguage`.
+export const landingPath = (language: Language) =>
+  language === 'ru' ? '/ru' : '/'
+
 // The first of the browser's preferred languages the app speaks; English when
 // none is (also the default). Only the primary subtag counts: ru-RU → ru.
 export function detectLanguage(preferred: readonly string[]): Language {

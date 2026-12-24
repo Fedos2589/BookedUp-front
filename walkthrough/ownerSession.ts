@@ -21,7 +21,7 @@ export async function signIn(page: Page, project: string) {
   await page.getByLabel('Email').fill('owner.qa@example.com')
   await page.getByLabel('Пароль', { exact: true }).fill('qa-pass-1234')
   await page.getByRole('button', { name: 'Войти' }).click()
-  await expect(page).toHaveURL('/')
+  await expect(page).toHaveURL('/today')
   mkdirSync(dirname(file), { recursive: true })
   writeFileSync(file, JSON.stringify(await page.context().storageState()))
 }

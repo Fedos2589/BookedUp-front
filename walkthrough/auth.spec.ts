@@ -29,7 +29,7 @@ test('sign in, sign out, forgot password', async ({ page }, testInfo) => {
 
   await page.getByLabel('Пароль', { exact: true }).fill('qa-pass-1234')
   await page.getByRole('button', { name: 'Войти' }).click()
-  await expect(page).toHaveURL('/')
+  await expect(page).toHaveURL('/today')
   await expect(page.getByRole('heading').first()).toBeVisible()
   await shoot(page, testInfo, flow, 'cabinet-after-sign-in')
 

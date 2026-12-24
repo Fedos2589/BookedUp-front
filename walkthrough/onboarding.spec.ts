@@ -34,7 +34,7 @@ test('sign up, first cabinet screen, settings, hours', async ({
   await page.getByLabel('Название бизнеса').fill(businessName)
   await shoot(page, testInfo, flow, 'sign-up-business-filled')
   await page.getByRole('button', { name: 'Создать аккаунт' }).click()
-  await expect(page).toHaveURL('/')
+  await expect(page).toHaveURL('/today')
   await page.waitForLoadState('networkidle')
   await shoot(page, testInfo, flow, 'cabinet-first')
 

@@ -12,6 +12,7 @@ import { type Account, meQueryKey } from '@/auth/session'
 import {
   currentLanguage,
   landingLanguage,
+  landingPath,
   LANGUAGE_NAMES,
   LANGUAGES,
   type Language,
@@ -37,7 +38,9 @@ export function LanguageSelect() {
       scope: { id: 'locale' },
       onMutate: (): { previous: Language } => ({ previous: current }),
       onError: (_error, _variables, context) => {
-        void i18n.changeLanguage(context?.previous ?? 'en')
+        const previous = context?.previous ?? 'en'
+        void i18n.changeLanguage(previous)
+        if (onLanding) void navigate({ to: landingPath(previous) })
       },
       // GET /me in the cache says the language the back now keeps.
       onSuccess: (_data, { data }) => {
@@ -60,7 +63,7 @@ export function LanguageSelect() {
     mutate({ data: { locale: language } })
     void i18n.changeLanguage(language)
     // The landing's language is its address: / or /ru.
-    if (onLanding) void navigate({ to: language === 'ru' ? '/ru' : '/' })
+    if (onLanding) void navigate({ to: landingPath(language) })
     setOpen(false)
   }
 

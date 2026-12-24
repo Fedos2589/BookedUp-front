@@ -17,6 +17,7 @@ import { emailOf } from '@/pages/auth/emailSearch'
 import { resetTokenOf } from '@/pages/auth/resetToken'
 import { invitationTokenOf } from '@/pages/invite/invitationToken'
 import i18n from '@/i18n'
+import { isLanguage } from '@/language'
 import { PagePending } from '@/pages/PagePending'
 import { RootLayout } from './RootLayout'
 
@@ -35,7 +36,19 @@ const rootRoute = createRootRouteWithContext<RouterContext>()({
 const cabinetRoute = createRoute({
   getParentRoute: () => rootRoute,
   id: 'cabinet',
-  beforeLoad: ({ context }) => requireAccount(context.queryClient),
+  // The landing ignores the account's language; on the way in the cabinet takes
+  // it back (the answer of GET /me is cached, so no refetch event does it).
+  beforeLoad: async ({ context, preload, cause }) => {
+    const { user } = await requireAccount(context.queryClient)
+    if (
+      !preload &&
+      cause === 'enter' &&
+      isLanguage(user.locale) &&
+      user.locale !== i18n.language
+    ) {
+      void i18n.changeLanguage(user.locale)
+    }
+  },
   component: lazyRouteComponent(
     () => import('@/pages/cabinet/CabinetLayout'),
     'CabinetLayout',
@@ -251,7 +264,11 @@ const myBookingRoute = createRoute({
 const landingRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/',
-  beforeLoad: () => void i18n.changeLanguage('en'),
+  // A preload (hovering a link) runs beforeLoad without navigating: it must not
+  // switch the language of the page the person is still on.
+  beforeLoad: ({ preload }) => {
+    if (!preload) void i18n.changeLanguage('en')
+  },
   component: lazyRouteComponent(
     () => import('@/pages/landing/LandingPage'),
     'LandingPage',
@@ -261,7 +278,9 @@ const landingRoute = createRoute({
 const landingRuRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/ru',
-  beforeLoad: () => void i18n.changeLanguage('ru'),
+  beforeLoad: ({ preload }) => {
+    if (!preload) void i18n.changeLanguage('ru')
+  },
   component: lazyRouteComponent(
     () => import('@/pages/landing/LandingPage'),
     'LandingPage',

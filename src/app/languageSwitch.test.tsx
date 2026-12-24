@@ -138,3 +138,56 @@ test('a GET /me that answers while the choice is on its way does not undo it', a
   expect(document.documentElement.lang).toBe('ru')
   later.send([204])
 })
+
+test('hovering the logo does not switch the language of the page', async () => {
+  fakeApi({ 'GET /api/me': [401] })
+  renderApp('/sign-in')
+  await i18n.changeLanguage('ru')
+  expect(await screen.findByRole('heading', { name: 'Вход' })).toBeTruthy()
+
+  fireEvent.mouseEnter(screen.getByRole('link', { name: 'BookedUp' }))
+  await new Promise((resolve) => setTimeout(resolve, 100))
+
+  expect(screen.getByRole('heading', { name: 'Вход' })).toBeTruthy()
+})
+
+test('the logo of the Russian pages leads to the Russian landing', async () => {
+  fakeApi({ 'GET /api/me': [401] })
+  renderApp('/sign-in')
+  await i18n.changeLanguage('ru')
+
+  const logo = await screen.findByRole('link', { name: 'BookedUp' })
+  expect(logo.getAttribute('href')).toBe('/ru')
+})
+
+test('the cabinet takes the account language back after the landing', async () => {
+  fakeApi({
+    'GET /api/me': [
+      200,
+      { ...account, user: { ...account.user, locale: 'ru' } },
+    ],
+  })
+  const { router } = renderApp('/')
+  await waitFor(() => expect(document.documentElement.lang).toBe('en'))
+
+  await router.navigate({ to: '/today' })
+
+  expect(await screen.findByRole('button', { name: 'Выйти' })).toBeTruthy()
+  expect(document.documentElement.lang).toBe('ru')
+})
+
+test('the landing returns to its language when the back refuses the choice', async () => {
+  const later = deferredAnswer()
+  fakeApi({ 'GET /api/me': [401], 'PUT /api/locale': later.answer })
+  const { router } = renderApp('/')
+
+  fireEvent.click(
+    await screen.findByRole('button', { name: 'Language: English' }),
+  )
+  fireEvent.click(await screen.findByRole('button', { name: 'Русский' }))
+  await waitFor(() => expect(router.state.location.pathname).toBe('/ru'))
+
+  later.send([500])
+  await waitFor(() => expect(router.state.location.pathname).toBe('/'))
+  expect(document.documentElement.lang).toBe('en')
+})

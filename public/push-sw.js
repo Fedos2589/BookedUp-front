@@ -14,7 +14,7 @@ self.addEventListener('push', (event) => {
   event.waitUntil(
     self.registration.showNotification(title ?? 'BookedUp', {
       body,
-      data: { url: url ?? '/' },
+      data: { url: url ?? '/today' },
     }),
   )
 })
@@ -22,7 +22,7 @@ self.addEventListener('push', (event) => {
 self.addEventListener('notificationclick', (event) => {
   event.notification.close()
   const target = new URL(
-    event.notification.data?.url ?? '/',
+    event.notification.data?.url ?? '/today',
     self.location.origin,
   ).href
   event.waitUntil(
