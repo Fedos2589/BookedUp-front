@@ -10,7 +10,7 @@ import styles from './TermsConsent.module.scss'
 export function TermsConsent() {
   return (
     <Typography
-      variant="t4"
+      variant="t2"
       color="grey-500"
       component="p"
       className={styles.consent}

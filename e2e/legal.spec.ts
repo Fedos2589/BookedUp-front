@@ -131,3 +131,32 @@ for (const role of ['OWNER', 'MASTER'] satisfies Role[]) {
     ).toBeInViewport({ ratio: 1 })
   })
 }
+
+// The consent sentence sits in the pinned bar with the button, so a short
+// screen (browser bars showing) never hides it behind the bar.
+for (const height of [553, 664]) {
+  test(`the sign-up consent is fully on screen with its button at ${height}px`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 375, height })
+    await page.route('**/api/me', (route) => route.fulfill({ status: 401 }))
+    await page.goto('/sign-up')
+    await page.getByLabel('Your name').fill('Anna')
+    await page.getByLabel('Email').fill('anna@example.com')
+    await page.getByRole('textbox', { name: 'Password' }).fill('long enough')
+    await page.getByRole('button', { name: 'Continue' }).click()
+    await expect(
+      page.getByRole('heading', { name: 'Your business' }),
+    ).toBeVisible()
+
+    const consent = page.getByText(/By creating an account you agree to the/)
+    const button = page.getByRole('button', { name: 'Create account' })
+    await expect(consent).toBeInViewport({ ratio: 1 })
+    await expect(button).toBeInViewport({ ratio: 1 })
+    const [text, submit] = await Promise.all([
+      consent.boundingBox(),
+      button.boundingBox(),
+    ])
+    expect(text!.y + text!.height).toBeLessThanOrEqual(submit!.y)
+  })
+}

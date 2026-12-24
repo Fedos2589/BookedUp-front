@@ -287,8 +287,8 @@ export function SignUpPage() {
                 {authErrorText(t, signUp.error)}
               </Typography>
             )}
-            <TermsConsent />
             <ActionBar className={authStyles.actions}>
+              <TermsConsent />
               <Button
                 type="submit"
                 variant="solid"

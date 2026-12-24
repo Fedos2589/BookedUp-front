@@ -103,8 +103,8 @@ export function SignUpToJoin({ token }: { token: string }) {
             {joinErrorText(t, signUp.error)}
           </Typography>
         )}
-        <TermsConsent />
         <ActionBar className={authStyles.actions}>
+          <TermsConsent />
           <Button
             type="submit"
             variant="solid"
