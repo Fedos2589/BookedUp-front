@@ -35,7 +35,7 @@
 
 .tier {
   display: flex;
-  align-items: center;
+  align-items: stretch;
   justify-content: space-between;
   gap: var(--spacing-16);
   padding: var(--spacing-16);
@@ -64,13 +64,31 @@
   display: flex;
   flex-direction: column;
   gap: var(--spacing-4);
+
+  // The masters sit at the row's foot, level with the button.
+  > :last-child {
+    margin-top: auto;
+    padding-top: var(--spacing-8);
+  }
+}
+
+.priceBlock {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--spacing-4);
+
+  @include mobile {
+    align-items: flex-start;
+  }
 }
 
 .tierAction {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: var(--spacing-8);
+  justify-content: space-between;
+  gap: var(--spacing-12);
   width: 220px;
 
   @include mobile {
@@ -99,6 +117,13 @@
   margin: 0;
   padding: 0;
   list-style: none;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-4);
+    color: var(--color-emerald-400);
+  }
 }
 
 .periodRow {

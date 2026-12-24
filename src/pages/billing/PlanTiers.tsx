@@ -1,3 +1,4 @@
+import { RiCheckLine } from '@remixicon/react'
 import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from 'ted-ui/Button'
@@ -49,7 +50,7 @@ export function PlanTiers({
   awaitingPayment: boolean
   refetch: (options: { cancelRefetch: boolean }) => unknown
 }) {
-  const { t, i18n } = useTranslation()
+  const { t } = useTranslation()
   const business = useCurrentBusiness()
   // The visitor's own pick; until there is one, the subscription's period
   // (which may arrive after the first render, when the webhook is late).
@@ -97,8 +98,8 @@ export function PlanTiers({
           value={interval}
           onChange={setChosen}
           data={[
-            { value: 'MONTH', label: t('billing.month') },
             { value: 'YEAR', label: t('billing.year') },
+            { value: 'MONTH', label: t('billing.month') },
           ]}
         />
         {common && (
@@ -115,7 +116,8 @@ export function PlanTiers({
         <ul className={styles.includedList}>
           {SHARED_FEATURES.map((key) => (
             <li key={key}>
-              <Typography variant="t2">{t(key)}</Typography>
+              <RiCheckLine size={16} aria-hidden />
+              <Typography variant="t3">{t(key)}</Typography>
             </li>
           ))}
         </ul>
@@ -139,7 +141,7 @@ export function PlanTiers({
               price={price}
               perMonth={
                 interval === 'YEAR'
-                  ? monthlyPrice(quote, i18n.language)
+                  ? monthlyPrice(quote, navigator.language)
                   : undefined
               }
               saving={common ? undefined : savings[index]}

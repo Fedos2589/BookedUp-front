@@ -80,12 +80,17 @@ test('each plan shows its own price for the chosen period', async () => {
   fakeApi({ 'GET /api/me': [200, account], [route]: [200, buyer] })
   renderApp('/billing')
 
-  // The year is what opens: the dearer offer is the first thing seen.
+  // The dearer offer is the first thing seen.
   const year = ['STARTER', 'PRO', 'ADVANCED'].map((p) =>
     priceOf(`pri_${p}_YEAR`),
   )
   expect(new Set(year).size).toBe(3)
   for (const price of year) expect(await screen.findByText(price)).toBeTruthy()
+  // The year is what opens, and its tab is the first.
+  expect(screen.getAllByRole('tab').map((tab) => tab.textContent)).toEqual([
+    'Yearly',
+    'Monthly',
+  ])
 
   fireEvent.click(screen.getByRole('tab', { name: 'Monthly' }))
   for (const p of ['STARTER', 'PRO', 'ADVANCED'])

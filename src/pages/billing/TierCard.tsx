@@ -71,33 +71,37 @@ export function TierCard({
         </Typography>
       </div>
       <div className={styles.tierAction}>
-        <div className={styles.price}>
-          {price ? (
-            <>
-              <Typography variant="h3" component="span">
-                {price}
-              </Typography>
-              <Typography variant="t3" color="grey-500">
-                {t(
-                  interval === 'YEAR' ? 'billing.perYear' : 'billing.perMonth',
-                )}
-              </Typography>
-            </>
-          ) : priceLoading ? (
-            <Skeleton variant="text" className={styles.priceSkeleton} />
-          ) : null}
-          {interval === 'YEAR' && saving && (
-            <Tag
-              label={t('billing.saving', { percent: saving })}
-              colorScheme="emerald"
-            />
+        <div className={styles.priceBlock}>
+          <div className={styles.price}>
+            {price ? (
+              <>
+                <Typography variant="h3" component="span">
+                  {price}
+                </Typography>
+                <Typography variant="t3" color="grey-500">
+                  {t(
+                    interval === 'YEAR'
+                      ? 'billing.perYear'
+                      : 'billing.perMonth',
+                  )}
+                </Typography>
+              </>
+            ) : priceLoading ? (
+              <Skeleton variant="text" className={styles.priceSkeleton} />
+            ) : null}
+            {interval === 'YEAR' && saving && (
+              <Tag
+                label={t('billing.saving', { percent: saving })}
+                colorScheme="emerald"
+              />
+            )}
+          </div>
+          {perMonth && (
+            <Typography variant="t3" color="grey-500">
+              {t('billing.perMonthEquivalent', { price: perMonth })}
+            </Typography>
           )}
         </div>
-        {perMonth && (
-          <Typography variant="t3" color="grey-500">
-            {t('billing.perMonthEquivalent', { price: perMonth })}
-          </Typography>
-        )}
         {onSwitch && (
           <Button
             variant="solid"
