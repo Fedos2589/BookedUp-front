@@ -47,7 +47,7 @@ Phase A is what Paddle needs, rendered on the client, no Caddy change. Phase B i
 - [x] **A4. Pricing section (base USD only; `PricePreview` waits for A3).** Amounts in the HTML are the base USD (10/100, 40/400, 120/1200); when the public
       config answers, Paddle's `PricePreview` replaces them. Paddle.js loads after first paint. Check: tests for both;
       390×844 and 1440 without sideways scroll.
-- [ ] **A5. Screenshots (English shots still to re-take: `assets/en/` are copies of `assets/ru/`, see Q3).** Pick up to four, re-take in English, optimised into `src/pages/landing/assets/`. Check: each
+- [x] **A5. Screenshots (done 2026-12-25: `assets/en/` re-taken in English, see Q3).** Pick up to four, re-take in English, optimised into `src/pages/landing/assets/`. Check: each
       language shows its own shots; images are lazy and have alt text.
 - [ ] **A6 (owner). Release and submit.** Deploy back and front, open `/`, `/ru` and the five documents on
       `bookedup.live`, check `support@` delivers, prepare a test cabinet account, submit the domain in Paddle.
