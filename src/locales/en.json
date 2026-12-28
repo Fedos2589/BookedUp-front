@@ -863,6 +863,15 @@
       "sendAgainIn": "Send again in {{seconds}} s",
       "sent": "Sent",
       "tooOften": "Too often. Try again later."
+    },
+    "changeEmail": {
+      "title": "Change the address",
+      "email": "New email",
+      "password": "Current password",
+      "save": "Save",
+      "cancel": "Cancel",
+      "emailTaken": "This email is already taken",
+      "wrongPassword": "Wrong password"
     }
   }
 }

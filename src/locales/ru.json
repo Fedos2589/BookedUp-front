@@ -885,6 +885,15 @@
       "sendAgainIn": "Отправить ещё раз через {{seconds}} с",
       "sent": "Отправили",
       "tooOften": "Слишком часто, попробуйте позже"
+    },
+    "changeEmail": {
+      "title": "Изменить адрес",
+      "email": "Новый email",
+      "password": "Текущий пароль",
+      "save": "Сохранить",
+      "cancel": "Отмена",
+      "emailTaken": "Этот email уже занят",
+      "wrongPassword": "Неверный пароль"
     }
   }
 }

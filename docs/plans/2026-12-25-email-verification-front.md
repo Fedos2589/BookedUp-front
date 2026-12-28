@@ -53,7 +53,7 @@
 **Проверка:** `npm test`, `typecheck`, `lint`, `npm run test:e2e`.
 **Коммит:** `feat(cabinet): ask to confirm the email`.
 
-### - [ ] F3. «Изменить адрес»
+### - [x] F3. «Изменить адрес»
 
 **Файлы:** новый `src/account/ChangeEmail.tsx` и тест, `EmailBanner.tsx`, локали. Окно — тем же компонентом TedUI,
 что диалоги в `src/pages/team/`.

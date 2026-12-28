@@ -3,6 +3,7 @@ import { Typography } from 'ted-ui/Typography'
 
 import { useMeControllerResendVerification } from '@/api/account/account'
 import { ApiError } from '@/apiFetch'
+import { ChangeEmail } from './ChangeEmail'
 import styles from './EmailBanner.module.scss'
 import { ResendEmailButton } from './ResendEmailButton'
 
@@ -29,6 +30,7 @@ export function EmailBanner({ email }: { email: string }) {
         loading={send.isPending}
         onClick={() => send.mutate()}
       />
+      <ChangeEmail />
       {send.isSuccess && (
         <Typography variant="t3" color="grey-500" role="status">
           {t('account.emailBanner.sent')}
