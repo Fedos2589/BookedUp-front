@@ -66,7 +66,7 @@
 **Проверка:** `npm test`, `typecheck`, `lint`, `format`.
 **Коммит:** `feat(account): change the email`.
 
-### - [ ] F4. Подсказка на странице уведомлений
+### - [x] F4. Подсказка на странице уведомлений
 
 **Файлы:** `src/pages/notifications/NotificationsPage.tsx` (передаёт `confirmEmail`), `MyChannels.tsx`,
 `notifications.test.tsx`, локали.

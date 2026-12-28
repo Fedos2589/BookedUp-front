@@ -159,7 +159,8 @@
     "pushInstall": "Add this page to your home screen to get notifications",
     "pushDenied": "Notifications are blocked in the browser settings",
     "email": "Email",
-    "save": "Save"
+    "save": "Save",
+    "confirmEmail": "Confirm the address to get letters"
   },
   "auth": {
     "email": "Email",
