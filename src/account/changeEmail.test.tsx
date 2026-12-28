@@ -140,4 +140,19 @@ test('a changed address closes the dialog and replaces the old one, «Sent» too
     body: { email: NEW, password: 'a password' },
   })
   expect(hasUnsavedInput()).toBe(false)
+  const done = within(box).getByText(
+    `Address changed, sending a letter to ${NEW}`,
+  )
+  await waitFor(() => expect(document.activeElement).toBe(done))
+})
+
+test('saving the same address claims no change', async () => {
+  fakeApi({ 'GET /api/me': [200, unconfirmed], [CHANGE]: [204] })
+  renderApp('/notifications')
+  const dialog = await openDialog()
+
+  save(dialog, 'Anna@Example.com', 'a password')
+
+  await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+  expect(screen.queryByText(/Address changed/)).toBeNull()
 })

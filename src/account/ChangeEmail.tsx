@@ -1,6 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useQueryClient } from '@tanstack/react-query'
-import { useId, useRef, useState } from 'react'
+import { type RefObject, useId, useRef, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { Button } from 'ted-ui/Button'
@@ -21,7 +21,18 @@ import { type ChangeEmailForm, changeEmailSchema } from './changeEmailForm'
 import { CONFLICT_TEXT, conflictField } from './emailConflict'
 
 // «Change the address» and its dialog: for an address typed wrong at sign-up.
-export function ChangeEmail() {
+export function ChangeEmail({
+  email,
+  changedRef,
+  onOpen,
+  onChanged,
+}: {
+  email: string
+  // What says the address was changed: it takes the focus then.
+  changedRef: RefObject<HTMLElement | null>
+  onOpen: () => void
+  onChanged: () => void
+}) {
   const { t } = useTranslation()
   const queryClient = useQueryClient()
   const [open, setOpen] = useState(false)
@@ -57,7 +68,10 @@ export function ChangeEmail() {
         type="button"
         variant="ghost"
         colorScheme="black"
-        onClick={() => setOpen(true)}
+        onClick={() => {
+          onOpen()
+          setOpen(true)
+        }}
       >
         {t('account.changeEmail.title')}
       </Button>
@@ -65,7 +79,7 @@ export function ChangeEmail() {
         isVisible={open}
         title={t('account.changeEmail.title')}
         onClose={close}
-        finalFocus={trigger}
+        finalFocus={() => changedRef.current ?? trigger.current}
         buttons={[
           {
             variant: 'ghost',
@@ -91,7 +105,12 @@ export function ChangeEmail() {
             change.mutate(
               { data },
               {
-                onSuccess: close,
+                onSuccess: () => {
+                  // The same address: the back changes and mails nothing.
+                  if (data.email.toLowerCase() !== email.toLowerCase())
+                    onChanged()
+                  close()
+                },
                 // Said at the field and focused, gone once it is edited.
                 onError: (error) => {
                   const field = conflictField(error)

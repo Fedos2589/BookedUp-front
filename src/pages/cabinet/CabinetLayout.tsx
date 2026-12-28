@@ -20,9 +20,7 @@ export function CabinetLayout() {
 
   return (
     <div className={fillsScreen ? styles.screenShell : styles.shell}>
-      {account.confirmEmail && (
-        <EmailBanner key={account.user.email} email={account.user.email} />
-      )}
+      {account.confirmEmail && <EmailBanner email={account.user.email} />}
       {business ? (
         <CurrentBusiness value={business}>
           <BillingBanner />

@@ -1,4 +1,5 @@
 import { useQueryClient } from '@tanstack/react-query'
+import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Typography } from 'ted-ui/Typography'
 
@@ -26,6 +27,9 @@ export function EmailBanner({ email }: { email: string }) {
         }),
     },
   })
+  // The address was just changed here: the back is mailing the new one.
+  const [changed, setChanged] = useState(false)
+  const changedRef = useRef<HTMLSpanElement>(null)
   const sentAt = send.isSuccess ? send.submittedAt : 0
   const tooOften = send.error instanceof ApiError && send.error.status === 429
 
@@ -43,9 +47,31 @@ export function EmailBanner({ email }: { email: string }) {
         key={sentAt}
         sentAt={sentAt}
         loading={send.isPending}
-        onClick={() => send.mutate()}
+        onClick={() => {
+          setChanged(false)
+          send.mutate()
+        }}
       />
-      <ChangeEmail />
+      <ChangeEmail
+        email={email}
+        changedRef={changedRef}
+        onOpen={() => setChanged(false)}
+        onChanged={() => {
+          // «Sent» was about the old address.
+          send.reset()
+          setChanged(true)
+        }}
+      />
+      {changed && (
+        <Typography
+          ref={changedRef}
+          variant="t3"
+          tabIndex={-1}
+          className={styles.changed}
+        >
+          {t('account.emailBanner.changed', { email })}
+        </Typography>
+      )}
       {send.isSuccess && (
         <Typography variant="t3" color="grey-500" role="status">
           {t('account.emailBanner.sent')}

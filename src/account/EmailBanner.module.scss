@@ -19,6 +19,13 @@
   overflow-wrap: anywhere;
 }
 
+// Focused by code, not picked from the keyboard: no ring.
+.changed {
+  width: 100%;
+  outline: none;
+  overflow-wrap: anywhere;
+}
+
 .form {
   display: flex;
   flex-direction: column;
