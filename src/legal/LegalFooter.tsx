@@ -20,9 +20,7 @@ export function LegalFooter({ businessName }: { businessName?: string }) {
             {t('legal.onBehalf', { business: businessName })}
           </Typography>
           <Button
-            variant="ghost"
-            colorScheme="blue"
-            size="small"
+            variant="link"
             nativeButton={false}
             role="link"
             render={
@@ -38,18 +36,15 @@ export function LegalFooter({ businessName }: { businessName?: string }) {
           </Button>
         </div>
       )}
-      <LegalLinks className={styles.row} />
+      <div className={styles.row}>
+        <LegalLinks className={styles.documents} variant="link" />
+        <Button variant="link" href={`mailto:${SELLER.email}`}>
+          {SELLER.email}
+        </Button>
+      </div>
       <Typography variant="t4" color="grey-500" component="p">
         {SELLER.name}. {SELLER.registry}. {SELLER.address}.
       </Typography>
-      <Button
-        variant="ghost"
-        colorScheme="grey"
-        size="small"
-        href={`mailto:${SELLER.email}`}
-      >
-        {SELLER.email}
-      </Button>
     </footer>
   )
 }

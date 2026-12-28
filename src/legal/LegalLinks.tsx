@@ -7,14 +7,20 @@ import { LEGAL_DOCUMENTS } from './documents'
 // The five documents: under the public pages, in the cabinet's menu and in its
 // settings. They open a new tab: in the same one the page would lose «You are
 // booked» and whatever was typed into a form.
-export function LegalLinks({ className }: { className: string }) {
+export function LegalLinks({
+  className,
+  variant = 'ghost',
+}: {
+  className: string
+  variant?: 'ghost' | 'link'
+}) {
   const { t } = useTranslation()
   return (
     <nav className={className} aria-label={t('legal.documents')}>
       {LEGAL_DOCUMENTS.map((document) => (
         <Button
           key={document.slug}
-          variant="ghost"
+          variant={variant}
           colorScheme="grey"
           size="small"
           nativeButton={false}
