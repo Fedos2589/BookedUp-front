@@ -27,8 +27,9 @@ export function EmailBanner({ email }: { email: string }) {
         }),
     },
   })
-  // The address was just changed here: the back is mailing the new one.
-  const [changed, setChanged] = useState(false)
+  // The address just typed here: the back is mailing it. Not `email`, which is
+  // still the old one when /me could not be read after the change.
+  const [changedTo, setChangedTo] = useState<string>()
   const changedRef = useRef<HTMLSpanElement>(null)
   const sentAt = send.isSuccess ? send.submittedAt : 0
   const tooOften = send.error instanceof ApiError && send.error.status === 429
@@ -48,28 +49,28 @@ export function EmailBanner({ email }: { email: string }) {
         sentAt={sentAt}
         loading={send.isPending}
         onClick={() => {
-          setChanged(false)
+          setChangedTo(undefined)
           send.mutate()
         }}
       />
       <ChangeEmail
         email={email}
         changedRef={changedRef}
-        onOpen={() => setChanged(false)}
-        onChanged={() => {
+        onOpen={() => setChangedTo(undefined)}
+        onChanged={(next) => {
           // «Sent» was about the old address.
           send.reset()
-          setChanged(true)
+          setChangedTo(next)
         }}
       />
-      {changed && (
+      {changedTo && (
         <Typography
           ref={changedRef}
           variant="t3"
           tabIndex={-1}
           className={styles.changed}
         >
-          {t('account.emailBanner.changed', { email })}
+          {t('account.emailBanner.changed', { email: changedTo })}
         </Typography>
       )}
       {send.isSuccess && (

@@ -31,7 +31,7 @@ export function ChangeEmail({
   // What says the address was changed: it takes the focus then.
   changedRef: RefObject<HTMLElement | null>
   onOpen: () => void
-  onChanged: () => void
+  onChanged: (email: string) => void
 }) {
   const { t } = useTranslation()
   const queryClient = useQueryClient()
@@ -58,6 +58,11 @@ export function ChangeEmail({
     form.reset()
     change.reset()
   }
+  // Closing while the request is on its way would not stop it, only lose what
+  // it answers.
+  const dismiss = () => {
+    if (!change.isPending) close()
+  }
   const { errors } = form.formState
   const refused = conflictField(change.error)
 
@@ -78,14 +83,15 @@ export function ChangeEmail({
       <Modal
         isVisible={open}
         title={t('account.changeEmail.title')}
-        onClose={close}
+        onClose={dismiss}
         finalFocus={() => changedRef.current ?? trigger.current}
         buttons={[
           {
             variant: 'ghost',
             colorScheme: 'grey',
             children: t('common.cancel'),
-            onClick: close,
+            onClick: dismiss,
+            disabled: change.isPending,
           },
           {
             variant: 'solid',
@@ -108,7 +114,7 @@ export function ChangeEmail({
                 onSuccess: () => {
                   // The same address: the back changes and mails nothing.
                   if (data.email.toLowerCase() !== email.toLowerCase())
-                    onChanged()
+                    onChanged(data.email)
                   close()
                 },
                 // Said at the field and focused, gone once it is edited.

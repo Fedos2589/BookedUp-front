@@ -9,7 +9,7 @@ import {
 import { afterEach, expect, test, vi } from 'vitest'
 
 import { hasUnsavedInput } from '@/pwa/unsavedInput'
-import { account, fakeApi } from '@/test/fakeApi'
+import { account, deferredAnswer, fakeApi } from '@/test/fakeApi'
 import { renderApp } from '@/test/renderApp'
 
 afterEach(() => {
@@ -155,4 +155,39 @@ test('saving the same address claims no change', async () => {
 
   await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
   expect(screen.queryByText(/Address changed/)).toBeNull()
+})
+
+test('the dialog stays while the change is on its way', async () => {
+  const later = deferredAnswer()
+  fakeApi({ 'GET /api/me': [200, unconfirmed], [CHANGE]: later.answer })
+  renderApp('/notifications')
+  const dialog = await openDialog()
+  save(dialog, NEW, 'a password')
+  const cancel = within(dialog).getByRole<HTMLButtonElement>('button', {
+    name: 'Cancel',
+  })
+  await waitFor(() => expect(cancel.disabled).toBe(true))
+
+  fireEvent.keyDown(dialog, { key: 'Escape' })
+  expect(screen.queryByRole('dialog')).toBeTruthy()
+
+  later.send([204])
+  expect(await screen.findByText(/Address changed/)).toBeTruthy()
+  await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+})
+
+test('the new address is named even when /me cannot be read after the change', async () => {
+  const api = fakeApi({
+    'GET /api/me': [200, unconfirmed],
+    [CHANGE]: [204],
+  })
+  renderApp('/notifications')
+  const dialog = await openDialog()
+  api.set('GET /api/me', [500])
+
+  save(dialog, NEW, 'a password')
+
+  expect(
+    await screen.findByText(`Address changed, sending a letter to ${NEW}`),
+  ).toBeTruthy()
 })
