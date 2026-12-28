@@ -18,7 +18,7 @@
 
 ## Задачи
 
-### - [ ] F1. Клиент API и страница `/verify-email`
+### - [x] F1. Клиент API и страница `/verify-email`
 
 **Файлы:** сгенерированный клиент (`npm run api:generate`), `src/app/router.tsx`, новые
 `src/pages/auth/VerifyEmailPage.tsx` и `verifyEmail.test.tsx`, локали; фикстуры с ответом `GET /me` —
@@ -34,7 +34,7 @@
 **Проверка:** `npm test`, `npm run typecheck`, `npm run lint`, `npm run check:chunks`.
 **Коммит:** `feat(auth): confirm the email from the letter`.
 
-### - [ ] F2. Плашка и «Отправить ещё раз»
+### - [x] F2. Плашка и «Отправить ещё раз»
 
 **Файлы:** новые `src/account/EmailBanner.tsx`, `.module.scss`, `emailBanner.test.tsx`,
 `src/pages/cabinet/CabinetLayout.tsx`, локали. Образец — `src/billing/BillingBanner.tsx`.
@@ -53,7 +53,7 @@
 **Проверка:** `npm test`, `typecheck`, `lint`, `npm run test:e2e`.
 **Коммит:** `feat(cabinet): ask to confirm the email`.
 
-### - [ ] F3. «Изменить адрес»
+### - [x] F3. «Изменить адрес»
 
 **Файлы:** новый `src/account/ChangeEmail.tsx` и тест, `EmailBanner.tsx`, локали. Окно — тем же компонентом TedUI,
 что диалоги в `src/pages/team/`.

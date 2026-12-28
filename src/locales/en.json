@@ -210,7 +210,15 @@
       "hasAccount": "Already have an account?",
       "toSignIn": "Sign in"
     },
-    "showPassword": "Show password"
+    "showPassword": "Show password",
+    "verify": {
+      "title": "Confirm your email",
+      "submit": "Confirm email",
+      "confirmedTitle": "Email confirmed",
+      "brokenTitle": "This link does not work",
+      "brokenText": "It has expired or was already used. If your email is already confirmed, there is nothing to do. Otherwise ask for a new link in the cabinet.",
+      "openCabinet": "Open the cabinet"
+    }
   },
   "validation": {
     "required": "Required",
@@ -236,7 +244,8 @@
     "pastDate": "This date is in the past",
     "dateTaken": "This date is already in the list. Change it there.",
     "phone": "Enter a valid phone number",
-    "telegram": "Latin letters, digits and _, 5–32 characters"
+    "telegram": "Latin letters, digits and _, 5–32 characters",
+    "wrongPassword": "Wrong password"
   },
   "header": {
     "language": "Language",
@@ -846,5 +855,21 @@
     "payClosed": "The payment window is closed",
     "payError": "The payment can’t be opened",
     "payOpen": "Open the payment"
+  },
+  "account": {
+    "emailBanner": {
+      "label": "Email confirmation",
+      "text": "Confirm {{email}} to get notifications by email",
+      "send": "Send the letter again",
+      "sendAgainIn": "Send again in {{seconds}} s",
+      "sent": "Sent",
+      "tooOften": "Too often. Try again later.",
+      "changed": "Address changed, sending a letter to {{email}}"
+    },
+    "changeEmail": {
+      "title": "Change the address",
+      "email": "New email",
+      "password": "Current password"
+    }
   }
 }

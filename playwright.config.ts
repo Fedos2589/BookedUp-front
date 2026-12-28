@@ -13,5 +13,8 @@ export default defineConfig({
     command: 'npm run dev -- --port 5180 --strictPort',
     url: 'http://localhost:5180',
     reuseExistingServer: false,
+    // No back: a request a spec didn't mock must not reach one running on this
+    // machine (its 401 reads as a finished session and leaves the page).
+    env: { API_PROXY_TARGET: 'http://localhost:9' },
   },
 })

@@ -15,6 +15,9 @@ import type {
 } from '@tanstack/react-query';
 
 import type {
+  EmailVerificationControllerConfirm400,
+  EmailVerificationControllerConfirm404,
+  EmailVerificationControllerConfirmBody,
   PasswordResetControllerConfirm400,
   PasswordResetControllerConfirm404,
   PasswordResetControllerConfirmBody,
@@ -427,4 +430,85 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
         TContext
       > => {
       return useMutation(getPasswordResetControllerConfirmMutationOptions(options), queryClient);
+    }
+    export const getEmailVerificationControllerConfirmUrl = () => {
+
+
+
+
+  return `/api/auth/email-verification/confirm`
+}
+
+export const emailVerificationControllerConfirm = async (emailVerificationControllerConfirmBody: EmailVerificationControllerConfirmBody, options?: Parameters<typeof apiFetch>[1]): Promise<void> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return apiFetch<void>(getEmailVerificationControllerConfirmUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(emailVerificationControllerConfirmBody)
+  }
+);}
+
+
+
+
+
+export const getEmailVerificationControllerConfirmMutationKey = () => ['emailVerificationControllerConfirm'] as const;
+
+export const getEmailVerificationControllerConfirmMutationOptions = <TError = ErrorType<EmailVerificationControllerConfirm400 | void | EmailVerificationControllerConfirm404>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof emailVerificationControllerConfirm>>, TError,EmailVerificationControllerConfirmMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof emailVerificationControllerConfirm>>, TError,EmailVerificationControllerConfirmMutationVariables, TContext> => {
+
+const mutationKey = getEmailVerificationControllerConfirmMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof emailVerificationControllerConfirm>>, EmailVerificationControllerConfirmMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  emailVerificationControllerConfirm(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type EmailVerificationControllerConfirmMutationResult = NonNullable<Awaited<ReturnType<typeof emailVerificationControllerConfirm>>>
+    export type EmailVerificationControllerConfirmMutationBody = EmailVerificationControllerConfirmBody
+    export type EmailVerificationControllerConfirmMutationError = ErrorType<EmailVerificationControllerConfirm400 | void | EmailVerificationControllerConfirm404>
+    export type EmailVerificationControllerConfirmMutationVariables = {data: EmailVerificationControllerConfirmBody}
+
+    export const useEmailVerificationControllerConfirm = <TError = ErrorType<EmailVerificationControllerConfirm400 | void | EmailVerificationControllerConfirm404>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof emailVerificationControllerConfirm>>, TError,EmailVerificationControllerConfirmMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof emailVerificationControllerConfirm>>,
+        TError,
+        EmailVerificationControllerConfirmMutationVariables,
+        TContext
+      > => {
+      return useMutation(getEmailVerificationControllerConfirmMutationOptions(options), queryClient);
     }

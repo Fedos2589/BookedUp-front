@@ -117,6 +117,7 @@ test('the cabinet renders for a signed-in owner without page errors', async ({
           email: 'anna@example.com',
           name: 'Anna',
         },
+        confirmEmail: false,
         businesses: [
           {
             id: '00000000-0000-4000-8000-000000000002',
@@ -182,6 +183,7 @@ test('the business settings render for a signed-in owner', async ({ page }) => {
           email: 'anna@example.com',
           name: 'Anna',
         },
+        confirmEmail: false,
         businesses: [business],
       }),
     }),
@@ -220,6 +222,7 @@ test('the «no business» screen keeps sign out in the burger', async ({
           email: 'anna@example.com',
           name: 'Anna',
         },
+        confirmEmail: false,
         businesses: [],
       }),
     }),

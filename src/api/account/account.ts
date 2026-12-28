@@ -30,6 +30,9 @@ import type {
 import type {
   LocaleControllerChoose400,
   LocaleControllerChooseBody,
+  MeControllerChangeEmail400,
+  MeControllerChangeEmail409,
+  MeControllerChangeEmailBody,
   MeControllerMe200
 } from '../generated.schemas';
 
@@ -200,7 +203,155 @@ export function useMeControllerMeSuspense<TData = Awaited<ReturnType<typeof meCo
 
 
 
-export const getLocaleControllerChooseUrl = () => {
+export const getMeControllerResendVerificationUrl = () => {
+
+
+
+
+  return `/api/me/email/verification`
+}
+
+export const meControllerResendVerification = async ( options?: Parameters<typeof apiFetch>[1]): Promise<void> => {
+
+  return apiFetch<void>(getMeControllerResendVerificationUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+
+
+export const getMeControllerResendVerificationMutationKey = () => ['meControllerResendVerification'] as const;
+
+export const getMeControllerResendVerificationMutationOptions = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof meControllerResendVerification>>, TError,void, TContext>, request?: SecondParameter<typeof apiFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof meControllerResendVerification>>, TError,void, TContext> => {
+
+const mutationKey = getMeControllerResendVerificationMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof meControllerResendVerification>>, void> = () => {
+
+
+          return  meControllerResendVerification(requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type MeControllerResendVerificationMutationResult = NonNullable<Awaited<ReturnType<typeof meControllerResendVerification>>>
+
+    export type MeControllerResendVerificationMutationError = ErrorType<void>
+
+
+    export const useMeControllerResendVerification = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof meControllerResendVerification>>, TError,void, TContext>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof meControllerResendVerification>>,
+        TError,
+        void,
+        TContext
+      > => {
+      return useMutation(getMeControllerResendVerificationMutationOptions(options), queryClient);
+    }
+    export const getMeControllerChangeEmailUrl = () => {
+
+
+
+
+  return `/api/me/email`
+}
+
+export const meControllerChangeEmail = async (meControllerChangeEmailBody: MeControllerChangeEmailBody, options?: Parameters<typeof apiFetch>[1]): Promise<void> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return apiFetch<void>(getMeControllerChangeEmailUrl(),
+  {
+    ...options,
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(meControllerChangeEmailBody)
+  }
+);}
+
+
+
+
+
+export const getMeControllerChangeEmailMutationKey = () => ['meControllerChangeEmail'] as const;
+
+export const getMeControllerChangeEmailMutationOptions = <TError = ErrorType<MeControllerChangeEmail400 | void | MeControllerChangeEmail409>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof meControllerChangeEmail>>, TError,MeControllerChangeEmailMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof meControllerChangeEmail>>, TError,MeControllerChangeEmailMutationVariables, TContext> => {
+
+const mutationKey = getMeControllerChangeEmailMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof meControllerChangeEmail>>, MeControllerChangeEmailMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  meControllerChangeEmail(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type MeControllerChangeEmailMutationResult = NonNullable<Awaited<ReturnType<typeof meControllerChangeEmail>>>
+    export type MeControllerChangeEmailMutationBody = MeControllerChangeEmailBody
+    export type MeControllerChangeEmailMutationError = ErrorType<MeControllerChangeEmail400 | void | MeControllerChangeEmail409>
+    export type MeControllerChangeEmailMutationVariables = {data: MeControllerChangeEmailBody}
+
+    export const useMeControllerChangeEmail = <TError = ErrorType<MeControllerChangeEmail400 | void | MeControllerChangeEmail409>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof meControllerChangeEmail>>, TError,MeControllerChangeEmailMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof meControllerChangeEmail>>,
+        TError,
+        MeControllerChangeEmailMutationVariables,
+        TContext
+      > => {
+      return useMutation(getMeControllerChangeEmailMutationOptions(options), queryClient);
+    }
+    export const getLocaleControllerChooseUrl = () => {
 
 
 
