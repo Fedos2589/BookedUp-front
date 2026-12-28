@@ -854,5 +854,15 @@
     "payClosed": "The payment window is closed",
     "payError": "The payment can’t be opened",
     "payOpen": "Open the payment"
+  },
+  "account": {
+    "emailBanner": {
+      "label": "Email confirmation",
+      "text": "Confirm {{email}} to get notifications by email",
+      "send": "Send the letter again",
+      "sendAgainIn": "Send again in {{seconds}} s",
+      "sent": "Sent",
+      "tooOften": "Too often. Try again later."
+    }
   }
 }

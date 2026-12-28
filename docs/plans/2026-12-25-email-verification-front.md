@@ -34,7 +34,7 @@
 **Проверка:** `npm test`, `npm run typecheck`, `npm run lint`, `npm run check:chunks`.
 **Коммит:** `feat(auth): confirm the email from the letter`.
 
-### - [ ] F2. Плашка и «Отправить ещё раз»
+### - [x] F2. Плашка и «Отправить ещё раз»
 
 **Файлы:** новые `src/account/EmailBanner.tsx`, `.module.scss`, `emailBanner.test.tsx`,
 `src/pages/cabinet/CabinetLayout.tsx`, локали. Образец — `src/billing/BillingBanner.tsx`.

@@ -1,5 +1,7 @@
 import { expect, type Page, test } from '@playwright/test'
 
+import { json } from './support.ts'
+
 // A phone in Russian: the browser's language is picked, nothing overflows
 // sideways, and the form's main action stays on screen (ted-ui usage.md).
 test.use({
@@ -88,4 +90,26 @@ test('with the keyboard open the main action sits above it', async ({
       return box!.y + box!.height
     })
     .toBeLessThanOrEqual(keyboardTop)
+})
+
+test('the email banner fits 390px with a long address', async ({ page }) => {
+  await page.route('**/api/me', (route) =>
+    route.fulfill(
+      json({
+        user: {
+          id: '1',
+          email: `${'a'.repeat(64)}@${'b'.repeat(40)}.com`,
+          name: 'Анна',
+        },
+        confirmEmail: true,
+        businesses: [],
+      }),
+    ),
+  )
+  await page.goto('/today')
+
+  await expect(
+    page.getByRole('region', { name: 'Подтверждение email' }),
+  ).toBeVisible()
+  expect(await page.evaluate('document.documentElement.scrollWidth')).toBe(390)
 })
