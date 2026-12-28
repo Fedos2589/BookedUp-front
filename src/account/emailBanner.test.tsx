@@ -1,5 +1,12 @@
 // @vitest-environment happy-dom
-import { act, cleanup, fireEvent, screen, within } from '@testing-library/react'
+import {
+  act,
+  cleanup,
+  fireEvent,
+  screen,
+  waitFor,
+  within,
+} from '@testing-library/react'
 import { afterEach, expect, test, vi } from 'vitest'
 
 import { account, deferredAnswer, fakeApi } from '@/test/fakeApi'
@@ -112,4 +119,19 @@ test('the banner goes once the address was confirmed in another tab', async () =
   expect(
     screen.queryByRole('region', { name: 'Email confirmation' }),
   ).toBeNull()
+})
+
+test('a resend for an address confirmed elsewhere takes the banner away', async () => {
+  const api = fakeApi({ 'GET /api/me': [200, unconfirmed], [RESEND]: [204] })
+  renderApp('/notifications')
+  await banner()
+  api.set('GET /api/me', [200, account])
+
+  await resend()
+
+  await waitFor(() =>
+    expect(
+      screen.queryByRole('region', { name: 'Email confirmation' }),
+    ).toBeNull(),
+  )
 })

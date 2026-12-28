@@ -244,7 +244,8 @@
     "pastDate": "This date is in the past",
     "dateTaken": "This date is already in the list. Change it there.",
     "phone": "Enter a valid phone number",
-    "telegram": "Latin letters, digits and _, 5–32 characters"
+    "telegram": "Latin letters, digits and _, 5–32 characters",
+    "wrongPassword": "Wrong password"
   },
   "header": {
     "language": "Language",
@@ -867,11 +868,7 @@
     "changeEmail": {
       "title": "Change the address",
       "email": "New email",
-      "password": "Current password",
-      "save": "Save",
-      "cancel": "Cancel",
-      "emailTaken": "This email is already taken",
-      "wrongPassword": "Wrong password"
+      "password": "Current password"
     }
   }
 }

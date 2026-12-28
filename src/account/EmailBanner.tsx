@@ -1,7 +1,11 @@
+import { useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import { Typography } from 'ted-ui/Typography'
 
-import { useMeControllerResendVerification } from '@/api/account/account'
+import {
+  getMeControllerMeQueryKey,
+  useMeControllerResendVerification,
+} from '@/api/account/account'
 import { ApiError } from '@/apiFetch'
 import { ChangeEmail } from './ChangeEmail'
 import styles from './EmailBanner.module.scss'
@@ -11,7 +15,17 @@ import { ResendEmailButton } from './ResendEmailButton'
 // a letter was sent: accounts made before the confirmation never got one.
 export function EmailBanner({ email }: { email: string }) {
   const { t } = useTranslation()
-  const send = useMeControllerResendVerification()
+  const queryClient = useQueryClient()
+  // A 204 also answers for an address already confirmed elsewhere: nothing was
+  // sent then, and reading /me again takes the banner away.
+  const send = useMeControllerResendVerification({
+    mutation: {
+      onSuccess: () =>
+        queryClient.invalidateQueries({
+          queryKey: getMeControllerMeQueryKey(),
+        }),
+    },
+  })
   const sentAt = send.isSuccess ? send.submittedAt : 0
   const tooOften = send.error instanceof ApiError && send.error.status === 429
 
@@ -19,6 +33,7 @@ export function EmailBanner({ email }: { email: string }) {
     <div
       className={styles.banner}
       role="region"
+      data-banner="email"
       aria-label={t('account.emailBanner.label')}
     >
       <Typography variant="t2" className={styles.text}>

@@ -12,13 +12,13 @@ import {
   getMeControllerMeQueryKey,
   useMeControllerChangeEmail,
 } from '@/api/account/account'
-import { ApiError } from '@/apiFetch'
 import { fieldErrorText } from '@/forms/fieldError'
 import { PasswordInput } from '@/forms/PasswordInput'
 import { authErrorText } from '@/pages/auth/authErrorText'
 import { useUnsavedInput } from '@/pwa/unsavedInput'
 import styles from './EmailBanner.module.scss'
 import { type ChangeEmailForm, changeEmailSchema } from './changeEmailForm'
+import { CONFLICT_TEXT, conflictField } from './emailConflict'
 
 // «Change the address» and its dialog: for an address typed wrong at sign-up.
 export function ChangeEmail() {
@@ -48,10 +48,7 @@ export function ChangeEmail() {
     change.reset()
   }
   const { errors } = form.formState
-  const conflict =
-    change.error instanceof ApiError && change.error.status === 409
-      ? (change.error.body as { field?: string }).field
-      : undefined
+  const refused = conflictField(change.error)
 
   return (
     <>
@@ -73,7 +70,7 @@ export function ChangeEmail() {
           {
             variant: 'ghost',
             colorScheme: 'grey',
-            children: t('account.changeEmail.cancel'),
+            children: t('common.cancel'),
             onClick: close,
           },
           {
@@ -82,7 +79,7 @@ export function ChangeEmail() {
             type: 'submit',
             form: formId,
             loading: change.isPending,
-            children: t('account.changeEmail.save'),
+            children: t('common.save'),
           },
         ]}
       >
@@ -91,7 +88,22 @@ export function ChangeEmail() {
           className={styles.form}
           noValidate
           onSubmit={form.handleSubmit((data) =>
-            change.mutate({ data }, { onSuccess: close }),
+            change.mutate(
+              { data },
+              {
+                onSuccess: close,
+                // Said at the field and focused, gone once it is edited.
+                onError: (error) => {
+                  const field = conflictField(error)
+                  if (!field) return
+                  form.setError(
+                    field,
+                    { message: CONFLICT_TEXT[field] },
+                    { shouldFocus: true },
+                  )
+                },
+              },
+            ),
           )}
         >
           <Input
@@ -99,29 +111,19 @@ export function ChangeEmail() {
             label={t('account.changeEmail.email')}
             autoComplete="email"
             fullWidth
-            error={!!errors.email || conflict === 'email'}
-            errorText={
-              fieldErrorText(t, errors.email) ??
-              (conflict === 'email'
-                ? t('account.changeEmail.emailTaken')
-                : undefined)
-            }
+            error={!!errors.email}
+            errorText={fieldErrorText(t, errors.email)}
             {...form.register('email')}
           />
           <PasswordInput
             label={t('account.changeEmail.password')}
             autoComplete="current-password"
             fullWidth
-            error={!!errors.password || conflict === 'password'}
-            errorText={
-              fieldErrorText(t, errors.password) ??
-              (conflict === 'password'
-                ? t('account.changeEmail.wrongPassword')
-                : undefined)
-            }
+            error={!!errors.password}
+            errorText={fieldErrorText(t, errors.password)}
             {...form.register('password')}
           />
-          {change.isError && !conflict && (
+          {change.isError && !refused && (
             <Typography variant="t4" color="red-300" role="alert">
               {authErrorText(t, change.error)}
             </Typography>

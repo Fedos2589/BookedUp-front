@@ -43,7 +43,7 @@ function save(dialog: HTMLElement, email: string, password: string) {
 }
 
 test.each([
-  ['email', 'This email is already taken'],
+  ['email', 'This email is already registered'],
   ['password', 'Wrong password'],
 ])('a 409 on the %s is said at that field', async (field, text) => {
   fakeApi({
@@ -60,6 +60,23 @@ test.each([
     field === 'email' ? 'New email' : 'Current password',
   )
   expect(input.getAttribute('aria-describedby')).toContain(message.id)
+  await waitFor(() => expect(document.activeElement).toBe(input))
+
+  // The answer was about what was sent, not about what is typed now.
+  fireEvent.change(input, { target: { value: `x${NEW}` } })
+  await waitFor(() => expect(within(dialog).queryByText(text)).toBeNull())
+})
+
+test('a 409 without a body is said in the dialog, not a broken page', async () => {
+  fakeApi({ 'GET /api/me': [200, unconfirmed], [CHANGE]: [409] })
+  renderApp('/notifications')
+  const dialog = await openDialog()
+
+  save(dialog, NEW, 'a password')
+
+  expect(
+    await within(dialog).findByText('Something went wrong. Try again.'),
+  ).toBeTruthy()
 })
 
 test('any other failure is said in the dialog', async () => {

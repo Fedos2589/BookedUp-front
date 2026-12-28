@@ -48,6 +48,7 @@ export function BillingBanner() {
     <div
       className={trialEnding ? styles.warning : styles.alert}
       role="status"
+      data-banner="billing"
       aria-label={t('billing.banner.label')}
     >
       <Typography variant="t2">{text}</Typography>

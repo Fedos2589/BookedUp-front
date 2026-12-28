@@ -193,3 +193,43 @@ test('the day view on a phone is one master’s column with a picker', async ({
   await expect(grid.getByRole('group', { name: 'Petr' })).toHaveCount(0)
   expect(await page.evaluate('document.documentElement.scrollWidth')).toBe(390)
 })
+
+// Two banners would not leave the calendar its one screen: billing stays.
+test('with a billing notice the calendar of a short phone asks nothing about the email', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 664 })
+  await openCalendar(page, bangkokDay(), () => 0)
+  await page.route('**/api/me', (route) =>
+    route.fulfill(
+      json({
+        user: { id: '1', email: 'anna@example.com', name: 'Anna' },
+        confirmEmail: true,
+        businesses: [
+          {
+            id: businessId,
+            name: 'Judo Kids',
+            slug: 'judo-kids',
+            timeZone: 'Asia/Bangkok',
+            role: 'OWNER',
+          },
+        ],
+      }),
+    ),
+  )
+  await page.route('**/api/businesses/*/billing', (route) =>
+    route.fulfill(
+      json({ state: 'pastDue', trialEndsAt: '2026-01-01T00:00:00.000Z' }),
+    ),
+  )
+  await page.reload()
+  await page.getByText('Olga').waitFor()
+
+  await expect(
+    page.getByRole('status', { name: 'Subscription notice' }),
+  ).toBeVisible()
+  await expect(
+    page.getByRole('region', { name: 'Email confirmation' }),
+  ).toBeHidden()
+  expect(await page.evaluate('document.documentElement.scrollHeight')).toBe(664)
+})
