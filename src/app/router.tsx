@@ -208,6 +208,19 @@ const resetPasswordRoute = createRoute({
   ),
 })
 
+// The page the confirmation letter opens: a guest and a signed-in user alike.
+const verifyEmailRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/verify-email',
+  validateSearch: (search): { token?: string } => ({
+    token: resetTokenOf(search.token),
+  }),
+  component: lazyRouteComponent(
+    () => import('@/pages/auth/VerifyEmailPage'),
+    'VerifyEmailPage',
+  ),
+})
+
 // An owner registers with their business.
 const signUpRoute = createRoute({
   getParentRoute: () => rootRoute,
@@ -335,6 +348,7 @@ export const routeTree = rootRoute.addChildren([
   signInRoute,
   forgotPasswordRoute,
   resetPasswordRoute,
+  verifyEmailRoute,
   signUpRoute,
   inviteRoute,
   bookingRoute,

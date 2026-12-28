@@ -192,6 +192,7 @@ export type SessionControllerSignIn200BusinessesItem = {
 export type SessionControllerSignIn200 = {
   user: SessionControllerSignIn200User;
   businesses: SessionControllerSignIn200BusinessesItem[];
+  confirmEmail: boolean;
 };
 
 export type SessionControllerSignIn400StatusCode = typeof SessionControllerSignIn400StatusCode[keyof typeof SessionControllerSignIn400StatusCode];
@@ -300,6 +301,60 @@ export type PasswordResetControllerConfirm404 = {
   code: PasswordResetControllerConfirm404Code;
 };
 
+export type EmailVerificationControllerConfirmBody = {
+  /** @pattern ^[A-Za-z0-9_-]{43}$ */
+  token: string;
+};
+
+export type EmailVerificationControllerConfirm400StatusCode = typeof EmailVerificationControllerConfirm400StatusCode[keyof typeof EmailVerificationControllerConfirm400StatusCode];
+
+
+export const EmailVerificationControllerConfirm400StatusCode = {
+  NUMBER_400: 400,
+} as const;
+
+export type EmailVerificationControllerConfirm400Code = typeof EmailVerificationControllerConfirm400Code[keyof typeof EmailVerificationControllerConfirm400Code];
+
+
+export const EmailVerificationControllerConfirm400Code = {
+  badRequest: 'badRequest',
+} as const;
+
+export type EmailVerificationControllerConfirm400 = {
+  statusCode: EmailVerificationControllerConfirm400StatusCode;
+  error: string;
+  code: EmailVerificationControllerConfirm400Code;
+  message: string[];
+};
+
+export type EmailVerificationControllerConfirm404StatusCode = typeof EmailVerificationControllerConfirm404StatusCode[keyof typeof EmailVerificationControllerConfirm404StatusCode];
+
+
+export const EmailVerificationControllerConfirm404StatusCode = {
+  NUMBER_404: 404,
+} as const;
+
+export type EmailVerificationControllerConfirm404Error = typeof EmailVerificationControllerConfirm404Error[keyof typeof EmailVerificationControllerConfirm404Error];
+
+
+export const EmailVerificationControllerConfirm404Error = {
+  Not_Found: 'Not Found',
+} as const;
+
+export type EmailVerificationControllerConfirm404Code = typeof EmailVerificationControllerConfirm404Code[keyof typeof EmailVerificationControllerConfirm404Code];
+
+
+export const EmailVerificationControllerConfirm404Code = {
+  verifyLinkInvalid: 'verifyLinkInvalid',
+} as const;
+
+export type EmailVerificationControllerConfirm404 = {
+  statusCode: EmailVerificationControllerConfirm404StatusCode;
+  error: EmailVerificationControllerConfirm404Error;
+  message: string;
+  code: EmailVerificationControllerConfirm404Code;
+};
+
 export type MeControllerMe200UserLocale = typeof MeControllerMe200UserLocale[keyof typeof MeControllerMe200UserLocale];
 
 
@@ -343,6 +398,72 @@ export type MeControllerMe200BusinessesItem = {
 export type MeControllerMe200 = {
   user: MeControllerMe200User;
   businesses: MeControllerMe200BusinessesItem[];
+  confirmEmail: boolean;
+};
+
+export type MeControllerChangeEmailBody = {
+  /** @maxLength 254 */
+  email: string;
+  /** @maxLength 256 */
+  password: string;
+};
+
+export type MeControllerChangeEmail400StatusCode = typeof MeControllerChangeEmail400StatusCode[keyof typeof MeControllerChangeEmail400StatusCode];
+
+
+export const MeControllerChangeEmail400StatusCode = {
+  NUMBER_400: 400,
+} as const;
+
+export type MeControllerChangeEmail400Code = typeof MeControllerChangeEmail400Code[keyof typeof MeControllerChangeEmail400Code];
+
+
+export const MeControllerChangeEmail400Code = {
+  badRequest: 'badRequest',
+} as const;
+
+export type MeControllerChangeEmail400 = {
+  statusCode: MeControllerChangeEmail400StatusCode;
+  error: string;
+  code: MeControllerChangeEmail400Code;
+  message: string[];
+};
+
+export type MeControllerChangeEmail409StatusCode = typeof MeControllerChangeEmail409StatusCode[keyof typeof MeControllerChangeEmail409StatusCode];
+
+
+export const MeControllerChangeEmail409StatusCode = {
+  NUMBER_409: 409,
+} as const;
+
+export type MeControllerChangeEmail409Error = typeof MeControllerChangeEmail409Error[keyof typeof MeControllerChangeEmail409Error];
+
+
+export const MeControllerChangeEmail409Error = {
+  Conflict: 'Conflict',
+} as const;
+
+export type MeControllerChangeEmail409Code = typeof MeControllerChangeEmail409Code[keyof typeof MeControllerChangeEmail409Code];
+
+
+export const MeControllerChangeEmail409Code = {
+  conflict: 'conflict',
+} as const;
+
+export type MeControllerChangeEmail409Field = typeof MeControllerChangeEmail409Field[keyof typeof MeControllerChangeEmail409Field];
+
+
+export const MeControllerChangeEmail409Field = {
+  email: 'email',
+  password: 'password',
+} as const;
+
+export type MeControllerChangeEmail409 = {
+  statusCode: MeControllerChangeEmail409StatusCode;
+  error: MeControllerChangeEmail409Error;
+  code: MeControllerChangeEmail409Code;
+  message: string;
+  field: MeControllerChangeEmail409Field;
 };
 
 export type LocaleControllerChooseBodyLocale = typeof LocaleControllerChooseBodyLocale[keyof typeof LocaleControllerChooseBodyLocale];
@@ -1091,9 +1212,35 @@ export const PaddleConfigControllerGet200Environment = {
   production: 'production',
 } as const;
 
+export type PaddleConfigControllerGet200PlansItemPlan = typeof PaddleConfigControllerGet200PlansItemPlan[keyof typeof PaddleConfigControllerGet200PlansItemPlan];
+
+
+export const PaddleConfigControllerGet200PlansItemPlan = {
+  STARTER: 'STARTER',
+  PRO: 'PRO',
+  ADVANCED: 'ADVANCED',
+} as const;
+
+export type PaddleConfigControllerGet200PlansItemInterval = typeof PaddleConfigControllerGet200PlansItemInterval[keyof typeof PaddleConfigControllerGet200PlansItemInterval];
+
+
+export const PaddleConfigControllerGet200PlansItemInterval = {
+  MONTH: 'MONTH',
+  YEAR: 'YEAR',
+} as const;
+
+export type PaddleConfigControllerGet200PlansItem = {
+  plan: PaddleConfigControllerGet200PlansItemPlan;
+  interval: PaddleConfigControllerGet200PlansItemInterval;
+  priceId: string;
+  /** @nullable */
+  staffLimit: number | null;
+};
+
 export type PaddleConfigControllerGet200 = {
   environment: PaddleConfigControllerGet200Environment;
   clientToken: string;
+  plans: PaddleConfigControllerGet200PlansItem[];
 };
 
 export type StaffScheduleControllerSetModeBodyMode = typeof StaffScheduleControllerSetModeBodyMode[keyof typeof StaffScheduleControllerSetModeBodyMode];

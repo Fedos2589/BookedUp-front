@@ -210,7 +210,15 @@
       "hasAccount": "Already have an account?",
       "toSignIn": "Sign in"
     },
-    "showPassword": "Show password"
+    "showPassword": "Show password",
+    "verify": {
+      "title": "Confirm your email",
+      "submit": "Confirm email",
+      "confirmedTitle": "Email confirmed",
+      "brokenTitle": "This link does not work",
+      "brokenText": "It has expired or was already used. If your email is already confirmed, there is nothing to do. Otherwise ask for a new link in the cabinet.",
+      "openCabinet": "Open the cabinet"
+    }
   },
   "validation": {
     "required": "Required",

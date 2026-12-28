@@ -16,6 +16,7 @@ export const mockMe = (page: Page, role: Role) =>
     route.fulfill(
       json({
         user: { id: '1', email: 'anna@example.com', name: 'Anna' },
+        confirmEmail: false,
         businesses: [
           {
             id: businessId,

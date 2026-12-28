@@ -18,7 +18,7 @@
 
 ## Задачи
 
-### - [ ] F1. Клиент API и страница `/verify-email`
+### - [x] F1. Клиент API и страница `/verify-email`
 
 **Файлы:** сгенерированный клиент (`npm run api:generate`), `src/app/router.tsx`, новые
 `src/pages/auth/VerifyEmailPage.tsx` и `verifyEmail.test.tsx`, локали; фикстуры с ответом `GET /me` —

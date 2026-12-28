@@ -34,6 +34,7 @@ test('the week fits a phone: a day is a row and nothing overflows sideways', asy
     route.fulfill(
       json({
         user: { id: '1', email: 'anna@example.com', name: 'Anna' },
+        confirmEmail: false,
         businesses: [
           {
             id: businessId,
