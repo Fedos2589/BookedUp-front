@@ -31,8 +31,13 @@ export function EmailBanner({ email }: { email: string }) {
   // The address just typed here: the back is mailing it. Not `email`, which is
   // still the old one when /me could not be read after the change.
   const [changedTo, setChangedTo] = useState<string>()
+  // The address the letter was asked for: what was answered about another one
+  // (changed since, here or on the page) is not said.
+  const [sentFor, setSentFor] = useState<string>()
   const changedRef = useRef<HTMLSpanElement>(null)
-  const sentAt = send.isSuccess ? send.submittedAt : 0
+  const current = sentFor === email
+  const sent = current && send.isSuccess
+  const sentAt = sent ? send.submittedAt : 0
   const tooOften = send.error instanceof ApiError && send.error.status === 429
 
   return (
@@ -51,6 +56,7 @@ export function EmailBanner({ email }: { email: string }) {
         loading={send.isPending}
         onClick={() => {
           setChangedTo(undefined)
+          setSentFor(email)
           send.mutate()
         }}
       />
@@ -58,19 +64,17 @@ export function EmailBanner({ email }: { email: string }) {
         email={email}
         changedRef={changedRef}
         onOpen={() => setChangedTo(undefined)}
-        onChanged={(next) => {
-          // «Sent» was about the old address.
-          send.reset()
-          setChangedTo(next)
-        }}
+        onChanged={setChangedTo}
       />
-      {changedTo && <EmailChangedNote ref={changedRef} email={changedTo} />}
-      {send.isSuccess && (
+      {changedTo?.toLowerCase() === email && (
+        <EmailChangedNote ref={changedRef} email={email} sending />
+      )}
+      {sent && (
         <Typography variant="t3" color="grey-500" role="status">
           {t('account.emailBanner.sent')}
         </Typography>
       )}
-      {send.isError && (
+      {current && send.isError && (
         <Typography variant="t3" color="red-300" role="alert">
           {t(tooOften ? 'account.emailBanner.tooOften' : 'auth.failed')}
         </Typography>

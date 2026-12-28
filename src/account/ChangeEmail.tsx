@@ -12,6 +12,7 @@ import {
   getMeControllerMeQueryKey,
   useMeControllerChangeEmail,
 } from '@/api/account/account'
+import type { MeControllerMe200 } from '@/api/generated.schemas'
 import { fieldErrorText } from '@/forms/fieldError'
 import { PasswordInput } from '@/forms/PasswordInput'
 import { authErrorText } from '@/pages/auth/authErrorText'
@@ -20,7 +21,7 @@ import styles from './EmailBanner.module.scss'
 import { type ChangeEmailForm, changeEmailSchema } from './changeEmailForm'
 import { CONFLICT_TEXT, conflictField } from './emailConflict'
 
-// «Change the address» and its dialog: for an address typed wrong at sign-up.
+// «Change the address» and its dialog.
 export function ChangeEmail({
   email,
   changedRef,
@@ -44,10 +45,22 @@ export function ChangeEmail({
   })
   const change = useMeControllerChangeEmail({
     mutation: {
-      onSuccess: () =>
-        queryClient.invalidateQueries({
+      // The new address goes into the cache at once: it is what the messages
+      // about it are checked against, even when /me then cannot be read.
+      onSuccess: (_, { data }) => {
+        queryClient.setQueryData<MeControllerMe200>(
+          getMeControllerMeQueryKey(),
+          (me) =>
+            me && {
+              ...me,
+              // The back keeps addresses in lower case.
+              user: { ...me.user, email: data.email.toLowerCase() },
+            },
+        )
+        return queryClient.invalidateQueries({
           queryKey: getMeControllerMeQueryKey(),
-        }),
+        })
+      },
     },
   })
   // Typed input holds back a new app version's reload (src/pwa).

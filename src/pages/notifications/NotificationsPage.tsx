@@ -39,7 +39,12 @@ export function NotificationsPage() {
         />
       )}
       <AllOnline />
-      {account && <AccountEmail email={account.user.email} />}
+      {account && (
+        <AccountEmail
+          email={account.user.email}
+          confirmEmail={account.confirmEmail}
+        />
+      )}
     </main>
   )
 }

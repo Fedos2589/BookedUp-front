@@ -866,7 +866,8 @@
       "sendAgainIn": "Send again in {{seconds}} s",
       "sent": "Sent",
       "tooOften": "Too often. Try again later.",
-      "changed": "Address changed, sending a letter to {{email}}"
+      "changed": "Address changed, sending a letter to {{email}}",
+      "changedNoLetter": "Address changed"
     },
     "changeEmail": {
       "title": "Change the address",

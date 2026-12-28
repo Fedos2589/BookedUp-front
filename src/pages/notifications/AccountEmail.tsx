@@ -8,7 +8,13 @@ import styles from './Notifications.module.scss'
 
 // The account's address, to change at any time: the banner's button goes away
 // once the address is confirmed.
-export function AccountEmail({ email }: { email: string }) {
+export function AccountEmail({
+  email,
+  confirmEmail,
+}: {
+  email: string
+  confirmEmail: boolean
+}) {
   const { t } = useTranslation()
   const titleId = useId()
   const [changedTo, setChangedTo] = useState<string>()
@@ -28,7 +34,13 @@ export function AccountEmail({ email }: { email: string }) {
         onOpen={() => setChangedTo(undefined)}
         onChanged={setChangedTo}
       />
-      {changedTo && <EmailChangedNote ref={changedRef} email={changedTo} />}
+      {changedTo?.toLowerCase() === email && (
+        <EmailChangedNote
+          ref={changedRef}
+          email={email}
+          sending={confirmEmail}
+        />
+      )}
     </section>
   )
 }
