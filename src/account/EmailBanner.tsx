@@ -9,6 +9,7 @@ import {
 } from '@/api/account/account'
 import { ApiError } from '@/apiFetch'
 import { ChangeEmail } from './ChangeEmail'
+import { EmailChangedNote } from './EmailChangedNote'
 import styles from './EmailBanner.module.scss'
 import { ResendEmailButton } from './ResendEmailButton'
 
@@ -63,16 +64,7 @@ export function EmailBanner({ email }: { email: string }) {
           setChangedTo(next)
         }}
       />
-      {changedTo && (
-        <Typography
-          ref={changedRef}
-          variant="t3"
-          tabIndex={-1}
-          className={styles.changed}
-        >
-          {t('account.emailBanner.changed', { email: changedTo })}
-        </Typography>
-      )}
+      {changedTo && <EmailChangedNote ref={changedRef} email={changedTo} />}
       {send.isSuccess && (
         <Typography variant="t3" color="grey-500" role="status">
           {t('account.emailBanner.sent')}

@@ -278,7 +278,8 @@
     "otherDevices_one": "Ещё на {{count}} устройстве",
     "otherDevices_few": "Ещё на {{count}} устройствах",
     "otherDevices_many": "Ещё на {{count}} устройствах",
-    "otherDevices_other": "Ещё на {{count}} устройствах"
+    "otherDevices_other": "Ещё на {{count}} устройствах",
+    "accountEmail": "Email аккаунта"
   },
   "settings": {
     "title": "Настройки бизнеса",
