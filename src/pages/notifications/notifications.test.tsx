@@ -1,5 +1,11 @@
 // @vitest-environment happy-dom
-import { cleanup, fireEvent, screen, waitFor } from '@testing-library/react'
+import {
+  cleanup,
+  fireEvent,
+  screen,
+  waitFor,
+  within,
+} from '@testing-library/react'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 
 import { account, fakeApi } from '@/test/fakeApi'
@@ -92,10 +98,12 @@ test('an email that is on shows its address instead of «On»', async () => {
   page()
   renderApp('/notifications')
 
-  expect(await screen.findByText(account.user.email)).toBeTruthy()
-  expect(
-    screen.getByRole('switch', { name: 'Email', checked: true }),
-  ).toBeTruthy()
+  const email = await screen.findByRole('switch', {
+    name: 'Email',
+    checked: true,
+  })
+  const row = email.closest('li')!
+  expect(within(row).getByText(account.user.email)).toBeTruthy()
   expect(screen.queryByText('On')).toBeNull()
 })
 

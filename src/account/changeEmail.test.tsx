@@ -159,7 +159,10 @@ test('saving the same address claims no change', async () => {
 
 test('the dialog stays while the change is on its way', async () => {
   const later = deferredAnswer()
-  fakeApi({ 'GET /api/me': [200, unconfirmed], [CHANGE]: later.answer })
+  const api = fakeApi({
+    'GET /api/me': [200, unconfirmed],
+    [CHANGE]: later.answer,
+  })
   renderApp('/notifications')
   const dialog = await openDialog()
   save(dialog, NEW, 'a password')
@@ -171,6 +174,10 @@ test('the dialog stays while the change is on its way', async () => {
   fireEvent.keyDown(dialog, { key: 'Escape' })
   expect(screen.queryByRole('dialog')).toBeTruthy()
 
+  api.set('GET /api/me', [
+    200,
+    { ...unconfirmed, user: { ...account.user, email: NEW } },
+  ])
   later.send([204])
   expect(await screen.findByText(/Address changed/)).toBeTruthy()
   await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())

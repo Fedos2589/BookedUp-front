@@ -29,3 +29,14 @@
   padding-bottom: var(--spacing-12);
   list-style: none;
 }
+
+.account {
+  composes: section;
+  align-items: flex-start;
+}
+
+/* A long address has no spaces to wrap at. */
+.address {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}

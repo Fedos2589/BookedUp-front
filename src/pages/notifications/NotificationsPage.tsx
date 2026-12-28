@@ -5,6 +5,7 @@ import { Typography } from 'ted-ui/Typography'
 import { useMeControllerMe } from '@/api/account/account'
 import { useMyNotificationsControllerGet } from '@/api/notifications/notifications'
 import { sessionCheckOptions } from '@/auth/session'
+import { AccountEmail } from './AccountEmail'
 import { AllOnline } from './AllOnline'
 import { MyChannels } from './MyChannels'
 import styles from './Notifications.module.scss'
@@ -38,6 +39,12 @@ export function NotificationsPage() {
         />
       )}
       <AllOnline />
+      {account && (
+        <AccountEmail
+          email={account.user.email}
+          confirmEmail={account.confirmEmail}
+        />
+      )}
     </main>
   )
 }
