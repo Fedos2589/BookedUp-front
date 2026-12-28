@@ -1,3 +1,5 @@
+@use 'ted-ui/styles/breakpoints' as *;
+
 // The cabinet's frame: every signed-in page sits in it (CabinetLayout), and its
 // error screen uses the same padding. It sits under the app's header
 // (AppHeader), which clears the installed iOS app's 8px top strip (AGENTS.md).
@@ -27,6 +29,14 @@
   composes: shell;
   flex: 1;
   min-height: 0;
+}
+
+// On a phone two banners leave the calendar no screen to fit in: the billing
+// one stays, the email one is on every other page.
+@include mobile {
+  .screenShell:has(> [data-banner='billing']) > [data-banner='email'] {
+    display: none;
+  }
 }
 
 // The calendar is the exception to the column: it takes the whole width.

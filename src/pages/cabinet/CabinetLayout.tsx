@@ -1,5 +1,6 @@
 import { Outlet } from '@tanstack/react-router'
 
+import { EmailBanner } from '@/account/EmailBanner'
 import { useMeControllerMeSuspense } from '@/api/account/account'
 import { BillingBanner } from '@/billing/BillingBanner'
 import { CurrentBusiness, currentBusinessOf } from '@/business/currentBusiness'
@@ -19,6 +20,7 @@ export function CabinetLayout() {
 
   return (
     <div className={fillsScreen ? styles.screenShell : styles.shell}>
+      {account.confirmEmail && <EmailBanner email={account.user.email} />}
       {business ? (
         <CurrentBusiness value={business}>
           <BillingBanner />

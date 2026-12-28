@@ -1,5 +1,8 @@
 # Подтверждение email — фронт — план
 
+Скоп прогона: F1–F4 (бэк B1–B3 делается в другом окне)
+Ветка эпика: `epic/email-verification`
+
 > **Исполнителю (Sonnet):** одна задача = одна свежая сессия (`/clear`), без субагентов. Сначала прочитай скиллы
 > `front-api`, `front-cabinet`, `front-design`. Тесты сначала красные. Только TedUI, строки — en и ru. Задача
 > оказалась больше — остановись и предложи разбиение. Проверка прошла — отметь галочку, закоммить, не пушь.
@@ -15,7 +18,7 @@
 
 ## Задачи
 
-### - [ ] F1. Клиент API и страница `/verify-email`
+### - [x] F1. Клиент API и страница `/verify-email`
 
 **Файлы:** сгенерированный клиент (`npm run api:generate`), `src/app/router.tsx`, новые
 `src/pages/auth/VerifyEmailPage.tsx` и `verifyEmail.test.tsx`, локали; фикстуры с ответом `GET /me` —
@@ -31,7 +34,7 @@
 **Проверка:** `npm test`, `npm run typecheck`, `npm run lint`, `npm run check:chunks`.
 **Коммит:** `feat(auth): confirm the email from the letter`.
 
-### - [ ] F2. Плашка и «Отправить ещё раз»
+### - [x] F2. Плашка и «Отправить ещё раз»
 
 **Файлы:** новые `src/account/EmailBanner.tsx`, `.module.scss`, `emailBanner.test.tsx`,
 `src/pages/cabinet/CabinetLayout.tsx`, локали. Образец — `src/billing/BillingBanner.tsx`.
@@ -50,7 +53,7 @@
 **Проверка:** `npm test`, `typecheck`, `lint`, `npm run test:e2e`.
 **Коммит:** `feat(cabinet): ask to confirm the email`.
 
-### - [ ] F3. «Изменить адрес»
+### - [x] F3. «Изменить адрес»
 
 **Файлы:** новый `src/account/ChangeEmail.tsx` и тест, `EmailBanner.tsx`, локали. Окно — тем же компонентом TedUI,
 что диалоги в `src/pages/team/`.
@@ -63,7 +66,7 @@
 **Проверка:** `npm test`, `typecheck`, `lint`, `format`.
 **Коммит:** `feat(account): change the email`.
 
-### - [ ] F4. Подсказка на странице уведомлений
+### - [x] F4. Подсказка на странице уведомлений
 
 **Файлы:** `src/pages/notifications/NotificationsPage.tsx` (передаёт `confirmEmail`), `MyChannels.tsx`,
 `notifications.test.tsx`, локали.

@@ -470,3 +470,21 @@ test('«All online bookings»: a failed save says so', async () => {
     await screen.findByText("Couldn't change this. Try again."),
   ).toBeTruthy()
 })
+
+test.each([
+  [true, 1],
+  [false, 0],
+])(
+  'with confirmEmail %s the email switch says so (%i)',
+  async (confirmEmail, notes) => {
+    page().set('GET /api/me', [200, { ...account, confirmEmail }])
+    renderApp('/notifications')
+    const email = await screen.findByRole('switch', { name: 'Email' })
+
+    const hint = screen.queryAllByText('Confirm the address to get letters')
+
+    expect(hint).toHaveLength(notes)
+    if (notes)
+      expect(email.getAttribute('aria-describedby')).toContain(hint[0].id)
+  },
+)

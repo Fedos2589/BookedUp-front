@@ -18,10 +18,12 @@ type Props = {
   mine: MyNotificationsControllerGet200
   // The account's email, where the email channel goes.
   address: string
+  // Not confirmed: the back sends no letters there.
+  confirmEmail: boolean
 }
 
 // The member's own channels, only those the back has on.
-export function MyChannels({ mine, address }: Props) {
+export function MyChannels({ mine, address, confirmEmail }: Props) {
   const { t } = useTranslation()
   const queryClient = useQueryClient()
   const reload = () =>
@@ -45,6 +47,7 @@ export function MyChannels({ mine, address }: Props) {
             icon={<RiMailLine size={20} />}
             label={t('notify.email')}
             address={address}
+            note={confirmEmail ? t('notify.confirmEmail') : undefined}
             on={email}
             pending={setEmail.isPending}
             onTurnOn={() => setEmail.mutate({ data: { email: true } })}

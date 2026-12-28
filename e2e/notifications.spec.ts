@@ -182,6 +182,7 @@ test('an owner sets the reminder times and turns their email off', async ({
     route.fulfill(
       json({
         user: { id: '1', email: 'anna@example.com', name: 'Anna' },
+        confirmEmail: false,
         businesses: [
           {
             id: BUSINESS,

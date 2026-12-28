@@ -31,7 +31,11 @@ export function NotificationsPage() {
         </Typography>
       )}
       {mine.data && account && (
-        <MyChannels mine={mine.data} address={account.user.email} />
+        <MyChannels
+          mine={mine.data}
+          address={account.user.email}
+          confirmEmail={account.confirmEmail}
+        />
       )}
       <AllOnline />
     </main>

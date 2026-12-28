@@ -79,6 +79,7 @@ for (const size of sizes) {
               name: 'Anna',
               locale: 'ru',
             },
+            confirmEmail: false,
             businesses: [
               {
                 id: businessId,
