@@ -55,6 +55,7 @@ function itemsByColumn(
   timeZone: string,
   now: Date,
   labels: CalendarLabels,
+  archived: ReadonlySet<string>,
 ) {
   const byColumn = new Map<string, ScheduleGridItem[]>()
   // The columns with hours: a booking, a meeting or a free hour in them.
@@ -72,8 +73,9 @@ function itemsByColumn(
     byColumn.set(key, [...(byColumn.get(key) ?? []), item(place)])
   }
   for (const a of appointments) {
-    // A seat is shown inside its meeting, not as a booking of its own.
-    if (a.groupId || a.oneOffSessionId) continue
+    // A seat is shown inside its meeting, not as a booking of its own — but an
+    // archived master's meetings are not offered any more.
+    if ((a.groupId || a.oneOffSessionId) && !archived.has(a.staffId)) continue
     add(a.staffId, a.startsAt, a.endsAt, (place) => ({
       id: a.id,
       startMinute: place.startMinute,
@@ -141,6 +143,11 @@ export function toColumns({
     timeZone,
     now,
     labels,
+    new Set(
+      (range.view === 'day' ? range.staff : [range.master])
+        .filter((s) => s.archived)
+        .map((s) => s.id),
+    ),
   )
   const column = (
     id: string,

@@ -502,3 +502,16 @@ test('while the business is loading, no steps flash', async () => {
   later.send([200, publicBusiness])
   await screen.findByRole('list', { name: 'Before clients can book' })
 })
+
+test('with a second master archived, their booking today is still told apart', async () => {
+  serve({
+    'GET /api/me': [200, account],
+    [staffUrl]: [200, [vera, { ...petr, archived: true }]],
+    [listUrl]: [200, [veras, petrs]],
+  })
+  open()
+
+  expect(
+    (await screen.findByRole('link', { name: /Ivan/ })).textContent,
+  ).toContain('Master: Petr')
+})

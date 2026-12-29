@@ -85,9 +85,13 @@ export function TodayBookings({ today }: { today: string }) {
   const where = standings(bookings, now)
   // Whose booking it is matters where there are several masters to tell apart;
   // a master sees only their own, and a lone master is obvious.
+  // «Obvious» means every booking is the one active master's: an archived
+  // master's bookings stay.
+  const active = staff.data.filter((s) => !s.archived)
+  const lone = active.length === 1 ? active[0].id : undefined
   const namesMaster =
     roleCan(business.role, 'viewAllCalendars') &&
-    staff.data.filter((s) => !s.archived).length > 1
+    bookings.some((a) => a.staffId !== lone)
   // What the master set, or else that the time is over: said in words.
   const markOf = (a: (typeof bookings)[number], standing: Standing) =>
     a.status === 'CONFIRMED' || a.status === 'DONE' || a.status === 'NO_SHOW'

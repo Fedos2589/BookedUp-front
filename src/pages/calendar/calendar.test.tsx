@@ -1507,3 +1507,74 @@ test('Today is never disabled: on today it keeps the date', async () => {
   await screen.findByRole('group', { name: 'Bookings' })
   expect((router.state.location.search as { date?: string }).date).toBe(day)
 })
+
+const archivedPetr = { ...petr, archived: true }
+const petrBooking = {
+  ...booking,
+  id: '00000000-0000-4000-8000-000000000032',
+  staffId: petr.id,
+  clientName: 'Pavel',
+}
+const calendarOf = (
+  team: unknown[],
+  appointments: unknown[],
+  [from, to] = [day, day],
+) =>
+  fakeApi({
+    'GET /api/me': [200, account],
+    ...clientRoutes,
+    [`GET /api/businesses/${businessId}/staff`]: [200, team],
+    [`GET /api/businesses/${businessId}/appointments?${query(from, to)}`]: [
+      200,
+      appointments,
+    ],
+    [`GET /api/businesses/${businessId}/slots?${query(from, to)}`]: [200, []],
+  })
+
+test('an archived master keeps a column while they have bookings', async () => {
+  calendarOf([archivedPetr, ...staff], [booking, petrBooking])
+  renderApp(`/calendar?date=${day}`)
+
+  const grid = await screen.findByRole('group', { name: 'Bookings' })
+  expect(await within(grid).findByText('Pavel')).toBeTruthy()
+  expect(within(grid).getByRole('group', { name: 'Petr' })).toBeTruthy()
+})
+
+test('an archived master with nothing booked that day has no column', async () => {
+  calendarOf([...staff, archivedPetr], [booking])
+  renderApp(`/calendar?date=${day}`)
+
+  const grid = await screen.findByRole('group', { name: 'Bookings' })
+  expect(await within(grid).findByText('Olga')).toBeTruthy()
+  expect(within(grid).queryByRole('group', { name: /Petr/ })).toBeNull()
+})
+
+test('the only master archived: their bookings are still on the calendar', async () => {
+  calendarOf([archivedPetr], [petrBooking])
+  renderApp(`/calendar?date=${day}`)
+
+  expect(await screen.findByText('Pavel')).toBeTruthy()
+})
+
+test('only archived masters and an empty day: the dates can still be paged', async () => {
+  calendarOf([archivedPetr], [])
+  renderApp(`/calendar?date=${day}`)
+
+  expect(await screen.findByRole('button', { name: 'Next day' })).toBeTruthy()
+  expect(screen.getByText(/There are no masters to show yet/)).toBeTruthy()
+})
+
+test('a seat with an archived master, whose meeting is gone, is shown by itself', async () => {
+  calendarOf(
+    [...staff, archivedPetr],
+    [{ ...petrBooking, groupId: '00000000-0000-4000-8000-000000000051' }],
+  )
+  renderApp(`/calendar?date=${day}`)
+
+  const grid = await screen.findByRole('group', { name: 'Bookings' })
+  fireEvent.click((await within(grid).findByText('Pavel')).closest('button')!)
+
+  const dialog = await screen.findByRole('dialog')
+  // A seat is not moved to a free hour: it would stop being a seat.
+  expect(within(dialog).queryByRole('button', { name: 'Move' })).toBeNull()
+})

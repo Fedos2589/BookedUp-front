@@ -225,12 +225,12 @@ test('removing asks first; cancelling sends nothing', async () => {
   await screen.findByRole('list', { name: 'Team' })
 
   fireEvent.click(await menuItem('Vera', 'Remove'))
-  const dialog = await screen.findByRole('dialog', {
+  const dialog = await screen.findByRole('alertdialog', {
     name: 'Remove Vera from the team?',
   })
   fireEvent.click(within(dialog).getByRole('button', { name: 'Cancel' }))
 
-  await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+  await waitFor(() => expect(screen.queryByRole('alertdialog')).toBeNull())
   expect(fake.calls.map((call) => call.route)).not.toContain(
     `DELETE ${api(`/members/${master.userId}`)}`,
   )
@@ -245,14 +245,14 @@ test('a removed member leaves the list', async () => {
   await screen.findByRole('list', { name: 'Team' })
 
   fireEvent.click(await menuItem('Vera', 'Remove'))
-  const dialog = await screen.findByRole('dialog')
+  const dialog = await screen.findByRole('alertdialog')
   fake.set(`GET ${api('/members')}`, [200, [owner, admin]])
   fireEvent.click(within(dialog).getByRole('button', { name: 'Remove' }))
 
   await waitFor(() => expect(screen.queryByText('Vera')).toBeNull())
   // The list reloads first, then the modal closes and plays its exit: on a
   // slow machine it is still mounted the moment Vera is gone.
-  await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+  await waitFor(() => expect(screen.queryByRole('alertdialog')).toBeNull())
 })
 
 test('a member changed meanwhile: the list reloads and says so', async () => {
@@ -461,9 +461,9 @@ test('masters without an account: neither the linked nor the archived ones', asy
   await screen.findByRole('list', { name: 'Team' })
   expect(rowOf('Petr').textContent).toMatch(/No account/)
   // Vera's schedule is linked to her account, Gone's is archived: neither
-  // is a row of its own.
+  // is a row of the team.
   expect(screen.getAllByText('Vera')).toHaveLength(1)
-  expect(screen.queryByText('Gone')).toBeNull()
+  expect(() => rowOf('Gone')).toThrow()
   // The members list says who takes clients.
   expect(rowOf('Vera').textContent).toMatch(/Takes clients/)
   expect(rowOf('Boris').textContent).not.toMatch(/Takes clients/)
@@ -577,6 +577,19 @@ test('a member without a schedule gets one under their name', async () => {
       owner,
       { ...admin, staffId: '00000000-0000-4000-8000-000000000025' },
       master,
+    ],
+  ])
+  fake.set(`GET ${api('/staff')}`, [
+    200,
+    [
+      staffOfVera,
+      petr,
+      {
+        id: '00000000-0000-4000-8000-000000000025',
+        name: 'Boris',
+        userId: admin.userId,
+        archived: false,
+      },
     ],
   ])
   fireEvent.click(
@@ -706,14 +719,14 @@ test('a removal that fails closes the dialog and says why', async () => {
   await screen.findByRole('list', { name: 'Team' })
 
   fireEvent.click(await menuItem('Vera', 'Remove'))
-  const dialog = await screen.findByRole('dialog')
+  const dialog = await screen.findByRole('alertdialog')
   fake.set(`GET ${api('/members')}`, [200, [owner, admin]])
   fireEvent.click(within(dialog).getByRole('button', { name: 'Remove' }))
 
   await alertSaying(
     'Someone changed the team meanwhile. Here it is as it is now.',
   )
-  await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+  await waitFor(() => expect(screen.queryByRole('alertdialog')).toBeNull())
 })
 
 // Review of #7, finding 3: the link exists nowhere else.
@@ -922,4 +935,225 @@ test('the cross of the dialog does not drop an unseen link either', async () => 
   // Asked once: the same cross now closes.
   fireEvent.click(within(dialog).getByRole('button', { name: 'Close' }))
   await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+})
+
+const patchStaff = (id: string) => `PATCH ${api(`/staff/${id}`)}`
+const stopTaking = 'Stop taking clients'
+
+test('a master without an account is archived after a confirmation', async () => {
+  const fake = fakeApi({
+    ...team(),
+    [patchStaff(petr.id)]: [200, { ...petr, archived: true }],
+  })
+  renderApp('/team')
+  await screen.findByRole('list', { name: 'Team' })
+
+  fireEvent.click(await menuItem('Petr', 'Archive'))
+  const dialog = await screen.findByRole('alertdialog', {
+    name: 'Archive Petr?',
+  })
+  expect(dialog.textContent).toContain('Bookings already made stay')
+  fake.set(`GET ${api('/staff')}`, [
+    200,
+    [staffOfVera, { ...petr, archived: true }],
+  ])
+  fireEvent.click(within(dialog).getByRole('button', { name: 'Archive' }))
+
+  await waitFor(() => expect(() => rowOf('Petr')).toThrow())
+  expect(fake.calls).toContainEqual({
+    route: patchStaff(petr.id),
+    body: { archived: true },
+  })
+})
+
+test('a member stops taking clients and stays in the team', async () => {
+  const fake = fakeApi({
+    ...team(),
+    [patchStaff(staffOfVera.id)]: [200, { ...staffOfVera, archived: true }],
+  })
+  renderApp('/team')
+  await screen.findByRole('list', { name: 'Team' })
+  expect(rowOf('Vera').textContent).toContain('Takes clients')
+
+  fireEvent.click(await menuItem('Vera', stopTaking))
+  const dialog = await screen.findByRole('alertdialog', {
+    name: 'Vera: stop taking clients?',
+  })
+  expect(dialog.textContent).toContain('can still sign in')
+  fake.set(`GET ${api('/staff')}`, [
+    200,
+    [{ ...staffOfVera, archived: true }, petr],
+  ])
+  fireEvent.click(within(dialog).getByRole('button', { name: stopTaking }))
+
+  await waitFor(() =>
+    expect(rowOf('Vera').textContent).not.toContain('Takes clients'),
+  )
+  fireEvent.click(menuOf('Vera'))
+  expect(await screen.findByRole('button', { name: 'Remove' })).toBeTruthy()
+  expect(screen.queryByRole('button', { name: stopTaking })).toBeNull()
+})
+
+test('the owner who takes clients has a menu to stop', async () => {
+  const staffId = '00000000-0000-4000-8000-000000000024'
+  fakeApi({
+    ...team(),
+    [`GET ${api('/members')}`]: [200, [{ ...owner, staffId }, admin]],
+    [`GET ${api('/staff')}`]: [
+      200,
+      [{ id: staffId, name: 'Anna', userId: owner.userId, archived: false }],
+    ],
+  })
+  renderApp('/team')
+  await screen.findByRole('list', { name: 'Team' })
+
+  expect(await menuItem('Anna', stopTaking)).toBeTruthy()
+  expect(screen.queryByRole('button', { name: 'Remove' })).toBeNull()
+})
+
+test('an admin cannot archive the owner', async () => {
+  const staffId = '00000000-0000-4000-8000-000000000024'
+  fakeApi({
+    ...team(asAdmin()),
+    [`GET ${api('/members')}`]: [200, [{ ...owner, staffId }, admin]],
+    [`GET ${api('/staff')}`]: [
+      200,
+      [{ id: staffId, name: 'Anna', userId: owner.userId, archived: false }],
+    ],
+  })
+  renderApp('/team')
+  await screen.findByRole('list', { name: 'Team' })
+
+  expect(buttonsIn(rowOf('Anna'))).toEqual([])
+})
+
+test('an archive that fails closes the dialog and says why', async () => {
+  fakeApi({ ...team(), [patchStaff(petr.id)]: [404] })
+  renderApp('/team')
+  await screen.findByRole('list', { name: 'Team' })
+
+  fireEvent.click(await menuItem('Petr', 'Archive'))
+  const dialog = await screen.findByRole('alertdialog')
+  fireEvent.click(within(dialog).getByRole('button', { name: 'Archive' }))
+
+  await alertSaying(
+    'Someone changed the team meanwhile. Here it is as it is now.',
+  )
+  await waitFor(() => expect(screen.queryByRole('alertdialog')).toBeNull())
+})
+
+const archive = () => screen.getByRole('list', { name: 'Archive' })
+const restoreIn = (name: string) => {
+  const row = [...archive().querySelectorAll(':scope > li')].find((li) =>
+    li.textContent?.includes(name),
+  )
+  if (!(row instanceof HTMLElement)) throw new Error(`no ${name} in archive`)
+  return within(row).getByRole('button', { name: 'Restore' })
+}
+
+test('the archive lists archived masters; restoring one brings them back', async () => {
+  const fake = fakeApi({
+    ...team(),
+    [patchStaff(gone.id)]: [200, { ...gone, archived: false }],
+  })
+  renderApp('/team')
+  await screen.findByRole('list', { name: 'Team' })
+  expect(screen.getByRole('heading', { name: 'Archive' })).toBeTruthy()
+
+  fake.set(`GET ${api('/staff')}`, [
+    200,
+    [staffOfVera, petr, { ...gone, archived: false }],
+  ])
+  fireEvent.click(restoreIn('Gone'))
+
+  await waitFor(() => expect(rowOf('Gone').textContent).toContain('No account'))
+  expect(screen.queryByRole('heading', { name: 'Archive' })).toBeNull()
+  expect(fake.calls).toContainEqual({
+    route: patchStaff(gone.id),
+    body: { archived: false },
+  })
+})
+
+test('no archived masters, no archive', async () => {
+  fakeApi({ ...team(), [`GET ${api('/staff')}`]: [200, [staffOfVera, petr]] })
+  renderApp('/team')
+  await screen.findByRole('list', { name: 'Team' })
+
+  expect(screen.queryByRole('heading', { name: 'Archive' })).toBeNull()
+})
+
+test('a member’s archived schedule comes back, not a second one', async () => {
+  const archived = { ...staffOfVera, archived: true }
+  const fake = fakeApi({
+    ...team(),
+    [`GET ${api('/staff')}`]: [200, [archived, petr]],
+    [patchStaff(staffOfVera.id)]: [200, staffOfVera],
+  })
+  renderApp('/team')
+  await screen.findByRole('list', { name: 'Team' })
+  expect(
+    within(rowOf('Vera')).queryByRole('button', { name: 'Add a schedule' }),
+  ).toBeNull()
+
+  fake.set(`GET ${api('/staff')}`, [200, [staffOfVera, petr]])
+  fireEvent.click(restoreIn('Vera'))
+
+  await waitFor(() =>
+    expect(rowOf('Vera').textContent).toContain('Takes clients'),
+  )
+  expect(fake.calls.map((call) => call.route)).not.toContain(
+    `POST ${api('/staff')}`,
+  )
+})
+
+test('an admin cannot restore the owner’s schedule', async () => {
+  const staffId = '00000000-0000-4000-8000-000000000024'
+  fakeApi({
+    ...team(asAdmin()),
+    [`GET ${api('/members')}`]: [200, [{ ...owner, staffId }, admin]],
+    [`GET ${api('/staff')}`]: [
+      200,
+      [{ id: staffId, name: 'Anna', userId: owner.userId, archived: true }],
+    ],
+  })
+  renderApp('/team')
+  await screen.findByRole('list', { name: 'Archive' })
+
+  expect(buttonsIn(archive())).toEqual([])
+})
+
+test('a restore refused for the plan’s limit says so', async () => {
+  fakeApi({
+    ...team(),
+    ...onStarter,
+    [patchStaff(gone.id)]: [402, staffLimit],
+  })
+  renderApp('/team')
+  await screen.findByRole('list', { name: 'Team' })
+
+  fireEvent.click(restoreIn('Gone'))
+
+  await alertSaying('On the Starter plan — 1 master')
+  expect(screen.queryByText('a message that is not shown')).toBeNull()
+})
+
+test('a refusal to restore is gone once something else is changed', async () => {
+  fakeApi({
+    ...team(),
+    ...onStarter,
+    [patchStaff(gone.id)]: [402, staffLimit],
+    [patchStaff(petr.id)]: [200, { ...petr, archived: true }],
+  })
+  renderApp('/team')
+  await screen.findByRole('list', { name: 'Team' })
+  fireEvent.click(restoreIn('Gone'))
+  await alertSaying('On the Starter plan — 1 master')
+
+  fireEvent.click(await menuItem('Petr', 'Archive'))
+  const dialog = await screen.findByRole('alertdialog')
+  fireEvent.click(within(dialog).getByRole('button', { name: 'Archive' }))
+
+  await waitFor(() =>
+    expect(screen.queryByText('On the Starter plan — 1 master')).toBeNull(),
+  )
 })

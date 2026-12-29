@@ -24,6 +24,7 @@ import { STATUS_TONE } from '@/booking/statusTone'
 import { timeIn, weekdayDateIn } from '@/dates'
 import { formatPhone } from '@/phone/formatPhone'
 import styles from './Calendar.module.scss'
+import { seatMeetingItemId } from './meetingOf'
 import { MoveFields } from './MoveFields'
 import { canMove, statusMoves } from './statusMoves'
 import { useMoveBooking } from './useMoveBooking'
@@ -247,7 +248,8 @@ export function BookingModal({
             <RiPhoneLine size={16} aria-hidden />
             {t('calendar.booking.call')}
           </Button>
-          {canMove(booking.status) && (
+          {/* A seat is not moved to a free hour: it would stop being one. */}
+          {canMove(booking.status) && !seatMeetingItemId(booking) && (
             <Button
               variant="ghost"
               colorScheme="black"

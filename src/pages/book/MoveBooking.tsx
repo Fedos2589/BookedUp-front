@@ -10,6 +10,7 @@ import type {
   PublicBookingControllerMoveBody,
 } from '@/api/generated.schemas'
 import { changeFailureKey, refusalOf } from './bookRefusal'
+import { MasterGone } from './MasterGone'
 import { movableSlots } from './movableSlots'
 import { slotOfKey } from './slotsForPicker'
 import { TimeStep } from './TimeStep'
@@ -77,6 +78,18 @@ export function MoveBooking({
       </>
     )
   }
+  // An archived master is not among the business's: no times will ever come.
+  if (
+    business.data &&
+    !business.data.masters.some((master) => master.id === booking.staffId)
+  )
+    return (
+      <MasterGone
+        name={booking.staffName}
+        contacts={business.data}
+        back={back}
+      />
+    )
   if (!business.data || !slots.data)
     return <Spinner size="large" aria-label={t('common.loading')} />
 

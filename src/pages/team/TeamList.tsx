@@ -1,4 +1,5 @@
 import {
+  RiArchiveLine,
   RiShieldUserLine,
   RiUserStarLine,
   RiUserUnfollowLine,
@@ -7,7 +8,7 @@ import { useNavigate } from '@tanstack/react-router'
 import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from 'ted-ui/Button'
-import { Modal } from 'ted-ui/Modal'
+import { ConfirmDialog } from 'ted-ui/ConfirmDialog'
 import { Spinner } from 'ted-ui/Spinner/Spinner'
 import { Typography } from 'ted-ui/Typography'
 
@@ -24,22 +25,31 @@ import {
 import {
   useStaffControllerCreate,
   useStaffControllerList,
+  useStaffControllerUpdate,
 } from '@/api/staff/staff'
 import { PaymentRefusal } from '@/billing/PaymentRefusal'
 import { paymentRequiredCode } from '@/billing/paymentRequired'
 import { useCurrentBusiness } from '@/business/currentBusiness'
 import { roleManages, rolesManagedBy } from '@/business/roles'
 import { RowMenu } from '@/menu/RowMenu'
+import { ArchiveDialog } from './ArchiveDialog'
+import { ArchivedList } from './ArchivedList'
 import styles from './Team.module.scss'
 import { masterAddedToast } from './masterAddedToast'
 import { changeErrorText, useReloadTeam } from './teamChanges'
 import { TeamRow } from './TeamRow'
-import { type Member, type Staff, teamRows } from './teamRows'
+import {
+  archivedSchedules,
+  type Member,
+  type Staff,
+  teamRows,
+} from './teamRows'
 
 // Everyone in one list: members (the ones this account manages can be moved
 // to another role or removed), invitations (revoked here: the link itself is
 // shown once, in InviteDialog) and schedules nobody signs in to (invited from
-// here). The lists load together; one that fails offers a retry for all.
+// here). A master can be archived from their row and brought back from the
+// archive under the list. The lists load together; one that fails offers a retry for all.
 export function TeamList({
   onInvite,
 }: {
@@ -52,7 +62,8 @@ export function TeamList({
   const invitations = useInvitationsControllerList(business.id)
   const staff = useStaffControllerList(business.id)
   const [removing, setRemoving] = useState<Member>()
-  // The «⋯» that opened the removal dialog, where focus goes back to.
+  const [archiving, setArchiving] = useState<Staff>()
+  // The «⋯» that opened the dialog, where focus goes back to.
   const menuButton = useRef<HTMLElement | null>(null)
 
   const reload = useReloadTeam()
@@ -81,23 +92,42 @@ export function TeamList({
   const revoke = useInvitationsControllerRevoke({
     mutation: { onSettled: reload },
   })
+  const archive = useStaffControllerUpdate({
+    mutation: { onSettled: reload },
+  })
+  // Apart from `archive`: its error is said under the archive, not above the list.
+  const restore = useStaffControllerUpdate({
+    mutation: { onSettled: reload },
+  })
   const failed =
-    changeRole.error ?? remove.error ?? addSchedule.error ?? revoke.error
+    changeRole.error ??
+    remove.error ??
+    addSchedule.error ??
+    revoke.error ??
+    archive.error
   // One change at a time: each mutation shows the spinner and the error of its
   // last call only, so a second click would hide the first (review of #7).
-  const busy = changeRole.isPending || addSchedule.isPending || revoke.isPending
+  const busy =
+    changeRole.isPending ||
+    addSchedule.isPending ||
+    revoke.isPending ||
+    archive.isPending ||
+    restore.isPending
   const resetErrors = () => {
     changeRole.reset()
     remove.reset()
     addSchedule.reset()
     revoke.reset()
+    archive.reset()
+    restore.reset()
   }
   // The back's rule for a schedule (staff.service.ts): your own, or one of a
   // member you manage.
   const isMe = (member: Member) => member.userId === account.user.id
+  const mayChangeSchedule = (member: Member) =>
+    isMe(member) || roleManages(business.role, member.role)
   const mayAddSchedule = (member: Member) =>
-    member.staffId === null &&
-    (isMe(member) || roleManages(business.role, member.role))
+    member.staffId === null && mayChangeSchedule(member)
 
   const queries = [members, invitations, staff]
   // A failed load: alone when there is nothing to show, above the list (and
@@ -124,6 +154,54 @@ export function TeamList({
     return (
       loadFailed || <Spinner size="medium" aria-label={t('common.loading')} />
     )
+
+  const archiveItem = (schedule: Staff, label: string) => ({
+    key: 'archive',
+    label,
+    icon: RiArchiveLine,
+    danger: true,
+    onSelect: () => {
+      resetErrors()
+      setArchiving(schedule)
+    },
+  })
+
+  // What the «⋯» of a member offers: their role and place in the team, for
+  // those this account manages; no more clients, for them and for oneself.
+  const memberItems = (member: Member, schedule?: Staff) => [
+    ...(roleManages(business.role, member.role)
+      ? [
+          ...rolesManagedBy(business.role)
+            .filter((role) => role !== member.role)
+            .map((role) => ({
+              key: role,
+              label: t(`team.members.makeRole.${role}`),
+              icon: role === 'ADMIN' ? RiShieldUserLine : RiUserStarLine,
+              onSelect: () => {
+                resetErrors()
+                changeRole.mutate({
+                  businessId: business.id,
+                  userId: member.userId,
+                  data: { role },
+                })
+              },
+            })),
+          {
+            key: 'remove',
+            label: t('team.members.remove'),
+            icon: RiUserUnfollowLine,
+            danger: true,
+            onSelect: () => {
+              resetErrors()
+              setRemoving(member)
+            },
+          },
+        ]
+      : []),
+    ...(schedule && mayChangeSchedule(member)
+      ? [archiveItem(schedule, t('team.archive.stop'))]
+      : []),
+  ]
 
   const rows = teamRows(members.data, invitations.data, staff.data, {
     unnamed: t('team.invitations.unnamed'),
@@ -175,14 +253,24 @@ export function TeamList({
                   {t('team.invitations.revoke')}
                 </Button>
               ) : row.state === 'noAccount' ? (
-                <Button
-                  variant="solid"
-                  colorScheme="outline"
-                  size="small"
-                  onClick={(event) => onInvite(row.staff, event.currentTarget)}
-                >
-                  {t('team.invitations.invite')}
-                </Button>
+                <>
+                  <Button
+                    variant="solid"
+                    colorScheme="outline"
+                    size="small"
+                    onClick={(event) =>
+                      onInvite(row.staff, event.currentTarget)
+                    }
+                  >
+                    {t('team.invitations.invite')}
+                  </Button>
+                  <RowMenu
+                    returnFocus={menuButton}
+                    label={t('team.members.actions', { name: row.name })}
+                    disabled={busy}
+                    items={[archiveItem(row.staff, t('team.archive.confirm'))]}
+                  />
+                </>
               ) : (
                 <>
                   {mayAddSchedule(row.member) && (
@@ -211,7 +299,7 @@ export function TeamList({
                         : t('team.members.addSchedule')}
                     </Button>
                   )}
-                  {roleManages(business.role, row.member.role) && (
+                  {memberItems(row.member, row.schedule).length > 0 && (
                     <RowMenu
                       returnFocus={menuButton}
                       label={t('team.members.actions', {
@@ -222,36 +310,7 @@ export function TeamList({
                         changeRole.isPending &&
                         changeRole.variables.userId === row.member.userId
                       }
-                      items={[
-                        ...rolesManagedBy(business.role)
-                          .filter((role) => role !== row.member.role)
-                          .map((role) => ({
-                            key: role,
-                            label: t(`team.members.makeRole.${role}`),
-                            icon:
-                              role === 'ADMIN'
-                                ? RiShieldUserLine
-                                : RiUserStarLine,
-                            onSelect: () => {
-                              resetErrors()
-                              changeRole.mutate({
-                                businessId: business.id,
-                                userId: row.member.userId,
-                                data: { role },
-                              })
-                            },
-                          })),
-                        {
-                          key: 'remove',
-                          label: t('team.members.remove'),
-                          icon: RiUserUnfollowLine,
-                          danger: true,
-                          onSelect: () => {
-                            resetErrors()
-                            setRemoving(row.member)
-                          },
-                        },
-                      ]}
+                      items={memberItems(row.member, row.schedule)}
                     />
                   )}
                 </>
@@ -260,38 +319,63 @@ export function TeamList({
           />
         ))}
       </ul>
-      <Modal
+      <ArchivedList
+        schedules={archivedSchedules(staff.data, i18n.language)}
+        mayRestore={(schedule) => {
+          const member = members.data.find(
+            (each) => each.userId === schedule.userId,
+          )
+          return !member || mayChangeSchedule(member)
+        }}
+        restoring={restore.isPending ? restore.variables.staffId : undefined}
+        disabled={busy}
+        error={restore.error}
+        onRestore={(schedule) => {
+          resetErrors()
+          restore.mutate({
+            businessId: business.id,
+            staffId: schedule.id,
+            data: { archived: false },
+          })
+        }}
+      />
+      <ConfirmDialog
         isVisible={!!removing}
         finalFocus={menuButton}
         title={t('team.members.removeTitle', { name: removing?.name })}
+        confirmLabel={t('team.members.remove')}
+        colorScheme="red"
+        loading={remove.isPending}
         onClose={() => setRemoving(undefined)}
-        buttons={[
-          {
-            variant: 'ghost',
-            colorScheme: 'grey',
-            children: t('team.cancel'),
-            onClick: () => setRemoving(undefined),
-          },
-          {
-            variant: 'solid',
-            colorScheme: 'red',
-            children: t('team.members.remove'),
-            loading: remove.isPending,
-            onClick: () =>
-              removing &&
-              // Closed on any answer: the error shows above the list, and a
-              // member gone meanwhile can't be removed again (review of #7).
-              remove.mutate(
-                { businessId: business.id, userId: removing.userId },
-                { onSettled: () => setRemoving(undefined) },
-              ),
-          },
-        ]}
+        onConfirm={() =>
+          removing &&
+          // Closed on any answer: the error shows above the list, and a
+          // member gone meanwhile can't be removed again (review of #7).
+          remove.mutate(
+            { businessId: business.id, userId: removing.userId },
+            { onSettled: () => setRemoving(undefined) },
+          )
+        }
       >
-        <Typography variant="t3" component="p">
-          {t('team.members.removeText', { business: business.name })}
-        </Typography>
-      </Modal>
+        {t('team.members.removeText', { business: business.name })}
+      </ConfirmDialog>
+      <ArchiveDialog
+        staff={archiving}
+        loading={archive.isPending}
+        finalFocus={menuButton}
+        onClose={() => setArchiving(undefined)}
+        onConfirm={(schedule) =>
+          // Closed on any answer, like the removal.
+          archive.mutate(
+            {
+              businessId: business.id,
+              staffId: schedule.id,
+              data: { archived: true },
+            },
+            { onSettled: () => setArchiving(undefined) },
+          )
+        }
+      />
     </>
   )
 }

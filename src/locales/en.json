@@ -142,7 +142,10 @@
     "signOut": "Sign out",
     "bookedOn": "Booked on <phone>{{phone}}</phone>",
     "signOutFailed": "Couldn't sign out. Try again.",
-    "closed": "Online booking has just closed. Reload the page or contact the business."
+    "closed": "Online booking has just closed. Reload the page or contact the business.",
+    "masterGone": "{{name}} no longer takes bookings",
+    "masterGoneContacts": "Contact the business to change the time.",
+    "masterGoneText": "To change the time, cancel this booking and book again."
   },
   "notify": {
     "title": "Get a reminder",
@@ -438,7 +441,17 @@
     "selfMaster": "Take clients myself",
     "selfMasterHint": "Until you’re a master, clients can’t book with you",
     "masterAdded": "Done. Now turn on working days",
-    "masterAddedGo": "Turn on working days"
+    "masterAddedGo": "Turn on working days",
+    "archive": {
+      "title": "Archive {{name}}?",
+      "text": "This frees a place on your plan, and there will be no new bookings with this master. Bookings already made stay.",
+      "confirm": "Archive",
+      "stop": "Stop taking clients",
+      "heading": "Archive",
+      "restore": "Restore",
+      "stopTitle": "{{name}}: stop taking clients?",
+      "stopText": "This frees a place on your plan, and there will be no new bookings with them. Bookings already made stay. They stay in the team and can still sign in."
+    }
   },
   "invite": {
     "title": "Join {{business}}",

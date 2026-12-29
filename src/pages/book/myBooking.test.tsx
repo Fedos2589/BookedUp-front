@@ -229,3 +229,26 @@ test('with Telegram off no login is started', async () => {
     screen.queryByRole('heading', { name: 'Confirm your phone' }),
   ).toBeNull()
 })
+
+test('moving a booking with a master who left says so and offers the contacts', async () => {
+  api({
+    [BUSINESS]: [200, { ...business, masters: [], phone: '+66812345678' }],
+  })
+  renderApp('/book/judo/my/b1')
+
+  fireEvent.click(await screen.findByRole('button', { name: 'Change time' }))
+
+  expect(
+    await screen.findByRole('heading', {
+      name: 'Anna no longer takes bookings',
+    }),
+  ).toBeTruthy()
+  // The page's own contacts, once.
+  expect(screen.getAllByRole('link', { name: /Call/ })).toHaveLength(1)
+  expect(screen.queryByRole('button', { name: 'Move' })).toBeNull()
+
+  fireEvent.click(screen.getByRole('button', { name: 'Back' }))
+  expect(
+    await screen.findByRole('button', { name: 'Change time' }),
+  ).toBeTruthy()
+})

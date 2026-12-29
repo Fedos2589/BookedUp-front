@@ -14,7 +14,15 @@ type Role = Member['role']
 // was handed a link and hasn't used it (invited), or is a schedule nobody
 // signs in to (noAccount).
 export type TeamRow =
-  | { id: string; name: string; role: Role; state: 'member'; member: Member }
+  | {
+      id: string
+      name: string
+      role: Role
+      state: 'member'
+      member: Member
+      // The schedule they take clients by; none when it is archived.
+      schedule?: Staff
+    }
   | {
       id: string
       name: string
@@ -54,6 +62,9 @@ export function teamRows(
       role: member.role,
       state: 'member',
       member,
+      schedule: staff.find(
+        (schedule) => schedule.id === member.staffId && !schedule.archived,
+      ),
     })),
     ...invitations.map((invitation): TeamRow => {
       const schedule = scheduleName(invitation.staffId)
@@ -87,3 +98,10 @@ export function teamRows(
       a.name.localeCompare(b.name, language),
   )
 }
+
+// The archived masters, by name: not part of the team list, brought back from
+// their own.
+export const archivedSchedules = (staff: Staff[], language: string) =>
+  staff
+    .filter((schedule) => schedule.archived)
+    .sort((a, b) => a.name.localeCompare(b.name, language))
