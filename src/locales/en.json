@@ -804,7 +804,7 @@
     "paidWaiting": "Payment received. The plan turns on in a minute.",
     "paidLate": "The payment is still being processed. No need to pay again: the plan turns on as soon as it arrives.",
     "tiers": {
-      "STARTER": "For one specialist",
+      "STARTER": "For one or two specialists",
       "PRO": "For a small team",
       "ADVANCED": "For a growing business"
     },

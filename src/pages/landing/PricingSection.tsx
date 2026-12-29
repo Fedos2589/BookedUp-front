@@ -7,46 +7,37 @@ import { TabsRounded } from 'ted-ui/TabsRounded'
 import { Tag } from 'ted-ui/Tag'
 import { Typography } from 'ted-ui/Typography'
 
+import { commonSaving, yearlySaving } from '@/billing/yearlySaving'
+
+import type { Plan } from './basePlans'
 import styles from './PricingSection.module.scss'
+import { useLandingPlans } from './useLandingPlans'
 
 type Interval = 'MONTH' | 'YEAR'
-type Plan = 'STARTER' | 'PRO' | 'ADVANCED'
 
 const PLANS: readonly {
   plan: Plan
   nameKey: ParseKeys
   descriptionKey: ParseKeys
   recommended?: true
-  staffLimit: number | null
 }[] = [
   {
     plan: 'ADVANCED',
     recommended: true,
     nameKey: 'billing.plans.ADVANCED',
     descriptionKey: 'billing.tiers.ADVANCED',
-    staffLimit: null,
   },
   {
     plan: 'PRO',
     nameKey: 'billing.plans.PRO',
     descriptionKey: 'billing.tiers.PRO',
-    staffLimit: 5,
   },
   {
     plan: 'STARTER',
     nameKey: 'billing.plans.STARTER',
     descriptionKey: 'billing.tiers.STARTER',
-    staffLimit: 1,
   },
 ]
-
-const BASE_PRICES: Record<Plan, Record<Interval, string>> = {
-  ADVANCED: { MONTH: '$120', YEAR: '$1,200' },
-  PRO: { MONTH: '$40', YEAR: '$400' },
-  STARTER: { MONTH: '$10', YEAR: '$100' },
-}
-
-const YEARLY_SAVING = 17
 
 export function PricingSection({
   signedIn,
@@ -56,6 +47,12 @@ export function PricingSection({
 }) {
   const { t } = useTranslation()
   const [interval, setInterval] = useState<Interval>('YEAR')
+  const plans = useLandingPlans()
+  // The saving of a year, per plan; one badge by the toggle when all agree.
+  const savings = PLANS.map(({ plan }) =>
+    yearlySaving(plans[plan].MONTH, plans[plan].YEAR),
+  )
+  const common = commonSaving(savings)
 
   return (
     <section className={styles.section} aria-labelledby="pricing-title">
@@ -77,16 +74,18 @@ export function PricingSection({
             { value: 'MONTH', label: t('billing.month') },
           ]}
         />
-        {interval === 'YEAR' && (
+        {common && (
           <Tag
-            label={t('billing.saving', { percent: YEARLY_SAVING })}
+            label={t('billing.saving', { percent: common })}
             colorScheme="emerald"
           />
         )}
       </div>
       <ul className={styles.plans}>
-        {PLANS.map(
-          ({ plan, nameKey, descriptionKey, recommended, staffLimit }) => (
+        {PLANS.map(({ plan, nameKey, descriptionKey, recommended }, index) => {
+          const { staffLimit } = plans[plan]
+          const saving = common ? undefined : savings[index]
+          return (
             <li
               key={plan}
               className={
@@ -113,7 +112,7 @@ export function PricingSection({
               </Typography>
               <div className={styles.priceRow}>
                 <Typography variant="h3" component="span">
-                  {BASE_PRICES[plan][interval]}
+                  {plans[plan][interval].text}
                 </Typography>
                 <Typography variant="t3" color="grey-500">
                   {t(
@@ -122,6 +121,12 @@ export function PricingSection({
                       : 'billing.perMonth',
                   )}
                 </Typography>
+                {interval === 'YEAR' && saving && (
+                  <Tag
+                    label={t('billing.saving', { percent: saving })}
+                    colorScheme="emerald"
+                  />
+                )}
               </div>
               <div className={styles.action}>
                 {signedIn === undefined ? (
@@ -147,8 +152,8 @@ export function PricingSection({
                 )}
               </div>
             </li>
-          ),
-        )}
+          )
+        })}
       </ul>
       <Typography
         variant="t3"

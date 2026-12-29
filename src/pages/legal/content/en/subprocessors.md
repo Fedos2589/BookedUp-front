@@ -10,7 +10,7 @@ These providers process data for us on behalf of businesses, under the [Data Pro
 
 ## Data of account holders
 
-These providers receive data of the businesses' own accounts.
+These providers receive data of the businesses' own accounts. Paddle also receives the IP address of visitors of pages with prices, with or without an account, to show the price in the local currency. On those pages Paddle also runs ProfitWell, its service for keeping subscribers, which receives the IP address, browser details and page address.
 
 | Name           | Purpose                               | Data                          | Location        |
 | -------------- | ------------------------------------- | ----------------------------- | --------------- |
