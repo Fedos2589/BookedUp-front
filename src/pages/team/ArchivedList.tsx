@@ -3,29 +3,32 @@ import { Avatar } from 'ted-ui/Avatar'
 import { Button } from 'ted-ui/Button'
 import { Typography } from 'ted-ui/Typography'
 
-import { useStaffControllerUpdate } from '@/api/staff/staff'
 import { PaymentRefusal } from '@/billing/PaymentRefusal'
 import { paymentRequiredCode } from '@/billing/paymentRequired'
-import { useCurrentBusiness } from '@/business/currentBusiness'
 import styles from './Team.module.scss'
-import { changeErrorText, useReloadTeam } from './teamChanges'
+import { changeErrorText } from './teamChanges'
 import type { Staff } from './teamRows'
 
-// The masters who were archived, and the way back. Its error stays here, next
-// to the button that was refused: the plan may have no room left.
+// The masters who were archived, and the way back. The mutation is the list's
+// (one change at a time), its error is said here, next to the button that was
+// refused: the plan may have no room left.
 export function ArchivedList({
   schedules,
   mayRestore,
+  restoring,
+  disabled,
+  error,
+  onRestore,
 }: {
   schedules: Staff[]
   mayRestore: (schedule: Staff) => boolean
+  // The id of the one on its way back.
+  restoring?: string
+  disabled: boolean
+  error: unknown
+  onRestore: (schedule: Staff) => void
 }) {
   const { t } = useTranslation()
-  const business = useCurrentBusiness()
-  const reload = useReloadTeam()
-  const restore = useStaffControllerUpdate({
-    mutation: { onSettled: reload },
-  })
 
   if (schedules.length === 0) return null
 
@@ -34,12 +37,12 @@ export function ArchivedList({
       <Typography variant="h5" component="h2" id="team-archive">
         {t('team.archive.heading')}
       </Typography>
-      {paymentRequiredCode(restore.error) ? (
-        <PaymentRefusal error={restore.error} />
+      {paymentRequiredCode(error) ? (
+        <PaymentRefusal error={error} />
       ) : (
-        restore.error && (
+        !!error && (
           <Typography variant="t4" color="red-300" role="alert">
-            {changeErrorText(t, restore.error)}
+            {changeErrorText(t, error)}
           </Typography>
         )
       )}
@@ -59,18 +62,9 @@ export function ArchivedList({
                   variant="solid"
                   colorScheme="outline"
                   size="small"
-                  disabled={restore.isPending}
-                  loading={
-                    restore.isPending &&
-                    restore.variables.staffId === schedule.id
-                  }
-                  onClick={() =>
-                    restore.mutate({
-                      businessId: business.id,
-                      staffId: schedule.id,
-                      data: { archived: false },
-                    })
-                  }
+                  disabled={disabled}
+                  loading={restoring === schedule.id}
+                  onClick={() => onRestore(schedule)}
                 >
                   {t('team.archive.restore')}
                 </Button>

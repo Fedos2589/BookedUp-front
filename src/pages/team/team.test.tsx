@@ -1131,3 +1131,24 @@ test('a restore refused for the plan’s limit says so', async () => {
   await alertSaying('On the Starter plan — 1 master')
   expect(screen.queryByText('a message that is not shown')).toBeNull()
 })
+
+test('a refusal to restore is gone once something else is changed', async () => {
+  fakeApi({
+    ...team(),
+    ...onStarter,
+    [patchStaff(gone.id)]: [402, staffLimit],
+    [patchStaff(petr.id)]: [200, { ...petr, archived: true }],
+  })
+  renderApp('/team')
+  await screen.findByRole('list', { name: 'Team' })
+  fireEvent.click(restoreIn('Gone'))
+  await alertSaying('On the Starter plan — 1 master')
+
+  fireEvent.click(await menuItem('Petr', 'Archive'))
+  const dialog = await screen.findByRole('dialog')
+  fireEvent.click(within(dialog).getByRole('button', { name: 'Archive' }))
+
+  await waitFor(() =>
+    expect(screen.queryByText('On the Starter plan — 1 master')).toBeNull(),
+  )
+})

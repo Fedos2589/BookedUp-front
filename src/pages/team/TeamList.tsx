@@ -95,6 +95,10 @@ export function TeamList({
   const archive = useStaffControllerUpdate({
     mutation: { onSettled: reload },
   })
+  // Apart from `archive`: its error is said under the archive, not above the list.
+  const restore = useStaffControllerUpdate({
+    mutation: { onSettled: reload },
+  })
   const failed =
     changeRole.error ??
     remove.error ??
@@ -107,13 +111,15 @@ export function TeamList({
     changeRole.isPending ||
     addSchedule.isPending ||
     revoke.isPending ||
-    archive.isPending
+    archive.isPending ||
+    restore.isPending
   const resetErrors = () => {
     changeRole.reset()
     remove.reset()
     addSchedule.reset()
     revoke.reset()
     archive.reset()
+    restore.reset()
   }
   // The back's rule for a schedule (staff.service.ts): your own, or one of a
   // member you manage.
@@ -320,6 +326,17 @@ export function TeamList({
             (each) => each.userId === schedule.userId,
           )
           return !member || mayChangeSchedule(member)
+        }}
+        restoring={restore.isPending ? restore.variables.staffId : undefined}
+        disabled={busy}
+        error={restore.error}
+        onRestore={(schedule) => {
+          resetErrors()
+          restore.mutate({
+            businessId: business.id,
+            staffId: schedule.id,
+            data: { archived: false },
+          })
         }}
       />
       <Modal
