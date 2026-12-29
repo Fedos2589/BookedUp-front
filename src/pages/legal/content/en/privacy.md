@@ -76,6 +76,8 @@ We use no analytics, advertising or tracking cookies. We set only the cookies th
 | `__Host-cl`     | ties a client's sign-in on a booking page to their browser, for 10 minutes |
 | `__Host-client` | keeps a client signed in on a booking page                                 |
 
+On pages with prices, Paddle may also set the cookie `__cf_bm` on its own domain `paddle.com`. It tells people from bots to protect Paddle's service and expires after about 30 minutes.
+
 ## Children
 
 The service is meant for businesses. When a child is a client of a business, a parent or guardian enters the child's data, and the business is the controller of it.
