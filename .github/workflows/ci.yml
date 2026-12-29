@@ -16,7 +16,7 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  check:
+  static:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -29,21 +29,81 @@ jobs:
       - run: npm run format:check
       - run: npm run lint
       - run: npm run typecheck
+
+  unit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
       - run: npm test
+
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      # The headless shell is all the smoke tests need (as in AGENTS.md).
+      - run: npx playwright install --with-deps --only-shell chromium
+      # Smoke tests run against the dev server (see playwright.config.ts).
+      - run: npm run test:e2e
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report-e2e
+          path: |
+            playwright-report
+            test-results
+          retention-days: 7
+
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
       - run: npm run build
       # The booking page must not load the cabinet's pages (needs the build).
       - run: npm run check:chunks
-      # Smoke tests run against the dev server (see playwright.config.ts).
       # The headless shell is all the smoke tests need (as in AGENTS.md).
       - run: npx playwright install --with-deps --only-shell chromium
-      - run: npm run test:e2e
       # The service worker exists only in the build above: offline and manifest.
       - run: npm run test:pwa
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: playwright-report
+          name: playwright-report-pwa
           path: |
             playwright-report
             test-results
           retention-days: 7
+
+  # The one result the release workflow looks for (release.yml asks for "check"):
+  # green only when every job above has passed.
+  check:
+    needs: [static, unit, e2e, build]
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Every job passed
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "$RESULTS"
+          for result in $RESULTS; do
+            [ "$result" = success ] || exit 1
+          done
