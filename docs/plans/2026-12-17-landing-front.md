@@ -42,8 +42,10 @@ Phase A is what Paddle needs, rendered on the client, no Caddy change. Phase B i
 - [x] **A2. Landing at `/` and `/ru`: description and features.** `src/pages/landing/`, strings per language, lazy
       route, «Create an account» / «Open the cabinet», footer. Check: page tests for guest and signed-in;
       `check:chunks` fails if the landing chunk loads cabinet code.
-- [ ] **A3. (BookedUp-back) public price ids.** `GET` of the public Paddle config (`paddle-config.controller.ts`)
+- [x] **A3. (BookedUp-back) public price ids.** `GET` of the public Paddle config (`paddle-config.controller.ts`)
       also returns the plans with their price ids. Check: e2e without a session; 'null' when billing is off.
+      Done: `GET /api/public/paddle` returns `plans` (404 when billing is off), used by
+      `src/pages/landing/useLandingPlans.ts`.
 - [x] **A4. Pricing section (base USD only; `PricePreview` waits for A3).** Amounts in the HTML are the base USD (10/100, 40/400, 120/1200); when the public
       config answers, Paddle's `PricePreview` replaces them. Paddle.js loads after first paint. Check: tests for both;
       390×844 and 1440 without sideways scroll.

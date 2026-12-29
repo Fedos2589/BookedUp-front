@@ -34,6 +34,9 @@ for (const [path, lang] of [
     const errors: string[] = []
     page.on('pageerror', (error) => errors.push(error.message))
     await page.route('**/api/me', (route) => route.fulfill({ status: 401 }))
+    await page.route('**/api/public/paddle', (route) =>
+      route.fulfill({ status: 404 }),
+    )
     await page.setViewportSize({ width: 390, height: 844 })
 
     await page.goto(path, { waitUntil: 'networkidle' })
@@ -46,6 +49,66 @@ for (const [path, lang] of [
     )
   })
 }
+
+// Local prices can be very long: the pricing cards must still fit a phone.
+test('/ with long Paddle prices has no sideways scroll', async ({ page }) => {
+  const errors: string[] = []
+  page.on('pageerror', (error) => errors.push(error.message))
+  await page.route('**/api/me', (route) => route.fulfill({ status: 401 }))
+  const plans = ['STARTER', 'PRO', 'ADVANCED'].flatMap((plan) =>
+    ['MONTH', 'YEAR'].map((interval) => ({
+      plan,
+      interval,
+      priceId: `pri_${plan}_${interval}`,
+      staffLimit: null,
+    })),
+  )
+  await page.route('**/api/public/paddle', (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        environment: 'sandbox',
+        clientToken: 'test_abc',
+        plans,
+      }),
+    }),
+  )
+  // Paddle.js from its CDN is replaced by a stand-in that answers PricePreview.
+  await page.route('**/cdn.paddle.com/**', (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: 'application/javascript',
+      body: `
+window.PaddleBillingV1 = {
+  Initialized: false,
+  Environment: { set() {} },
+  Initialize() { this.Initialized = true },
+  Update() {},
+  PricePreview: async ({ items }) => ({
+    data: {
+      currencyCode: 'VND',
+      details: {
+        lineItems: items.map(({ priceId }) => ({
+          price: { id: priceId },
+          formattedTotals: { total: '₫16,329,999' },
+          unitTotals: { total: '16329999' },
+        })),
+      },
+    },
+  }),
+}
+`,
+    }),
+  )
+  await page.setViewportSize({ width: 390, height: 844 })
+
+  await page.goto('/')
+  await expect(page.getByText('₫16,329,999')).toHaveCount(3)
+
+  expect(errors).toEqual([])
+  expect(await page.evaluate('document.documentElement.scrollWidth')).toBe(390)
+})
 
 // The booking page asks the public API for the business and its free times.
 test('/book/judo-kids renders without page errors', async ({ page }) => {

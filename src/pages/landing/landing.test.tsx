@@ -1,11 +1,20 @@
 // @vitest-environment happy-dom
 import { cleanup, fireEvent, screen, waitFor } from '@testing-library/react'
-import { afterEach, expect, test } from 'vitest'
+import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 
+const initializePaddle = vi.hoisted(() => vi.fn())
+vi.mock('@paddle/paddle-js', () => ({ initializePaddle }))
+
+import { resetPaddle } from '@/billing/paddle'
 import i18n from '@/i18n'
 import { meQueryKey } from '@/auth/session'
 import { account, deferredAnswer, fakeApi } from '@/test/fakeApi'
 import { renderApp } from '@/test/renderApp'
+
+beforeEach(() => {
+  initializePaddle.mockReset()
+  resetPaddle()
+})
 
 afterEach(async () => {
   cleanup()
@@ -62,28 +71,139 @@ test('/ru shows the landing in Russian', async () => {
   ).toBeTruthy()
 })
 
-test('pricing section shows three plans with yearly prices by default', async () => {
+const PLANS = ['STARTER', 'PRO', 'ADVANCED'] as const
+const INTERVALS = ['MONTH', 'YEAR'] as const
+// Limits unlike the built-in ones, to see which side they came from.
+const LIMITS = { STARTER: 3, PRO: 9, ADVANCED: null }
+const paddleConfig = {
+  environment: 'sandbox',
+  clientToken: 'test_abc',
+  plans: PLANS.flatMap((plan) =>
+    INTERVALS.map((interval) => ({
+      plan,
+      interval,
+      priceId: `pri_${plan}_${interval}`,
+      staffLimit: LIMITS[plan],
+    })),
+  ),
+}
+
+// PLN amounts whose yearly savings differ per plan.
+const ZLOTY: Record<string, number> = {
+  pri_STARTER_MONTH: 4900,
+  pri_STARTER_YEAR: 49900,
+  pri_PRO_MONTH: 14900,
+  pri_PRO_YEAR: 149900,
+  pri_ADVANCED_MONTH: 29900,
+  pri_ADVANCED_YEAR: 299900,
+}
+const zloty = (priceId: string) => `${ZLOTY[priceId] / 100} zł`
+
+function paddleAnswers(missing?: string) {
+  initializePaddle.mockResolvedValue({
+    Initialized: true,
+    PricePreview: async ({ items }: { items: { priceId: string }[] }) => ({
+      data: {
+        currencyCode: 'PLN',
+        details: {
+          lineItems: items
+            .filter(({ priceId }) => priceId !== missing)
+            .map(({ priceId }) => ({
+              price: { id: priceId },
+              formattedTotals: { total: zloty(priceId) },
+              unitTotals: { total: String(ZLOTY[priceId]) },
+            })),
+        },
+      },
+    }),
+  })
+}
+
+function visitWithPaddle() {
+  fakeApi({
+    'GET /api/me': [401],
+    'GET /api/public/paddle': [200, paddleConfig],
+  })
+  return renderApp('/')
+}
+
+async function expectBasePrices() {
+  await screen.findByRole('heading', { name: 'Simple pricing' })
+  for (const price of ['$129.99', '$399.99', '$899.99'])
+    expect(screen.getByText(price)).toBeTruthy()
+}
+
+test('without online payment the pricing shows the base USD prices', async () => {
   fakeApi({ 'GET /api/me': [401] })
   renderApp('/')
 
-  expect(
-    await screen.findByRole('heading', { name: 'Simple pricing' }),
-  ).toBeTruthy()
-  expect(screen.getByText('$1,200')).toBeTruthy()
-  expect(screen.getByText('$400')).toBeTruthy()
-  expect(screen.getByText('$100')).toBeTruthy()
+  await expectBasePrices()
+  expect(screen.getByText('Up to 2 masters')).toBeTruthy()
+  expect(screen.getByText('Up to 8 masters')).toBeTruthy()
+  expect(screen.getByText('Any number of masters')).toBeTruthy()
+  // Every base plan saves the same: one badge, by the toggle.
+  expect(screen.getAllByText('−17%')).toHaveLength(1)
+
+  fireEvent.click(screen.getByRole('tab', { name: 'Monthly' }))
+  for (const price of ['$12.99', '$39.99', '$89.99'])
+    expect(screen.getByText(price)).toBeTruthy()
 })
 
-test('pricing interval toggle switches to monthly prices', async () => {
-  fakeApi({ 'GET /api/me': [401] })
-  renderApp('/')
+test("Paddle's prices and the back's limits replace the built-in ones", async () => {
+  paddleAnswers()
+  visitWithPaddle()
 
-  await screen.findByRole('heading', { name: 'Simple pricing' })
+  expect(await screen.findByText(zloty('pri_PRO_YEAR'))).toBeTruthy()
+  expect(screen.getByText(zloty('pri_STARTER_YEAR'))).toBeTruthy()
+  expect(screen.getByText(zloty('pri_ADVANCED_YEAR'))).toBeTruthy()
+  expect(screen.queryByText(/\$/)).toBeNull()
+  expect(screen.getByText('Up to 3 masters')).toBeTruthy()
+  expect(screen.getByText('Up to 9 masters')).toBeTruthy()
+  // The savings differ: each card says its own.
+  expect(screen.getByText('−15%')).toBeTruthy()
+  expect(screen.getAllByText('−16%')).toHaveLength(2)
+
   fireEvent.click(screen.getByRole('tab', { name: 'Monthly' }))
+  expect(screen.getByText(zloty('pri_PRO_MONTH'))).toBeTruthy()
+  expect(screen.queryByText('−15%')).toBeNull()
+})
 
-  expect(screen.getByText('$120')).toBeTruthy()
-  expect(screen.getByText('$40')).toBeTruthy()
-  expect(screen.getByText('$10')).toBeTruthy()
+test('a blocked Paddle.js leaves the base prices', async () => {
+  initializePaddle.mockRejectedValue(new Error('blocked'))
+  visitWithPaddle()
+
+  await screen.findByText('Up to 9 masters')
+  await waitFor(() => expect(initializePaddle).toHaveBeenCalled())
+  await expectBasePrices()
+})
+
+test('a PricePreview that never answers leaves the base prices', async () => {
+  const preview = vi.fn(() => new Promise(() => {}))
+  initializePaddle.mockResolvedValue({
+    Initialized: true,
+    PricePreview: preview,
+  })
+  visitWithPaddle()
+
+  await waitFor(() => expect(preview).toHaveBeenCalled())
+  await expectBasePrices()
+})
+
+test('one price missing keeps the base prices for every plan', async () => {
+  paddleAnswers('pri_STARTER_MONTH')
+  const { queryClient } = visitWithPaddle()
+
+  // Wait for the preview to be in, then nothing of it may be on screen.
+  await waitFor(() =>
+    expect(
+      // The first entry is the query of the moment before the config answered.
+      queryClient
+        .getQueriesData({ queryKey: ['pricePreview'] })
+        .some(([, data]) => data),
+    ).toBe(true),
+  )
+  await expectBasePrices()
+  expect(screen.queryByText(/zł/)).toBeNull()
 })
 
 test('/ru is Russian all over: text, footer, <html lang>, whatever the browser speaks', async () => {

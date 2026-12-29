@@ -29,7 +29,7 @@
   gap: var(--spacing-16);
 
   @include desktop {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
@@ -64,6 +64,9 @@
 .priceRow {
   display: flex;
   align-items: baseline;
+  // A long local price (₫16,329,999) takes the period and the badge to the
+  // next line instead of widening the card.
+  flex-wrap: wrap;
   gap: var(--spacing-4);
   margin-top: var(--spacing-4);
 }
