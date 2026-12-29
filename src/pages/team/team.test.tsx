@@ -974,12 +974,15 @@ test('a member stops taking clients and stays in the team', async () => {
   expect(rowOf('Vera').textContent).toContain('Takes clients')
 
   fireEvent.click(await menuItem('Vera', stopTaking))
-  const dialog = await screen.findByRole('dialog', { name: 'Archive Vera?' })
+  const dialog = await screen.findByRole('dialog', {
+    name: 'Vera: stop taking clients?',
+  })
+  expect(dialog.textContent).toContain('can still sign in')
   fake.set(`GET ${api('/staff')}`, [
     200,
     [{ ...staffOfVera, archived: true }, petr],
   ])
-  fireEvent.click(within(dialog).getByRole('button', { name: 'Archive' }))
+  fireEvent.click(within(dialog).getByRole('button', { name: stopTaking }))
 
   await waitFor(() =>
     expect(rowOf('Vera').textContent).not.toContain('Takes clients'),

@@ -6,7 +6,8 @@ import { Typography } from 'ted-ui/Typography'
 import type { Staff } from './teamRows'
 
 // Asked before a master is archived: what it frees and what it leaves as it
-// is. Open while there is a `staff` to ask about.
+// is. One with an account stays in the team, and is asked about as «no more
+// clients». Open while there is a `staff` to ask about.
 export function ArchiveDialog({
   staff,
   loading,
@@ -21,12 +22,15 @@ export function ArchiveDialog({
   onClose: () => void
 }) {
   const { t } = useTranslation()
+  const member = !!staff?.userId
 
   return (
     <Modal
       isVisible={!!staff}
       finalFocus={finalFocus}
-      title={t('team.archive.title', { name: staff?.name })}
+      title={t(member ? 'team.archive.stopTitle' : 'team.archive.title', {
+        name: staff?.name,
+      })}
       onClose={onClose}
       buttons={[
         {
@@ -38,14 +42,14 @@ export function ArchiveDialog({
         {
           variant: 'solid',
           colorScheme: 'red',
-          children: t('team.archive.confirm'),
+          children: t(member ? 'team.archive.stop' : 'team.archive.confirm'),
           loading,
           onClick: () => staff && onConfirm(staff),
         },
       ]}
     >
       <Typography variant="t3" component="p">
-        {t('team.archive.text')}
+        {t(member ? 'team.archive.stopText' : 'team.archive.text')}
       </Typography>
     </Modal>
   )

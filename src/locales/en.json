@@ -448,7 +448,9 @@
       "confirm": "Archive",
       "stop": "Stop taking clients",
       "heading": "Archive",
-      "restore": "Restore"
+      "restore": "Restore",
+      "stopTitle": "{{name}}: stop taking clients?",
+      "stopText": "This frees a place on your plan, and there will be no new bookings with them. Bookings already made stay. They stay in the team and can still sign in."
     }
   },
   "invite": {
