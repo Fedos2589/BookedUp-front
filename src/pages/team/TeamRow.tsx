@@ -29,7 +29,7 @@ export function TeamRow({
     lines.push(
       row.member.email,
       hint,
-      row.member.staffId && t('team.members.takesClients'),
+      row.schedule && t('team.members.takesClients'),
     )
   } else if (row.state === 'invited') {
     const until = dateTimeIn(

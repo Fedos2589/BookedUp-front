@@ -438,7 +438,13 @@
     "selfMaster": "Take clients myself",
     "selfMasterHint": "Until you’re a master, clients can’t book with you",
     "masterAdded": "Done. Now turn on working days",
-    "masterAddedGo": "Turn on working days"
+    "masterAddedGo": "Turn on working days",
+    "archive": {
+      "title": "Archive {{name}}?",
+      "text": "This frees a place on your plan, and there will be no new bookings with this master. Bookings already made stay.",
+      "confirm": "Archive",
+      "stop": "Stop taking clients"
+    }
   },
   "invite": {
     "title": "Join {{business}}",

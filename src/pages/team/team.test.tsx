@@ -579,6 +579,19 @@ test('a member without a schedule gets one under their name', async () => {
       master,
     ],
   ])
+  fake.set(`GET ${api('/staff')}`, [
+    200,
+    [
+      staffOfVera,
+      petr,
+      {
+        id: '00000000-0000-4000-8000-000000000025',
+        name: 'Boris',
+        userId: admin.userId,
+        archived: false,
+      },
+    ],
+  ])
   fireEvent.click(
     within(rowOf('Boris')).getByRole('button', { name: 'Add a schedule' }),
   )
@@ -921,5 +934,105 @@ test('the cross of the dialog does not drop an unseen link either', async () => 
   expect(await within(dialog).findByText(/won.t be shown again/)).toBeTruthy()
   // Asked once: the same cross now closes.
   fireEvent.click(within(dialog).getByRole('button', { name: 'Close' }))
+  await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+})
+
+const patchStaff = (id: string) => `PATCH ${api(`/staff/${id}`)}`
+const stopTaking = 'Stop taking clients'
+
+test('a master without an account is archived after a confirmation', async () => {
+  const fake = fakeApi({
+    ...team(),
+    [patchStaff(petr.id)]: [200, { ...petr, archived: true }],
+  })
+  renderApp('/team')
+  await screen.findByRole('list', { name: 'Team' })
+
+  fireEvent.click(await menuItem('Petr', 'Archive'))
+  const dialog = await screen.findByRole('dialog', { name: 'Archive Petr?' })
+  expect(dialog.textContent).toContain('Bookings already made stay')
+  fake.set(`GET ${api('/staff')}`, [
+    200,
+    [staffOfVera, { ...petr, archived: true }],
+  ])
+  fireEvent.click(within(dialog).getByRole('button', { name: 'Archive' }))
+
+  await waitFor(() => expect(() => rowOf('Petr')).toThrow())
+  expect(fake.calls).toContainEqual({
+    route: patchStaff(petr.id),
+    body: { archived: true },
+  })
+})
+
+test('a member stops taking clients and stays in the team', async () => {
+  const fake = fakeApi({
+    ...team(),
+    [patchStaff(staffOfVera.id)]: [200, { ...staffOfVera, archived: true }],
+  })
+  renderApp('/team')
+  await screen.findByRole('list', { name: 'Team' })
+  expect(rowOf('Vera').textContent).toContain('Takes clients')
+
+  fireEvent.click(await menuItem('Vera', stopTaking))
+  const dialog = await screen.findByRole('dialog', { name: 'Archive Vera?' })
+  fake.set(`GET ${api('/staff')}`, [
+    200,
+    [{ ...staffOfVera, archived: true }, petr],
+  ])
+  fireEvent.click(within(dialog).getByRole('button', { name: 'Archive' }))
+
+  await waitFor(() =>
+    expect(rowOf('Vera').textContent).not.toContain('Takes clients'),
+  )
+  fireEvent.click(menuOf('Vera'))
+  expect(await screen.findByRole('button', { name: 'Remove' })).toBeTruthy()
+  expect(screen.queryByRole('button', { name: stopTaking })).toBeNull()
+})
+
+test('the owner who takes clients has a menu to stop', async () => {
+  const staffId = '00000000-0000-4000-8000-000000000024'
+  fakeApi({
+    ...team(),
+    [`GET ${api('/members')}`]: [200, [{ ...owner, staffId }, admin]],
+    [`GET ${api('/staff')}`]: [
+      200,
+      [{ id: staffId, name: 'Anna', userId: owner.userId, archived: false }],
+    ],
+  })
+  renderApp('/team')
+  await screen.findByRole('list', { name: 'Team' })
+
+  expect(await menuItem('Anna', stopTaking)).toBeTruthy()
+  expect(screen.queryByRole('button', { name: 'Remove' })).toBeNull()
+})
+
+test('an admin cannot archive the owner', async () => {
+  const staffId = '00000000-0000-4000-8000-000000000024'
+  fakeApi({
+    ...team(asAdmin()),
+    [`GET ${api('/members')}`]: [200, [{ ...owner, staffId }, admin]],
+    [`GET ${api('/staff')}`]: [
+      200,
+      [{ id: staffId, name: 'Anna', userId: owner.userId, archived: false }],
+    ],
+  })
+  renderApp('/team')
+  await screen.findByRole('list', { name: 'Team' })
+
+  expect(buttonsIn(rowOf('Anna'))).toEqual([])
+})
+
+test('an archive that fails closes the dialog and says why', async () => {
+  fakeApi({ ...team(), [patchStaff(petr.id)]: [404] })
+  renderApp('/team')
+  await screen.findByRole('list', { name: 'Team' })
+
+  fireEvent.click(await menuItem('Petr', 'Archive'))
+  const dialog = await screen.findByRole('dialog')
+  fireEvent.click(within(dialog).getByRole('button', { name: 'Archive' }))
+
+  await alertSaying(
+    'Someone changed the team meanwhile. Here it is as it is now.',
+  )
   await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
 })
