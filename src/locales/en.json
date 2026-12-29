@@ -443,7 +443,9 @@
       "title": "Archive {{name}}?",
       "text": "This frees a place on your plan, and there will be no new bookings with this master. Bookings already made stay.",
       "confirm": "Archive",
-      "stop": "Stop taking clients"
+      "stop": "Stop taking clients",
+      "heading": "Archive",
+      "restore": "Restore"
     }
   },
   "invite": {

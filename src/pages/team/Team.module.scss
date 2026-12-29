@@ -34,6 +34,12 @@
   overflow-wrap: anywhere;
 }
 
+.archive {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+}
+
 .failed {
   display: flex;
   flex-wrap: wrap;

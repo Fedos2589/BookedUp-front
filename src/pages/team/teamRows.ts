@@ -98,3 +98,10 @@ export function teamRows(
       a.name.localeCompare(b.name, language),
   )
 }
+
+// The archived masters, by name: not part of the team list, brought back from
+// their own.
+export const archivedSchedules = (staff: Staff[], language: string) =>
+  staff
+    .filter((schedule) => schedule.archived)
+    .sort((a, b) => a.name.localeCompare(b.name, language))

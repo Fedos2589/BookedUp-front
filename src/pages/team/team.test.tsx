@@ -461,9 +461,9 @@ test('masters without an account: neither the linked nor the archived ones', asy
   await screen.findByRole('list', { name: 'Team' })
   expect(rowOf('Petr').textContent).toMatch(/No account/)
   // Vera's schedule is linked to her account, Gone's is archived: neither
-  // is a row of its own.
+  // is a row of the team.
   expect(screen.getAllByText('Vera')).toHaveLength(1)
-  expect(screen.queryByText('Gone')).toBeNull()
+  expect(() => rowOf('Gone')).toThrow()
   // The members list says who takes clients.
   expect(rowOf('Vera').textContent).toMatch(/Takes clients/)
   expect(rowOf('Boris').textContent).not.toMatch(/Takes clients/)
@@ -1035,4 +1035,99 @@ test('an archive that fails closes the dialog and says why', async () => {
     'Someone changed the team meanwhile. Here it is as it is now.',
   )
   await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+})
+
+const archive = () => screen.getByRole('list', { name: 'Archive' })
+const restoreIn = (name: string) => {
+  const row = [...archive().querySelectorAll(':scope > li')].find((li) =>
+    li.textContent?.includes(name),
+  )
+  if (!(row instanceof HTMLElement)) throw new Error(`no ${name} in archive`)
+  return within(row).getByRole('button', { name: 'Restore' })
+}
+
+test('the archive lists archived masters; restoring one brings them back', async () => {
+  const fake = fakeApi({
+    ...team(),
+    [patchStaff(gone.id)]: [200, { ...gone, archived: false }],
+  })
+  renderApp('/team')
+  await screen.findByRole('list', { name: 'Team' })
+  expect(screen.getByRole('heading', { name: 'Archive' })).toBeTruthy()
+
+  fake.set(`GET ${api('/staff')}`, [
+    200,
+    [staffOfVera, petr, { ...gone, archived: false }],
+  ])
+  fireEvent.click(restoreIn('Gone'))
+
+  await waitFor(() => expect(rowOf('Gone').textContent).toContain('No account'))
+  expect(screen.queryByRole('heading', { name: 'Archive' })).toBeNull()
+  expect(fake.calls).toContainEqual({
+    route: patchStaff(gone.id),
+    body: { archived: false },
+  })
+})
+
+test('no archived masters, no archive', async () => {
+  fakeApi({ ...team(), [`GET ${api('/staff')}`]: [200, [staffOfVera, petr]] })
+  renderApp('/team')
+  await screen.findByRole('list', { name: 'Team' })
+
+  expect(screen.queryByRole('heading', { name: 'Archive' })).toBeNull()
+})
+
+test('a member’s archived schedule comes back, not a second one', async () => {
+  const archived = { ...staffOfVera, archived: true }
+  const fake = fakeApi({
+    ...team(),
+    [`GET ${api('/staff')}`]: [200, [archived, petr]],
+    [patchStaff(staffOfVera.id)]: [200, staffOfVera],
+  })
+  renderApp('/team')
+  await screen.findByRole('list', { name: 'Team' })
+  expect(
+    within(rowOf('Vera')).queryByRole('button', { name: 'Add a schedule' }),
+  ).toBeNull()
+
+  fake.set(`GET ${api('/staff')}`, [200, [staffOfVera, petr]])
+  fireEvent.click(restoreIn('Vera'))
+
+  await waitFor(() =>
+    expect(rowOf('Vera').textContent).toContain('Takes clients'),
+  )
+  expect(fake.calls.map((call) => call.route)).not.toContain(
+    `POST ${api('/staff')}`,
+  )
+})
+
+test('an admin cannot restore the owner’s schedule', async () => {
+  const staffId = '00000000-0000-4000-8000-000000000024'
+  fakeApi({
+    ...team(asAdmin()),
+    [`GET ${api('/members')}`]: [200, [{ ...owner, staffId }, admin]],
+    [`GET ${api('/staff')}`]: [
+      200,
+      [{ id: staffId, name: 'Anna', userId: owner.userId, archived: true }],
+    ],
+  })
+  renderApp('/team')
+  await screen.findByRole('list', { name: 'Archive' })
+
+  expect(buttonsIn(archive())).toEqual([])
+})
+
+test('a restore refused for the plan’s limit says so', async () => {
+  fakeApi({
+    ...team(),
+    ...onStarter,
+    [patchStaff(gone.id)]: [402, staffLimit],
+  })
+  renderApp('/team')
+  await screen.findByRole('list', { name: 'Team' })
+
+  fireEvent.click(restoreIn('Gone'))
+
+  await alertSaying('On the Starter plan — 1 master')
+  expect(screen.queryByText('a message that is not shown')).toBeNull()
 })

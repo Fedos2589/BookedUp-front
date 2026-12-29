@@ -33,16 +33,23 @@ import { useCurrentBusiness } from '@/business/currentBusiness'
 import { roleManages, rolesManagedBy } from '@/business/roles'
 import { RowMenu } from '@/menu/RowMenu'
 import { ArchiveDialog } from './ArchiveDialog'
+import { ArchivedList } from './ArchivedList'
 import styles from './Team.module.scss'
 import { masterAddedToast } from './masterAddedToast'
 import { changeErrorText, useReloadTeam } from './teamChanges'
 import { TeamRow } from './TeamRow'
-import { type Member, type Staff, teamRows } from './teamRows'
+import {
+  archivedSchedules,
+  type Member,
+  type Staff,
+  teamRows,
+} from './teamRows'
 
 // Everyone in one list: members (the ones this account manages can be moved
 // to another role or removed), invitations (revoked here: the link itself is
 // shown once, in InviteDialog) and schedules nobody signs in to (invited from
-// here). A master can be archived from their row. The lists load together; one that fails offers a retry for all.
+// here). A master can be archived from their row and brought back from the
+// archive under the list. The lists load together; one that fails offers a retry for all.
 export function TeamList({
   onInvite,
 }: {
@@ -306,6 +313,15 @@ export function TeamList({
           />
         ))}
       </ul>
+      <ArchivedList
+        schedules={archivedSchedules(staff.data, i18n.language)}
+        mayRestore={(schedule) => {
+          const member = members.data.find(
+            (each) => each.userId === schedule.userId,
+          )
+          return !member || mayChangeSchedule(member)
+        }}
+      />
       <Modal
         isVisible={!!removing}
         finalFocus={menuButton}
