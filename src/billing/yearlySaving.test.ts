@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 
-import { yearlySaving } from './yearlySaving'
+import { commonSaving, yearlySaving } from './yearlySaving'
 
 const quote = (total: string, currency = 'USD') => ({ total, currency })
 
@@ -20,4 +20,10 @@ test('zeros, other currencies and a dearer year say nothing', () => {
   expect(yearlySaving(quote('1000'), quote('12000'))).toBeUndefined()
   expect(yearlySaving(quote('1000'), quote('13000'))).toBeUndefined()
   expect(yearlySaving(quote('abc'), quote('8300'))).toBeUndefined()
+})
+
+test('one saving is common only when every plan saves it', () => {
+  expect(commonSaving([17, 17, 17])).toBe(17)
+  expect(commonSaving([17, 16, 17])).toBeUndefined()
+  expect(commonSaving([undefined, undefined])).toBeUndefined()
 })

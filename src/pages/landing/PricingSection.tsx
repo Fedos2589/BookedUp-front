@@ -7,7 +7,7 @@ import { TabsRounded } from 'ted-ui/TabsRounded'
 import { Tag } from 'ted-ui/Tag'
 import { Typography } from 'ted-ui/Typography'
 
-import { yearlySaving } from '@/billing/yearlySaving'
+import { commonSaving, yearlySaving } from '@/billing/yearlySaving'
 
 import type { Plan } from './basePlans'
 import styles from './PricingSection.module.scss'
@@ -52,9 +52,7 @@ export function PricingSection({
   const savings = PLANS.map(({ plan }) =>
     yearlySaving(plans[plan].MONTH, plans[plan].YEAR),
   )
-  const common = savings.every((value) => value && value === savings[0])
-    ? savings[0]
-    : undefined
+  const common = commonSaving(savings)
 
   return (
     <section className={styles.section} aria-labelledby="pricing-title">

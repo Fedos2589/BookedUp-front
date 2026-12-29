@@ -32,19 +32,20 @@ This policy says what personal data BookedUp handles, why, and what you can do a
 
 Business contacts and staff names are shown to anyone who opens your booking page.
 
-**Visitors of pages with prices**, with or without an account: Paddle receives your IP address to show the price in your local currency.
+**Visitors of pages with prices**, with or without an account: Paddle receives your IP address to show the price in your local currency. Paddle's script on these pages also loads ProfitWell, Paddle's service for keeping subscribers, which receives your IP address, the details your browser sends about itself and the address of the page.
 
 **Server logs** (account holders and clients alike): for each request our server records your IP address, the details your browser sends about itself and the address requested. We use them to keep the service secure and to find errors.
 
 ## Why we use it and on what basis
 
-| Purpose                                           | Legal basis                                         |
-| ------------------------------------------------- | --------------------------------------------------- |
-| Creating your account and providing the service   | performing our contract with you                    |
-| Service messages and notifications about bookings | performing our contract with you                    |
-| Keeping the service secure and finding errors     | our legitimate interest in a safe service           |
-| Answering your requests                           | performing our contract and our legitimate interest |
-| Meeting our legal duties                          | legal obligation                                    |
+| Purpose                                           | Legal basis                                            |
+| ------------------------------------------------- | ------------------------------------------------------ |
+| Creating your account and providing the service   | performing our contract with you                       |
+| Service messages and notifications about bookings | performing our contract with you                       |
+| Keeping the service secure and finding errors     | our legitimate interest in a safe service              |
+| Answering your requests                           | performing our contract and our legitimate interest    |
+| Showing prices in your local currency             | our legitimate interest in showing you the right price |
+| Meeting our legal duties                          | legal obligation                                       |
 
 For the data of a business's clients, the business decides the purpose and the legal basis.
 

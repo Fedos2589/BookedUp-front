@@ -9,8 +9,9 @@ import { BASE_PLANS, type LandingPlans, type Plan } from './basePlans'
 // then Paddle's prices in the visitor's currency — all six or none, so that two
 // currencies never stand side by side.
 export function useLandingPlans(): LandingPlans {
-  // 404 is «online payment is off»: nothing to retry.
-  const config = usePaddleConfigControllerGet({ query: { retry: false } }).data
+  // The app's retry rule: server errors are tried again, the 404 of «online
+  // payment is off» is not.
+  const config = usePaddleConfigControllerGet().data
   const items = config?.plans ?? []
   const prices = useQuery({
     ...pricePreviewOptions(

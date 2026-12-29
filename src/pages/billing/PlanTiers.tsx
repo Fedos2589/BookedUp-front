@@ -21,7 +21,7 @@ import { SHARED_FEATURES, TIERS } from './tiers'
 import { useCheckout } from './useCheckout'
 import { usePricePreview } from './usePricePreview'
 import { monthlyPrice } from './monthlyPrice'
-import { yearlySaving } from '@/billing/yearlySaving'
+import { commonSaving, yearlySaving } from '@/billing/yearlySaving'
 import { useSwitchWait } from './useSwitchWait'
 
 type Interval = 'MONTH' | 'YEAR'
@@ -71,9 +71,7 @@ export function PlanTiers({
   const savings = TIERS.map((tier) =>
     yearlySaving(quoteOf(tier.plan, 'MONTH'), quoteOf(tier.plan, 'YEAR')),
   )
-  const common = savings.every((value) => value && value === savings[0])
-    ? savings[0]
-    : undefined
+  const common = commonSaving(savings)
   // The back refuses a switch while a cancel is scheduled or the payment is
   // not in order: that is fixed in Paddle's portal, so the button is not offered.
   const canSwitch =

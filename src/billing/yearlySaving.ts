@@ -13,3 +13,13 @@ export function yearlySaving(
   const percent = Math.round((1 - y / (m * 12)) * 100)
   return percent > 0 ? percent : undefined
 }
+
+// The saving every plan shares, said once for all of them. Nothing when the
+// plans differ: then each says its own.
+export function commonSaving(
+  savings: (number | undefined)[],
+): number | undefined {
+  return savings.every((value) => value && value === savings[0])
+    ? savings[0]
+    : undefined
+}

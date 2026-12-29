@@ -170,11 +170,35 @@ test("Paddle's prices and the back's limits replace the built-in ones", async ()
 
 test('a blocked Paddle.js leaves the base prices', async () => {
   initializePaddle.mockRejectedValue(new Error('blocked'))
-  visitWithPaddle()
+  const { queryClient } = visitWithPaddle()
 
   await screen.findByText('Up to 9 masters')
-  await waitFor(() => expect(initializePaddle).toHaveBeenCalled())
+  // The base prices are there before the refusal too: wait for the refusal.
+  await waitFor(() =>
+    expect(
+      queryClient
+        .getQueryCache()
+        .findAll({ queryKey: ['pricePreview'] })
+        .some((query) => query.state.status === 'error'),
+    ).toBe(true),
+  )
   await expectBasePrices()
+})
+
+test('one server error on the Paddle settings is retried', async () => {
+  paddleAnswers()
+  let failed = false
+  fakeApi({
+    'GET /api/me': [401],
+    'GET /api/public/paddle': () => {
+      if (failed) return [200, paddleConfig]
+      failed = true
+      return [502]
+    },
+  })
+  renderApp('/')
+
+  expect(await screen.findByText(zloty('pri_PRO_YEAR'))).toBeTruthy()
 })
 
 test('a PricePreview that never answers leaves the base prices', async () => {
