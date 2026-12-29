@@ -21,7 +21,7 @@ import { SHARED_FEATURES, TIERS } from './tiers'
 import { useCheckout } from './useCheckout'
 import { usePricePreview } from './usePricePreview'
 import { monthlyPrice } from './monthlyPrice'
-import { yearlySaving } from './yearlySaving'
+import { yearlySaving } from '@/billing/yearlySaving'
 import { useSwitchWait } from './useSwitchWait'
 
 type Interval = 'MONTH' | 'YEAR'

@@ -1,4 +1,4 @@
-import type { PriceQuote } from './usePricePreview'
+import type { PriceQuote } from '@/billing/pricePreview'
 
 // How much a year saves against twelve months, in whole percent. Only when both
 // prices are known, in one currency, and the year is really cheaper.
