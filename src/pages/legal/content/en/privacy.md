@@ -32,6 +32,8 @@ This policy says what personal data BookedUp handles, why, and what you can do a
 
 Business contacts and staff names are shown to anyone who opens your booking page.
 
+**Visitors of pages with prices**, with or without an account: Paddle receives your IP address to show the price in your local currency.
+
 **Server logs** (account holders and clients alike): for each request our server records your IP address, the details your browser sends about itself and the address requested. We use them to keep the service secure and to find errors.
 
 ## Why we use it and on what basis
@@ -52,7 +54,7 @@ We do not sell personal data. We use service providers to run BookedUp; they are
 
 ## International transfers
 
-Our data, including backups, is stored in the European Union. Telegram receives the messages our bot sends and you send to it, and Paddle receives the billing data of businesses that pay for the service. These companies may process that data outside the European Union and Georgia.
+Our data, including backups, is stored in the European Union. Telegram receives the messages our bot sends and you send to it, and Paddle receives the billing data of businesses that pay for the service and the IP address of visitors of pages with prices. These companies may process that data outside the European Union and Georgia.
 
 ## Retention
 

@@ -21,7 +21,7 @@ You decide what data about your clients goes into BookedUp. You are responsible 
 
 ## Plans, trial and renewal
 
-The plans are Starter, Pro and Advanced, paid monthly or yearly. They differ by the number of masters: 1, 5 or unlimited. A new business gets a 14-day trial without a card. Businesses created before billing was introduced use the service free of charge.
+The plans are Starter, Pro and Advanced, paid monthly or yearly. They differ by the number of masters: up to 2, up to 8 or unlimited. A new business gets a 14-day trial without a card. Businesses created before billing was introduced use the service free of charge.
 
 A paid subscription renews automatically at the end of each period until you cancel it. The current price is shown before you pay.
 

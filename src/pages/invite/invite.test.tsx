@@ -10,6 +10,7 @@ import {
 } from '@testing-library/react'
 import { afterEach, expect, test, vi } from 'vitest'
 
+import { TERMS_VERSION } from '@/legal/documents'
 import { account, deferredAnswer, fakeApi } from '@/test/fakeApi'
 import i18n from '@/i18n'
 import { renderApp } from '@/test/renderApp'
@@ -147,7 +148,7 @@ test('a guest signs up through the link and lands in the business', async () => 
       email: 'boris@example.com',
       password: 'long enough pass',
       locale: 'en',
-      termsVersion: '2026-12-22',
+      termsVersion: TERMS_VERSION,
     },
   })
 })

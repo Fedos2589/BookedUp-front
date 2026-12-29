@@ -8,6 +8,7 @@ import {
 } from '@testing-library/react'
 import { afterEach, expect, test, vi } from 'vitest'
 
+import { TERMS_VERSION } from '@/legal/documents'
 import { account, fakeApi } from '@/test/fakeApi'
 import { renderApp } from '@/test/renderApp'
 import { zoneNameIn } from '@/dates'
@@ -71,7 +72,7 @@ test('an owner signs up in two steps and lands in the cabinet', async () => {
       email: 'anna@example.com',
       password: 'long enough',
       locale: 'en',
-      termsVersion: '2026-12-22',
+      termsVersion: TERMS_VERSION,
       business: {
         name: 'Judo Kids',
         slug: 'judo-kids',
