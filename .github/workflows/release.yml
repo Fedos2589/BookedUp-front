@@ -4,7 +4,6 @@ on: workflow_dispatch
 
 jobs:
   release:
-    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     # A second dispatch waits instead of racing this one on the gha cache.
