@@ -58,7 +58,6 @@ test('a booking page also says whose bookings these are', async () => {
   expectSeller(footer)
   expect(hrefsIn(footer).filter((href) => href === '/legal/privacy')).toEqual([
     '/legal/privacy',
-    '/legal/privacy',
   ])
 })
 
@@ -92,7 +91,7 @@ test('the footer opens the documents in a new tab', async () => {
   const documents = within(footer)
     .getAllByRole('link')
     .filter((link) => link.getAttribute('href')?.startsWith('/legal/'))
-  expect(documents).toHaveLength(LINKS.length + 1)
+  expect(documents).toHaveLength(LINKS.length)
   for (const link of documents) {
     expect(link.getAttribute('target')).toBe('_blank')
     expect(link.getAttribute('rel')).toBe('noopener')
