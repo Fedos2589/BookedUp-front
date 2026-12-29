@@ -89,7 +89,8 @@
   align-items: flex-end;
   justify-content: space-between;
   gap: var(--spacing-12);
-  width: 220px;
+  // Holds a five-figure price, its period and the saving on one line.
+  width: 260px;
 
   @include mobile {
     align-items: stretch;
@@ -99,9 +100,17 @@
 
 .price {
   display: flex;
+  // A longer one (₫16,329,999) takes the badge to the next line whole, rather
+  // than breaking «per year» in two.
+  flex-wrap: wrap;
+  justify-content: flex-end;
   align-items: baseline;
   gap: var(--spacing-4);
   min-height: 32px;
+
+  @include mobile {
+    justify-content: flex-start;
+  }
 }
 
 .included {
