@@ -225,12 +225,12 @@ test('removing asks first; cancelling sends nothing', async () => {
   await screen.findByRole('list', { name: 'Team' })
 
   fireEvent.click(await menuItem('Vera', 'Remove'))
-  const dialog = await screen.findByRole('dialog', {
+  const dialog = await screen.findByRole('alertdialog', {
     name: 'Remove Vera from the team?',
   })
   fireEvent.click(within(dialog).getByRole('button', { name: 'Cancel' }))
 
-  await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+  await waitFor(() => expect(screen.queryByRole('alertdialog')).toBeNull())
   expect(fake.calls.map((call) => call.route)).not.toContain(
     `DELETE ${api(`/members/${master.userId}`)}`,
   )
@@ -245,14 +245,14 @@ test('a removed member leaves the list', async () => {
   await screen.findByRole('list', { name: 'Team' })
 
   fireEvent.click(await menuItem('Vera', 'Remove'))
-  const dialog = await screen.findByRole('dialog')
+  const dialog = await screen.findByRole('alertdialog')
   fake.set(`GET ${api('/members')}`, [200, [owner, admin]])
   fireEvent.click(within(dialog).getByRole('button', { name: 'Remove' }))
 
   await waitFor(() => expect(screen.queryByText('Vera')).toBeNull())
   // The list reloads first, then the modal closes and plays its exit: on a
   // slow machine it is still mounted the moment Vera is gone.
-  await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+  await waitFor(() => expect(screen.queryByRole('alertdialog')).toBeNull())
 })
 
 test('a member changed meanwhile: the list reloads and says so', async () => {
@@ -719,14 +719,14 @@ test('a removal that fails closes the dialog and says why', async () => {
   await screen.findByRole('list', { name: 'Team' })
 
   fireEvent.click(await menuItem('Vera', 'Remove'))
-  const dialog = await screen.findByRole('dialog')
+  const dialog = await screen.findByRole('alertdialog')
   fake.set(`GET ${api('/members')}`, [200, [owner, admin]])
   fireEvent.click(within(dialog).getByRole('button', { name: 'Remove' }))
 
   await alertSaying(
     'Someone changed the team meanwhile. Here it is as it is now.',
   )
-  await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+  await waitFor(() => expect(screen.queryByRole('alertdialog')).toBeNull())
 })
 
 // Review of #7, finding 3: the link exists nowhere else.
@@ -949,7 +949,9 @@ test('a master without an account is archived after a confirmation', async () =>
   await screen.findByRole('list', { name: 'Team' })
 
   fireEvent.click(await menuItem('Petr', 'Archive'))
-  const dialog = await screen.findByRole('dialog', { name: 'Archive Petr?' })
+  const dialog = await screen.findByRole('alertdialog', {
+    name: 'Archive Petr?',
+  })
   expect(dialog.textContent).toContain('Bookings already made stay')
   fake.set(`GET ${api('/staff')}`, [
     200,
@@ -974,7 +976,7 @@ test('a member stops taking clients and stays in the team', async () => {
   expect(rowOf('Vera').textContent).toContain('Takes clients')
 
   fireEvent.click(await menuItem('Vera', stopTaking))
-  const dialog = await screen.findByRole('dialog', {
+  const dialog = await screen.findByRole('alertdialog', {
     name: 'Vera: stop taking clients?',
   })
   expect(dialog.textContent).toContain('can still sign in')
@@ -1031,13 +1033,13 @@ test('an archive that fails closes the dialog and says why', async () => {
   await screen.findByRole('list', { name: 'Team' })
 
   fireEvent.click(await menuItem('Petr', 'Archive'))
-  const dialog = await screen.findByRole('dialog')
+  const dialog = await screen.findByRole('alertdialog')
   fireEvent.click(within(dialog).getByRole('button', { name: 'Archive' }))
 
   await alertSaying(
     'Someone changed the team meanwhile. Here it is as it is now.',
   )
-  await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+  await waitFor(() => expect(screen.queryByRole('alertdialog')).toBeNull())
 })
 
 const archive = () => screen.getByRole('list', { name: 'Archive' })
@@ -1148,7 +1150,7 @@ test('a refusal to restore is gone once something else is changed', async () => 
   await alertSaying('On the Starter plan — 1 master')
 
   fireEvent.click(await menuItem('Petr', 'Archive'))
-  const dialog = await screen.findByRole('dialog')
+  const dialog = await screen.findByRole('alertdialog')
   fireEvent.click(within(dialog).getByRole('button', { name: 'Archive' }))
 
   await waitFor(() =>

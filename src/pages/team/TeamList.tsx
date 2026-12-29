@@ -8,7 +8,7 @@ import { useNavigate } from '@tanstack/react-router'
 import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from 'ted-ui/Button'
-import { Modal } from 'ted-ui/Modal'
+import { ConfirmDialog } from 'ted-ui/ConfirmDialog'
 import { Spinner } from 'ted-ui/Spinner/Spinner'
 import { Typography } from 'ted-ui/Typography'
 
@@ -339,38 +339,26 @@ export function TeamList({
           })
         }}
       />
-      <Modal
+      <ConfirmDialog
         isVisible={!!removing}
         finalFocus={menuButton}
         title={t('team.members.removeTitle', { name: removing?.name })}
+        confirmLabel={t('team.members.remove')}
+        colorScheme="red"
+        loading={remove.isPending}
         onClose={() => setRemoving(undefined)}
-        buttons={[
-          {
-            variant: 'ghost',
-            colorScheme: 'grey',
-            children: t('team.cancel'),
-            onClick: () => setRemoving(undefined),
-          },
-          {
-            variant: 'solid',
-            colorScheme: 'red',
-            children: t('team.members.remove'),
-            loading: remove.isPending,
-            onClick: () =>
-              removing &&
-              // Closed on any answer: the error shows above the list, and a
-              // member gone meanwhile can't be removed again (review of #7).
-              remove.mutate(
-                { businessId: business.id, userId: removing.userId },
-                { onSettled: () => setRemoving(undefined) },
-              ),
-          },
-        ]}
+        onConfirm={() =>
+          removing &&
+          // Closed on any answer: the error shows above the list, and a
+          // member gone meanwhile can't be removed again (review of #7).
+          remove.mutate(
+            { businessId: business.id, userId: removing.userId },
+            { onSettled: () => setRemoving(undefined) },
+          )
+        }
       >
-        <Typography variant="t3" component="p">
-          {t('team.members.removeText', { business: business.name })}
-        </Typography>
-      </Modal>
+        {t('team.members.removeText', { business: business.name })}
+      </ConfirmDialog>
       <ArchiveDialog
         staff={archiving}
         loading={archive.isPending}

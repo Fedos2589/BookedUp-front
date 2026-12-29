@@ -1,7 +1,6 @@
 import type { RefObject } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Modal } from 'ted-ui/Modal'
-import { Typography } from 'ted-ui/Typography'
+import { ConfirmDialog } from 'ted-ui/ConfirmDialog'
 
 import type { Staff } from './teamRows'
 
@@ -25,32 +24,19 @@ export function ArchiveDialog({
   const member = !!staff?.userId
 
   return (
-    <Modal
+    <ConfirmDialog
       isVisible={!!staff}
       finalFocus={finalFocus}
       title={t(member ? 'team.archive.stopTitle' : 'team.archive.title', {
         name: staff?.name,
       })}
+      confirmLabel={t(member ? 'team.archive.stop' : 'team.archive.confirm')}
+      colorScheme="red"
+      loading={loading}
+      onConfirm={() => staff && onConfirm(staff)}
       onClose={onClose}
-      buttons={[
-        {
-          variant: 'ghost',
-          colorScheme: 'grey',
-          children: t('team.cancel'),
-          onClick: onClose,
-        },
-        {
-          variant: 'solid',
-          colorScheme: 'red',
-          children: t(member ? 'team.archive.stop' : 'team.archive.confirm'),
-          loading,
-          onClick: () => staff && onConfirm(staff),
-        },
-      ]}
     >
-      <Typography variant="t3" component="p">
-        {t(member ? 'team.archive.stopText' : 'team.archive.text')}
-      </Typography>
-    </Modal>
+      {t(member ? 'team.archive.stopText' : 'team.archive.text')}
+    </ConfirmDialog>
   )
 }
